@@ -10,13 +10,13 @@ date: 2026-11-30
 extends: _layouts.post
 ---
 
-GST on export of services from India is zero, but only if five conditions hold, and zero-rated doesn't mean you can ignore GST. If your SaaS is run from India and most customers pay from abroad, three things still apply. You register for GST once your turnover passes ₹20 lakh, and exports count toward it. You file a Letter of Undertaking (LUT) every financial year so you don't have to pay 18% first and claim it back. And each invoice carries a set wording and keeps proof that the money came from abroad.
+GST on export of services from India is 0% when five conditions hold ([CBIC Circular 202/14/2023](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf)). Zero-rated is not the same as outside GST, though. If your SaaS is run from India and most customers pay from abroad, three things still apply. You register for GST once your turnover passes ₹20 lakh, and exports count toward it ([CBIC](https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Aggregate%20Turnover..pdf)). You file a Letter of Undertaking (LUT) every financial year so you don't have to pay 18% first and claim it back ([CBIC, Refunds in GST](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf)). And each invoice carries a set wording and keeps proof that the money came from abroad.
 
-The rules are on the government's pages. What we couldn't find was the arithmetic for one small SaaS: how many customers before you must register, how much cash an LUT keeps free, and what your Indian customers cost you. So we worked through one made-up business with real rates. We also found two details that most guides still have out of date: the deadline for getting paid under an LUT, and the invoice wording.
+The rules are on the government's pages. What we couldn't find was the arithmetic for one small SaaS: how many customers before you must register, how much cash an LUT keeps free, and what your Indian customers cost you. So we worked through one made-up business with real rates. Along the way we found two details that older guides get wrong: the deadline for getting paid under an LUT, and the invoice wording.
 
 Everything below is as of November 2026, and none of it is tax advice for your situation. Your chartered accountant has the final word.
 
-## The five conditions, and what proves each one
+## GST on export of services: the five conditions, and what proves each
 
 The IGST Act defines an export of services in section 2(6). CBIC reproduced it in full in [Circular 202/14/2023](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf). All five conditions must hold:
 
@@ -31,7 +31,7 @@ For a SaaS, conditions 2 to 4 are the ones you have to prove, customer by custom
 | Condition | Selling yourself through Stripe | Selling through Paddle (merchant of record) |
 |---|---|---|
 | Recipient outside India | Stripe requires each international customer's name and billing address, or the payment fails. Keep them | Your one customer is Paddle, a company outside India |
-| Place of supply outside India | The same billing address. Under the default rule it is where the recipient is | Paddle's location |
+| Place of supply outside India | The same billing address. Under the default rule it is where the recipient is | Where Paddle is, outside India |
 | Paid in foreign exchange | Card charged in the customer's currency, paid out to you in rupees, with a bank payment advice | Paddle's payout from abroad and your bank's record of it |
 | Not your own branch | Not an issue for outside customers | Not an issue |
 
@@ -45,7 +45,7 @@ Exports are zero-rated, not outside GST. They count in your aggregate turnover, 
 
 At the ECB reference rate on 27 November 2026, $1 was ₹93.00 ([Frankfurter, ECB data](https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=INR)). ₹20 lakh is then $21,505 a year, or $1,792 of monthly recurring revenue. On a $29 plan that is about 62 customers paying all year.
 
-Paddle's India page says that with Paddle you "don't need to register for GST" ([Paddle](https://www.paddle.com/billing/india)). That's true of your customers' taxes, which Paddle collects as the seller. It doesn't change your own turnover. What you earn from Paddle is still your export, and it still counts toward ₹20 lakh.
+Paddle's India page says that with Paddle you "don't need to register for GST" ([Paddle](https://www.paddle.com/billing/india)). That's about your customers' taxes, which Paddle collects as the seller. It doesn't change your own turnover. What you earn from Paddle is still your export, and it still counts toward ₹20 lakh.
 
 You can check any amount against the threshold or the rate with our [GST calculator for India](/tools/business/gst-calculator-india/).
 
@@ -56,24 +56,26 @@ A registered exporter has two ways to keep exports at zero ([CBIC, Refunds in GS
 - **Under an LUT:** you charge no IGST on exports, and can claim back the GST you paid on your own costs (input tax credit).
 - **On payment of IGST:** you pay 18% on each export and claim it back as a refund.
 
-The second route was narrowed in October 2023, but a notification keeps it open for almost everything, services included ([RSM India](https://www.rsm.global/india/sites/default/files/media/documents/RSM%20India%20Newsflash%20-%20Major%20changes%20under%20IGST%20Act%2C%202017%20effective%20from%201%20October%202023.pdf)). For a SaaS the LUT is almost always the better choice, for the cash-flow reason below.
+The second route was narrowed in October 2023, but a notification keeps it open for almost everything, services included ([RSM India](https://www.rsm.global/india/sites/default/files/media/documents/RSM%20India%20Newsflash%20-%20Major%20changes%20under%20IGST%20Act%2C%202017%20effective%20from%201%20October%202023.pdf)). For a SaaS the LUT is the better choice, for the cash-flow reason below.
 
-Filing it takes a few minutes on the GST portal ([GST portal FAQ on RFD-11](https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm)):
+It's an online form on the GST portal ([GST portal FAQ on RFD-11](https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm)):
 
 - Go to Services > User Services > Furnish Letter of Undertaking (LUT), and pick the financial year.
 - Give the names, addresses and occupations of two independent witnesses, tick the declarations and sign with a DSC or EVC.
 - You get an acknowledgement at once. If no officer acts within 3 working days, the LUT is deemed approved.
 - It expires at the end of the financial year, 31 March, so file the next one before your first April invoice.
 
-The LUT is a promise. Rule 96A binds you to pay the tax, with interest, if a customer's payment hasn't arrived within the later of one year or the period allowed under FEMA, counted from the invoice date ([CBIC, rule 96A](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html)). Many guides still say "one year". The FEMA link was added in July 2024, and in November 2025 the RBI raised the FEMA period for export proceeds from 9 to 15 months ([Lakshmikumaran & Sridharan](https://www.lkslaw.com/insights/news/rbi-relaxes-timeline-for-export-realisation-and-for-shipment-against-advance-payments)). Card subscriptions are paid at once, so this mostly bites on B2B invoices. Say a $4,800 annual invoice stays unpaid: that's ₹446,400, and the IGST due on it is ₹80,352 plus interest. If you don't pay it, the right to export under the LUT is withdrawn until you do.
+The LUT is a promise. Rule 96A binds you to pay the tax, with interest, if a customer's payment hasn't arrived within the later of one year or the period allowed under FEMA, counted from the invoice date ([CBIC, rule 96A](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html)). Older guides still say "one year". The FEMA link was added in July 2024, and in November 2025 the RBI raised the FEMA period for export proceeds from 9 to 15 months ([Lakshmikumaran & Sridharan](https://www.lkslaw.com/insights/news/rbi-relaxes-timeline-for-export-realisation-and-for-shipment-against-advance-payments)).
+
+Card subscriptions are paid at once, so this mostly bites on B2B invoices. Say a $4,800 annual invoice stays unpaid: that's ₹446,400, and the IGST due on it is ₹80,352 plus interest. If you don't pay it, the right to export under the LUT is withdrawn until you do.
 
 ## Without an LUT, 18% of your exports sits with the government
 
 Take a made-up SaaS with 400 subscribers at $29 a month: 360 abroad and 40 in India. Its exports are $10,440 a month, ₹970,920 at ₹93.
 
-Without an LUT, it pays 18% IGST on that, ₹174,766, with each month's return, then files a refund claim. The law sets the pace ([CBIC, Refunds in GST](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf)). The acknowledgement normally comes within 15 days. A provisional refund of 90%, ₹157,289 here, is due within 7 days after it. The government owes interest at 6% only once 60 days have passed from the application.
+Without an LUT, it pays 18% IGST on that, ₹174,766, with each month's return, then files a refund claim. The law sets the pace ([CBIC, Refunds in GST](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf)). The acknowledgement normally comes within 15 days. A provisional refund of 90%, ₹157,289 here, is due within 7 days after it. The government owes interest at 6% only once 60 days have passed from the application ([same flyer](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf)).
 
-So even when everything works, a month's ₹1.75 lakh is out of your account for three weeks or more, every month, and you file a refund claim each time. With an LUT the same month costs nothing. The worked numbers come from a short script we keep with this post's research notes, so they can be rerun when the rate moves.
+So even when everything works, a month's ₹1.75 lakh is out of your account for three weeks or more, every month, and you file a refund claim each time. With an LUT the same month costs nothing. We used ₹93 to the dollar; at another rate, every rupee figure here moves with it.
 
 ## What the export invoice must say
 
@@ -81,9 +83,9 @@ Rule 46 sets the wording ([CBIC, rule 46](https://taxinformation.cbic.gov.in/con
 
 > SUPPLY MEANT FOR EXPORT/SUPPLY TO SEZ UNIT OR SEZ DEVELOPER FOR AUTHORISED OPERATIONS UNDER BOND OR LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX
 
-Many guides and invoice templates print the shorter form, "supply meant for export under bond or letter of undertaking without payment of integrated tax". That was the original 2017 wording. It was replaced in July 2017, when SEZ supplies were added. If you pay IGST, the endorsement ends "ON PAYMENT OF INTEGRATED TAX" instead.
+Older guides and invoice templates print a shorter form, "supply meant for export under bond or letter of undertaking without payment of integrated tax". That was the original 2017 wording. It was replaced in July 2017, when SEZ supplies were added. If you pay IGST, the endorsement ends "ON PAYMENT OF INTEGRATED TAX" instead.
 
-In place of a buyer's GSTIN, the invoice gives the recipient's name and address, the address of delivery and the name of the country of destination. For a SaaS the delivery address is the customer's billing address. Show your GSTIN, an invoice number and date, the service, the amount in the currency charged, and 0 IGST.
+In place of a buyer's GSTIN, the invoice gives the recipient's name and address, the address of delivery and the name of the country of destination. A SaaS delivers nothing physical, so the billing address is the natural one to give. Then the usual items: your GSTIN, an invoice number and date, the service, the amount, and 0 IGST.
 
 If your billing system can't add a line of text, our free [invoice generator](/tools/everyday/invoice-generator/) takes any currency and a notes field for the endorsement.
 
@@ -91,13 +93,13 @@ If your billing system can't add a line of text, our free [invoice generator](/t
 
 Condition 4 needs proof that foreign currency came in. For Indian users who take international payments, Standard Chartered Bank emails a payment advice for the export payouts; Stripe says to take it to your bank to get a Foreign Inward Remittance Certificate ([Stripe support](https://support.stripe.com/questions/firc-payment-advice-for-international-transactions-in-india)). Stripe doesn't issue the certificate itself.
 
-Banks no longer print FIRCs for export receipts. ICICI, for example, stopped physical FIRCs for export remittances after 20 June 2016 and issues an electronic one (e-FIRC) in the RBI's export data system, on the exporter's request ([ICICI Bank FAQ](https://www.icici.bank.in/business-banking/faq/trade-service/foreign-inward-remittance-certificate)). You'll also see it called an e-FIRA, an electronic foreign inward remittance advice, issued by your bank ([Razorpay](https://razorpay.com/blog/e-fira/)). Whatever the name, keep one for every payout, matched to the invoices it pays.
+Don't expect a paper certificate. ICICI, for example, stopped physical FIRCs for export remittances after 20 June 2016 and issues an electronic one (e-FIRC) in the RBI's export data system, on the exporter's request ([ICICI Bank FAQ](https://www.icici.bank.in/business-banking/faq/trade-service/foreign-inward-remittance-certificate)). You'll also see it called an e-FIRA, an electronic foreign inward remittance advice, issued by your bank ([Razorpay](https://razorpay.com/blog/e-fira/)). Whatever the name, keep one for every payout, matched to the invoices it pays.
 
 On Stripe, choose the transaction purpose code closest to your product when you opt in to exports; an account can have only one. Stripe in India is invite-only, and exports need a registered sole proprietorship, LLP or company, not an individual account ([Stripe docs](https://docs.stripe.com/india-accept-international-payments)).
 
 ## Your Indian customers aren't exports: $4.42 of every $29
 
-The 40 customers in India fail conditions 2 and 3, so each is an ordinary domestic sale at 18% GST ([India Briefing](https://www.india-briefing.com/news/gst-compliance-for-saas-and-cloud-computing-in-india-explained-39021.html)). It is IGST if the customer is in another state, and CGST plus SGST if they're in yours.
+The 40 customers in India fail conditions 2 and 3, so each is an ordinary domestic sale at 18% GST ([India Briefing](https://www.india-briefing.com/news/gst-compliance-for-saas-and-cloud-computing-in-india-explained-39021.html)).
 
 If your $29 price includes GST, the tax inside each charge is $4.42 and you keep $24.58. To keep $29 you'd charge $34.22. For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹197,475 (about $2,123) a year.
 
@@ -108,14 +110,14 @@ The same $4.42 is what you lose on each charge you file as an export by mistake.
 Paddle sells to the end customer and buys from you, in a sale it describes as business to business and usually cross-border ([Paddle](https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf)). Our [merchant of record fee comparison](/articles/merchant-of-record-fees) has what that costs per sale. For GST in India, it changes three things:
 
 - **What moves off your books:** your customers in India. Paddle is their seller, so the ₹197,475 a year in our example is no longer yours to charge and file.
-- **What gets simpler:** one recipient, one country, one payout stream. Each Paddle payout is one export, so you keep one payout record per month, not one per customer.
+- **What gets simpler:** one recipient, one country, one payout stream. You keep one record per Paddle payout, not one per customer.
 - **What stays:** registration past ₹20 lakh, the LUT every year, the invoice to Paddle with the endorsement, the payment proof, and your GST returns. Our post on [EU VAT for digital services](/articles/eu-vat-digital-services-saas) covers the other side of the same choice, for your EU customers.
 
 Your income tax is separate from all of this. Our [income tax calculator for India](/tools/business/income-tax-calculator-india/) gives a first estimate.
 
 ## Checklist for a SaaS exporting from India
 
-1. Track your turnover in rupees, exports included. Register before it passes ₹20 lakh (₹10 lakh in a special category state).
+1. Track your turnover in rupees, exports included. Register when it passes ₹20 lakh (₹10 lakh in a special category state).
 2. File the LUT (RFD-11) on the GST portal before your first export, and again before April each year.
 3. Put the rule 46 endorsement, the customer's name, address and country on every export invoice, with 0 IGST.
 4. Keep each customer's billing address, as Stripe requires, with the invoice.
