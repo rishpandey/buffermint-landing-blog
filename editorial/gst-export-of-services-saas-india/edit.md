@@ -40,3 +40,12 @@ Last run: SEO score 97, 0 failed; fact check 18 blockers, 2 warnings. Why they s
 - **5 blockers restate a fact sourced earlier in the post** (₹20 lakh in the Paddle paragraph, the "What stays" bullet and checklist 1; 18% under the LUT bullet and checklist 6). Linking the same page again in a list would add noise; claims rows 2, 3, 12, 16, 41 carry them.
 - **2 warnings:** the tool couldn't read taxinformation.cbic.gov.in's robots.txt, and our fetcher failed its TLS certificate. The post links CBIC's official rule pages; the text was read in the annotated copies on cggst.com (claims rows 22, 23, 26, 32–34).
 - **Readability warning (2 paragraphs over 120 words):** the condition table and the checklist, which the tool counts as one paragraph each.
+
+## Code review (2026-11-30, medium, on the branch)
+6 findings, all fixed:
+20. **Rule 96A deadline** (important): the post left out the 15 days. Now "The tax is due 15 days after the later of one year or the period allowed under FEMA".
+21. **Misfiling cost:** $4.42 is the tax inside a GST-inclusive $29; if the $29 is the price before tax, 18% on it is $5.22. Now "at least $4.42, and $5.22 if ..., plus interest" (`gst_on_29` in the script, asserted by the test).
+22. **LKS citation** predates the Finance Act: it now backs only the Council's recommendation; GST Consultancy backs the omission and assent date.
+23. **"₹10 lakh in the special category states"** may be broader than the current list for services; now "less in some special category states", which the notification supports without naming states we haven't checked.
+24. **Indian digit grouping:** rupee amounts now read ₹4,46,400 / ₹1,74,766 etc., from one `rupees()` helper in `gst-math.py` that the test uses (with its own grouping test).
+25. **The 10% refund balance:** the post now says the last ₹17,477 waits for the final order, and the cash paragraph says the money leaves with the return and mostly returns about three weeks after the claim (asserted by the test).

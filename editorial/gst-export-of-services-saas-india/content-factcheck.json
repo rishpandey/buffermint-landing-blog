@@ -1,30 +1,30 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: GST on export of services: LUT, invoices and FIRC for a SaaS (18 to fix)",
-  "created_at": "2026-11-30T13:42:25.676Z",
+  "created_at": "2026-11-30T13:46:31.913Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "45762aa52d40c6a273b13a313ea3f68e",
-    "checked_at": "2026-11-30T13:42:25.675Z",
+    "content_md5": "19287b882a541bff21fb0e08bebeda0f",
+    "checked_at": "2026-11-30T13:46:31.913Z",
     "blockers": [
       "Unsupported claim ($29): add a source link or put it in the facts sheet: \"On a $29 plan that is about 62 customers paying all year.\"",
       "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"What you earn from Paddle is still your export, and it still counts toward ₹20 lakh.\"",
       "Unsupported claim (18%): add a source link or put it in the facts sheet: \"- Under an LUT: you charge no IGST on exports, and can claim back the GST you paid on your own costs (input tax credit).\"",
-      "Unsupported claim ($4,800, ₹446,400,, ₹80,352): add a source link or put it in the facts sheet: \"Say a $4,800 annual invoice stays unpaid: that's ₹446,400, and the IGST due on it is ₹80,352 plus interest.\"",
+      "Unsupported claim ($4,800, ₹4,46,400,, ₹80,352): add a source link or put it in the facts sheet: \"Say a $4,800 annual invoice stays unpaid: that's ₹4,46,400, and the IGST due on it is ₹80,352 plus interest.\"",
       "Unsupported claim ($29): add a source link or put it in the facts sheet: \"Take a made-up SaaS with 400 subscribers at $29 a month: 360 abroad and 40 in India.\"",
-      "Unsupported claim ($10,440, ₹970,920, ₹93.): add a source link or put it in the facts sheet: \"Its exports are $10,440 a month, ₹970,920 at ₹93.\"",
-      "Unsupported claim (18%, ₹174,766,): add a source link or put it in the facts sheet: \"Without an LUT, it pays 18% IGST on that, ₹174,766, with each month's return, then files a refund claim.\"",
-      "Unsupported claim (90%, ₹157,289): add a source link or put it in the facts sheet: \"A provisional refund of 90%, ₹157,289 here, is due within 7 days after it.\"",
-      "Unsupported claim (₹1.75): add a source link or put it in the facts sheet: \"So even when everything works, a month's ₹1.75 lakh is out of your account for three weeks or more, every month, and you\"",
+      "Unsupported claim ($10,440, ₹9,70,920, ₹93.): add a source link or put it in the facts sheet: \"Its exports are $10,440 a month, ₹9,70,920 at ₹93.\"",
+      "Unsupported claim (18%, ₹1,74,766,): add a source link or put it in the facts sheet: \"Without an LUT, it pays 18% IGST on that, ₹1,74,766, with each month's return, then files a refund claim.\"",
+      "Unsupported claim (90%, ₹1,57,289, ₹17,477): add a source link or put it in the facts sheet: \"A provisional refund of 90%, ₹1,57,289 here, is due within 7 days after it; the last ₹17,477 waits for the final order.\"",
+      "Unsupported claim (₹1.75): add a source link or put it in the facts sheet: \"So even when everything works, a month's ₹1.75 lakh leaves your account with the return, most of it comes back about thr\"",
       "Unsupported claim (₹93): add a source link or put it in the facts sheet: \"We used ₹93 to the dollar; at another rate, every rupee figure here moves with it.\"",
       "Unsupported claim ($29, $4.42, $24.58.): add a source link or put it in the facts sheet: \"If your $29 price includes GST, the tax inside each charge is $4.42 and you keep $24.58.\"",
       "Unsupported claim ($29, $34.22.): add a source link or put it in the facts sheet: \"To keep $29 you'd charge $34.22.\"",
-      "Unsupported claim ($29, ₹16,456, ₹197,475, $2,123): add a source link or put it in the facts sheet: \"For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹197,475 (about $2,123) a year.\"",
-      "Unsupported claim ($4.42): add a source link or put it in the facts sheet: \"The same $4.42 is what you lose on each charge you file as an export by mistake.\"",
-      "Unsupported claim (₹197,475): add a source link or put it in the facts sheet: \"Paddle is their seller, so the ₹197,475 a year in our example is no longer yours to charge and file. - What gets simpler\"",
+      "Unsupported claim ($29, ₹16,456, ₹1,97,475, $2,123): add a source link or put it in the facts sheet: \"For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹1,97,475 (about $2,123) a year.\"",
+      "Unsupported claim ($4.42,, $5.22, $29): add a source link or put it in the facts sheet: \"Each charge you file as an export by mistake costs you at least $4.42, and $5.22 if the $29 is taken as the price before\"",
+      "Unsupported claim (₹1,97,475): add a source link or put it in the facts sheet: \"Paddle is their seller, so the ₹1,97,475 a year in our example is no longer yours to charge and file. - What gets simple\"",
       "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"You keep one record per Paddle payout, not one per customer. - What stays: registration past ₹20 lakh, the LUT every yea\"",
-      "Unsupported claim (₹20, ₹10): add a source link or put it in the facts sheet: \"Register when it passes ₹20 lakh (₹10 lakh in a special category state). 2.\"",
+      "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"Register when it passes ₹20 lakh (less in some special category states). 2.\"",
       "Unsupported claim (18%): add a source link or put it in the facts sheet: \"Charge 18% GST to customers in India, and don't file them as exports. 7.\""
     ],
     "warnings": [
@@ -73,16 +73,16 @@
         "detail": "200"
       },
       {
-        "url": "https://gstconsultancy.com/blog/intermediary-services-gst-export-13-8-b-omitted",
-        "text": "GST Consultancy",
+        "url": "https://www.lkslaw.com/insights/articles/intermediary-services-exporters-relief-from-artificial-deeming-provisions",
+        "text": "LKS Attorneys",
         "external": true,
         "verdict": "ok",
         "status": 200,
         "detail": "200"
       },
       {
-        "url": "https://www.lkslaw.com/insights/articles/intermediary-services-exporters-relief-from-artificial-deeming-provisions",
-        "text": "LKS Attorneys",
+        "url": "https://gstconsultancy.com/blog/intermediary-services-gst-export-13-8-b-omitted",
+        "text": "GST Consultancy",
         "external": true,
         "verdict": "ok",
         "status": 200,
@@ -273,10 +273,9 @@
       },
       {
         "kind": "number",
-        "text": "A supplier of inter-state services, which is how exports are treated, is exempt from registering up to ₹20 lakh of aggregate turnover a year, or ₹10 lakh in the special category states (Notification 10/2017-Integrated Tax).",
+        "text": "A supplier of inter-state services, which is how exports are treated, is exempt from registering up to ₹20 lakh of aggregate turnover a year, less in some special category states (Notification 10/2017-Integrated Tax).",
         "numbers": [
-          "₹20",
-          "₹10"
+          "₹20"
         ],
         "cues": [],
         "links": [
@@ -347,10 +346,10 @@
       },
       {
         "kind": "number",
-        "text": "Say a $4,800 annual invoice stays unpaid: that's ₹446,400, and the IGST due on it is ₹80,352 plus interest.",
+        "text": "Say a $4,800 annual invoice stays unpaid: that's ₹4,46,400, and the IGST due on it is ₹80,352 plus interest.",
         "numbers": [
           "$4,800",
-          "₹446,400,",
+          "₹4,46,400,",
           "₹80,352"
         ],
         "cues": [],
@@ -375,10 +374,10 @@
       },
       {
         "kind": "number",
-        "text": "Its exports are $10,440 a month, ₹970,920 at ₹93.",
+        "text": "Its exports are $10,440 a month, ₹9,70,920 at ₹93.",
         "numbers": [
           "$10,440",
-          "₹970,920",
+          "₹9,70,920",
           "₹93."
         ],
         "cues": [],
@@ -390,10 +389,10 @@
       },
       {
         "kind": "number",
-        "text": "Without an LUT, it pays 18% IGST on that, ₹174,766, with each month's return, then files a refund claim.",
+        "text": "Without an LUT, it pays 18% IGST on that, ₹1,74,766, with each month's return, then files a refund claim.",
         "numbers": [
           "18%",
-          "₹174,766,"
+          "₹1,74,766,"
         ],
         "cues": [],
         "links": [],
@@ -404,10 +403,11 @@
       },
       {
         "kind": "number",
-        "text": "A provisional refund of 90%, ₹157,289 here, is due within 7 days after it.",
+        "text": "A provisional refund of 90%, ₹1,57,289 here, is due within 7 days after it; the last ₹17,477 waits for the final order.",
         "numbers": [
           "90%",
-          "₹157,289"
+          "₹1,57,289",
+          "₹17,477"
         ],
         "cues": [],
         "links": [],
@@ -433,7 +433,7 @@
       },
       {
         "kind": "number",
-        "text": "So even when everything works, a month's ₹1.75 lakh is out of your account for three weeks or more, every month, and you file a refund claim each time.",
+        "text": "So even when everything works, a month's ₹1.75 lakh leaves your account with the return, most of it comes back about three weeks after the claim, and the rest later.",
         "numbers": [
           "₹1.75"
         ],
@@ -503,11 +503,11 @@
       },
       {
         "kind": "number",
-        "text": "For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹197,475 (about $2,123) a year.",
+        "text": "For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹1,97,475 (about $2,123) a year.",
         "numbers": [
           "$29",
           "₹16,456",
-          "₹197,475",
+          "₹1,97,475",
           "$2,123"
         ],
         "cues": [],
@@ -519,9 +519,11 @@
       },
       {
         "kind": "number",
-        "text": "The same $4.42 is what you lose on each charge you file as an export by mistake.",
+        "text": "Each charge you file as an export by mistake costs you at least $4.42, and $5.22 if the $29 is taken as the price before tax, plus interest.",
         "numbers": [
-          "$4.42"
+          "$4.42,",
+          "$5.22",
+          "$29"
         ],
         "cues": [],
         "links": [],
@@ -532,9 +534,9 @@
       },
       {
         "kind": "number",
-        "text": "Paddle is their seller, so the ₹197,475 a year in our example is no longer yours to charge and file. - What gets simpler: one recipient, one country, one payout stream.",
+        "text": "Paddle is their seller, so the ₹1,97,475 a year in our example is no longer yours to charge and file. - What gets simpler: one recipient, one country, one payout stream.",
         "numbers": [
-          "₹197,475"
+          "₹1,97,475"
         ],
         "cues": [],
         "links": [],
@@ -558,10 +560,9 @@
       },
       {
         "kind": "number",
-        "text": "Register when it passes ₹20 lakh (₹10 lakh in a special category state). 2.",
+        "text": "Register when it passes ₹20 lakh (less in some special category states). 2.",
         "numbers": [
-          "₹20",
-          "₹10"
+          "₹20"
         ],
         "cues": [],
         "links": [],
