@@ -224,7 +224,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the steps with dates and forms (LUT on the GST portal, invoice wording, FIRA/FIRC from the payout provider). Show how Stripe/Paddle payouts map to each step, and the cost of getting it wrong (18% IGST), as a worked example.
 - **Sources:** CBIC circulars (cbic-gst.gov.in), the IGST Act s.2(6) on export of services (indiacode.nic.in), the GST portal LUT help, RBI on FIRA, Stripe India docs.
 - **Internal links:** /tools/business/gst-calculator-india/, /tools/business/income-tax-calculator-india/, topic 5.
-- **Status:** todo
+- **Status:** writing (lane t-20261123-blog-post, 2026-11-30)
 
 ### 20. One data set, three churn numbers: why Stripe, ChartMogul and Baremetrics disagree · `next`
 - **Keyword:** `churn rate` (level 4; HN 81; Wikipedia 1,728/mo).
