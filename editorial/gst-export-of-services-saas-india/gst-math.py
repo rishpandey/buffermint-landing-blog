@@ -1,0 +1,62 @@
+"""Numbers for the gst-export-of-services-saas-india post (BufferMint, 2026-11-30).
+Run: python3 -I gst-math.py. Inputs and where they come from:
+- USD/INR 93.00: ECB reference rate for 27 Nov 2026, via https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=INR
+  (saved as frankfurter-usd-inr-2026-11-27.json).
+- 18% GST on SaaS (India Briefing, 1 Aug 2025); registration threshold Rs 20 lakh of aggregate turnover, exports
+  included (Notification 10/2017-Integrated Tax; CBIC flyer "Aggregate Turnover in GST").
+- 90% provisional refund for zero-rated supplies (CBIC flyer "Refunds in GST").
+- The example business (400 subscribers at $29 a month, 40 of them in India) is made up for the post, and says so.
+"""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RATE = json.load(open(os.path.join(HERE, "frankfurter-usd-inr-2026-11-27.json")))["rates"]["INR"]
+GST = 0.18
+THRESHOLD_INR = 2_000_000
+PRICE = 29
+SUBSCRIBERS, IN_INDIA = 400, 40
+
+def inr(usd):
+    return usd * RATE
+
+def threshold():
+    usd = THRESHOLD_INR / RATE
+    return {"usd_year": usd, "mrr": usd / 12, "customers": usd / (PRICE * 12)}
+
+def example():
+    abroad = SUBSCRIBERS - IN_INDIA
+    export_inr = inr(abroad * PRICE)
+    india_inr = inr(IN_INDIA * PRICE)
+    igst = export_inr * GST
+    inclusive_gst = india_inr * GST / (1 + GST)
+    return {
+        "abroad": abroad,
+        "export_usd": abroad * PRICE,
+        "export_inr": export_inr,
+        "igst_without_lut": igst,
+        "provisional_90": igst * 0.9,
+        "balance_10": igst * 0.1,
+        "india_inr": india_inr,
+        "india_gst_inclusive_month": inclusive_gst,
+        "india_gst_inclusive_year": inclusive_gst * 12,
+        "india_gst_inclusive_year_usd": inclusive_gst * 12 / RATE,
+        "gst_in_29": PRICE * GST / (1 + GST),
+        "keep_of_29": PRICE / (1 + GST),
+        "price_plus_gst": PRICE * (1 + GST),
+    }
+
+def unpaid_invoice(usd=4800):
+    return {"inr": inr(usd), "igst": inr(usd) * GST}
+
+def main():
+    t, e, u = threshold(), example(), unpaid_invoice()
+    print(f"USD/INR {RATE:.2f}")
+    print(f"Threshold Rs {THRESHOLD_INR:,} = ${t['usd_year']:,.0f} a year = ${t['mrr']:,.0f} MRR = {t['customers']:.1f} customers at ${PRICE}/month all year")
+    print(f"Exports: {e['abroad']} x ${PRICE} = ${e['export_usd']:,}/month = Rs {e['export_inr']:,.0f}")
+    print(f"Without an LUT: IGST Rs {e['igst_without_lut']:,.0f}/month; 90% provisional Rs {e['provisional_90']:,.0f}; balance Rs {e['balance_10']:,.0f}")
+    print(f"India customers: Rs {e['india_inr']:,.0f}/month; GST inside a $29 price Rs {e['india_gst_inclusive_month']:,.0f}/month, Rs {e['india_gst_inclusive_year']:,.0f}/year (${e['india_gst_inclusive_year_usd']:,.0f})")
+    print(f"Per $29 charge: GST ${e['gst_in_29']:.2f}, you keep ${e['keep_of_29']:.2f}; GST on top ${e['price_plus_gst']:.2f}")
+    print(f"Unpaid $4,800 invoice: Rs {u['inr']:,.0f}, IGST Rs {u['igst']:,.0f} plus interest")
+
+if __name__ == "__main__":
+    main()
