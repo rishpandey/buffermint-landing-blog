@@ -37,9 +37,9 @@ def weighted_rate():
     return sum(RATES[c] * pop[c] for c in RATES) / sum(pop.values())
 
 def main():
+    w = weighted_rate()  # asserts every country has a population first
     pop = population()
     total = sum(pop.values())
-    w = weighted_rate()
     print(f"EU27 population 1 Jan 2026: {total:,}")
     print(f"simple mean standard rate: {sum(RATES.values())/27:.2f}%")
     print(f"population-weighted standard rate: {w:.2f}%")

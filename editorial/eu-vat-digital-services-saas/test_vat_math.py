@@ -44,7 +44,8 @@ def test_fees_match_the_post_table():
     b = 1200 * (vm.fees(29)[0] - vm.fees(29)[2])
     assert round(a) == -13 and "**about $13 a year less**" in POST
     assert round(b) == 205 and "about $205 a year more at $29" in POST
-    assert _cents(con[2][0] - con[2][1]) == "−52¢" and "at $99 it's 52¢ a sale cheaper" in POST
+    assert _cents(con[2][0] - con[2][1]) == "−52¢" and "At $99 it's 52¢ a sale cheaper" in POST
+    assert _cents(con[0][0] - con[0][1]) == "+13¢" and "at $9 it's 13¢ a sale dearer" in POST
 
 def test_inclusive_price_table():
     for c, name in (("LU", "Luxembourg"), ("DE", "Germany"), ("FR", "France"), ("HU", "Hungary")):

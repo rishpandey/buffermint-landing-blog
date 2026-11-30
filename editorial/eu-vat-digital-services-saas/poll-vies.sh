@@ -9,8 +9,11 @@ for i in $(seq 1 24); do
 import json,sys
 try: d=json.load(sys.stdin)
 except ValueError: print('$ts\tERROR\tnot-json'); sys.exit()
-try: rows=['$ts\t'+c['countryCode']+'\t'+c['availability'] for c in d['countries']]
-except (KeyError, TypeError): rows=['$ts\tERROR\tbad-shape']
-print('\n'.join(rows))" >> "$out"; fi
-  [ "$i" -lt 24 ] && sleep 300
+cs=d.get('countries') if isinstance(d, dict) else None
+if not cs: print('$ts\tERROR\tno-countries'); sys.exit()
+for c in cs:
+  try: print('$ts\t'+c['countryCode']+'\t'+c['availability'])
+  except (KeyError, TypeError): print('$ts\tERROR\tbad-shape')" >> "$out"; fi
+  if [ "$i" -lt 24 ]; then sleep 300; fi
 done
+exit 0
