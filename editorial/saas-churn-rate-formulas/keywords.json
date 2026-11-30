@@ -1,0 +1,1100 @@
+{
+  "type": "content.keywords",
+  "title": "churn rate: 69 ideas, 12 pieces",
+  "created_at": "2026-11-30T15:01:48.508Z",
+  "data": {
+    "seed": "churn rate",
+    "topic": "churn rate",
+    "keywords": [
+      {
+        "keyword": "churn rate",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate formula",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 8,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate meaning",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 8,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate vs retention rate",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "churn rate calculation",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 4,
+        "score": 97,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate in business",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 4,
+        "score": 97,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "what is churn rate in business",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 3,
+        "best_rank": 3,
+        "score": 93,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate meaning in business",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 3,
+        "best_rank": 4,
+        "score": 92,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how churn rate is calculated",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 90,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate for saas companies",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 89,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate vs attrition rate",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 89,
+        "band": "high",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "what is churn rate",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 89,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate for saas",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 3,
+        "score": 88,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to calculate churn rate of customers",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 5,
+        "score": 86,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how is churn rate calculated",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 6,
+        "score": 85,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate definition",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "what's churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 55,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate vs turnover rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 54,
+        "band": "high",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "what is a good churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 54,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "what churn rate is good",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 3,
+        "score": 53,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "best churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "can churn rate be negative",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is churn rate and retention rate the same",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is churn rate the same as turnover rate",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "what churn rate",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "can churn rate be positive",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate significado",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 7,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "good churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to calculate churn rate",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is churn rate a kpi",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate and retention rate",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate for employees",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate in subscription services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 8,
+        "score": 48,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "how to reduce churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 8,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "what is a normal churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate and burn rate in projects",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate for subscription services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "churn rate vs bounce rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "medium",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "what does churn rate mean",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate analyse",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate for netflix",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate formula business definition",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate hr term olarak ne demek",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "does churn rate include new customers",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "good churn rate for saas",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate analysis methods",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate calculation formula",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate for spotify",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "what are churn rates",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate adalah",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate and ltv",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate annual",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate for",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "customer churn rate formula",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "average churn rate for saas companies",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "can customer churn rate be negative",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "churn rate and",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate marketing",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "4 can a churn rate be negative",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate synonym",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "employee churn rate formula",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to calculate churn rate in excel",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "top rated churn station",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "what is churn rate in marketing",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "average churn rate for subscription services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "churn rate pronunciation",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "churn rate saas",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "customer churn rate",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to define churn rate",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      }
+    ],
+    "topic_interest": {
+      "keyword": "churn rate",
+      "article": "Churn rate",
+      "months": [
+        {
+          "month": "202511",
+          "views": 2229
+        },
+        {
+          "month": "202512",
+          "views": 1930
+        },
+        {
+          "month": "202601",
+          "views": 1878
+        },
+        {
+          "month": "202602",
+          "views": 1893
+        },
+        {
+          "month": "202603",
+          "views": 2010
+        },
+        {
+          "month": "202604",
+          "views": 1898
+        },
+        {
+          "month": "202605",
+          "views": 1931
+        },
+        {
+          "month": "202606",
+          "views": 2190
+        },
+        {
+          "month": "202607",
+          "views": 1419
+        },
+        {
+          "month": "202608",
+          "views": 1032
+        },
+        {
+          "month": "202609",
+          "views": 1460
+        },
+        {
+          "month": "202610",
+          "views": 1368
+        }
+      ],
+      "monthly": 1287,
+      "prev": 1847,
+      "trend": -0.3,
+      "cached": 0,
+      "requests": 2
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "off",
+        "grade": "E",
+        "what": "phrases people type",
+        "detail": "not picked for this run",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "off",
+        "grade": "E",
+        "what": "phrases people type",
+        "detail": "off by default: its robots.txt disallows /ac/?q= (checked when turned on)",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "2 of 6 topics matched an article",
+        "requests": 8,
+        "cached": 3
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "status": "off",
+        "grade": "V",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-11-30T15:01:48.459Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": {
+          "article": "Churn rate",
+          "monthly": 1287,
+          "trend": -0.3
+        }
+      },
+      {
+        "key": "meaning",
+        "band": "high",
+        "wikipedia": {
+          "article": "River Churn",
+          "monthly": 406,
+          "trend": -0.07
+        }
+      },
+      {
+        "key": "calculation",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "business",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "calculated",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "retention",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "saa",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "definition",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "formula",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "customer",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "good",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "turnover",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "same",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "employee",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "calculate",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "doe",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "negative",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "service",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "marketing",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "more",
+        "band": "medium",
+        "wikipedia": null
+      }
+    ]
+  }
+}

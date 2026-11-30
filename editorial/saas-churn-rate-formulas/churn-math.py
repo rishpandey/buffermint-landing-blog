@@ -1,0 +1,205 @@
+"""One made-up month of subscription events, run through each vendor's documented churn formula.
+
+The data set is invented (the post says so) and kept small enough to follow by hand: 200 paying customers on
+1 November (160 on $19, 40 on $49, so $5,000 MRR), monthly plans only, a 30-day window (days 1-30).
+Formulas, as documented (all read 2026-11-30):
+- Stripe Billing: churned subscribers in the past 30 days / (active subscribers 30 days ago + new subscribers in those
+  30 days); a subscriber whose subscriptions are canceled or `unpaid` has churned.
+  https://docs.stripe.com/billing/subscriptions/analytics/glossary
+- ChartMogul Standard: (churned - joined and churned - churned and reactivated) / customers at the start; by default a
+  past-due subscription stays active until a cancellation arrives.
+  https://help.chartmogul.com/hc/en-us/articles/203359321, https://help.chartmogul.com/article/303-handling-past-due-subscriptions
+- ChartMogul legacy daily (Shopify) formula: the sum of daily rates, each excluding that day's new customers and
+  same-day churn-and-reactivate (accounts from before 15 Aug 2022 only).
+- Baremetrics: cancelled customers in the last 30 days / active customers 30 days ago; delinquent for more than 30 days
+  counts as cancelled. Revenue churn: MRR lost to downgrades and cancellations / MRR 30 days ago.
+  https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn
+- Textbook (Recurly's benchmark docs, Stripe's guides): customers lost / customers at the start, churn that resolves
+  within the month not counted. https://docs.recurly.com/docs/subscriber-churn-benchmarks
+Run: python3 -I churn-math.py
+"""
+
+DAYS = 30
+
+
+def build(new_signups=30, new_cancels=4):
+    """Customers as dicts: start price (None for new), join day, and dated events."""
+    cs = []
+    def add(price, joined=None, events=()):
+        cs.append({"id": len(cs), "start": price, "joined": joined, "events": list(events)})
+    # 10 existing customers cancel for good: 6 on $19, 4 on $49
+    for i, d in enumerate((3, 6, 9, 12, 15, 18)):
+        add(19, events=[(d, "cancel", None)])
+    for d in (5, 11, 17, 24):
+        add(49, events=[(d, "cancel", None)])
+    # 2 existing $19 customers cancel, then come back on the same plan
+    add(19, events=[(8, "cancel", None), (14, "reactivate", 19)])
+    add(19, events=[(20, "cancel", None), (26, "reactivate", 19)])
+    # 3 existing $19 customers whose card fails: Stripe's retries end and mark the subscription unpaid on day 22
+    for _ in range(3):
+        add(19, events=[(22, "unpaid", None)])
+    # 5 downgrades $49 -> $19, 3 upgrades $19 -> $49
+    for d in (4, 10, 16, 21, 27):
+        add(49, events=[(d, "price", 19)])
+    for d in (7, 13, 25):
+        add(19, events=[(d, "price", 49)])
+    # the rest of the base does nothing this month
+    while sum(c["start"] == 19 for c in cs) < 160:
+        add(19)
+    while sum(c["start"] == 49 for c in cs) < 40:
+        add(49)
+    # new customers, all on $19, spread over the month; the first `new_cancels` leave again 7 days later
+    for k in range(new_signups):
+        day = 1 + (k * DAYS) // new_signups if new_signups else 1
+        ev = [(min(day + 7, DAYS), "cancel", None)] if k < new_cancels else []
+        add(None, joined=day, events=ev)
+    return cs
+
+
+def count(cs, kind):
+    return sum(1 for c in cs for e in c["events"] if e[1] == kind)
+
+
+def starting(cs):
+    return [c for c in cs if c["start"] is not None]
+
+
+def start_mrr(cs):
+    return sum(c["start"] for c in starting(cs))
+
+
+def stripe_subscriber(cs):
+    churned = sum(1 for c in cs for e in c["events"] if e[1] in ("cancel", "unpaid"))
+    new = sum(1 for c in cs if c["joined"] is not None)
+    return churned, len(starting(cs)) + new
+
+
+def chartmogul_standard(cs):
+    churned = [c for c in cs if any(e[1] == "cancel" for e in c["events"])]  # unpaid stays past due by default
+    joined_and_churned = [c for c in churned if c["joined"] is not None]
+    reactivated = [c for c in churned if any(e[1] == "reactivate" for e in c["events"])]
+    return len(churned) - len(joined_and_churned) - len(reactivated), len(starting(cs))
+
+
+def chartmogul_daily(cs):
+    """Sum over days of (customers lost that day / customers at the start of that day); new customers of that day are
+    left out, and only cancellations count as churn (unpaid stays past due)."""
+    active = {c["id"] for c in starting(cs)}
+    total = 0.0
+    for day in range(1, DAYS + 1):
+        base = len(active)
+        lost = 0
+        for c in cs:
+            for d, kind, _ in c["events"]:
+                if d == day and kind == "cancel" and c["id"] in active:
+                    lost += 1
+        if base:
+            total += lost / base
+        for c in cs:  # apply the day's changes after measuring it
+            if c["joined"] == day:
+                active.add(c["id"])
+            for d, kind, _ in c["events"]:
+                if d == day and kind == "cancel":
+                    active.discard(c["id"])
+                elif d == day and kind == "reactivate":
+                    active.add(c["id"])
+    return total
+
+
+def baremetrics_user(cs, count_reactivated=False):
+    cancelled = [c for c in cs if any(e[1] == "cancel" for e in c["events"])]
+    if not count_reactivated:
+        cancelled = [c for c in cancelled if not any(e[1] == "reactivate" for e in c["events"])]
+    # unpaid since day 22: 8 days delinquent at the window's end, under Baremetrics' 30, so not cancelled yet
+    return len(cancelled), len(starting(cs))
+
+
+def textbook(cs):
+    """Customers paying on day 1 who aren't paying at the end; churn that came back within the month isn't counted."""
+    lost = 0
+    for c in starting(cs):
+        kinds = [e[1] for e in c["events"]]
+        if ("cancel" in kinds and "reactivate" not in kinds) or "unpaid" in kinds:
+            lost += 1
+    return lost, len(starting(cs))
+
+
+def chartmogul_gross_mrr(cs):
+    churn = sum(c["start"] for c in starting(cs)
+                if any(e[1] == "cancel" for e in c["events"]) and not any(e[1] == "reactivate" for e in c["events"]))
+    contraction = sum(c["start"] - e[2] for c in starting(cs) for e in c["events"] if e[1] == "price" and e[2] < c["start"])
+    return churn + contraction, start_mrr(cs)
+
+
+def baremetrics_revenue(cs, count_reactivated=False):
+    lost = 0
+    for c in cs:
+        price = c["start"] if c["start"] is not None else 19
+        reactivated = any(e[1] == "reactivate" for e in c["events"])
+        for d, kind, val in c["events"]:
+            if kind == "cancel" and (count_reactivated or not reactivated):
+                lost += price
+            elif kind == "price":
+                if val < price:
+                    lost += price - val
+                price = val
+    return lost, start_mrr(cs)
+
+
+def pct(pair):
+    n, d = pair
+    return 100 * n / d
+
+
+def table(cs=None):
+    cs = cs or build()
+    rows = [
+        ("Stripe Billing", stripe_subscriber(cs)),
+        ("Baremetrics, reactivations counted", baremetrics_user(cs, True)),
+        ("Baremetrics, reactivations not counted", baremetrics_user(cs, False)),
+        ("Textbook (Recurly benchmark docs)", textbook(cs)),
+        ("ChartMogul Standard", chartmogul_standard(cs)),
+    ]
+    return rows
+
+
+def growth(signups=(0, 30, 100, 200)):
+    """Same existing-customer behaviour; more or fewer new customers (2 in 15 of them leave within the month)."""
+    out = []
+    for n in signups:
+        cs = build(new_signups=n, new_cancels=round(n * 2 / 15))
+        out.append((n, pct(stripe_subscriber(cs)), pct(chartmogul_standard(cs)), pct(baremetrics_user(cs))))
+    return out
+
+
+def ltv(monthly_pct, cs=None):
+    """Stripe's documented subscriber LTV: ARPU / subscriber churn rate (ARPU here: starting MRR / starting customers)."""
+    cs = cs or build()
+    arpu = start_mrr(cs) / len(starting(cs))
+    return arpu / (monthly_pct / 100)
+
+
+def yearly(monthly_pct):
+    """Share of customers left after 12 months at a constant monthly rate."""
+    return 100 * (1 - monthly_pct / 100) ** 12
+
+
+def implied_monthly(annual_retention_pct):
+    """Monthly revenue churn implied by an annual gross revenue retention, compounded."""
+    return 100 * (1 - (annual_retention_pct / 100) ** (1 / 12))
+
+
+if __name__ == "__main__":
+    cs = build()
+    print(f"start: {len(starting(cs))} customers, ${start_mrr(cs):,} MRR; new: {sum(c['joined'] is not None for c in cs)}")
+    for name, (n, d) in table(cs):
+        print(f"{name:42s} {n:3d} / {d:3d} = {100*n/d:5.2f}%  (12 months: {yearly(100*n/d):4.1f}% left)")
+    print(f"{'ChartMogul legacy daily sum':42s} {100*chartmogul_daily(cs):5.2f}%")
+    print(f"ChartMogul gross MRR churn  {chartmogul_gross_mrr(cs)} = {pct(chartmogul_gross_mrr(cs)):.2f}%")
+    print(f"Baremetrics revenue churn   {baremetrics_revenue(cs)} = {pct(baremetrics_revenue(cs)):.2f}%")
+    print(f"Baremetrics revenue (react) {baremetrics_revenue(cs, True)} = {pct(baremetrics_revenue(cs, True)):.2f}%")
+    for n, s, c, b in growth():
+        print(f"new {n:3d}: Stripe {s:5.2f}%  ChartMogul {c:5.2f}%  Baremetrics {b:5.2f}%")
+    for name, pair in table(cs):
+        print(f"LTV at {pct(pair):.2f}%: ${ltv(pct(pair)):,.0f}")
+    print(f"SaaS Capital 91% GRR -> {implied_monthly(91):.2f}% a month; 89% -> {implied_monthly(89):.2f}%")

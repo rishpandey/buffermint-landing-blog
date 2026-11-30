@@ -231,7 +231,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** take one public or self-made sample subscription data set (say so), compute logo and revenue churn with each vendor's *documented* formula, and show the spread and why.
 - **Sources:** Stripe Billing analytics docs, ChartMogul's churn docs, Baremetrics' metric docs, ProfitWell/Paddle research on churn benchmarks, a SaaS benchmarks report (e.g. KeyBanc/SaaS Capital).
 - **Internal links:** /tools/business/mrr-calculator/, /tools/business/clv-calculator/, /tools/business/unit-economics-calculator/, topic 21. (`churn-rate-calculator` is hidden; add it back when it is listed.)
-- **Status:** todo
+- **Status:** writing (lane t-20261130-blog-post, 2026-11-30)
 
 ### 21. LTV for a SaaS under a year old: why the formula lies, and what to use instead · `next`
 - **Keyword:** `ltv calculator` (level 4).

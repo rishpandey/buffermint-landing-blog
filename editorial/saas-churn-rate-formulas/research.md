@@ -1,0 +1,46 @@
+# Research: one data set, several churn numbers
+
+_Research notes from stage 1, before the edit and review passes. Where they differ, the post and `claims.md` are current._
+
+## Question
+Reader: a founder of a small SaaS (tens to a few hundred paying customers) who sees one churn rate in Stripe's Billing dashboard, another in an analytics tool, and a third when they do the sum in a spreadsheet, and wants to know which one is "right", why they differ, and which to quote to an investor or use for LTV.
+
+Target keyword: `churn rate formula`. Demand from `keywords.json` (Content studio, run 2026-11-30, seed `churn rate`, 69 keywords): `churn rate formula` band high, score 100, best rank 1, suggested on Google and Bing (8 lists, informational). The seed `churn rate` is also band high / 100 (5 lists); close variants `churn rate calculation` (97), `how churn rate is calculated` (90), `how to calculate churn rate of customers` (86), `churn rate for saas companies` (89), `what is a good churn rate` (54) are all suggested. Wikipedia "Churn rate": 1,287 views a month over the last 3 months (1,847 the 3 before; trend −30%). Autosuggest proves the phrases are typed, never how often, so the post gives no volume.
+
+Why topic 20: topic 12 is still blocked (logged-in accounts on 8 apps); 13–19 are published; 20 is the next `next` topic. Newer since the plan: none that changes the angle; ChartMogul's Shopify (daily) formula has been closed to new accounts since 15 Aug 2022, so the comparison uses its Standard formula and mentions the daily one as legacy. `churn-rate-calculator` is still hidden in buffermint-tools (`src/hidden.json`), so the post links the MRR, CLV and unit-economics calculators.
+
+## Sources
+- https://docs.stripe.com/billing/subscriptions/analytics/glossary (Stripe docs, Billing analytics; read 2026-11-30): a subscriber churns when all of their subscriptions are canceled or marked `unpaid`; subscriber churn rate = churned subscribers in the past 30 days ÷ (active subscribers 30 days ago + new subscribers in the past 30 days); worked example 100 ÷ (1000 + 100) = 9.1%. Active subscribers are `active` or `past_due` with positive MRR, no free plans or trials; a 100% coupon counts as churn if discounts are subtracted. "Churned revenue" = churned MRR + contraction MRR (an amount, no rate formula on the page). Subscriber LTV = ARPU ÷ subscriber churn rate. Metric definitions (MRR, Churn, Active subscribers) are configurable under Configure; active can start at subscription start or first payment.
+- https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522 (Stripe support, "Calculating churn rate in Billing"; read 2026-11-30): the same formula in words: churned subscribers in the past 30 days, divided by active subscribers as of 30 days ago plus new subscribers in those 30 days.
+- https://help.chartmogul.com/hc/en-us/articles/203359321 (ChartMogul help, Customer Churn Rate; read 2026-11-30): Standard formula = (customers who churned − customers who joined and churned in the period − customers who churned and reactivated in the period) ÷ customers at the start; example (12 − 2) ÷ 100 = 10%. Shopify formula: sum of daily rates; example 5% + 5.26% = 10.26%.
+- https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate (ChartMogul help; read 2026-11-30): the Churn Rate Formula setting was retired on 15 Aug 2022; new accounts use Standard; older accounts that chose Shopify can keep it.
+- https://help.chartmogul.com/article/303-handling-past-due-subscriptions (ChartMogul help; read 2026-11-30): by default delinquent subscriptions "remain Past Due (and contribute to MRR) until they are explicitly cancelled"; optional auto-churn after 1–90 days past due or a missing renewal invoice.
+- https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate (ChartMogul help; read 2026-11-30): gross MRR churn rate = (net churn MRR + net contraction MRR) ÷ starting MRR; example ($10 + $10) ÷ $100 = 20%; contraction can be excluded by an option; no expansion or reactivation.
+- https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn (Baremetrics help; read 2026-11-30): user churn = cancelled customers in the last 30 days ÷ active customers 30 days ago × 100; revenue churn = MRR lost to downgrades and cancellations in the last 30 days ÷ MRR 30 days ago; annual plans use 365 days and don't show on churn dashboards in their first year; customers delinquent more than 30 days count as cancelled. Reactivations and trials not addressed.
+- https://shopify.engineering/defining-churn-rate-no-really-this-actually-requires-an-entire-blog-post (Steven H. Noble, Shopify Engineering, 28 Nov 2011; read 2026-11-30): four candidate definitions (simple, adjusted, predictive, final); the simple one (churn ÷ start) moves when only the number of new customers changes (his July/August example: 5.02% vs 6.3% with the same behaviour), the adjusted one assumes churn is spread evenly; he settled on a daily-based combination. Also: new customers churn more than mature ones, so segment.
+- https://docs.recurly.com/docs/subscriber-churn-benchmarks (Recurly docs; read 2026-11-30): benchmarks are calculated only for monthly periods; lost subscribers in a period ÷ subscribers at its start; only subscribers with a paid invoice; churn that starts and resolves within the month ("ghost churn") excluded.
+- https://recurly.com/research/churn-rate-benchmarks (Recurly research page, July 2026 data; read 2026-11-30): "a median annual churn rate of 3.22% for SaaS businesses (July 2026 data)", split 2.16% voluntary / 1.06% involuntary; elsewhere on the same page "a median overall annual churn rate of 3.04% for software businesses". The docs say monthly, the page says annual: a label conflict a reader can't settle from outside.
+- https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf (SaaS Capital Research Brief 32, Sept 2025; read 2026-11-30): 14th annual survey, more than 1,000 private B2B SaaS companies; 2025 median net retention 101%, gross 91%; month-to-month contracts 100% NRR and 89% GRR; formula is annual, December MRR from last year's customers ÷ last December's MRR (a cohort, not a monthly rate).
+
+Six publishers: Stripe, ChartMogul, Baremetrics, Shopify, Recurly, SaaS Capital.
+
+## Disagreements
+- **Denominator.** Stripe adds the month's new subscribers to the base; ChartMogul, Baremetrics and the textbook formula don't. Noble (2011) shows the start-only base moves with growth alone; Stripe's fix is one answer to that.
+- **Who counts in the numerator.** ChartMogul removes customers who joined and left in the window and those who left and came back; Stripe counts every churned subscriber in the window; Baremetrics says "cancelled customers in the last 30 days" and doesn't say what happens to reactivations (post shows both readings). Recurly drops "ghost churn".
+- **Failed payments.** Stripe counts `unpaid` as churn at once; ChartMogul keeps past-due customers active by default until a cancellation arrives; Baremetrics waits until 30 days of delinquency. So the same card failure is churn this month, next month, or never (if the customer pays).
+- **Period.** Stripe and Baremetrics roll 30 days; ChartMogul uses the report interval; Baremetrics uses 365 days for annual plans and hides annual plans under a year old.
+- **Benchmarks.** Recurly's page labels its 3.22% as annual, its docs say monthly periods; secondary blogs cite "3.5%" from Recurly as either. SaaS Capital's 91% GRR is a yearly cohort figure, about 0.78% a month compounded, not comparable to a monthly logo churn rate.
+
+## New angle
+One invented month (`churn-math.py`, tested by `test_churn_math.py`): 200 customers ($5,000 MRR) on 1 Nov, 10 cancel, 2 cancel and come back, 3 cards end `unpaid` on day 22, 30 new of whom 4 leave, 5 downgrades and 3 upgrades. Each vendor's documented formula on that log: Stripe 8.26% (19 ÷ 230), Baremetrics 7.00–8.00%, textbook 6.50%, ChartMogul 5.00% (10 ÷ 200), ChartMogul's legacy daily sum 7.86%. Revenue: ChartMogul gross MRR churn 9.20%, Baremetrics revenue churn 10.72%. Twelve months at a constant rate: 54% vs 35.5% of customers left; Stripe's own LTV formula gives $500 at 5% and $303 at 8.26%. Growth sensitivity: same old customers, 0 → 200 new customers a month: ChartMogul stays 5.00%, Stripe moves 7.50% → 10.50%, Baremetrics (read literally) 5.00% → 18.50%. No source puts the vendors' formulas side by side on one data set.
+
+## Outline
+1. Opening: the answer (they're all "right"; four decisions make them differ), our one-month numbers.
+2. The formulas side by side (table: numerator, denominator, failed payments, window), each from the vendor's page.
+3. One month, five churn rates: the data set and the result table, with what moves each one.
+4. Failed payments: churn now, later or never.
+5. Growth changes the number on its own (sensitivity table; Noble 2011).
+6. What it does to LTV and a year of customers.
+7. Benchmarks: what Recurly's and SaaS Capital's numbers measure, and why you can't compare them to your dashboard.
+8. What to do: pick one definition, write it down, compute it yourself from an export; steps.
+9. Sources.
