@@ -13,10 +13,44 @@ def run():
         vm.main()
     return buf.getvalue()
 
+def _usd(x):
+    return f"${x:.2f}"
+
+def _cents(x):
+    c = round(x * 100)
+    return f"+{c}¢" if c > 0 else f"−{-c}¢" if c < 0 else "0¢"
+
 def test_fees_match_the_post_table():
-    # the post's fee table: Paddle $0.95 / $1.95 / $5.45 at $9 / $29 / $99
-    assert [f"{vm.fees(p)[0]:.2f}" for p in (9, 29, 99)] == ["0.95", "1.95", "5.45"]
-    assert "| Paddle (5% + 50¢) | $0.95 | $1.95 | $5.45 |" in POST
+    # Every row of the post's fee table comes out of fees(): consumers on the price plus the
+    # population-weighted VAT (what the card is charged), businesses on the price (reverse charge).
+    w = vm.weighted_rate()
+    gross = [p * (1 + w / 100) for p in (9, 29, 99)]
+    con = [vm.fees(g) for g in gross]
+    biz = [vm.fees(p) for p in (9, 29, 99)]
+    rows = [
+        "| **Consumers (Example A): card charged price + 21.27% VAT** | " + " | ".join(_usd(g) for g in gross) + " |",
+        "| Paddle (5% + 50¢) | " + " | ".join(_usd(f[0]) for f in con) + " |",
+        "| Stripe + Billing + Tax Basic (you file) | " + " | ".join(_usd(f[1]) for f in con) + " |",
+        "| MoR premium | " + " | ".join(_cents(f[0] - f[1]) for f in con) + " |",
+        "| **Businesses (Example B): card charged the price** | $9 | $29 | $99 |",
+        "| Paddle (5% + 50¢) | " + " | ".join(_usd(f[0]) for f in biz) + " |",
+        "| Stripe + Billing, no Stripe Tax | " + " | ".join(_usd(f[2]) for f in biz) + " |",
+        "| MoR premium | " + " | ".join(_cents(f[0] - f[2]) for f in biz) + " |",
+    ]
+    table = "\n".join(rows)
+    assert table in POST, f"the post's fee table no longer matches vat-math.py; expected:\n{table}"
+    # the yearly totals the text cites
+    a = 1200 * (vm.fees(29 * (1 + w / 100))[0] - vm.fees(29 * (1 + w / 100))[1])
+    b = 1200 * (vm.fees(29)[0] - vm.fees(29)[2])
+    assert round(a) == -13 and "**about $13 a year less**" in POST
+    assert round(b) == 205 and "about $205 a year more at $29" in POST
+    assert _cents(con[2][0] - con[2][1]) == "−52¢" and "at $99 it's 52¢ a sale cheaper" in POST
+
+def test_inclusive_price_table():
+    for c, name in (("LU", "Luxembourg"), ("DE", "Germany"), ("FR", "France"), ("HU", "Hungary")):
+        r = vm.RATES[c]
+        row = f"| {name} | {r}% | €{29/(1+r/100):.2f} | €{29*(1+r/100):.2f} |"
+        assert row in POST, f"missing or changed row: {row}"
 
 def test_rates_table():
     assert len(vm.RATES) == 27
@@ -33,14 +67,12 @@ def test_script_output_matches_the_post():
     for script, post in [
         ("simple mean standard rate: 21.91%", "simple average of the 27 standard rates is 21.91%"),
         ("population-weighted standard rate: 21.27%", "weighted by population it's 21.27%"),
-        ("keeps 24.79", "24.79"),
-        ("keeps 22.83", "22.83"),
         ("(inclusive pricing): 1.95", "That's €1.95 a month per customer"),
         ("net sales $34,800/yr", "Net sales are $34,800 a year"),
         ("OSS $7,400/yr", "about $7,400 of VAT a year"),
         ("per quarterly return $1,850", "roughly $1,850 per quarter"),
-        ("premium vs Tax Basic $31/yr", "**$31 a year** more than Stripe with Tax Basic"),
-        ("vs no Stripe Tax $205/yr", "about $205 a year more at $29"),
+        ("consumers, MoR vs Tax Basic -13/yr", "**about $13 a year less**"),
+        ("businesses, MoR vs no Stripe Tax +205/yr", "about $205 a year more at $29"),
     ]:
         assert script in out, f"vat-math.py no longer prints {script!r}:\n{out}"
         assert post in POST, f"the post no longer cites {post!r}"

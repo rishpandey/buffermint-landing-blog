@@ -41,16 +41,18 @@ Review lane t-20261118-blog-post-review, 2026-11-30, a fresh session that didn't
 | 35 | verified | the table is as of the portal's 13/07/2026 check, read in November |
 | 36 | verified | Paddle help: "we act as the seller", "registered in over 100 jurisdictions worldwide", remits taxes, VAT-ID buyer "will not pay VAT to Paddle", "the transaction will be B2B" |
 | 37 | verified | merchant-of-record-fees.blade.md table: Paddle, Lemon Squeezy, Polar, Dodo, Creem, Stripe (six pricing pages) |
-| 38 | verified | vat-math.py rerun matches every cell; Paddle "5% + 50¢ per Checkout transaction" (fetched today); Stripe rates as in the October post's table (2.9% + 30¢, +1.5%, +0.7%, +0.5%) |
+| 38 | fixed | The code review found the fees were taken on the pre-tax price, but consumers are charged price + VAT and both providers take their percentage on that total (row 46). vat-math.py now computes the consumer rows on the charged amount; the post's table is split into consumers and businesses; test_vat_math.py asserts every row. Paddle 5% + 50¢ fetched today; Stripe rates as in the October post |
 | 39 | verified | Stripe Tax pricing: 0.5% "per transaction, where you're registered to collect taxes" |
-| 40 | verified | 1,200 × 0.026 = $31 |
+| 40 | fixed | Was "about $31 a year more"; on the VAT-inclusive charge it is 1,200 × −0.011 = about $13 a year less, and −52¢ a sale at $99. Post text and test updated |
 | 41 | verified | Tax pricing: "Automate filing through Stripe in ... the EU (non-Union OSS)"; docs: automated non-Union OSS filing in Ireland |
 | 42 | verified | October post: "starting at $90 a month"; today's page (CA$): entry tier "200 transactions per month", "4 filings per year" |
 | 43 | verified | 1,200 × 0.171 = $205 |
 | 44 | verified | ViDA "adopted on 11 March 2025"; from 1 July 2028 "Extension of the OSS schemes", "Mandatory reverse charge for non-identified suppliers"; one-portal wording |
 | 45 | verified | as row 26 |
+| 46 | verified | added by the review. Paddle help "How are my earnings calculated?" (fetched today, 200): fee calculated "From the total" in a VAT-inclusive example |
+| 47 | verified | added by the review. paddle.com/pricing today: "selling product with under 10$ value you can contact us for bespoke pricing" |
 
-Missing claims: none found beyond the list. The intro's "measured ... how often the EU's own VAT number checker is down" overstated a two-hour poll of one morning. It now reads "checked ... what happens when the EU's own VAT number checker can't answer", which needs no new row.
+Missing claims: rows 46–47 were added with the fee fix. The intro's "measured ... how often the EU's own VAT number checker is down" overstated a two-hour poll of one morning. It now reads "checked ... what happens when the EU's own VAT number checker can't answer", which needs no new row.
 
 Copying: I compared the post's sentences on the reverse charge, OSS deadlines, records and VIES with the fetched Stripe, OSS portal and Your Europe text. They are paraphrased, and the direct quotes (OSS scheme wording, Stripe "from your first sale", HMRC "regardless of their value ...") are under 25 words, attributed and linked.
 
@@ -60,7 +62,7 @@ Links: the three /tools/business/vat-calculator pages return 200 live; both inte
 
 I read it as a non-EU SaaS founder deciding whether to register for OSS or use a merchant of record.
 - The new angle is real: the two worked examples priced with fee formulas that can be rerun, the population-weighted rate from Eurostat, and our own VIES poll. None of the sources has these. It isn't generic, and it draws on 7+ publishers (Revenue, Commission/Your Europe/OSS portal, EUR-Lex, HMRC, Eurostat, Stripe, Paddle).
-- Changed: (1) the intro now claims only what the poll showed ("what happens when the checker can't answer", not "how often it is down"); (2) OSS currency: "normally the euro"; (3) the €100,000 relief: "no more than ... a year", matching Art. 24b.
+- Changed: (0) the fee table and the Example A verdict (rows 38, 40): fees are now on what the card is charged, so for consumers the MoR is about level with Stripe + Tax Basic, not $31 a year dearer; the threshold table says "€10,000 or less" to match the body; the $9 column notes Paddle's under-$10 custom pricing; (1) the intro now claims only what the poll showed ("what happens when the checker can't answer", not "how often it is down"); (2) OSS currency: "normally the euro"; (3) the €100,000 relief: "no more than ... a year", matching Art. 24b.
 - Public copy: neutral, and there's no funnel. Paddle and Stripe are named as payment providers the reader evaluates, as in the published MoR post. It doesn't mention any BufferMint product that isn't public, and the free VAT calculators linked are relevant to the reader.
 - Dates: the post is dated 2026-11-23 (the owner's answer, option a). Its "as of November 2026", "read 21 November 2026" and "October 2026" readings are all true on that date. The "not tax advice" line is there.
 - Kept: the Irish Revenue link with "goods" in its URL. The page's title covers goods and services and it holds the B2B services text (row 3).

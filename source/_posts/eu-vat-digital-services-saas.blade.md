@@ -25,7 +25,7 @@ Electronically supplied services, which is what EU VAT law calls software delive
 | You are | Selling to EU consumers | Selling to EU businesses with a VAT number |
 |---|---|---|
 | Outside the EU | Charge the customer's country's VAT from the first sale. Register in each country, or once under the non-Union OSS | No VAT on your invoice; the customer self-accounts (reverse charge). No EU registration for this |
-| In one EU country, under €10,000 of cross-border consumer sales a year | You may charge your home country's VAT | Reverse charge for customers in other EU countries |
+| In one EU country, €10,000 or less of cross-border consumer sales a year | You may charge your home country's VAT | Reverse charge for customers in other EU countries |
 | In one EU country, over €10,000 | Customer's country's VAT, through the Union OSS or local registrations | Reverse charge for customers in other EU countries |
 
 *From [Irish Revenue](https://www.revenue.ie/en/vat/vat-on-services/electronic-services/vat-and-electronically-supplied-services/index.aspx), [Your Europe](https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm) and [Stripe's EU tax docs](https://docs.stripe.com/tax/supported-countries/european-union), read in November 2026.*
@@ -85,15 +85,18 @@ A merchant of record (MoR) is the legal seller to your customer. Paddle, for exa
 
 | Per sale, card issued outside the US | $9 | $29 | $99 |
 |---|---|---|---|
+| **Consumers (Example A): card charged price + 21.27% VAT** | $10.91 | $35.17 | $120.05 |
+| Paddle (5% + 50¢) | $1.05 | $2.26 | $6.50 |
+| Stripe + Billing + Tax Basic (you file) | $0.91 | $2.27 | $7.02 |
+| MoR premium | +13¢ | −1¢ | −52¢ |
+| **Businesses (Example B): card charged the price** | $9 | $29 | $99 |
 | Paddle (5% + 50¢) | $0.95 | $1.95 | $5.45 |
-| Stripe + Billing + Tax Basic (you file) | $0.80 | $1.92 | $5.84 |
-| MoR premium | +15¢ | +3¢ | −39¢ |
-| Stripe + Billing, no Stripe Tax (B2B only) | $0.76 | $1.78 | $5.35 |
-| MoR premium for a B2B-only seller | +19¢ | +17¢ | +10¢ |
+| Stripe + Billing, no Stripe Tax | $0.76 | $1.78 | $5.35 |
+| MoR premium | +19¢ | +17¢ | +10¢ |
 
-*Stripe at 2.9% + 30¢, +1.5% for international cards, +0.7% Billing and +0.5% Tax Basic, from our October 2026 reading of [Stripe's US pricing](https://stripe.com/us/pricing); fees taken on the pre-tax price for comparison. Tax Basic is charged only on transactions where you're registered ([Stripe Tax pricing](https://stripe.com/tax/pricing)).*
+*Stripe at 2.9% + 30¢, +1.5% for international cards, +0.7% Billing and +0.5% Tax Basic, from our October 2026 reading of [Stripe's US pricing](https://stripe.com/us/pricing). Both take their percentage on what the card is charged (Paddle calculates its fee "from the total", VAT included: [Paddle help](https://www.paddle.com/help/manage/reporting/how-are-my-earnings-calculated)), so for consumers we added VAT at the 21.27% average first. Paddle's list price is shown at $9, but its pricing page asks products under $10 to contact it for custom pricing. Tax Basic is charged only on transactions where you're registered ([Stripe Tax pricing](https://stripe.com/tax/pricing)).*
 
-For **Example A**, 1,200 sales a year at $29, the MoR costs about **$31 a year** more than Stripe with Tax Basic, and at $99 it's cheaper. For that, the MoR does the registration, the four returns, the evidence and the ten years of records. If you want Stripe to file for you, its Tax Complete plan files non-Union OSS returns directly ([Stripe Tax pricing](https://stripe.com/tax/pricing)), but at the $90 a month we read in October that's $1,080 a year, and the entry tier Stripe showed us in November includes 200 transactions a month and four filings a year.
+For **Example A**, 1,200 sales a year at $29, the MoR costs about the same as Stripe with Tax Basic: **about $13 a year less**, and at $99 it's 52¢ a sale cheaper. For that, the MoR does the registration, the four returns, the evidence and the ten years of records. If you want Stripe to file for you, its Tax Complete plan files non-Union OSS returns directly ([Stripe Tax pricing](https://stripe.com/tax/pricing)), but at the $90 a month we read in October that's $1,080 a year, and the entry tier Stripe showed us in November includes 200 transactions a month and four filings a year.
 
 For **Example B**, there's nothing to file in the EU, so the MoR saves you little work and costs about $205 a year more at $29. Collecting VAT numbers and printing reverse-charge wording on invoices is a one-time setup in your billing system.
 
@@ -122,7 +125,7 @@ The EU's VAT in the Digital Age package, adopted on 11 March 2025, extends the O
 - Irish Revenue: [VAT and electronically supplied services](https://www.revenue.ie/en/vat/vat-on-services/electronic-services/vat-and-electronically-supplied-services/index.aspx) (published 6 July 2026) and [Non-established traders doing business in Ireland](https://www.revenue.ie/en/vat/foreign-suppliers-doing-business-in-ireland/non-established-traders-supplying-goods.aspx) (published 10 December 2025).
 - HMRC: [VAT Notice 700/1](https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat) (updated 5 August 2026).
 - Stripe: [Tax in the European Union](https://docs.stripe.com/tax/supported-countries/european-union) and [Stripe Tax pricing](https://stripe.com/tax/pricing) (read 21 November 2026); [US pricing](https://stripe.com/us/pricing) (read October 2026).
-- Paddle: [How Paddle handles VAT on your behalf](https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf) (read 21 November 2026); [Pricing](https://www.paddle.com/pricing) (read October 2026).
+- Paddle: [How Paddle handles VAT on your behalf](https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf) (read 21 November 2026) and [How are my earnings calculated?](https://www.paddle.com/help/manage/reporting/how-are-my-earnings-calculated) (read 30 November 2026); [Pricing](https://www.paddle.com/pricing) (read October 2026).
 - Eurostat: [Population on 1 January](https://ec.europa.eu/eurostat/databrowser/view/tps00001/default/table), 2026 figures (fetched 21 November 2026).
 - European Commission: [VIES](https://ec.europa.eu/taxation_customs/vies/) VAT number check and its REST API status endpoint (queried 21 November 2026); Your Europe, [Check a VAT number (VIES)](https://europa.eu/youreurope/business/taxation/vat/check-vat-number-vies/index_en.htm) (last checked 18 June 2026).
-- Our calculations: VAT per country weighted by population, the €29 VAT-inclusive table, and the per-sale fee comparison from the October 2026 price lists.
+- Our calculations: VAT per country weighted by population, the €29 VAT-inclusive table, and the per-sale fee comparison from the October 2026 price lists (consumer fees on the price plus the 21.27% average VAT).

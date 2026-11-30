@@ -29,12 +29,17 @@ def fees(p):
     stripe_notax = (0.029 + 0.015 + 0.007) * p + 0.30          # no Stripe Tax: not registered (B2B only)
     return paddle, stripe_basic, stripe_notax
 
-def main():
+def weighted_rate():
+    """Standard rate weighted by Eurostat population, in percent."""
     pop = population()
     missing = [c for c, v in pop.items() if v is None]
     assert not missing, missing
+    return sum(RATES[c] * pop[c] for c in RATES) / sum(pop.values())
+
+def main():
+    pop = population()
     total = sum(pop.values())
-    w = sum(RATES[c] * pop[c] for c in RATES) / total
+    w = weighted_rate()
     print(f"EU27 population 1 Jan 2026: {total:,}")
     print(f"simple mean standard rate: {sum(RATES.values())/27:.2f}%")
     print(f"population-weighted standard rate: {w:.2f}%")
@@ -50,15 +55,23 @@ def main():
     vat = sum(year_sales * pop[c] / total * RATES[c] / 100 for c in RATES)
     print(f"Example A: net sales ${year_sales:,.0f}/yr, VAT collected and paid through OSS ${vat:,.0f}/yr, "
           f"per quarterly return ${vat/4:,.0f}")
-    # Fee comparison per sale, USD, card issued outside the US (topic 5 price lists, read Oct 2026)
+    # Fee comparison per sale, USD, card issued outside the US (topic 5 price lists, read Oct 2026).
+    # Both providers take their percentage on what the card is charged: for consumers (Example A) that is
+    # the price plus VAT at the population-weighted rate; for businesses (Example B, reverse charge) the price.
     for p in (9, 29, 99):
-        paddle, stripe_basic, stripe_notax = fees(p)
-        print(f"${p}: Paddle {paddle:.3f}, Stripe+Billing+Tax Basic {stripe_basic:.3f} (MoR premium {paddle-stripe_basic:+.3f}), "
-              f"Stripe+Billing no Tax {stripe_notax:.3f} (premium {paddle-stripe_notax:+.3f})")
+        g = p * (1 + w / 100)
+        paddle, stripe_basic, _ = fees(g)
+        print(f"consumers ${p} (charged {g:.2f}): Paddle {paddle:.3f}, Stripe+Billing+Tax Basic {stripe_basic:.3f} "
+              f"(MoR premium {paddle-stripe_basic:+.3f})")
+    for p in (9, 29, 99):
+        paddle, _, stripe_notax = fees(p)
+        print(f"businesses ${p}: Paddle {paddle:.3f}, Stripe+Billing no Tax {stripe_notax:.3f} "
+              f"(MoR premium {paddle-stripe_notax:+.3f})")
     n = 1200
-    paddle, stripe_basic, stripe_notax = fees(29)
-    print(f"1,200 sales at $29: premium vs Tax Basic ${n*(paddle-stripe_basic):.0f}/yr, "
-          f"vs no Stripe Tax ${n*(paddle-stripe_notax):.0f}/yr, Tax Complete adds $1,080/yr at $90/month")
+    pa, sb, _ = fees(29 * (1 + w / 100))
+    pb, _, sn = fees(29)
+    print(f"1,200 sales at $29: consumers, MoR vs Tax Basic {n*(pa-sb):+.0f}/yr; "
+          f"businesses, MoR vs no Stripe Tax {n*(pb-sn):+.0f}/yr; Tax Complete adds $1,080/yr at $90/month")
 
 if __name__ == "__main__":
     main()

@@ -9,6 +9,8 @@ for i in $(seq 1 24); do
 import json,sys
 try: d=json.load(sys.stdin)
 except ValueError: print('$ts\tERROR\tnot-json'); sys.exit()
-for c in d['countries']: print('$ts\t'+c['countryCode']+'\t'+c['availability'])" >> "$out"; fi
-  sleep 300
+try: rows=['$ts\t'+c['countryCode']+'\t'+c['availability'] for c in d['countries']]
+except (KeyError, TypeError): rows=['$ts\tERROR\tbad-shape']
+print('\n'.join(rows))" >> "$out"; fi
+  [ "$i" -lt 24 ] && sleep 300
 done
