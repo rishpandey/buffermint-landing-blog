@@ -14,7 +14,7 @@ extends: _layouts.post
 
 The textbook churn rate formula is customers lost in a month divided by customers at the start of it. Every billing and analytics tool starts there, then makes four choices of its own. Who counts as new? What happens to someone who leaves and comes back in the same month? When does a failed card become churn? And is the period a calendar month or the last 30 days? Each vendor documents its answers, and they differ.
 
-We took one made-up month for a small SaaS and ran it through each vendor's documented formula. The same 200 customers came out at **5.00%** churn by ChartMogul's formula and **8.26%** by Stripe's, with Baremetrics and the textbook in between. Kept constant for a year, that's the difference between keeping 54% of your customers and keeping 35.5%.
+We took one made-up month for a small SaaS and ran it through each vendor's documented formula. The same month of customers came out at **5.00%** churn by ChartMogul's formula and **8.26%** by Stripe's, with Baremetrics and the textbook in between. Kept constant for a year, that's the difference between keeping 54% of your customers and keeping 35.5%.
 
 None of the tools is wrong: they answer slightly different questions. Below are what each one counts, the worked month, and how to pick one number and keep it. The formulas are as each vendor's help pages describe them as of November 2026.
 
@@ -45,7 +45,7 @@ On 1 November the business has 200 paying customers on monthly plans: 160 on $19
 
 - 10 customers cancel for good (6 on $19, 4 on $49).
 - 2 customers cancel and come back on the same plan about a week later.
-- 3 customers' cards fail. Stripe's retries run out on day 22 and the subscriptions are marked `unpaid`.
+- 3 customers' renewals fail on day 8. Stripe's [default retries for new accounts](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (up to 8 within 2 weeks) run out on day 22, and the subscriptions are marked `unpaid`.
 - 30 new customers sign up at $19, and 4 of them cancel a week after signing up.
 - 5 customers downgrade from $49 to $19, and 3 upgrade from $19 to $49.
 
@@ -63,17 +63,17 @@ What moves each one:
 
 - **ChartMogul** counts only the 10. The 4 new customers who left are subtracted because they joined and churned in the period. The 2 comebacks are subtracted because they reactivated. The 3 failed cards are still past due, so by default they haven't churned.
 
-- **Baremetrics** counts the 10 plus the 4 new customers, since they're cancelled customers in the last 30 days, and the 2 comebacks if they count. The failed cards are only 8 days delinquent at the end of the window, so they aren't cancelled yet.
+- **Baremetrics** counts the 10 plus the 4 new customers, since they're cancelled customers in the last 30 days, and the 2 comebacks if they count. The failed cards have been delinquent for 22 days at the end of the window, short of 30, so they aren't cancelled yet.
 
 - **The textbook** counts the customers who were paying on day 1 and aren't paying at the end: the 10 and the 3 failed cards. The comebacks are ghost churn, and the new customers were never in the base.
 
 ChartMogul's older daily formula, which it calls the Shopify formula, gives a sixth answer: 7.86%. That formula adds up each day's rate. ChartMogul [retired the setting on 15 August 2022](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), and only accounts that had already chosen it still use it.
 
-Revenue churn spreads the same way. ChartMogul's [gross MRR churn rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate) is net churn MRR plus net contraction MRR over starting MRR. Here that's ($310 + $150) ÷ $5,000 = 9.20%. Baremetrics' revenue churn also counts the $76 of MRR from the 4 new customers who left, so it gives $536 ÷ $5,000 = 10.72%. Stripe reports "churned revenue" as an amount (churned plus contraction MRR), not as a rate.
+Revenue churn spreads the same way. ChartMogul's [gross MRR churn rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate) is net churn MRR plus net contraction MRR over starting MRR. Here that's ($310 + $150) ÷ $5,000 = 9.20%. ChartMogul files the 4 new customers who left under a separate ["Subscribed & Churned" movement](https://help.chartmogul.com/hc/en-us/articles/5927418559644), not churn. Baremetrics' revenue churn counts their $76 of MRR, so it gives $536 ÷ $5,000 = 10.72%. Stripe reports "churned revenue" as an amount (churned plus contraction MRR), not as a rate.
 
 ## A failed card is churn now, later or never
 
-The 3 failed cards are the biggest disagreement, and the one founders notice least. The same event is churn in Stripe this month. In Baremetrics it's churn a few weeks later, once 30 days have passed. In ChartMogul it's not churn at all until a cancellation arrives, unless you turn on automatic churn. If the customer then pays, Stripe adds them back as a reactivated subscriber, while the other two never counted them as gone.
+The 3 failed cards are the biggest disagreement, and the one founders notice least. The same event is churn in Stripe this month. In Baremetrics it's churn nine days after this window ends, once the first failure is more than 30 days old. In ChartMogul it's not churn at all until a cancellation arrives, unless you turn on automatic churn. If the customer then pays, Stripe adds them back as a reactivated subscriber, while the other two never counted them as gone.
 
 The `unpaid` status is also a setting. When retries run out, Stripe's [failed payment settings](https://docs.stripe.com/billing/subscriptions/overview) move the subscription to `canceled` or `unpaid`, or leave it `past_due`, and its analytics count `past_due` subscribers as active. If your account leaves failed subscriptions as `past_due`, Stripe's churn behaves more like ChartMogul's default. When your churn jumps after you change dunning settings, check whether customer behaviour actually changed.
 
@@ -128,8 +128,8 @@ If churn decides how much you can spend to get a customer, plug both your low an
 
 ## Sources
 
-- Stripe, [Billing analytics: metric definitions](https://docs.stripe.com/billing/subscriptions/analytics/glossary) (read 30 Nov 2026), and [Calculating churn rate in Billing](https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522).
-- ChartMogul help: [Customer Churn Rate](https://help.chartmogul.com/hc/en-us/articles/203359321), [All Subscriber Churn Rate](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), [Gross MRR Churn Rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate), [Handling past-due subscriptions](https://help.chartmogul.com/article/303-handling-past-due-subscriptions) (read 30 Nov 2026).
+- Stripe, [Billing analytics: metric definitions](https://docs.stripe.com/billing/subscriptions/analytics/glossary), [Calculating churn rate in Billing](https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522), [How subscriptions work](https://docs.stripe.com/billing/subscriptions/overview) and [Automate payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (read 30 Nov 2026).
+- ChartMogul help: [Customer Churn Rate](https://help.chartmogul.com/hc/en-us/articles/203359321), [All Subscriber Churn Rate](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), [Gross MRR Churn Rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate), [Handling past-due subscriptions](https://help.chartmogul.com/article/303-handling-past-due-subscriptions), [Net MRR Movements](https://help.chartmogul.com/hc/en-us/articles/5927418559644) (read 30 Nov 2026).
 - Baremetrics help, [User and revenue churn](https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn) (read 30 Nov 2026).
 - Steven H. Noble, Shopify Engineering, [Defining churn rate (no really, this actually requires an entire blog post)](https://shopify.engineering/defining-churn-rate-no-really-this-actually-requires-an-entire-blog-post), 28 Nov 2011.
 - Recurly, [Subscriber churn benchmarks](https://docs.recurly.com/docs/subscriber-churn-benchmarks) (docs) and [Churn rate benchmarks](https://recurly.com/research/churn-rate-benchmarks) (July 2026 data; read 30 Nov 2026).

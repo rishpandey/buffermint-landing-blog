@@ -20,6 +20,9 @@ Run: python3 -I churn-math.py
 """
 
 DAYS = 30
+FIRST_FAILURE = 8  # the day the 3 renewals fail
+RETRY_DAYS = 14  # Stripe's default for new accounts: up to 8 retries within 2 weeks
+BAREMETRICS_DELINQUENT = 30  # Baremetrics: delinquent for more than 30 days counts as cancelled
 
 
 def build(new_signups=30, new_cancels=4):
@@ -28,16 +31,17 @@ def build(new_signups=30, new_cancels=4):
     def add(price, joined=None, events=()):
         cs.append({"id": len(cs), "start": price, "joined": joined, "events": list(events)})
     # 10 existing customers cancel for good: 6 on $19, 4 on $49
-    for i, d in enumerate((3, 6, 9, 12, 15, 18)):
+    for d in (3, 6, 9, 12, 15, 18):
         add(19, events=[(d, "cancel", None)])
     for d in (5, 11, 17, 24):
         add(49, events=[(d, "cancel", None)])
     # 2 existing $19 customers cancel, then come back on the same plan
     add(19, events=[(8, "cancel", None), (14, "reactivate", 19)])
     add(19, events=[(20, "cancel", None), (26, "reactivate", 19)])
-    # 3 existing $19 customers whose card fails: Stripe's retries end and mark the subscription unpaid on day 22
+    # 3 existing $19 customers whose renewal fails on day 8; Stripe's default retries (up to 8 within 2 weeks for new
+    # accounts) run out and mark the subscription unpaid on day 22
     for _ in range(3):
-        add(19, events=[(22, "unpaid", None)])
+        add(19, events=[(FIRST_FAILURE, "failed", None), (FIRST_FAILURE + RETRY_DAYS, "unpaid", None)])
     # 5 downgrades $49 -> $19, 3 upgrades $19 -> $49
     for d in (4, 10, 16, 21, 27):
         add(49, events=[(d, "price", 19)])
@@ -69,7 +73,8 @@ def start_mrr(cs):
 
 
 def stripe_subscriber(cs):
-    churned = sum(1 for c in cs for e in c["events"] if e[1] in ("cancel", "unpaid"))
+    # distinct subscribers who churned (canceled or unpaid) in the window
+    churned = sum(1 for c in cs if any(e[1] in ("cancel", "unpaid") for e in c["events"]))
     new = sum(1 for c in cs if c["joined"] is not None)
     return churned, len(starting(cs)) + new
 
@@ -110,8 +115,14 @@ def baremetrics_user(cs, count_reactivated=False):
     cancelled = [c for c in cs if any(e[1] == "cancel" for e in c["events"])]
     if not count_reactivated:
         cancelled = [c for c in cancelled if not any(e[1] == "reactivate" for e in c["events"])]
-    # unpaid since day 22: 8 days delinquent at the window's end, under Baremetrics' 30, so not cancelled yet
-    return len(cancelled), len(starting(cs))
+    # a failed renewal counts as cancelled only once it has been delinquent for more than 30 days
+    late = [c for c in cs if c not in cancelled and any(e[1] == "failed" and delinquent_days(e[0]) > BAREMETRICS_DELINQUENT for e in c["events"])]
+    return len(cancelled) + len(late), len(starting(cs))
+
+
+def delinquent_days(first_failure_day):
+    """Days a renewal that failed on `first_failure_day` has been unpaid at the end of the window."""
+    return DAYS - first_failure_day
 
 
 def textbook(cs):
@@ -152,7 +163,8 @@ def pct(pair):
 
 
 def table(cs=None):
-    cs = cs or build()
+    if cs is None:
+        cs = build()
     rows = [
         ("Stripe Billing", stripe_subscriber(cs)),
         ("Baremetrics, reactivations counted", baremetrics_user(cs, True)),
@@ -174,7 +186,8 @@ def growth(signups=(0, 30, 100, 200)):
 
 def ltv(monthly_pct, cs=None):
     """Stripe's documented subscriber LTV: ARPU / subscriber churn rate (ARPU here: starting MRR / starting customers)."""
-    cs = cs or build()
+    if cs is None:
+        cs = build()
     arpu = start_mrr(cs) / len(starting(cs))
     return arpu / (monthly_pct / 100)
 
@@ -201,5 +214,5 @@ if __name__ == "__main__":
     for n, s, c, b in growth():
         print(f"new {n:3d}: Stripe {s:5.2f}%  ChartMogul {c:5.2f}%  Baremetrics {b:5.2f}%")
     for name, pair in table(cs):
-        print(f"LTV at {pct(pair):.2f}%: ${ltv(pct(pair)):,.0f}")
+        print(f"LTV at {pct(pair):.2f}%: ${ltv(pct(pair), cs):,.0f}")
     print(f"SaaS Capital 91% GRR -> {implied_monthly(91):.2f}% a month; 89% -> {implied_monthly(89):.2f}%")

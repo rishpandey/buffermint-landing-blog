@@ -18,6 +18,24 @@ def test_base():
     assert sum(c["start"] == 19 for c in cs) == 160 and sum(c["start"] == 49 for c in cs) == 40
     assert sum(c["joined"] is not None for c in cs) == 30
     expect("200 paying customers on monthly plans: 160 on $19 and 40 on $49, which is $5,000 of MRR")
+    expect(f"renewals fail on day {cm.FIRST_FAILURE}")
+    expect(f"run out on day {cm.FIRST_FAILURE + cm.RETRY_DAYS}")
+    # the failed cards are short of Baremetrics' 30 days at the window's end, and cross it 9 days after it
+    days = cm.delinquent_days(cm.FIRST_FAILURE)
+    assert days <= cm.BAREMETRICS_DELINQUENT
+    expect(f"delinquent for {days} days at the end of the window, short of 30")
+    after = (cm.FIRST_FAILURE + cm.BAREMETRICS_DELINQUENT + 1) - cm.DAYS  # first day it is more than 30 days late
+    assert after == 9
+    expect("nine days after this window ends")
+
+
+def test_distinct_subscribers():
+    # a subscriber who churns twice in the window counts once in Stripe's numerator
+    cs = cm.build()
+    cs[0]["events"] += [(25, "reactivate", 19), (28, "cancel", None)]
+    assert cm.stripe_subscriber(cs) == (19, 230)
+    # an empty data set is not replaced by the default month
+    assert all(pair == (0, 0) for _, pair in cm.table([]))
 
 
 def test_vendor_table():
@@ -55,7 +73,8 @@ def test_daily_and_revenue():
     expect("($310 + $150) ÷ $5,000 = 9.20%")
     assert cm.baremetrics_revenue(cs) == (536, 5000)
     expect("$536 ÷ $5,000 = 10.72%")
-    expect("the $76 of MRR from the 4 new customers")
+    expect("Baremetrics' revenue churn counts their $76 of MRR")
+    expect("\"Subscribed & Churned\" movement")
 
 
 def test_growth_table():
@@ -66,15 +85,27 @@ def test_growth_table():
         assert got == want[n], (n, got)
         expect(f"| {n} | {got[0]} | {got[1]} | {got[2]} |")
     # "nearly four times ChartMogul's figure" at 200 new customers
-    assert 3.5 < 18.5 / 5.0 < 4
+    _, _, c200, b200 = cm.growth((200,))[0]
+    assert 3.5 < b200 / c200 < 4
+    expect("nearly four times ChartMogul's figure")
 
 
 def test_ltv_and_benchmarks():
-    assert round(cm.ltv(5.0)) == 500 and round(cm.ltv(100 * 19 / 230)) == 303
-    expect("**$500**")
-    expect("**$303**")
-    assert 0.38 < 1 - 303 / 500 < 0.42  # "about 40%"
-    assert 1 - 5.0 / (100 * 19 / 230) > 1 / 3  # "more than a third"
+    cs = cm.build()
+    rows = dict(cm.table(cs))
+    low, high = cm.pct(rows["ChartMogul Standard"]), cm.pct(rows["Stripe Billing"])
+    lo_ltv, hi_ltv = cm.ltv(low, cs), cm.ltv(high, cs)
+    assert round(lo_ltv) == 500 and round(hi_ltv) == 303
+    expect(f"ARPU is $5,000 ÷ 200 = ${cm.start_mrr(cs) / len(cm.starting(cs)):.0f}")
+    expect(f"LTV of **${lo_ltv:,.0f}**")
+    expect(f"it's **${hi_ltv:,.0f}**")
+    assert 0.38 < 1 - hi_ltv / lo_ltv < 0.42
+    expect("by about 40%")
+    assert 1 - low / high > 1 / 3
+    expect("by more than a third overnight")
+    expect(f"between keeping {cm.yearly(low):.0f}% of your customers and keeping {cm.yearly(high):.1f}%")
+    expect(f"A steady 5% a month leaves {cm.yearly(low):.0f}% of a cohort after 12 months; 8.26% leaves {cm.yearly(high):.1f}%")
+    expect(f"came out at **{low:.2f}%** churn by ChartMogul's formula and **{high:.2f}%** by Stripe's")
     assert f"{cm.implied_monthly(91):.2f}%" == "0.78%"
     expect("about 0.78% of revenue lost a month")
 
