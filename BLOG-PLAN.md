@@ -231,7 +231,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** take one public or self-made sample subscription data set (say so), compute logo and revenue churn with each vendor's *documented* formula, and show the spread and why.
 - **Sources:** Stripe Billing analytics docs, ChartMogul's churn docs, Baremetrics' metric docs, ProfitWell/Paddle research on churn benchmarks, a SaaS benchmarks report (e.g. KeyBanc/SaaS Capital).
 - **Internal links:** /tools/business/mrr-calculator/, /tools/business/clv-calculator/, /tools/business/unit-economics-calculator/, topic 21. (`churn-rate-calculator` is hidden; add it back when it is listed.)
-- **Status:** writing (lane t-20261130-blog-post, 2026-11-30)
+- **Status:** published 2026-12-02 (dated; written 2026-11-30 by lane t-20261130-blog-post, goes live after its review merges; 2026-12-02 is the first date 2+ days after the GST post) → `/articles/saas-churn-rate-formulas/` (keyword `churn rate formula`; one invented month, $5,000 MRR, 200 customers, run through each vendor's documented formula (`churn-math.py`): ChartMogul Standard 5.00%, textbook 6.50%, Baremetrics 7.00–8.00%, ChartMogul legacy daily 7.86%, Stripe 8.26%; failed cards churn now (Stripe `unpaid`), after 30 days (Baremetrics) or on cancellation (ChartMogul default); growth table: 0 → 200 new customers moves Stripe 7.50 → 10.50% and Baremetrics read literally 5.00 → 18.50% while ChartMogul stays 5.00%; Stripe's LTV $500 vs $303; Recurly's 3.22% labelled annual on its page, monthly in its docs; SaaS Capital's 91% GRR ≈ 0.78% a month).
 
 ### 21. LTV for a SaaS under a year old: why the formula lies, and what to use instead · `next`
 - **Keyword:** `ltv calculator` (level 4).

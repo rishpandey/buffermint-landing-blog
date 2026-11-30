@@ -1,0 +1,143 @@
+{
+  "type": "content.seo_check",
+  "title": "SEO check: churn rate formula",
+  "created_at": "2026-11-30T15:13:43.129Z",
+  "data": {
+    "score": 100,
+    "items": [
+      {
+        "id": "title.length",
+        "group": "title",
+        "label": "SEO title length",
+        "status": "pass",
+        "detail": "53 characters."
+      },
+      {
+        "id": "title.keyword",
+        "group": "title",
+        "label": "Keyword in the title",
+        "status": "pass",
+        "detail": "Contains \"churn rate formula\"."
+      },
+      {
+        "id": "meta.length",
+        "group": "meta",
+        "label": "Meta description length",
+        "status": "pass",
+        "detail": "141 characters."
+      },
+      {
+        "id": "meta.keyword",
+        "group": "meta",
+        "label": "Keyword in the description",
+        "status": "pass",
+        "detail": "Search engines bold it in results."
+      },
+      {
+        "id": "meta.slug",
+        "group": "meta",
+        "label": "URL slug",
+        "status": "pass",
+        "detail": "/saas-churn-rate-formulas"
+      },
+      {
+        "id": "headings.h1",
+        "group": "headings",
+        "label": "One h1",
+        "status": "pass",
+        "detail": "Churn rate formula: one month, five different answers"
+      },
+      {
+        "id": "headings.h2",
+        "group": "headings",
+        "label": "Sections (h2)",
+        "status": "pass",
+        "detail": "8 sections."
+      },
+      {
+        "id": "headings.order",
+        "group": "headings",
+        "label": "Heading levels in order",
+        "status": "pass",
+        "detail": "No skipped levels."
+      },
+      {
+        "id": "headings.keyword",
+        "group": "headings",
+        "label": "Keyword in a subheading",
+        "status": "pass",
+        "detail": "Yes."
+      },
+      {
+        "id": "keyword.intro",
+        "group": "keyword",
+        "label": "Keyword in the first paragraph",
+        "status": "pass",
+        "detail": "Readers and search engines see the topic at once."
+      },
+      {
+        "id": "keyword.density",
+        "group": "keyword",
+        "label": "Keyword use",
+        "status": "pass",
+        "detail": "4 times in 1921 words."
+      },
+      {
+        "id": "keyword.length",
+        "group": "keyword",
+        "label": "Length",
+        "status": "pass",
+        "detail": "1921 words."
+      },
+      {
+        "id": "links.internal",
+        "group": "links",
+        "label": "Internal links",
+        "status": "pass",
+        "detail": "4 to your own pages."
+      },
+      {
+        "id": "links.external",
+        "group": "links",
+        "label": "Sources linked",
+        "status": "pass",
+        "detail": "25 outside links; check each one still works."
+      },
+      {
+        "id": "readability.ease",
+        "group": "readability",
+        "label": "Reading ease",
+        "status": "pass",
+        "detail": "Flesch 77 (60+ is plain English; shorter sentences and words raise it)."
+      },
+      {
+        "id": "readability.sentences",
+        "group": "readability",
+        "label": "Sentence length",
+        "status": "pass",
+        "detail": "15 words per sentence on average."
+      },
+      {
+        "id": "readability.paragraphs",
+        "group": "readability",
+        "label": "Paragraph length",
+        "status": "pass",
+        "detail": "Short paragraphs."
+      }
+    ],
+    "stats": {
+      "words": 1921,
+      "sentences": 128,
+      "reading_ease": 77,
+      "reading_minutes": 8,
+      "h1": 1,
+      "h2": 8,
+      "h3": 0,
+      "links": 29,
+      "internal_links": 4,
+      "external_links": 25,
+      "images": 0,
+      "images_without_alt": 0
+    }
+  }
+}
