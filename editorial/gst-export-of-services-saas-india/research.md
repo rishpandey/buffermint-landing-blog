@@ -1,5 +1,7 @@
 # Research: GST on export of services for a SaaS run from India
 
+_Research notes from stage 1, before the edit and review passes. Where they differ, the post, `claims.md` and `factcheck.md` are current (e.g. "older guides", not "most guides")._
+
 ## Question
 Reader: a founder in India, often solo or a two-person team, who sells a SaaS subscription mostly to customers abroad through Stripe (invite-only in India), Paddle or another processor, and a few customers in India. As of November 2026 they want to know: is GST payable on what foreign customers pay, when do I have to register, what is a Letter of Undertaking (LUT) and what happens without one, what must the invoice say, which payment document (FIRC, e-FIRC, payment advice) proves the money came in, and what changes if a merchant of record such as Paddle sells for me.
 
@@ -43,7 +45,7 @@ Why topic 19: topic 12 is still blocked (needs logged-in accounts on 8 apps); 13
 - **Can a service exporter still pay IGST and claim a refund?** Commentary from 2021 (law.asia, L&S) read the Finance Act 2021 change as making the ITC refund "the only route". RSM's 2023 note and Notification 01/2023/05/2023 show the pay-and-refund route stays open for services, by notification. The post presents both routes, recommends the LUT.
 - **FIRC vs FIRA vs payment advice.** Sources use the terms loosely. ICICI: no physical FIRC for export receipts since June 2016; e-FIRC in EDPMS. Stripe: it doesn't issue one; Standard Chartered's payment advice goes to your bank, which issues the certificate. The post uses the bank's and Stripe's wording and doesn't claim a FIRC is legally required for GST (no source we read says so); it's the proof of condition (iv) you keep.
 - **How long you have to receive payment under an LUT.** Many guides still say one year (rule 96A before July 2024). The current rule says the later of one year or the FEMA period; RBI's November 2025 amendment set 15 months (per L&S; RBI's site blocked us). The post states the rule and the reported 15 months, dated.
-- **The invoice endorsement.** Most guides quote the pre-July-2017 wording. The current rule 46 wording is longer (it adds SEZ supplies). The post gives the current text.
+- **The invoice endorsement.** Older guides quote the pre-July-2017 wording. The current rule 46 wording is longer (it adds SEZ supplies). The post gives the current text.
 
 ## New angle
 1. One founder's numbers worked through, from our script: the registration threshold in customers (about 62 at $29), the cash an LUT keeps free (₹174,766 a month at $10,440 of exports), the 40 Indian customers who aren't exports, and what an unpaid invoice costs.

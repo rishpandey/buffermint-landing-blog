@@ -33,8 +33,8 @@ For a SaaS, conditions 2 to 4 are the ones you have to prove, customer by custom
 | Condition | Selling yourself through Stripe | Selling through Paddle (merchant of record) |
 |---|---|---|
 | Recipient outside India | Stripe requires each international customer's name and billing address, or the payment fails. Keep them | Your one customer is Paddle, in most cases a company outside India (Paddle calls the sale B2B and usually cross-border) |
-| Place of supply outside India | The same billing address. Under the default rule it is where the recipient is | Where Paddle is, outside India |
-| Paid in foreign exchange | Card charged in the customer's currency, paid out to you in rupees, with a bank payment advice | Paddle's payout from abroad and your bank's record of it |
+| Place of supply outside India | The same billing address. Under the default rule it is where the recipient is | Where Paddle is, usually outside India |
+| Paid in foreign exchange | Card charged in the customer's currency, paid out to you in rupees, with a bank payment advice | Paddle's payout and your bank's record of it as a foreign inward remittance (ask your bank to confirm it is one) |
 | Not your own branch | Not an issue for outside customers | Not an issue |
 
 Stripe's requirement is a useful accident. The name and billing address it insists on for every export payment are exactly the location evidence you'd want if an officer asks where your recipient is. Store them with the invoice.
