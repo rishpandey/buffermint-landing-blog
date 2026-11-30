@@ -1,0 +1,590 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: GST on export of services: LUT, invoices and FIRC for a SaaS (18 to fix)",
+  "created_at": "2026-11-30T13:46:31.913Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "19287b882a541bff21fb0e08bebeda0f",
+    "checked_at": "2026-11-30T13:46:31.913Z",
+    "blockers": [
+      "Unsupported claim ($29): add a source link or put it in the facts sheet: \"On a $29 plan that is about 62 customers paying all year.\"",
+      "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"What you earn from Paddle is still your export, and it still counts toward ₹20 lakh.\"",
+      "Unsupported claim (18%): add a source link or put it in the facts sheet: \"- Under an LUT: you charge no IGST on exports, and can claim back the GST you paid on your own costs (input tax credit).\"",
+      "Unsupported claim ($4,800, ₹4,46,400,, ₹80,352): add a source link or put it in the facts sheet: \"Say a $4,800 annual invoice stays unpaid: that's ₹4,46,400, and the IGST due on it is ₹80,352 plus interest.\"",
+      "Unsupported claim ($29): add a source link or put it in the facts sheet: \"Take a made-up SaaS with 400 subscribers at $29 a month: 360 abroad and 40 in India.\"",
+      "Unsupported claim ($10,440, ₹9,70,920, ₹93.): add a source link or put it in the facts sheet: \"Its exports are $10,440 a month, ₹9,70,920 at ₹93.\"",
+      "Unsupported claim (18%, ₹1,74,766,): add a source link or put it in the facts sheet: \"Without an LUT, it pays 18% IGST on that, ₹1,74,766, with each month's return, then files a refund claim.\"",
+      "Unsupported claim (90%, ₹1,57,289, ₹17,477): add a source link or put it in the facts sheet: \"A provisional refund of 90%, ₹1,57,289 here, is due within 7 days after it; the last ₹17,477 waits for the final order.\"",
+      "Unsupported claim (₹1.75): add a source link or put it in the facts sheet: \"So even when everything works, a month's ₹1.75 lakh leaves your account with the return, most of it comes back about thr\"",
+      "Unsupported claim (₹93): add a source link or put it in the facts sheet: \"We used ₹93 to the dollar; at another rate, every rupee figure here moves with it.\"",
+      "Unsupported claim ($29, $4.42, $24.58.): add a source link or put it in the facts sheet: \"If your $29 price includes GST, the tax inside each charge is $4.42 and you keep $24.58.\"",
+      "Unsupported claim ($29, $34.22.): add a source link or put it in the facts sheet: \"To keep $29 you'd charge $34.22.\"",
+      "Unsupported claim ($29, ₹16,456, ₹1,97,475, $2,123): add a source link or put it in the facts sheet: \"For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹1,97,475 (about $2,123) a year.\"",
+      "Unsupported claim ($4.42,, $5.22, $29): add a source link or put it in the facts sheet: \"Each charge you file as an export by mistake costs you at least $4.42, and $5.22 if the $29 is taken as the price before\"",
+      "Unsupported claim (₹1,97,475): add a source link or put it in the facts sheet: \"Paddle is their seller, so the ₹1,97,475 a year in our example is no longer yours to charge and file. - What gets simple\"",
+      "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"You keep one record per Paddle payout, not one per customer. - What stays: registration past ₹20 lakh, the LUT every yea\"",
+      "Unsupported claim (₹20): add a source link or put it in the facts sheet: \"Register when it passes ₹20 lakh (less in some special category states). 2.\"",
+      "Unsupported claim (18%): add a source link or put it in the facts sheet: \"Charge 18% GST to customers in India, and don't file them as exports. 7.\""
+    ],
+    "warnings": [
+      "Not checked: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html (taxinformation.cbic.gov.in/robots.txt could not be read, so nothing is fetched)",
+      "Not checked: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html (taxinformation.cbic.gov.in/robots.txt could not be read, so nothing is fetched)"
+    ],
+    "links": [
+      {
+        "url": "https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf",
+        "text": "CBIC Circular 202/14/2023",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Aggregate%20Turnover..pdf",
+        "text": "CBIC",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf",
+        "text": "CBIC, Refunds in GST",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.stripe.com/india-accept-international-payments",
+        "text": "Stripe's India export docs",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf",
+        "text": "Paddle's tax help page",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.lkslaw.com/insights/articles/intermediary-services-exporters-relief-from-artificial-deeming-provisions",
+        "text": "LKS Attorneys",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://gstconsultancy.com/blog/intermediary-services-gst-export-13-8-b-omitted",
+        "text": "GST Consultancy",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://gstzen.in/a/integrated-tax-notification-102017-seeks-to-exempt-persons-making-inter-state-supplies-of-taxable-services-from-registration-under-section-232.html",
+        "text": "Notification 10/2017-Integrated Tax",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=INR",
+        "text": "Frankfurter, ECB data",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.paddle.com/billing/india",
+        "text": "Paddle",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/business/gst-calculator-india/",
+        "text": "GST calculator for India",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://www.rsm.global/india/sites/default/files/media/documents/RSM%20India%20Newsflash%20-%20Major%20changes%20under%20IGST%20Act%2C%202017%20effective%20from%201%20October%202023.pdf",
+        "text": "RSM India",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm",
+        "text": "GST portal FAQ on RFD-11",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html",
+        "text": "CBIC, rule 96A",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "taxinformation.cbic.gov.in/robots.txt could not be read, so nothing is fetched"
+      },
+      {
+        "url": "https://www.lkslaw.com/insights/news/rbi-relaxes-timeline-for-export-realisation-and-for-shipment-against-advance-payments",
+        "text": "Lakshmikumaran & Sridharan",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html",
+        "text": "CBIC, rule 46",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "taxinformation.cbic.gov.in/robots.txt could not be read, so nothing is fetched"
+      },
+      {
+        "url": "/tools/everyday/invoice-generator/",
+        "text": "invoice generator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://support.stripe.com/questions/firc-payment-advice-for-international-transactions-in-india",
+        "text": "Stripe support",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.icici.bank.in/business-banking/faq/trade-service/foreign-inward-remittance-certificate",
+        "text": "ICICI Bank FAQ",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://razorpay.com/blog/e-fira/",
+        "text": "Razorpay",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.india-briefing.com/news/gst-compliance-for-saas-and-cloud-computing-in-india-explained-39021.html",
+        "text": "India Briefing",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/articles/merchant-of-record-fees",
+        "text": "merchant of record fee comparison",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/eu-vat-digital-services-saas",
+        "text": "EU VAT for digital services",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/business/income-tax-calculator-india/",
+        "text": "income tax calculator for India",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "GST on export of services from India is 0% when five conditions hold (CBIC Circular 202/14/2023).",
+        "numbers": [
+          "0%"
+        ],
+        "cues": [],
+        "links": [
+          "https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-202-14-2023.pdf"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "You register for GST once your turnover passes ₹20 lakh, and exports count toward it (CBIC).",
+        "numbers": [
+          "₹20"
+        ],
+        "cues": [],
+        "links": [
+          "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Aggregate%20Turnover..pdf"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "You file a Letter of Undertaking (LUT) every financial year so you don't have to pay 18% first and claim it back (CBIC, Refunds in GST).",
+        "numbers": [
+          "18%"
+        ],
+        "cues": [],
+        "links": [
+          "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "A supplier of inter-state services, which is how exports are treated, is exempt from registering up to ₹20 lakh of aggregate turnover a year, less in some special category states (Notification 10/2017-Integrated Tax).",
+        "numbers": [
+          "₹20"
+        ],
+        "cues": [],
+        "links": [
+          "https://gstzen.in/a/integrated-tax-notification-102017-seeks-to-exempt-persons-making-inter-state-supplies-of-taxable-services-from-registration-under-section-232.html"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "At the ECB reference rate on 27 November 2026, $1 was ₹93.00 (Frankfurter, ECB data). ₹20 lakh is then $21,505 a year, or $1,792 of monthly recurring revenue.",
+        "numbers": [
+          "$1",
+          "₹93.00",
+          "₹20",
+          "$21,505",
+          "$1,792"
+        ],
+        "cues": [],
+        "links": [
+          "https://api.frankfurter.dev/v1/2026-11-27?base=USD&symbols=INR"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "On a $29 plan that is about 62 customers paying all year.",
+        "numbers": [
+          "$29"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "What you earn from Paddle is still your export, and it still counts toward ₹20 lakh.",
+        "numbers": [
+          "₹20"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- Under an LUT: you charge no IGST on exports, and can claim back the GST you paid on your own costs (input tax credit). - On payment of IGST: you pay 18% on each export and claim it back as a refund.",
+        "numbers": [
+          "18%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Say a $4,800 annual invoice stays unpaid: that's ₹4,46,400, and the IGST due on it is ₹80,352 plus interest.",
+        "numbers": [
+          "$4,800",
+          "₹4,46,400,",
+          "₹80,352"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Take a made-up SaaS with 400 subscribers at $29 a month: 360 abroad and 40 in India.",
+        "numbers": [
+          "$29"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its exports are $10,440 a month, ₹9,70,920 at ₹93.",
+        "numbers": [
+          "$10,440",
+          "₹9,70,920",
+          "₹93."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Without an LUT, it pays 18% IGST on that, ₹1,74,766, with each month's return, then files a refund claim.",
+        "numbers": [
+          "18%",
+          "₹1,74,766,"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "A provisional refund of 90%, ₹1,57,289 here, is due within 7 days after it; the last ₹17,477 waits for the final order.",
+        "numbers": [
+          "90%",
+          "₹1,57,289",
+          "₹17,477"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The government owes interest at 6% only once 60 days have passed from the application (same flyer).",
+        "numbers": [
+          "6%"
+        ],
+        "cues": [],
+        "links": [
+          "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/refund-in-gst.pdf"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "So even when everything works, a month's ₹1.75 lakh leaves your account with the return, most of it comes back about three weeks after the claim, and the rest later.",
+        "numbers": [
+          "₹1.75"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We used ₹93 to the dollar; at another rate, every rupee figure here moves with it.",
+        "numbers": [
+          "₹93"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The 40 customers in India fail conditions 2 and 3, so each is an ordinary domestic sale at 18% GST (India Briefing).",
+        "numbers": [
+          "18%"
+        ],
+        "cues": [],
+        "links": [
+          "https://www.india-briefing.com/news/gst-compliance-for-saas-and-cloud-computing-in-india-explained-39021.html"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "If your $29 price includes GST, the tax inside each charge is $4.42 and you keep $24.58.",
+        "numbers": [
+          "$29",
+          "$4.42",
+          "$24.58."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "To keep $29 you'd charge $34.22.",
+        "numbers": [
+          "$29",
+          "$34.22."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "For our 40 customers, the GST inside a $29 price comes to ₹16,456 a month, ₹1,97,475 (about $2,123) a year.",
+        "numbers": [
+          "$29",
+          "₹16,456",
+          "₹1,97,475",
+          "$2,123"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Each charge you file as an export by mistake costs you at least $4.42, and $5.22 if the $29 is taken as the price before tax, plus interest.",
+        "numbers": [
+          "$4.42,",
+          "$5.22",
+          "$29"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Paddle is their seller, so the ₹1,97,475 a year in our example is no longer yours to charge and file. - What gets simpler: one recipient, one country, one payout stream.",
+        "numbers": [
+          "₹1,97,475"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "You keep one record per Paddle payout, not one per customer. - What stays: registration past ₹20 lakh, the LUT every year, the invoice to Paddle with the endorsement, the payment proof, and your GST returns.",
+        "numbers": [
+          "₹20"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Register when it passes ₹20 lakh (less in some special category states). 2.",
+        "numbers": [
+          "₹20"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Charge 18% GST to customers in India, and don't file them as exports. 7.",
+        "numbers": [
+          "18%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": []
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "type": "content.keywords",
+  "title": "gst on export of services: 40 ideas, 9 pieces",
+  "created_at": "2026-11-30T13:26:38.911Z",
+  "data": {
+    "seed": "gst on export of services",
+    "topic": "gst on export of services",
+    "keywords": [
+      {
+        "keyword": "gst on export of services",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 11,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services from india",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 13,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "is gst applicable on export of services",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "gst on export of services outside india",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 7,
+        "best_rank": 2,
+        "score": 99,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst export of services conditions",
+        "engines": [
+          "bing"
+        ],
+        "lists": 5,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services in singapore",
+        "engines": [
+          "google"
+        ],
+        "lists": 6,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services to nepal",
+        "engines": [
+          "google"
+        ],
+        "lists": 6,
+        "best_rank": 3,
+        "score": 63,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services to related party",
+        "engines": [
+          "google"
+        ],
+        "lists": 6,
+        "best_rank": 4,
+        "score": 62,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services without lut",
+        "engines": [
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 4,
+        "score": 62,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst refund on export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 4,
+        "score": 62,
+        "band": "high",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services australia",
+        "engines": [
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 5,
+        "score": 61,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "singapore gst export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 5,
+        "score": 61,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of services with lut",
+        "engines": [
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 6,
+        "score": 60,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "applicability of gst on export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 4,
+        "score": 57,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst rate on export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 5,
+        "score": 56,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "what is gst on export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 55,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "gst on export of goods and services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 7,
+        "score": 54,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst in case of export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 3,
+        "score": 53,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "can gst refund be claimed on export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "export of services definition under gst",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "what is export of services under gst",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 6,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "export of services under gst section",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 7,
+        "score": 49,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "is gst applicable on export of services in india",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how to claim gst refund on export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is gst leviable on export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "definition of export of services under gst",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "is gst applicable on export of software services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "gst on export of service is exempt under gst",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on export of software services from india",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "is gst applicable on export of consultancy services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "gst rate on export of services from india",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "is gst mandatory for export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "gst export of services invoice format",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "is gst compulsory for export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "taxability of export of services under gst",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst circulars on export of services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst for export of services",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst on exported services",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      },
+      {
+        "keyword": "gst for export of services outside india",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "transactional",
+        "question": false
+      }
+    ],
+    "topic_interest": {
+      "keyword": "gst on export of services",
+      "article": "Goods and Services Tax (India)",
+      "months": [
+        {
+          "month": "202511",
+          "views": 32235
+        },
+        {
+          "month": "202512",
+          "views": 30279
+        },
+        {
+          "month": "202601",
+          "views": 28205
+        },
+        {
+          "month": "202602",
+          "views": 21230
+        },
+        {
+          "month": "202603",
+          "views": 18795
+        },
+        {
+          "month": "202604",
+          "views": 25192
+        },
+        {
+          "month": "202605",
+          "views": 21134
+        },
+        {
+          "month": "202606",
+          "views": 18459
+        },
+        {
+          "month": "202607",
+          "views": 14180
+        },
+        {
+          "month": "202608",
+          "views": 13646
+        },
+        {
+          "month": "202609",
+          "views": 18910
+        },
+        {
+          "month": "202610",
+          "views": 22919
+        }
+      ],
+      "monthly": 18492,
+      "prev": 17924,
+      "trend": 0.03,
+      "cached": 0,
+      "requests": 2
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "off",
+        "grade": "E",
+        "what": "phrases people type",
+        "detail": "not picked for this run",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "off",
+        "grade": "E",
+        "what": "phrases people type",
+        "detail": "off by default: its robots.txt disallows /ac/?q= (checked when turned on)",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "1 of 6 topics matched an article",
+        "requests": 7,
+        "cached": 4
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "status": "off",
+        "grade": "V",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-11-30T13:26:38.815Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": {
+          "article": "Goods and Services Tax (India)",
+          "monthly": 18492,
+          "trend": 0.03
+        }
+      },
+      {
+        "key": "india",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "applicable",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "singapore",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "lut",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "rate",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "refund",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "under",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "more",
+        "band": "high",
+        "wikipedia": null
+      }
+    ]
+  }
+}
