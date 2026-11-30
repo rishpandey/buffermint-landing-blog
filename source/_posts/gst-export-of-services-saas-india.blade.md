@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/gst-export-of-services-saas-india-cover-ebcf39-1200.jpeg
+featured_thumbnail: assets/img/uploads/gst-export-of-services-saas-india-cover-ebcf39-600.jpeg
 title: "GST on export of services: LUT, invoices and FIRC for a SaaS"
 seo_description: "GST on export of services from India, worked through for a SaaS: the five conditions, the LUT, the invoice wording, payment proof and the numbers."
 keyword: gst on export of services

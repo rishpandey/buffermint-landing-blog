@@ -36,7 +36,7 @@ First run (2026-11-30): SEO score 94, 0 failed; fact check 22 blockers, 2 warnin
 19. Split the rule 96A paragraph (over 120 words): the deadline, then the unpaid-invoice example.
 
 Last run: SEO score 97, 0 failed; fact check 18 blockers, 2 warnings. Why they stay:
-- **14 blockers are our own numbers** from `gst-math.py` (₹93 rate file, $29 example, threshold in customers, ₹174,766 / ₹157,289 / ₹1.75 lakh, $4.42 / $24.58 / $34.22, ₹16,456 / ₹197,475 / $2,123, the $4,800 invoice): `ours:` rows 14, 25, 27, 28, 30, 42, 43 in `claims.md`, and `test_gst_math.py` fails if the post and the script drift apart. The tool can't read `claims.md`.
-- **4 blockers restate a fact sourced earlier in the post** (₹20 lakh in the Paddle paragraph, the "What stays" bullet and checklist 1; 18% under the LUT bullet and checklist 6). Linking the same page again in a list would add noise; claims rows 2, 3, 12, 16, 41 carry them.
+- **13 blockers are our own numbers** from `gst-math.py` (₹93 rate file, $29 example, threshold in customers, ₹174,766 / ₹157,289 / ₹1.75 lakh, $4.42 / $24.58 / $34.22, ₹16,456 / ₹197,475 / $2,123, the $4,800 invoice): `ours:` rows 14, 25, 27, 28, 30, 42, 43 in `claims.md`, and `test_gst_math.py` fails if the post and the script drift apart. The tool can't read `claims.md`.
+- **5 blockers restate a fact sourced earlier in the post** (₹20 lakh in the Paddle paragraph, the "What stays" bullet and checklist 1; 18% under the LUT bullet and checklist 6). Linking the same page again in a list would add noise; claims rows 2, 3, 12, 16, 41 carry them.
 - **2 warnings:** the tool couldn't read taxinformation.cbic.gov.in's robots.txt, and our fetcher failed its TLS certificate. The post links CBIC's official rule pages; the text was read in the annotated copies on cggst.com (claims rows 22, 23, 26, 32–34).
 - **Readability warning (2 paragraphs over 120 words):** the condition table and the checklist, which the tool counts as one paragraph each.
