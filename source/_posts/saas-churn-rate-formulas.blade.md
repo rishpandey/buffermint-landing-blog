@@ -45,7 +45,7 @@ On 1 November the business has 200 paying customers on monthly plans: 160 on $19
 
 - 10 customers cancel for good (6 on $19, 4 on $49).
 - 2 customers cancel and come back on the same plan about a week later.
-- 3 customers' renewals fail on day 8. Stripe's [default retries for new accounts](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (up to 8 within 2 weeks) run out on day 22, and the subscriptions are marked `unpaid`.
+- 3 customers' renewals fail on day 8. Here the retries use the full window of Stripe's [default for new accounts](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (up to 8 retries within 2 weeks), run out on day 22, and the subscriptions are marked `unpaid`.
 - 30 new customers sign up at $19, and 4 of them cancel a week after signing up.
 - 5 customers downgrade from $49 to $19, and 3 upgrade from $19 to $49.
 

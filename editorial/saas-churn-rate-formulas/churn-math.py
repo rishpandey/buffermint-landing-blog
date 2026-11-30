@@ -79,11 +79,28 @@ def stripe_subscriber(cs):
     return churned, len(starting(cs)) + new
 
 
+def ends_cancelled(c):
+    """Cancelled at the end of the window: the last cancel or reactivate event is a cancel."""
+    last = [e[1] for e in sorted(c["events"]) if e[1] in ("cancel", "reactivate")]
+    return bool(last) and last[-1] == "cancel"
+
+
+def unpaid_since(c):
+    """The day a renewal failed if it is still unpaid at the end of the window (no later payment or reactivation), else None."""
+    since = None
+    for d, kind, _ in sorted(c["events"]):
+        if kind == "failed":
+            since = d
+        elif kind in ("paid", "reactivate"):
+            since = None
+    return since
+
+
 def chartmogul_standard(cs):
-    churned = [c for c in cs if any(e[1] == "cancel" for e in c["events"])]  # unpaid stays past due by default
-    joined_and_churned = [c for c in churned if c["joined"] is not None]
-    reactivated = [c for c in churned if any(e[1] == "reactivate" for e in c["events"])]
-    return len(churned) - len(joined_and_churned) - len(reactivated), len(starting(cs))
+    churned = {c["id"] for c in cs if any(e[1] == "cancel" for e in c["events"])}  # unpaid stays past due by default
+    joined_and_churned = {c["id"] for c in cs if c["id"] in churned and c["joined"] is not None}
+    reactivated = {c["id"] for c in cs if c["id"] in churned and not ends_cancelled(c)}
+    return len(churned - joined_and_churned - reactivated), len(starting(cs))
 
 
 def chartmogul_daily(cs):
@@ -112,12 +129,11 @@ def chartmogul_daily(cs):
 
 
 def baremetrics_user(cs, count_reactivated=False):
-    cancelled = [c for c in cs if any(e[1] == "cancel" for e in c["events"])]
-    if not count_reactivated:
-        cancelled = [c for c in cancelled if not any(e[1] == "reactivate" for e in c["events"])]
-    # a failed renewal counts as cancelled only once it has been delinquent for more than 30 days
-    late = [c for c in cs if c not in cancelled and any(e[1] == "failed" and delinquent_days(e[0]) > BAREMETRICS_DELINQUENT for e in c["events"])]
-    return len(cancelled) + len(late), len(starting(cs))
+    counted = {c["id"] for c in cs if any(e[1] == "cancel" for e in c["events"]) and (count_reactivated or ends_cancelled(c))}
+    # a failed renewal counts as cancelled only once it has been delinquent for more than 30 days and is still unpaid
+    late = {c["id"] for c in cs if c["id"] not in counted and unpaid_since(c) is not None
+            and delinquent_days(unpaid_since(c)) > BAREMETRICS_DELINQUENT}
+    return len(counted) + len(late), len(starting(cs))
 
 
 def delinquent_days(first_failure_day):
@@ -129,15 +145,13 @@ def textbook(cs):
     """Customers paying on day 1 who aren't paying at the end; churn that came back within the month isn't counted."""
     lost = 0
     for c in starting(cs):
-        kinds = [e[1] for e in c["events"]]
-        if ("cancel" in kinds and "reactivate" not in kinds) or "unpaid" in kinds:
+        if ends_cancelled(c) or unpaid_since(c) is not None:
             lost += 1
     return lost, len(starting(cs))
 
 
 def chartmogul_gross_mrr(cs):
-    churn = sum(c["start"] for c in starting(cs)
-                if any(e[1] == "cancel" for e in c["events"]) and not any(e[1] == "reactivate" for e in c["events"]))
+    churn = sum(c["start"] for c in starting(cs) if ends_cancelled(c))
     contraction = sum(c["start"] - e[2] for c in starting(cs) for e in c["events"] if e[1] == "price" and e[2] < c["start"])
     return churn + contraction, start_mrr(cs)
 
@@ -146,9 +160,11 @@ def baremetrics_revenue(cs, count_reactivated=False):
     lost = 0
     for c in cs:
         price = c["start"] if c["start"] is not None else 19
-        reactivated = any(e[1] == "reactivate" for e in c["events"])
-        for d, kind, val in c["events"]:
-            if kind == "cancel" and (count_reactivated or not reactivated):
+        cancels = [e for e in sorted(c["events"]) if e[1] == "cancel"]
+        for e in sorted(c["events"]):
+            d, kind, val = e
+            # every cancellation when comebacks count; otherwise only the last one, and only if it stuck
+            if kind == "cancel" and (count_reactivated or (e == cancels[-1] and ends_cancelled(c))):
                 lost += price
             elif kind == "price":
                 if val < price:

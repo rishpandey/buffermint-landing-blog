@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: Churn rate formula: one month, five different answers (21 to fix)",
-  "created_at": "2026-11-30T15:17:37.179Z",
+  "created_at": "2026-11-30T15:20:33.549Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "7621744a217dd6079dee2c7dfae4c904",
-    "checked_at": "2026-11-30T15:17:37.179Z",
+    "content_md5": "5531f7b27882cefc81a3fc651c5d5430",
+    "checked_at": "2026-11-30T15:20:33.548Z",
     "blockers": [
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/saas-churn-rate-formulas/churn-math.py (answered 404)",
       "Unsupported claim (5.00%, 8.26%): add a source link or put it in the facts sheet: \"The same month of customers came out at 5.00% churn by ChartMogul's formula and 8.26% by Stripe's, with Baremetrics and \"",
@@ -31,7 +31,7 @@
       "Unsupported claim (91%, 0.78%): add a source link or put it in the facts sheet: \"Compounded, 91% a year is about 0.78% of revenue lost a month.\""
     ],
     "warnings": [
-      "The cited page doesn't show $19,, $49, $19,, $19, $49.: \"Stripe's default retries for new accounts (up to 8 within 2 weeks) run out on day 22, and the subscriptions are marked u\""
+      "The cited page doesn't show $19,, $49, $19,, $19, $49.: \"Here the retries use the full window of Stripe's default for new accounts (up to 8 retries within 2 weeks), run out on d\""
     ],
     "links": [
       {
@@ -84,7 +84,7 @@
       },
       {
         "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
-        "text": "default retries for new accounts",
+        "text": "default for new accounts",
         "external": true,
         "verdict": "ok",
         "status": 200,
@@ -261,7 +261,7 @@
       },
       {
         "kind": "number",
-        "text": "Stripe's default retries for new accounts (up to 8 within 2 weeks) run out on day 22, and the subscriptions are marked unpaid. - 30 new customers sign up at $19, and 4 of them cancel a week after signing up. - 5 customers downgrade from $49 to $19, and 3 upgrade from $19 to $49.",
+        "text": "Here the retries use the full window of Stripe's default for new accounts (up to 8 retries within 2 weeks), run out on day 22, and the subscriptions are marked unpaid. - 30 new customers sign up at $19, and 4 of them cancel a week after signing up. - 5 customers downgrade from $49 to $19, and 3 upgrade from $19 to $49.",
         "numbers": [
           "$19,",
           "$49",

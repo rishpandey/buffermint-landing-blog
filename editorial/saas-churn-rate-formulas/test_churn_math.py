@@ -24,7 +24,7 @@ def test_base():
     days = cm.delinquent_days(cm.FIRST_FAILURE)
     assert days <= cm.BAREMETRICS_DELINQUENT
     expect(f"delinquent for {days} days at the end of the window, short of 30")
-    after = (cm.FIRST_FAILURE + cm.BAREMETRICS_DELINQUENT + 1) - cm.DAYS  # first day it is more than 30 days late
+    after = cm.BAREMETRICS_DELINQUENT + 1 - days  # days past the window until it is more than 30 days late
     assert after == 9
     expect("nine days after this window ends")
 
@@ -34,6 +34,24 @@ def test_distinct_subscribers():
     cs = cm.build()
     cs[0]["events"] += [(25, "reactivate", 19), (28, "cancel", None)]
     assert cm.stripe_subscriber(cs) == (19, 230)
+    # ...and every other formula treats them by their state at the end of the window: still gone
+    assert cm.textbook(cs) == (13, 200)
+    assert cm.chartmogul_standard(cs) == (10, 200)
+    assert cm.baremetrics_user(cs) == (14, 200)
+    assert cm.chartmogul_gross_mrr(cs) == (460, 5000)
+    assert cm.baremetrics_revenue(cs) == (536, 5000)
+
+
+def test_baremetrics_delinquency():
+    cs = cm.build()
+    failed = [c for c in cs if cm.unpaid_since(c) is not None]
+    assert len(failed) == 3 and cm.baremetrics_user(cs) == (14, 200)
+    # a renewal that failed 35 days before the window's end counts as cancelled...
+    failed[0]["events"] = [(-5, "failed", None)]
+    assert cm.baremetrics_user(cs) == (15, 200)
+    # ...unless the customer paid since
+    failed[0]["events"].append((2, "paid", None))
+    assert cm.baremetrics_user(cs) == (14, 200)
     # an empty data set is not replaced by the default month
     assert all(pair == (0, 0) for _, pair in cm.table([]))
 
