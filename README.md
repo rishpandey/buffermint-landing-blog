@@ -73,7 +73,7 @@ excerpt: "Short summary shown under the title and on article cards."
 author: "Rishabh Pandey"
 date: 2026-10-20
 category: startup_ideas        # or idea_validation (see config.php), optional
-featured: false                # featured posts are listed first on /articles
+featured: true                 # optional: only `true` (drop the line otherwise); the newest 6 featured posts head /articles
 featured_image: assets/img/uploads/my-cover.jpeg        # wide cover, about 1950 px
 featured_thumbnail: assets/img/uploads/my-thumb.jpeg    # card image, about 500 px
 show_meta: true                # author, date and share links

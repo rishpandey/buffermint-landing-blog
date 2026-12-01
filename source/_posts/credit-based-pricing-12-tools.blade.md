@@ -8,6 +8,7 @@ author: Rishabh Pandey
 show_meta: true
 section: postContent
 published: true
+featured: true
 date: 2026-10-20
 extends: _layouts.post
 ---

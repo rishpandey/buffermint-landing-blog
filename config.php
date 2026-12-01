@@ -15,7 +15,8 @@ return [
 
     'discovery_call_url' => $brand['discoveryCallUrl'],
 
-    'featured_posts_count' => 9,
+    // featured lists: `featured: true` posts, newest first, at most this many (listeners/FeaturedPosts.php)
+    'featured_posts_count' => 6,
 
     'default_featured_headline' => 'Featured Articles',
     'default_featured_tagline' => 'Not sure where to start? Here is the list of our best articles hand-picked for
@@ -119,6 +120,8 @@ return [
             ? preg_replace('/\s+?(\S+)?$/', '', $truncated) . '...'
             : $cleaned;
     },
+
+    'featuredPosts' => fn ($page, $posts) => \App\Listeners\FeaturedPosts::pick($posts, $page->featured_posts_count),
 
     // "Suggested Articles" under a post: its own category's posts first (uncategorised posts count as one
     // group, as before), topped up with the newest others
