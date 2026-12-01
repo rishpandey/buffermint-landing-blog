@@ -40,7 +40,8 @@ class GenerateIndex
             'author' => $page->author,
             'link' => $page->getPath(),
             'snippet' => $page->getSnippet(),
-            'excerpt' => $page->excerpt,
+            // the cards fall back to the search description too (feature-card.blade.php); the 2026 posts have no excerpt
+            'excerpt' => $page->excerpt ?: $page->seo_description,
             'date' => gmdate("d M Y", $page->date),
             'iso_date' => gmdate('Y-m-d', $page->date),
         ];

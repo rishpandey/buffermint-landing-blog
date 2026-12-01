@@ -1,6 +1,5 @@
 // Featured posts on /articles at desktop and phone size: the featured section lists featured.json's posts in order,
-// each card shows its cover, title and a description (2026 posts carry seo_description, not excerpt), shows a 2026
-// date, and nothing runs off the screen. Run through bin/one-chrome (tests/featured.test.mjs does that).
+// each card shows its cover, title, a description (2026 posts carry seo_description, not excerpt) and its date, and nothing runs off the screen. Run through bin/one-chrome (tests/featured.test.mjs does that).
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -19,7 +18,8 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const expected = JSON.parse(readFileSync(join(build, 'featured.json'), 'utf8')).map((p) => p.title);
+const feed = JSON.parse(readFileSync(join(build, 'featured.json'), 'utf8'));
+const expected = feed.map((p) => p.title);
 assert.ok(expected.length > 0, 'featured.json lists posts');
 
 const sizes = {
@@ -43,7 +43,7 @@ try {
       const text = (await card.locator('.card-body p').innerText()).trim();
       assert.ok(text.length > 40, `${size} ${expected[i]}: has a description`);
       const date = await card.locator('time').getAttribute('datetime');
-      assert.ok(date >= '2026-01-01', `${size} ${expected[i]}: dated ${date}`);
+      assert.equal(date, feed[i].iso_date, `${size} ${expected[i]}: shows its date`);
       const img = card.locator('.feature-cover img');
       await img.evaluate((el) => el.decode());
       const box = await card.evaluate((el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, vw: innerWidth }; });

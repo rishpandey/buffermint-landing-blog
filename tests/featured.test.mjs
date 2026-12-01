@@ -63,16 +63,21 @@ test('no 2021 post is featured, and every featured post has a Sources section', 
   }
 });
 
-test('one field: no post or listener uses is_featured', () => {
-  for (const p of posts) assert.equal(p.meta.is_featured, undefined, p.slug);
+test('one field: no post or listener uses is_featured, and featured: is only ever true', () => {
+  for (const p of posts) {
+    assert.equal(p.meta.is_featured, undefined, p.slug);
+    // PHP treats any non-empty string as on ("false" in quotes, "no"), so only `featured: true` is allowed: drop the line to un-feature
+    if (p.meta.featured !== undefined) assert.equal(p.meta.featured, 'true', `${p.slug}: featured: ${p.meta.featured}`);
+  }
   for (const f of ['listeners/GenerateIndex.php', 'source/articles.blade.php', 'source/_layouts/category-page.blade.php']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /is_featured/, f);
   }
 });
 
-test('featured.json is the featured list, newest first', () => {
+test('featured.json is the featured list, newest first, each with a description', () => {
   const feed = JSON.parse(readFileSync(join(build, 'featured.json'), 'utf8'));
   assert.deepEqual(feed.map((p) => slugOf(p.link)), expected);
+  for (const p of feed) assert.ok(p.excerpt && p.excerpt.length > 40, `${p.link}: excerpt (or seo_description)`);
 });
 
 test('/articles shows the featured list, newest first, and not again under Recent', () => {
