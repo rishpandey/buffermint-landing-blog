@@ -15,6 +15,11 @@ const POSTS = join(root, 'source/_posts');
 const TOOLS = join(root, '..', 'buffermint-tools');
 // From this topic on, each has the full field set and its evidence in an appendix (Appendix C, and later top-ups').
 const FULL_FIELDS_FROM = 33;
+// From this topic on (the 2026-12-01 replan), each names the owner's bar fields instead of a free-form angle, and its
+// demand is Content studio's band (Appendix D) instead of an autosuggest level.
+const BAR_FIELDS_FROM = 48;
+const BAR_FIELDS = ['Lasting question', 'Demand', 'Experiment', 'Expected finding'];
+const QUEUE_MIN = 15;
 
 function parseTopics(plan) {
   const body = plan.split(/^## Old posts/m)[0];
@@ -34,6 +39,38 @@ function parseTopics(plan) {
 }
 
 const isOpen = ({ status }) => status === 'todo' || status === 'writing';
+
+// The scheduled post takes the first todo topic in the ranked queue, so the queue is the plan's real order.
+function parseQueue(plan) {
+  const section = plan.split(/^### Ranked queue/m)[1]?.split(/^### /m)[0] ?? '';
+  return [...section.matchAll(/^\d+\.\s+\*\*(\d+)\*\*/gm)].map((m) => Number(m[1]));
+}
+
+// The owner's bar (2026-12-01, company/blog-workflow.md): every open topic says how it passes the four tests, a
+// parked topic says why it failed, and the queue holds enough open topics, each once. A todo topic outside the queue
+// must carry a Blocker line, so nothing passes the bar unseen and nothing unscored gets written.
+function barProblems(plan) {
+  const topics = parseTopics(plan);
+  const byNumber = new Map(topics.map((t) => [t.number, t]));
+  const queue = parseQueue(plan);
+  const problems = [];
+  for (const t of topics) {
+    if (isOpen(t) && !t.field('Bar').trim()) problems.push(`topic ${t.number}: open with no Bar line`);
+    if (t.status === 'parked' && !/^\s*parked \d{4}-\d{2}-\d{2}: \S/.test(t.field('Status'))) problems.push(`topic ${t.number}: parked with no date and reason`);
+    if (t.number >= BAR_FIELDS_FROM) for (const name of BAR_FIELDS) if (!t.field(name).trim()) problems.push(`topic ${t.number}: no ${name}`);
+  }
+  if (queue.length < QUEUE_MIN) problems.push(`ranked queue holds ${queue.length} topics, need ${QUEUE_MIN}`);
+  const seen = new Set();
+  for (const n of queue) {
+    if (seen.has(n)) problems.push(`ranked queue: topic ${n} twice`);
+    seen.add(n);
+    const t = byNumber.get(n);
+    if (!t) problems.push(`ranked queue: topic ${n} does not exist`);
+    else if (t.status !== 'todo') problems.push(`ranked queue: topic ${n} is ${t.status}, not todo`);
+  }
+  for (const t of topics) if (t.status === 'todo' && !seen.has(t.number) && !t.field('Blocker').trim()) problems.push(`topic ${t.number}: todo but not in the ranked queue and no Blocker`);
+  return problems;
+}
 
 // Counted as tests/posts.test.mjs counts a post's Sources, so a topic that passes here can pass there
 const sourceSites = (text) => new Set([...text.matchAll(/https?:\/\/[^\s),]+/g)].map((m) => siteOf(m[0])).filter(Boolean));
@@ -197,7 +234,7 @@ test('the plan parses: numbered topics, each with a keyword and a status', () =>
   assert.equal(new Set(numbers).size, numbers.length, 'topic numbers repeat');
   for (const t of topics) {
     assert.ok(t.keyword, `topic ${t.number}: no \`keyword\``);
-    assert.match(t.status, /^(todo|writing|published)$/, `topic ${t.number}: Status must start with todo, writing or published`);
+    assert.match(t.status, /^(todo|writing|published|parked)$/, `topic ${t.number}: Status must start with todo, writing, published or parked`);
   }
 });
 
@@ -314,17 +351,47 @@ test('sourceSites counts a publisher once, like the post gate', () => {
   assert.deepEqual([...sourceSites('https://docs.stripe.com/a, https://stripe.com/us/pricing (found), https://www.gov.uk/x')], ['stripe.com', 'gov.uk']);
 });
 
+test('the plan holds to the owner\'s bar: Bar lines, parked reasons, bar fields and a full ranked queue', () => {
+  assert.deepEqual(barProblems(plan), []);
+});
+
+test('barProblems catches a missing Bar, an unexplained park, missing bar fields and a bad queue', () => {
+  const topic = (n, status, extra = '') => `### ${n}. T${n} · \`next\`\n- **Keyword:** \`k${n}\`\n${extra}- **Status:** ${status}\n\n`;
+  const full = '- **Bar:** ok\n- **Lasting question:** q\n- **Demand:** d\n- **Experiment:** e\n- **Expected finding:** f\n';
+  const queue = (nums) => `### Ranked queue (x)\n\n${nums.map((n, i) => `${i + 1}. **${n}** T${n}`).join('\n')}\n\n`;
+  const many = Array.from({ length: QUEUE_MIN }, (_, i) => 100 + i);
+  const good = queue(many) + many.map((n) => topic(n, 'todo', full)).join('') + topic(1, 'published 2026-10-01') + topic(2, 'parked 2026-12-01: news')
+    + topic(3, 'todo', '- **Bar:** ok\n- **Blocker:** needs accounts\n');
+  assert.deepEqual(barProblems(good), []);
+  const bad = queue([100, 100, 1, 999]) + topic(100, 'todo', '- **Lasting question:** q\n') + topic(2, 'parked') + topic(4, 'parked 2026-12-01:')
+    + topic(5, 'todo', '- **Bar:** ok\n') + topic(1, 'published 2026-10-01');
+  assert.deepEqual(barProblems(bad), [
+    'topic 100: open with no Bar line',
+    'topic 100: no Demand',
+    'topic 100: no Experiment',
+    'topic 100: no Expected finding',
+    'topic 2: parked with no date and reason',
+    'topic 4: parked with no date and reason',
+    'ranked queue holds 4 topics, need 15',
+    'ranked queue: topic 100 twice',
+    'ranked queue: topic 1 is published, not todo',
+    'ranked queue: topic 999 does not exist',
+    'topic 5: todo but not in the ranked queue and no Blocker',
+  ]);
+});
+
 test('topics from 33 on carry evidence, intent, an angle, 4+ source sites and 2+ internal links', () => {
   const batch = topics.filter((t) => t.number >= FULL_FIELDS_FROM);
   const appendices = plan.split(/^## Appendix/m).slice(1).join('');
   assert.ok(batch.length, 'no batch topics');
   for (const t of batch) {
-    assert.match(t.field('Keyword'), /level \d/, `topic ${t.number}: no autosuggest level`);
+    const demand = t.number >= BAR_FIELDS_FROM ? /band (high|medium|low)/ : /level \d/;
+    assert.match(t.field('Keyword'), demand, `topic ${t.number}: no ${t.number >= BAR_FIELDS_FROM ? 'Content studio band' : 'autosuggest level'}`);
     assert.ok(appendices.includes(`\n| ${t.keyword} |`), `topic ${t.number}: ${t.keyword} has no row in an appendix`);
     const title = t.section.split('\n')[0].replace(/^\d+\.\s*/, '').replace(/\s*·.*$/, '');
     assert.ok(title.length <= 65, `topic ${t.number}: title is ${title.length} characters`);
     assert.ok(t.field('Search intent').trim(), `topic ${t.number}: no search intent`);
-    assert.ok(t.field('New angle').trim(), `topic ${t.number}: no new angle`);
+    if (t.number < BAR_FIELDS_FROM) assert.ok(t.field('New angle').trim(), `topic ${t.number}: no new angle`);
     const sites = sourceSites(t.field('Sources'));
     assert.ok(sites.size >= 4, `topic ${t.number}: ${sites.size} source sites, need 4`);
     const internal = new Set([...t.field('Internal links').matchAll(/\/(?:tools|articles)\/[\w/-]+/g)].map((m) => m[0]));
