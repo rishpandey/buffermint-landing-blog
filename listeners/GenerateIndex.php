@@ -14,8 +14,7 @@ class GenerateIndex
             return $this->mappedObject($page, $jigsaw);
         })->values());
 
-        $featuredCount = $jigsaw->getConfig('featured_posts_count');
-        $featured = $this->getFeaturedCollections($collection, $featuredCount);
+        $featured = FeaturedPosts::pick($collection, $jigsaw->getConfig('featured_posts_count'));
 
         $featured = collect($featured->map(function ($page) use ($jigsaw) {
             return $this->mappedObject($page, $jigsaw);
@@ -62,26 +61,5 @@ class GenerateIndex
         $category = $page->category ? ($page->categories[$page->category] ?? null) : null;
 
         return $category ? [['slug' => $category['slug'], 'name' => $category['name']]] : [];
-    }
-
-    public function getFeaturedCollections($collection, $featuredCount)
-    {
-        $featured = $collection->filter(function ($page) {
-            return $page->is_featured ?? false;
-        });
-
-        if ($featured->count() > $featuredCount) {
-            return $featured->slice(0, $featuredCount);
-        }
-
-        $remainingCount = $featuredCount - $featured->count();
-
-        $unfeatured = $collection->filter(function ($page) {
-            return isset($page->is_featured) ? !$page->is_featured : true;
-        });
-
-        $featured = $featured->concat($unfeatured->slice(0, $remainingCount));
-
-        return $featured;
     }
 }

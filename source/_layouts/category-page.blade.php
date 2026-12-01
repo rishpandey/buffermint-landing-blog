@@ -14,13 +14,8 @@ $allPosts = $posts->filter(function($post) use($category_key){
 return $post->category === $category_key;
 });
 
-$featuredPosts = $allPosts->filter(function($post){
-return $post->featured;
-});
-
-$recentPosts = $allPosts->filter(function($post){
-return !$post->featured;
-});
+$featuredPosts = $page->featuredPosts($allPosts);
+$recentPosts = $allPosts->diffKeys($featuredPosts);
 @endphp
 
 <section class="pt-8 pt-md-11 gradient-mint-to-white">
