@@ -19,7 +19,9 @@ const FULL_FIELDS_FROM = 33;
 // demand is Content studio's band (Appendix D) instead of an autosuggest level.
 const BAR_FIELDS_FROM = 48;
 const BAR_FIELDS = ['Lasting question', 'Demand', 'Experiment', 'Expected finding'];
-const QUEUE_MIN = 15;
+// A hard floor: the brief tops the queue back up to 15 when fewer than 10 todo topics are left, so a lane that
+// follows it never meets this; it catches a queue that was emptied or not refilled.
+const QUEUE_MIN = 5;
 
 function parseTopics(plan) {
   const body = plan.split(/^## Old posts/m)[0];
@@ -47,7 +49,8 @@ function parseQueue(plan) {
 }
 
 // The owner's bar (2026-12-01, company/blog-workflow.md): every open topic says how it passes the four tests, a
-// parked topic says why it failed, and the queue holds enough open topics, each once. A todo topic outside the queue
+// parked topic says why it failed, and the queue holds enough todo topics, each once. A queued topic may move on to
+// writing, published or parked (lanes take the first todo one), so only its existence is checked. A todo topic outside the queue
 // must carry a Blocker line, so nothing passes the bar unseen and nothing unscored gets written.
 function barProblems(plan) {
   const topics = parseTopics(plan);
@@ -59,15 +62,15 @@ function barProblems(plan) {
     if (t.status === 'parked' && !/^\s*parked \d{4}-\d{2}-\d{2}: \S/.test(t.field('Status'))) problems.push(`topic ${t.number}: parked with no date and reason`);
     if (t.number >= BAR_FIELDS_FROM) for (const name of BAR_FIELDS) if (!t.field(name).trim()) problems.push(`topic ${t.number}: no ${name}`);
   }
-  if (queue.length < QUEUE_MIN) problems.push(`ranked queue holds ${queue.length} topics, need ${QUEUE_MIN}`);
   const seen = new Set();
   for (const n of queue) {
     if (seen.has(n)) problems.push(`ranked queue: topic ${n} twice`);
     seen.add(n);
     const t = byNumber.get(n);
     if (!t) problems.push(`ranked queue: topic ${n} does not exist`);
-    else if (t.status !== 'todo') problems.push(`ranked queue: topic ${n} is ${t.status}, not todo`);
   }
+  const todo = queue.filter((n) => byNumber.get(n)?.status === 'todo').length;
+  if (todo < QUEUE_MIN) problems.push(`ranked queue holds ${todo} todo topics, need ${QUEUE_MIN}`);
   for (const t of topics) if (t.status === 'todo' && !seen.has(t.number) && !t.field('Blocker').trim()) problems.push(`topic ${t.number}: todo but not in the ranked queue and no Blocker`);
   return problems;
 }
@@ -359,10 +362,13 @@ test('barProblems catches a missing Bar, an unexplained park, missing bar fields
   const topic = (n, status, extra = '') => `### ${n}. T${n} · \`next\`\n- **Keyword:** \`k${n}\`\n${extra}- **Status:** ${status}\n\n`;
   const full = '- **Bar:** ok\n- **Lasting question:** q\n- **Demand:** d\n- **Experiment:** e\n- **Expected finding:** f\n';
   const queue = (nums) => `### Ranked queue (x)\n\n${nums.map((n, i) => `${i + 1}. **${n}** T${n}`).join('\n')}\n\n`;
-  const many = Array.from({ length: QUEUE_MIN }, (_, i) => 100 + i);
+  const many = Array.from({ length: QUEUE_MIN + 2 }, (_, i) => 100 + i);
   const good = queue(many) + many.map((n) => topic(n, 'todo', full)).join('') + topic(1, 'published 2026-10-01') + topic(2, 'parked 2026-12-01: news')
     + topic(3, 'todo', '- **Bar:** ok\n- **Blocker:** needs accounts\n');
   assert.deepEqual(barProblems(good), []);
+  const done = good.replace(/(### 100\.[\s\S]*?- \*\*Status:\*\* )todo/, '$1writing 2026-12-02')
+    .replace(/(### 101\.[\s\S]*?- \*\*Status:\*\* )todo/, '$1parked 2026-12-02: no experiment possible');
+  assert.deepEqual(barProblems(done), [], 'a queued topic that moved on to writing or parked is fine');
   const bad = queue([100, 100, 1, 999]) + topic(100, 'todo', '- **Lasting question:** q\n') + topic(2, 'parked') + topic(4, 'parked 2026-12-01:')
     + topic(5, 'todo', '- **Bar:** ok\n') + topic(1, 'published 2026-10-01');
   assert.deepEqual(barProblems(bad), [
@@ -372,10 +378,9 @@ test('barProblems catches a missing Bar, an unexplained park, missing bar fields
     'topic 100: no Expected finding',
     'topic 2: parked with no date and reason',
     'topic 4: parked with no date and reason',
-    'ranked queue holds 4 topics, need 15',
     'ranked queue: topic 100 twice',
-    'ranked queue: topic 1 is published, not todo',
     'ranked queue: topic 999 does not exist',
+    'ranked queue holds 2 todo topics, need 5',
     'topic 5: todo but not in the ranked queue and no Blocker',
   ]);
 });

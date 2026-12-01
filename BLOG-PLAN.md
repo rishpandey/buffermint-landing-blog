@@ -31,7 +31,7 @@ Every open topic below carries a **Bar** line with the four verdicts, and every 
 - No lorem/TODO/TBD/XXX/`[insert …]`/`{{SLOT}}` placeholders. ("Coming soon" in prose is allowed: a vendor's roadmap can say it; the review catches a stub section.)
 - A `keyword:` front-matter field, and no two posts (old ones included) share a title or a keyword.
 - Every `/tools/` link in a post or an open topic is live and not hidden (`tests/blog-plan.test.mjs`, against `../buffermint-tools`; skipped, with the reason, when that checkout isn't there).
-- `tests/blog-plan.test.mjs` checks the plan: every open topic has a Bar line, every parked one a reason, topics from 48 on name their lasting question, demand, experiment and expected finding, and the ranked queue lists 15+ open topics, each once.
+- `tests/blog-plan.test.mjs` checks the plan: every open topic has a Bar line, every parked one a reason, topics from 48 on name their lasting question, demand, experiment and expected finding, and the ranked queue holds at least 5 `todo` topics, each once (the brief tops it back up to 15 when fewer than 10 are left).
 - The test can't judge whether the angle is new, whether the sources say what the post claims, or copying. The review lane checks those by hand, per the "Review" section of each task.
 
 ### Front matter for a new post
@@ -84,7 +84,7 @@ Our keyless keyword tooling (the workspace evidence CLI: `node planner.mjs asses
 
 ### Ranked queue (2026-12-01)
 
-The scheduled post takes the **first `todo` topic in this list**, best first. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them.
+The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them.
 
 1. **48** How many pages is 1,000 words? We typeset it 48 ways
 2. **53** How big is a 1-minute video, and which format is smallest
@@ -655,7 +655,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first. Ev
 - **Experiment:** collect 50 small products with public, verified revenue (revenue-verified listings and founder interviews), code where each idea came from (the founder's own job, a gap in a bigger tool, a platform add-on, a rule or format change, a copied product for a new market), its market and its price. Report the shares and five examples per origin.
 - **Expected finding:** "A of 50 came from the founder's own work; B were add-ons to one platform", from the data set.
 - **Sources:** https://www.indiehackers.com/products (to open), https://acquire.com/ (listings, to open), https://paulgraham.com/startupideas.html (to open), https://hn.algolia.com/api.
-- **Internal links:** /articles/micro-saas-ideas (write it as that post's refresh, keeping the URL), /articles/how-to-get-successful-startup-ideas, /articles/launch-your-micro-saas-product.
+- **Internal links:** /articles/how-to-get-successful-startup-ideas, /articles/launch-your-micro-saas-product. It is a new post with its own slug (the scheduled lane writes new files only); once it is live, a refresh task 301s the 2021 `/articles/micro-saas-ideas` to it (`buffermint-pages/static/_redirects`).
 - **Bar:** cares ✓ (and our own stats) · evergreen ✓ (origins don't date; the examples are one section) · own research ✓ (a coded data set) · new ✓ (origins of ideas that earn, counted).
 - **Status:** todo
 
