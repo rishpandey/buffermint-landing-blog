@@ -88,14 +88,19 @@ test('/articles shows the featured list, newest first, and not again under Recen
   for (const slug of expected) assert.ok(!recent.includes(`/articles/${slug}"`), `${slug} not repeated under Recent`);
 });
 
+test('/articles links every published post (featured, Recent cards or the list below), so un-featured older posts stay reachable', () => {
+  const html = readFileSync(join(build, 'articles/index.html'), 'utf8');
+  for (const p of posts) assert.ok(html.includes(`/articles/${p.slug}"`), `${p.slug} linked from /articles`);
+});
+
 test('a featured post past the cap falls back to Recent (newest featured first)', () => {
   const list = ['2026-10-01', '2026-11-01', '2026-09-01'].map((date, i) => ({ slug: `p${i}`, meta: { date, featured: 'true' } }));
   assert.deepEqual(pick(list, 2).map((p) => p.slug), ['p1', 'p0']);
 });
 
-test('featured cards render at desktop and phone size', () => {
+test('featured cards render at desktop and phone size', { timeout: 10 * 60 * 1000 }, () => {
   const e2e = join(root, 'tests/e2e/featured.e2e.mjs'), lock = join(root, '../bin/one-chrome');
   const [cmd, args] = existsSync(lock) ? [lock, [process.execPath, e2e]] : [process.execPath, [e2e]];
-  const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
+  const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8', timeout: 9 * 60 * 1000 });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
