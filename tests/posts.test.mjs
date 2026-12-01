@@ -1,5 +1,6 @@
 // Post quality (BLOG-PLAN.md, editorial rules): every post dated in 2026 or later, or carrying `updated:`, must
-// be a real article: a short title, a search description of the right length, 1,200+ words, a `## Sources` section
+// be a real article: a short title, a search description of the right length, 700+ words (a floor against stubs, not a target: it was 1,200 until
+// 2026-12-01, when the owner's "no ai slop" rule dropped it so no post pads to a count), a `## Sources` section
 // citing 4+ publishers, internal links, alt text, no placeholder text, and its own title and `keyword:`. Older posts
 // without `updated:` are exempt until a refresh lane touches them. The checks read source/_posts, so they need no build.
 import { test } from 'node:test';
@@ -9,6 +10,7 @@ import { join } from 'node:path';
 import { isExternal, isInternal, links, parsePost, root, siteOf } from './helpers.mjs';
 
 const POSTS = join(root, 'source/_posts');
+const MIN_WORDS = 700;
 // The relaunched blog's posts start in October 2026 (backdated as far as 2026-10-05 on the owner's word, 2026-10-30);
 // every older post is from 2021.
 export const CUTOFF = '2026-01-01';
@@ -63,7 +65,7 @@ export function checkPost(post, all = []) {
   const sources = sourcesSection(body);
   const main = sources == null ? body : body.replace(sources, '');
   const words = bodyWords(main);
-  if (words < 1200) problems.push(`${words} words of body (min 1,200, not counting Sources)`);
+  if (words < MIN_WORDS) problems.push(`${words} words of body (min ${MIN_WORDS.toLocaleString('en-US')}, not counting Sources)`);
 
   if (sources == null) problems.push('no "## Sources" section');
   else {
@@ -221,7 +223,7 @@ test('the checker blocks a thin, one-source post on every rule', () => {
   const has = (re) => assert.ok(problems.some((p) => re.test(p)), `expected a problem matching ${re} in:\n${problems.join('\n')}`);
   has(/^title is \d+ characters/);
   has(/^seo_description is 6 characters/);
-  has(/words of body \(min 1,200/);
+  has(/words of body \(min 700,/);
   has(/Sources cites 1 distinct external sites/); // example.com twice and our own site count once / not at all
   has(/1 internal links/);
   has(/^image without alt text/);
@@ -294,4 +296,15 @@ test('the checker: no date: is in scope and reported; a non-YYYY-MM-DD updated: 
 test('bodyWords counts hyphenated and snake_case words once, and skips inline code and Blade echoes', () => {
   assert.equal(bodyWords('An in-browser, client-side tool. `npm run file_size --x` {{ $page->title }} and file_size'), 6);
   assert.equal(bodyWords('- a list item\n\n---\n\n**bold** _em_'), 5);
+});
+
+// The floor is 700 (owner, 2026-12-01: no padding to a count): 699 words of body fail, 700 pass, Sources not counted
+test('the word floor is 700 words of body, not 1,200', () => {
+  const body = (n) => `${words(n, 'w')}\n\nSee the [MRR calculator](/tools/business/mrr-calculator/) and [a post](/articles/merchant-of-record-fees).\n\n## Sources\n${words(400, 's')}\n- [a](https://a.example.org/x) [b](https://b.example.net/x) [c](https://c.example.com/x) [d](https://d.example.io/x)\n`;
+  const post = (n) => parsePost(`---\ntitle: A short title\nseo_description: "${'x'.repeat(100)}"\ndate: 2026-12-02\nkeyword: floor test\n---\n${body(n)}`, 'floor.blade.md');
+  const wordProblems = (p) => checkPost(p, [p]).filter((x) => /words of body/.test(x));
+  // the link line's words, plus the Sources heading itself, which the gate leaves in the body
+  const linkWords = bodyWords('See the MRR calculator and a post. Sources');
+  assert.deepEqual(wordProblems(post(700 - linkWords)), []);
+  assert.deepEqual(wordProblems(post(699 - linkWords)), ['699 words of body (min 700, not counting Sources)']);
 });

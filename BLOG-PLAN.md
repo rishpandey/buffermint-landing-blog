@@ -1,23 +1,37 @@
 # Blog plan: buffermint.com/articles
 
-Research lane `t-20261029-blog-research-seo`, 2026-10-29. Topics 33–47 and the plan check come from `t-20261031-blog-topics-research`, 2026-10-31. The article lanes (`t-20261029-blog-articles-1`, `-2`), the refresh lane (`t-20261029-blog-refresh-old-posts`) and the scheduled post lanes (`company/templates/blog-post.md`) all work from this file. **Update the topic's `Status:` when you start (`writing`) and when you publish (`published <date>`).** `tests/posts.test.mjs` enforces the mechanical half of the rules below on every post dated 2026-10-29 or later, and on every post with `updated:`.
+Research lane `t-20261029-blog-research-seo`, 2026-10-29. Topics 33–47 and the plan check come from `t-20261031-blog-topics-research`, 2026-10-31. The article lanes (`t-20261029-blog-articles-1`, `-2`), the refresh lane (`t-20261029-blog-refresh-old-posts`) and the scheduled post lanes (`company/templates/blog-post.md`) all work from this file. **Replanned 2026-12-01 by lane `t-20261201-landing-blog-replan-evergreen-research-l` on the owner's new bar (rules below): open topics scored against it, failures parked with a reason, topics 48–60 added, and a [ranked queue](#ranked-queue-2026-12-01) that the scheduled post takes from.** **Update the topic's `Status:` when you start (`writing`) and when you publish (`published <date>`).** `tests/posts.test.mjs` enforces the mechanical half of the rules below on every post dated 2026-10-29 or later, and on every post with `updated:`.
 
-## Editorial rules (the owner's, 2026-10-29; every lane and review holds to them)
-- **Not generic.** If a post could have been written without research, it doesn't ship. Each post brings something new: our own numbers (tool usage, build experience, research data), a comparison or calculation we did, or a synthesis of 4+ sources from different publishers showing where they agree, where they disagree and why.
-- **Never copy.** No passage longer than a sentence from any source: paraphrase and cite. Quotes stay under 25 words, attributed and linked. Never invent a number, quote, study, company or person. Every fact links to its source in the text and again in `## Sources`.
-- **For the readers.** Give concrete steps, real costs and numbers, and examples from small SaaS. No filler intros, and no "in today's fast-paced world".
-- **Public copy stays neutral.** We're "BufferMint, we build useful software". Link the free tools where they genuinely help the reader. Write about third-party examples, never about our own plans, and mention only what is already public on buffermint.com. The full public-copy rule is in each blog lane's task file.
-- **Dates.** Write what's true on the publish date, and say "as of <month year>" for prices and stats.
+## Editorial rules (the owner's, 2026-12-01; every lane and review holds to them)
+
+The owner, 2026-12-01: "this is new info but not sure if anyone cares about it. We need to write better evergreen blogs but no ai slop and nothing useless. There has to be some research angle and new thing shared." The posts that prompted it were rule explainers (GST on exports, EU VAT, e-invoicing, sender rules). The full workflow is `company/blog-workflow.md`, "The bar for a topic".
+
+**The bar: a topic is written only if it passes all four tests, checked before research starts.** One miss: take the next topic in the [ranked queue](#ranked-queue-2026-12-01).
+1. **Someone cares.** A question many people keep asking, shown by demand evidence quoted in `research.md`: Content studio's keyword research (`keywords.json`), the stats of our own tools and posts, questions people ask in public. A rule or news item few readers act on is not a topic, however new it is.
+2. **Evergreen.** Still worth reading in two years with small updates. News, a deadline, a rule for one country or a price list that dates in months fails, unless the lasting question is the post and the dated part is one updatable section.
+3. **A research angle of our own.** Something we measured, tested, counted or worked out: a benchmark, an experiment, a data set we gathered, a calculation readers can check. A summary of other people's pages is not research, however many sources it has.
+4. **Something new shared.** The reader leaves with a finding, number, method or file they could not get from the pages already ranking. Write it as one sentence in `research.md` (`## New angle`) before drafting; if that sentence could sit in any other post on the topic, stop.
+
+Every open topic below carries a **Bar** line with the four verdicts, and every topic from 48 on names its lasting question, demand, experiment and expected finding. The review lane rejects a post that misses any of the four; it doesn't patch it.
+
+**Writing rules:**
+- **No AI slop.** No filler intro, no padding to reach a length, no list of obvious tips, no section that restates the one before it, no "in today's fast-paced world". A shorter post that is all finding beats a longer one. Lead with the finding.
+- **Show the work.** Say what we measured, on what, with which tool and version, and on what date; publish the script, data file or calculation where it fits, so a reader can rerun it. Numbers carry the argument.
+- **Never copy.** No passage longer than a sentence from any source: paraphrase and cite. Quotes stay under 25 words, attributed and linked. Never invent a number, quote, study, company or person. Every fact links to its source in the text and again in `## Sources`. Sources back the facts around the finding; they never stand in for it.
+- **For the readers.** Concrete steps, real numbers, examples a small team or a tools user can act on.
+- **Public copy stays neutral.** We're "BufferMint, we build useful software". Link the free tools where they genuinely help the reader. Write about third-party examples, never about our own plans, and mention only what is already public on buffermint.com. In this plan, another tool site is "a competitor"; a post may name what it tested.
+- **Dates.** Write what's true on the publish date, and say "as of <month year>" for prices and stats. Keep anything that dates fast in one section that a refresh can replace.
 
 ### What `tests/posts.test.mjs` checks (so a lane can't merge a thin post)
 - Title ≤ 65 characters, and `seo_description` 70–160 characters.
-- At least 1,200 words of body, not counting `## Sources`.
+- At least 700 words of body, not counting `## Sources`: a floor against stubs, not a target. It was 1,200 until 2026-12-01; it came down with the owner's "no ai slop" rule so that no post pads to reach it. The review judges whether every section earns its place.
 - A `## Sources` section linking at least 4 distinct external sites (subdomains of one publisher count once).
 - At least 2 internal links to distinct pages, outside Sources.
 - Alt text on every image (`![alt](…)`, `<img alt>`, `<x-image alt|caption>`).
 - No lorem/TODO/TBD/XXX/`[insert …]`/`{{SLOT}}` placeholders. ("Coming soon" in prose is allowed: a vendor's roadmap can say it; the review catches a stub section.)
 - A `keyword:` front-matter field, and no two posts (old ones included) share a title or a keyword.
 - Every `/tools/` link in a post or an open topic is live and not hidden (`tests/blog-plan.test.mjs`, against `../buffermint-tools`; skipped, with the reason, when that checkout isn't there).
+- `tests/blog-plan.test.mjs` checks the plan: every open topic has a Bar line, every parked one a reason, topics from 48 on name their lasting question, demand, experiment and expected finding, and the ranked queue holds at least 5 `todo` topics, each once (the brief tops it back up to 15 when fewer than 10 are left).
 - The test can't judge whether the angle is new, whether the sources say what the post claims, or copying. The review lane checks those by hand, per the "Review" section of each task.
 
 ### Front matter for a new post
@@ -68,7 +82,46 @@ Our keyless keyword tooling (the workspace evidence CLI: `node planner.mjs asses
 
 ## Topics (ranked)
 
-Rank = demand evidence × how well we can add something new × fit with the readers. Take `next` topics first, then `later`, lowest number first within a band (topics 33–47 joined on 2026-10-31). `now` = the next 10 to write (lanes `-articles-1` takes 1–5, `-articles-2` takes 6–10). Sources marked *(read 2026-10-29)* were opened in this lane; *(found 2026-10-29)* were found in search, and the writing lane must open and check them. Search results on several topics were mostly vendor blogs: prefer the primary source listed, and treat vendor figures as claims to check.
+### Ranked queue (2026-12-01)
+
+The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them.
+
+1. **48** How many pages is 1,000 words? We typeset it 48 ways
+2. **53** How big is a 1-minute video, and which format is smallest
+3. **55** PNG vs JPG file size, measured on four kinds of image
+4. **49** How many words is a 5-minute speech? Timed from 100 speeches
+5. **52** OCR accuracy: what scan quality does to the error rate
+6. **33** PDF to Word: what survives the conversion, measured
+7. **34** Redacting a PDF: four methods tested with pdftotext
+8. **51** How long to crack a password: the table, worked from benchmarks
+9. **50** 128 vs 320 kbps: what an objective listening test hears
+10. **54** How many photos fit in 1 GB? Counted on real camera files
+11. **56** JPEG quality loss: what saving the same photo 100 times does
+12. **35** UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included
+13. **60** How 50 SaaS founders got their first 10 customers
+14. **58** SaaS pricing page examples: what 100 small SaaS show
+15. **57** How to find an available domain name: we checked 5,000
+16. **38** Flesch Reading Ease: one text, different scores in every checker
+17. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
+18. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
+19. **36** Are AI detectors accurate? (with our own false-positive run)
+20. **59** Micro-SaaS ideas: where 50 that make money got theirs
+21. **37** Do QR codes expire? Static vs dynamic, and the fine print
+22. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
+23. **45** Passport photo sizes by country, from each government's own page
+24. **39** Compress a video for Discord: the math for the 20 MB limit
+25. **44** Free trial conversion rates: why the benchmarks disagree
+26. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
+
+**Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written and held by the owner; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
+
+**How the new topics were found (2026-12-01).** Content studio's keyword research, one `keywords.ideas` run per candidate ([Appendix D](#appendix-d-demand-evidence-2026-12-01)); our own article views, 23 Oct–4 Nov 2026 (GoatCounter, from the parent session's handoff): of 1,012 page views 87 were articles, almost all on 2021 founder posts (`when-is-the-right-time-to-launch-an-mvp` 8, `how-to-get-successful-startup-ideas` 7), while each new rule explainer had 2. Readers come for lasting questions (launching, ideas) and for tools, not for rules. Each candidate also had to have an experiment a lane can run on the VPS with open tools and our own.
+
+**Where our tools fell short (each is a Later task in the handoff):**
+- Content studio returned no keywords for long question seeds ("does saving a jpeg reduce quality", "how long to get first customer saas") and for "saas annual discount"; a shorter seed worked. It also matched the wrong Wikipedia article three times ("how long should a free trial be" → "Trial of Sam Bankman-Fried"; "how big is a 1 minute video" → a song; "best jpeg quality setting" → "JPEG XL"), so Wikipedia views are quoted only where the article matches.
+- Content studio gives a band and a score, not search volume, like the older autosuggest levels; absolute volume still needs Search Console or Bing (owner setup).
+- GoatCounter in `/var/log/caddy/stats.log` has 4,549 counted hits in total and only 0–3 views for most tool pages a new topic would link, too few to rank topics by; the dashboard at stats.buffermint.com (owner only) has the later paths.
+- product-planner's demand data is for SaaS ideas, not blog questions; it gave nothing for these topics beyond what Appendix A and C already hold.
 
 ### 1. Compress a PDF to 100 KB without wrecking it · `now`
 - **Keyword:** `compress pdf to 100kb`. Autosuggest level 4 (suggested after "compress pdf to" on Google, Bing and YouTube; 9/12/2 completions). Also `pdf compressor` (level 4, 21 Bing completions). Our page is one of the most-used tools (3 views + 8 use events in our first week of counting).
@@ -175,6 +228,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **Sources:** the platforms' own help pages, the CIPA EXIF spec, EFF on photo metadata, a news case of location leaked through EXIF.
 - **Internal links:** /tools/photo/exif-stripper/, /tools/photo/exif-viewer/, topic 2.
 - **Blocker:** the test needs logged-in accounts on 8 apps, which a lane doesn't have (skipped 2026-11-02). Take the next `todo` until someone can run it.
+- **Bar:** cares ✓ (`remove exif data` level 4; Wikipedia "Exif" 7,697/mo) · evergreen ✓ (the method lasts; the table is rerun yearly) · own research ✓ (upload, download, read the EXIF) · new ✓ (a dated platform table nobody keeps). Blocked: needs logged-in accounts.
 - **Status:** todo
 
 ### 13. WebP on a real site: 3.78 → 2.20 MB and what it did to LCP · `next`
@@ -231,13 +285,16 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** take one public or self-made sample subscription data set (say so), compute logo and revenue churn with each vendor's *documented* formula, and show the spread and why.
 - **Sources:** Stripe Billing analytics docs, ChartMogul's churn docs, Baremetrics' metric docs, ProfitWell/Paddle research on churn benchmarks, a SaaS benchmarks report (e.g. KeyBanc/SaaS Capital).
 - **Internal links:** /tools/business/mrr-calculator/, /tools/business/clv-calculator/, /tools/business/unit-economics-calculator/, topic 21. (`churn-rate-calculator` is hidden; add it back when it is listed.)
-- **Status:** todo
+- **Bar:** cares ✓ (`churn rate` level 4; HN 81) · evergreen ✓ (vendor formulas change rarely; one dated table) · own research ✓ (one sample month run through each documented formula; a calculation readers can check) · new ✓ (the same customers give 5.00% to 8.26%). Passes as written; one change advised: publish the sample month as a file readers can rerun.
+- **Status:** writing (written on `lane/t-20261130-blog-post`, not merged; held by the owner 2026-12-01: "Hold it". Scored against the bar in the handoff of t-20261201-landing-blog-replan-evergreen-research-l; a session merges or drops it only on the owner's word)
 
 ### 21. LTV for a SaaS under a year old: why the formula lies, and what to use instead · `next`
 - **Keyword:** `ltv calculator` (level 4).
 - **New angle:** a sensitivity table. With 6 months of data, a churn estimate of 3% vs. 5% changes LTV by 67%. Show cohort-based alternatives from the sources.
 - **Sources:** SaaS Capital on LTV, a16z on 16 startup metrics, ChartMogul docs, Christoph Janz's SaaS metrics posts.
 - **Internal links:** /tools/business/clv-calculator/, /tools/business/unit-economics-calculator/, /tools/business/payback-period-calculator/.
+- **Bar:** cares ✓ (`ltv calculator` level 4) · evergreen ✓ · own research ✓ (a sensitivity calculation on simulated cohorts, published as a sheet) · new ✓ only if it states how many months of data LTV needs before it settles within ±20%; without that number it fails test 4.
+- **Experiment (2026-12-01):** Simulate 1,000 cohorts of a $29 plan with a known true churn, estimate LTV from 3, 6, 9 and 12 months of data, and report how far off the estimate is at each age; publish the sheet.
 - **Status:** todo
 
 ### 22. Startup runway when your costs are in dollars and your bank is not · `later`
@@ -245,42 +302,42 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** a runway model with FX and price-change scenarios, worked through for an INR-based founder paying USD tools (our own stack's cost categories, no private amounts).
 - **Sources:** RBI reference rates, the Stripe/Paddle payout FX docs, Carta or Pilot on runway, YC's "default alive" (paulgraham.com).
 - **Internal links:** /tools/business/startup-runway-calculator/, /tools/business/break-even-calculator/, /tools/business/self-employment-tax-calculator/.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a calculator walk-through with no data of our own and no finding a reader could not get from the calculator; fails tests 3 and 4.
 
 ### 23. Programmatic SEO after the March 2026 spam update: what we noindexed and why · `later`
 - **Keyword:** `programmatic seo` (level 4; HN 46).
 - **New angle:** our decision rule for 752 tool pages: 59 hidden until they reach grade A, and an index list of about 150 (buffermint-tools `ops/SEO-INDEX-PROPOSAL.md`, `src/hidden.json`). Explain the criteria, and where sources disagree on what the update targeted.
 - **Sources:** Google Search Central spam policies (scaled content abuse), the Search Status Dashboard entry, Search Engine Roundtable, Ahrefs or Semrush volatility data, Lily Ray / Glenn Gabe analyses.
 - **Internal links:** /tools/, /tools/seo/sitemap-generator/, /tools/seo/robots-txt-generator/, topic 7.
-- **Status:** todo
+- **Status:** parked 2026-12-01: tied to one search update (news); our noindex rule is ours, but there is no outcome data until Search Console exists. Reopen as a case study with before/after impressions.
 
 ### 24. Getting cited by ChatGPT and AI search: what the citation studies actually measured · `later`
 - **Keyword:** `get cited by chatgpt` (level 3).
 - **New angle:** the studies contradict each other. One synthesis says only 4% of citations come from the brand's own site; Ahrefs data says homepages hold 23.8%; Muck Rack says 84% are earned media; Yext says 47.6% for retail. Line up their definitions and samples, and explain why each is right about something different.
 - **Sources:** Ahrefs, Muck Rack Generative Pulse, Yext, Previsible's AI traffic study (via searchengineland.com/chatgpt-ai-referral-traffic-sessions-data-481630, found 2026-10-29), SE Ranking (seranking.com/blog/chatgpt-referral-traffic-may-2026, found 2026-10-29).
 - **Internal links:** /tools/seo/schema-generator/, /tools/seo/organization-schema-generator/, topic 7.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a summary of other people's citation studies, with nothing measured by us; fails test 3.
 
 ### 25. FAQ and HowTo schema in 2026: what still shows in Google · `later`
 - **Keyword:** `faq schema` (level 3; Wikipedia "Schema.org" 1,654/mo).
 - **New angle:** *(rewritten 2026-10-31)* FAQ rich results are gone: Google's docs changelog says they stopped appearing on 7 May 2026, and the documentation was removed by 15 June. So the post is now "what FAQ schema still does". Google's 2023 limits, then the 2026 end. Secondary reports say Google still reads the markup and that the Rich Results Test dropped it, so check both in the current docs. Say what our generator's output earns today, and which types still show.
 - **Sources:** https://developers.google.com/search/docs/appearance/structured-data/faqpage *(read 2026-10-31; the changelog)*, Google Search Central structured data docs + the Aug 2023 blog post, schema.org, Bing Webmaster guidelines, https://jsonld.com/google-faq-rich-results-deprecated/ (found 2026-10-31).
 - **Internal links:** /tools/seo/faq-schema-generator/, /tools/seo/article-schema-generator/, /tools/seo/product-schema-generator/ (one of our most-visited tools).
-- **Status:** todo
+- **Status:** parked 2026-12-01: news: FAQ rich results ended in May 2026, so the post would explain a removed feature; fails tests 1 and 2.
 
 ### 26. Making PDFs accessible: the ADA Title II dates and what a small office can fix itself · `later`
 - **Keyword:** `make pdf accessible` (level 2; Wikipedia "PDF/UA" 1,047/mo).
 - **New angle:** the dates after the DOJ's 20 April 2026 interim final rule (26 April 2027 for 50k+ population, 26 April 2028 for smaller ones and special districts, per https://www.reedsmith.com/articles/doj-extends-digital-accessibility-compliance-dates-under-title-ii-of-the-ada/ and other law-firm notes found 2026-10-31; check the Federal Register text), plus a checklist of what can be done without paid software (title, language, tags, reading order, alt text) and what can't.
 - **Sources:** the Federal Register doc 2026-07663, ada.gov, W3C WCAG 2.1, the PDF Association on PDF/UA, HHS Section 504 rule.
 - **Internal links:** /tools/pdf/pdf-metadata/, /tools/pdf/ocr-pdf/, topic 4.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a US rule with deadlines (one country, dated); fails test 2. The PDF accessibility how-to could return as a measured test of free tagging tools.
 
 ### 27. Should your SaaS ship an MCP server? · `later`
 - **Keyword:** `mcp server` (level 4; HN 5,505; Wikipedia "Model Context Protocol" 38,585/mo). `mcp server for saas` has no trace (level 2), so target the head term with a founder angle.
 - **New angle:** count which tools small SaaS depend on now ship official MCP servers (Stripe, Xero, Intuit, Etsy…, from each vendor's docs). Give the build cost from the spec and SDKs, and the security issues documented so far.
 - **Sources:** modelcontextprotocol.io spec, the official MCP registry, vendor MCP docs (3+), a security write-up on MCP prompt injection (e.g. Invariant Labs or Simon Willison).
 - **Internal links:** /tools/ai/tool-schema/, /tools/dev/json-to-json-schema/, topic 6.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a count of vendor MCP servers dates in months, and we would measure nothing; fails tests 2 and 3.
 
 ### 28. Building a SaaS without code in 2026: Lovable, Bolt and Replit by price and limits · `later`
 - **Keyword:** `build an app without coding` (level 4), `lovable vs bolt` (level 4).
@@ -295,6 +352,8 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **Sources:** each vendor's docs page (dated), MDN on File/Blob, RFC 9110 on 413 responses.
 - **Note:** Discord's limit moved to 20 MB on 13 Aug 2026 (see topic 39): read every limit fresh.
 - **Internal links:** /tools/dev/dummy-file-generator/, /tools/dev/file-checksum/, /tools/files/file-type-checker/.
+- **Bar:** cares ✓ (our most-visited tool page, 20 views by 31 Oct) · evergreen ✓ (encoding overhead never changes) · own research ✓ (encode generated files and measure) · new ✓ (how much file a "25 MB" attachment limit really holds).
+- **Experiment (2026-12-01):** Reframed 2026-12-01 to pass test 3: a table of vendor limits is a summary. The research: generate files with our dummy file generator at set sizes, encode each as an email attachment (MIME base64, Python `email` package) and measure the message size, so the post can state how big a file fits under a 10, 20 and 25 MB message limit; then test the 1-byte-over edge where we can do it without an account (our own Cloudflare Pages Function body limit). Vendor limits stay one dated table.
 - **Status:** todo
 
 ### 30. Transcribing audio privately: Whisper in the browser vs the cloud APIs · `later`
@@ -302,6 +361,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** Whisper base/small in-browser was *unmeasured* in QUALITY-MEDIA.md. Measure word error rate and speed on 3 clips (CC-licensed) for our tool vs. 2 cloud APIs, and their per-minute prices.
 - **Sources:** the Whisper paper (arXiv), the openai/whisper repo, transformers.js docs, cloud STT pricing pages (2), a CC audio corpus page (e.g. LibriSpeech / Common Voice).
 - **Internal links:** /tools/media/transcribe-audio/, /tools/media/auto-subtitle-generator/, /tools/media/subtitle-editor/.
+- **Bar:** cares ✓ (`whisper transcription` level 3; Wikipedia 3,599/mo) · evergreen ✓ (the method; the model list is one section) · own research ✓ (word error rate measured on CC clips) · new ✓ (in-browser vs cloud WER on the same clips).
 - **Status:** todo
 
 ### 31. A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss · `later`
@@ -309,6 +369,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** run 4 free generators (ours included) with the same inputs, and score each output against an Art. 13/14 checklist. Ours gets the same treatment and the same honesty.
 - **Sources:** GDPR on EUR-Lex, the EDPB transparency guidelines, the ICO's privacy notice guidance (ico.org.uk), CNIL, the generators' pages.
 - **Internal links:** /tools/seo/privacy-policy-generator/, topic 15.
+- **Bar:** cares ✓ (`privacy policy generator` level 4) · evergreen ✓ (GDPR Art. 13 is stable since 2018) · own research ✓ (4 generators scored on one checklist, ours included) · new ✓ (which items free generators leave out).
 - **Status:** todo
 
 ### 32. Raising SaaS prices: notice periods and grandfathering, from 15 public announcements · `later`
@@ -316,7 +377,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** a table of 15 public price-increase announcements (notice given, grandfathering, discount offered), each linked, plus what the research says about churn after increases.
 - **Sources:** the 15 announcements (vendor blogs/changelogs), Paddle/ProfitWell pricing research, Patrick Campbell's talks, OpenView or Kyle Poyar on pricing changes.
 - **Internal links:** /tools/business/price-increase-calculator/, /tools/business/pricing-tier-calculator/, topic 9.
-- **Status:** todo
+- **Status:** parked 2026-12-01: weak demand (level 2, unchanged) and the Bing check it waits on still needs the owner; fails test 1.
 
 ### 33. PDF to Word: what survives the conversion, measured · `next`
 - **Keyword:** `pdf to word without losing formatting` (level 4; HN 0). `pdf to word` (level 5; HN 6) and `pdf to excel` (level 4; HN 10) are the tool pages' terms, for context only. Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
@@ -324,6 +385,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** our benchmark (`buffermint-tools/QUALITY-DOCUMENTS.md`): a bank statement kept word recall and precision of 1, 3 of 3 tables with all 335 cells exact and 18 bold runs; a scan goes through OCR first. Add a test on 4 document types (text report, table-heavy, multi-column, scan), scored the same way against Word's own PDF Reflow. Say what we can't claim: there is no LibreOffice layout reference in that benchmark, so run one or state the gap.
 - **Sources:** https://support.microsoft.com/en-us/word/opening-pdfs-in-word (found 2026-10-31; it doesn't list what is lost, so find Microsoft's fuller page), https://www.github.com/camelot-dev/camelot/wiki/Comparison-with-other-PDF-Table-Extraction-libraries-and-tools (found 2026-10-31; the maintainers' own comparison), https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers (found 2026-10-31; iText, a PDF library's maker, on why a page holds glyphs and paths and no paragraphs or tables), https://www.compdf.com/blog/compdfkit-pdf-conversion-sdk-v3-0-test-report (found 2026-10-31; a vendor's own test, a claim to compare with ours). The PDF Association's site (403 to our fetcher) is worth a look in a browser for a standards-body page on tagged PDF.
 - **Internal links:** /tools/pdf/pdf-to-word/, /tools/pdf/ocr-pdf/, /tools/pdf/pdf-to-excel/, /articles/are-online-pdf-converters-safe.
+- **Bar:** cares ✓ (`pdf to word without losing formatting` level 4; `pdf to word` level 5) · evergreen ✓ · own research ✓ (4 document types scored) · new ✓ (what survives, item by item).
 - **Status:** todo
 
 ### 34. Redacting a PDF: four methods tested with pdftotext · `next`
@@ -332,6 +394,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** a repeatable test on one sample PDF with a planted string. White text, a drawn black rectangle, a black box in Word exported to PDF, and true redaction; check each with `pdftotext`, `qpdf` and a metadata read. Include our tool's real trade-off from `QUALITY-DOCUMENTS.md`: the secret is gone from text, streams and metadata, but the redacted page becomes an image (0 characters kept, 74 → 628 KB). Disclose that next to Acrobat Pro's removal under the box only.
 - **Sources:** https://www.mnd.uscourts.gov/sites/mnd/files/Best_Practices-Redaction_of_Information.pdf *(read 2026-10-31: names white text and word-processor black boxes as methods not to use)*, https://daringfireball.net/linked/2025/12/23/trump-doj-pdf-redactions (found 2026-10-31; accounts of this incident conflict, so use it only if a primary source settles it), https://www.dccourts.gov/sites/default/files/COA-efiling-cases-online-PDFs/Tips%20for%20Redacting%20Briefs.pdf (found 2026-10-31), https://helpx.adobe.com/acrobat/using/removing-sensitive-content-pdfs.html (403 to our fetcher, open in a browser).
 - **Internal links:** /tools/pdf/redact-pdf/, /tools/pdf/pdf-metadata/, /tools/pdf/flatten-pdf/, /articles/are-online-pdf-converters-safe.
+- **Bar:** cares ✓ (`how to redact a pdf` level 4) · evergreen ✓ · own research ✓ (four methods tested with pdftotext and qpdf) · new ✓ (which methods leave the text recoverable, shown).
 - **Status:** todo
 
 ### 35. UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included · `next`
@@ -340,6 +403,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** published results range from 22–35% to "10×", and search found no read benchmark on Postgres 18. Run our own on PostgreSQL 18 in a throwaway cluster (lanes have no role on the server's cluster and must not touch it: `/usr/lib/postgresql/18/bin/initdb` in a temp folder, `pg_ctl` on its own port, deleted afterwards), through `bin/heavy` because the VPS is shared: 1M and 10M rows, insert time, index size, point lookups, range scans and join reads, each on a stated machine, with the script published in the post. Add the privacy trade-off: RFC 9562 says the embedded timestamp reveals creation order and recommends v4 for security uses.
 - **Sources:** https://www.rfc-editor.org/rfc/rfc9562.html *(read 2026-10-31)*, https://www.postgresql.org/docs/current/functions-uuid.html *(read 2026-10-31; it makes no ordering guarantee on this page, so check the release notes before repeating "monotonic")*, https://dev.to/umangsinha12/postgresql-uuid-performance-benchmarking-random-v4-and-time-based-v7-uuids-n9b (found 2026-10-31), https://www.depesz.com/tag/uuidv7/ (found 2026-10-31), https://thenile.dev/blog/uuidv7 (found 2026-10-31).
 - **Internal links:** /tools/dev/uuid-v7-generator/, /tools/dev/uuid/, /tools/dev/ulid-generator/, /tools/dev/sql-playground/.
+- **Bar:** cares ✓ (`uuid v7` level 4; HN 69) · evergreen ✓ (v7 is in RFC 9562) · own research ✓ (our Postgres 18 benchmark, script published) · new ✓ (read numbers; search found none on Postgres 18).
 - **Status:** todo
 
 ### 36. Are AI detectors accurate? Vendor claims vs independent tests · `next`
@@ -348,6 +412,8 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** a claim-against-test table, plus a base-rate calculation most articles skip: for a given share of AI text, how many flags are wrong at a 1%, 5% and 18% false positive rate. Primary anchors: the Liang et al. paper (seven detectors, 91 TOEFL essays, average false positive rate 61.22%) and the FTC on Workado (98% advertised, 53% in testing, per the complaint). Treat the 2026 vendor-blog figures in search results as leads only, and say we don't offer a detector.
 - **Sources:** https://arxiv.org/abs/2304.02819 *(read 2026-10-31; published in Patterns)*, https://www.ftc.gov/node/88167 *(read 2026-10-31: the April 2025 proposed order)*, https://www.crowell.com/en/insights/client-alerts/ftc-cracks-down-on-ai-models-ai-detection-claims (found 2026-10-31; the final order, August 2025), https://aibusiness.com/responsible-ai/openai-quietly-shuts-ai-plagiarism-detector-tool (found 2026-10-31; find OpenAI's own note, and don't repeat its 26%/9% figures until it's read).
 - **Internal links:** /tools/seo/readability-checker/, /tools/ai/text-similarity/, /tools/ai/ai-output-cleaner/.
+- **Bar:** cares ✓ (`are ai detectors accurate` level 4) · evergreen ✓ (the base-rate maths never dates; the detector list is one section) · own research ✓ (our false-positive run, below, plus the base-rate calculation) · new ✓ (how many flags are wrong at a given share of AI text).
+- **Experiment (2026-12-01):** Our own false-positive run: 50 human-written texts published before 2019 (public domain or CC), each 300–600 words, through 4 free detectors on one date; count how many are flagged as AI. Then the base-rate table. Say plainly that we don't offer a detector.
 - **Status:** todo
 
 ### 37. Do QR codes expire? Static vs dynamic, and the fine print · `next`
@@ -356,6 +422,8 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** show that a static code is only the data: decode one offline and print the URL it holds. Then read the terms of 8 popular generators on one date and tabulate what happens to dynamic codes when a trial or plan ends. Search found only one press release on this, so the dated table is the new part. Add a size-and-scan test (error-correction level against print size) and a short note on fake codes pasted over real ones.
 - **Sources:** https://stocks.observer-reporter.com/observerreporter/article/businesnewswire-2026-3-28-the-subscription-trap-how-qr-code-platforms-weaponize-your-printed-materials (found 2026-10-31; a syndicated press release, a lead and not evidence), https://www.nbcnewyork.com/news/national-international/watch-out-before-you-scan-the-hidden-dangers-of-qr-codes/4985836/ (found 2026-10-31; find the FTC's own alert, as our first URL guess returned 404), the generators' terms pages (dated), https://www.wjhg.com/2024/10/30/alerts-issued-over-rise-qr-code-scams-known-quishing (found 2026-10-31), the ISO/IEC 18004 summary from https://www.qrcode.com/en/ (Denso Wave).
 - **Internal links:** /tools/privacy/qr-generator/, /tools/privacy/wifi-qr-code/, /tools/privacy/qr-scanner/, /tools/privacy/bulk-qr-code-generator/.
+- **Bar:** cares ✓ (`do qr codes expire` level 4) · evergreen ✓ (static codes never expire; the terms table is one section) · own research ✓ (decode test and size-and-scan test, below) · new ✓ (the smallest print size per error-correction level that still decodes).
+- **Experiment (2026-12-01):** Encode one URL at error-correction levels L, M, Q and H, render each at shrinking module sizes with blur and JPEG noise (a printed-and-photographed proxy), decode with zbar and OpenCV, and report the smallest size that still decodes per level. Also decode a static code offline to show it holds only the URL.
 - **Status:** todo
 
 ### 38. Flesch Reading Ease: one text, different scores in every checker · `next`
@@ -364,6 +432,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** our own finding (`buffermint-tools/QUALITY-TEXT-CALC.md`): our readability checker gave FRE 31.5 where the reference syllable counter gave 27.5, and the notes put that gap down to syllable counts. Sentence counting is a separate risk: our word counter broke on "p.m." and "U.S." (the same notes), so test whether the checker does too, and whether that fix shipped, before saying so. Run 5 passages through Word, 3 free online checkers and ours, then show the spread and which step causes it.
 - **Sources:** https://pubmed.ncbi.nlm.nih.gov/18867058/ (found 2026-10-31; Flesch 1948, *J Appl Psychol* 32(3):221–33), https://readabilityformulas.com/learn-about-the-flesch-reading-ease-formula/ (found 2026-10-31), https://askem.com/glossary/flesch-reading-ease/ and https://metricgate.com/calculator/text-readability-flesch (found 2026-10-31; two more published versions of the formula to compare), Microsoft's readability statistics help page, the Kincaid 1975 Navy report (DTIC).
 - **Internal links:** /tools/seo/readability-checker/, /tools/seo/headline-analyzer/, /tools/seo/keyword-density/.
+- **Bar:** cares ✓ (`flesch reading ease` level 5) · evergreen ✓ (a 1948 formula) · own research ✓ (5 passages through 5 checkers) · new ✓ (which step causes the spread).
 - **Status:** todo
 
 ### 39. Compress a video for Discord: the math for the 20 MB limit · `next`
@@ -372,6 +441,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the limit changed: 25 → 10 MB in September 2024, then 20 MB on 13 August 2026 per Dexerto, so most guides are out of date. Confirm it on Discord's own page (403 to our fetcher; open it in a browser). Give a table of target bitrate for 20 MB at 15, 30, 60 and 120 seconds, and which resolution still looks acceptable at each, measured with `buffermint-tools/bench/video-size`. State our encoder gap honestly: on one clip ours gave 1,199 KB at SSIM 0.975 where x264 gave 818 KB at 0.982 (`QUALITY-MEDIA.md`).
 - **Sources:** https://www.dexerto.com/entertainment/discord-raises-free-upload-limit-to-20mb-after-lowering-it-two-years-ago-3398251/ *(read 2026-10-31)*, https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ (403 to our fetcher), https://dexerto.com/tech/discord-lowers-free-upload-limit-to-10mb-storage-management-is-expensive-2887809 (found 2026-10-31), https://techradar.com/computing/social-media/discord-changes-course-and-lowers-free-upload-limit-to-10gb-how-will-that-affect-you (found 2026-10-31), FFmpeg's H.264 encoding guide (https://trac.ffmpeg.org/wiki/Encode/H.264).
 - **Internal links:** /tools/files/video-compressor/, /tools/files/video-trimmer/, /tools/photo/discord-image-resizer/.
+- **Bar:** cares ✓ (`compress video for discord` level 4) · evergreen ✓ only through the bitrate maths (size = bitrate × time), with the Discord limit in one dated section · own research ✓ (measured with `bench/video-size`) · new ✓ (the bitrate table that fits a limit at 15–120 s).
 - **Status:** todo
 
 ### 40. What Stripe really takes from a $29 subscription · `next`
@@ -380,7 +450,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the line items the headline leaves out, stacked for one $29 sale: card fee, Billing's 0.7%, international cards, currency conversion, Stripe Tax, plus the three separate dispute charges and what one lost dispute does to a month's margin. Work it for a US, an EU and an Indian buyer. It goes one level deeper than `/articles/merchant-of-record-fees` (its sibling, so link it and don't repeat its table). Both stripe.com pricing URLs served Canadian rates to our fetcher, so read the US figures in a browser.
 - **Sources:** https://stripe.com/us/pricing *(read 2026-10-31, CA$ version: 2.9% + CA$0.30, +0.8% international, +2% conversion, Billing 0.7%, three CA$15 dispute charges)*, https://www.chargeback.io/fr/blog/stripe-chargeback-fee (found 2026-10-31; a vendor), https://swipesum.com/insights/guide-to-stripe-fees-rates-for-2025 (found 2026-10-31; a vendor), https://priceworld.com/merchant-fees/stripe/ (found 2026-10-31; to cross-check the US rates).
 - **Internal links:** /tools/business/profit-margin-calculator/, /tools/business/unit-economics-calculator/, /tools/business/mrr-calculator/, /articles/merchant-of-record-fees.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a price list that dates in months, and it repeats much of the published merchant-of-record post; fails tests 2 and 4.
 
 ### 41. Supabase vs Firebase: the bill at 1,000, 10,000 and 100,000 users · `later`
 - **Keyword:** `supabase vs firebase` (level 5; HN 1; Wikipedia "Firebase" 4,065/mo). Also `supabase pricing` (level 4). Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
@@ -388,7 +458,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** one sample app with stated usage per user, priced at three sizes from each pricing page. The two bill different things: Supabase bills compute, disk and egress on a plan ($25 Pro, $10 compute credit, 100,000 MAU, 250 GB egress, 8 GB disk), while Firestore bills reads and writes per day (free to 50K reads and 20K writes). The result will depend on the read pattern, so show the read-heavy case where the winner flips, if it does.
 - **Sources:** https://supabase.com/pricing *(read 2026-10-31)*, https://firebase.google.com/pricing *(read 2026-10-31)*, https://makerkit.dev/pricing-calculator/supabase (found 2026-10-31; an independent calculator to compare with), https://schematichq.com/blog/supabase-pricing (found 2026-10-31).
 - **Internal links:** /tools/business/unit-economics-calculator/, /tools/business/break-even-calculator/, /articles/vibe-coded-app-security-scans.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a price list that dates in months; without running a real sample app we only reprice two pricing pages; fails tests 2 and 3.
 
 ### 42. Cloudflare Pages vs Vercel vs Netlify: the bill at 2 TB · `later`
 - **Keyword:** `cloudflare pages vs vercel` (level 4). Also `vercel pricing` (level 4; HN 13; Wikipedia "Vercel" 21,830/mo). Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
@@ -396,7 +466,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the search results disagree on Netlify ($20 vs $55 per 100 GB) because it moved to credits. Work the bill from today's pages at three traffic levels. For example, 2 TB is $20 + 1,000 GB × $0.15 = $170 on Vercel Pro, 20 credits per GB on Netlify, and $0 for static assets on Cloudflare, whose paid part is Functions. Note that Vercel's Hobby plan is non-commercial. Check what Netlify does when credits run out: its pricing page doesn't say.
 - **Sources:** https://vercel.com/pricing *(read 2026-10-31)*, https://www.netlify.com/pricing/ *(read 2026-10-31)*, https://developers.cloudflare.com/pages/functions/pricing/ *(read 2026-10-31)*, https://dev.to/lazydev_oh/vercel-vs-netlify-vs-cloudflare-pages-2026-deep-comparison-with-real-numbers-8pl (found 2026-10-31; to cross-check).
 - **Internal links:** /tools/photo/image-compress/, /tools/business/unit-economics-calculator/, /tools/dev/minifier/.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a price list that dates in months; fails tests 2 and 3.
 
 ### 43. Resend vs Postmark vs Amazon SES: cost at 10k, 100k and 1M emails · `later`
 - **Keyword:** `resend vs postmark` (level 4). Also `transactional email` (level 2; HN 98). Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
@@ -404,7 +474,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** a neutral cost table from the three pricing pages, explaining why roundups disagree on SES: $0.10 per 1,000 is à la carte and $0.16 is the Essentials tier. At 100,000 emails a month that's about $10–16 on SES, $35 on Resend, and on Postmark, from the 10,000-email tier's overage rates, $15 + 90 × $1.80 = $177 on Basic, $16.50 + 90 × $1.30 = $133.50 on Pro and $18 + 90 × $1.20 = $126 on Platform. Use the cheapest plan that fits in the table, and check the page's 100,000-email tier, which may be lower still. Search found no independent inbox-placement test, so say so plainly and don't rank deliverability. It pairs with topic 16's DNS checklist.
 - **Sources:** https://resend.com/pricing *(read 2026-10-31)*, https://postmarkapp.com/pricing *(read 2026-10-31)*, https://aws.amazon.com/ses/pricing/ *(read 2026-10-31)*, https://devtoollab.com/blog/best-email-api-providers (found 2026-10-31; to cross-check).
 - **Internal links:** /tools/privacy/email-header-analyzer/, /tools/seo/email-subject-tester/, /tools/business/unit-economics-calculator/.
-- **Status:** todo
+- **Status:** parked 2026-12-01: a price list that dates in months, and no deliverability test is possible from a lane; fails tests 2 and 3.
 
 ### 44. Free trial conversion rates: why the benchmarks disagree · `later`
 - **Keyword:** `free trial conversion rate` (level 4; HN 1). Also `freemium vs free trial` (level 4; HN 1; Wikipedia "Freemium" 9,102/mo). Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
@@ -412,6 +482,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the published numbers use different denominators. Line up each study's sample and definition, then convert to visitor-to-paid. First Page Sage's own organic table gives 8.5% × 18.2% = 1.55% for no-card trials against 2.5% × 48.8% = 1.22% with a card, so the "48.8%" winner loses per visitor. It also counts one paid month as a conversion, so model what retention does to the comparison. Check ChartMogul's figures at the source: search shows them only second-hand.
 - **Sources:** https://www.firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/ *(read 2026-10-31)*, https://visionary-marketing.co.uk/blog/saas-free-trial-conversion-statistics-2026 (found 2026-10-31), https://userpilot.com/blog/free-trial-conversion-rate/ (found 2026-10-31), ChartMogul's own report (https://chartmogul.com/reports/).
 - **Internal links:** /tools/business/conversion-rate-calculator/, /tools/business/sample-size-calculator/, /tools/business/ab-test-calculator/, /articles/credit-based-pricing-12-tools.
+- **Bar:** cares ✓ (`free trial conversion rate` level 4) · evergreen ✓ · own research ✓ (a calculation readers can check: every benchmark converted to visitor-to-paid) · new ✓ (the "48.8%" card-up-front winner loses per visitor).
 - **Status:** todo
 
 ### 45. Passport photo sizes by country, from each government's own page · `later`
@@ -420,6 +491,7 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** one table of print size, pixel size, file-size limit and head height, each cell from the government's page and dated (third-party guides disagree, and search shows UK pixel limits only on non-official sites). Add our measured output from `QUALITY-MEDIA.md`: US 600×600, UK 900×1157, India 630×810, Schengen 413×531, each printing at its document size. Don't suggest a free photo guarantees acceptance.
 - **Sources:** https://www.gov.uk/photos-for-passports/digital-photo-rules (found 2026-10-31), https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html (found 2026-10-31), https://travel.state.gov/content/travel/en/passports/how-apply/photos.html (found 2026-10-31; blocks our fetcher, the HEIC post used the adoption.state.gov mirror; its 600×600 digital spec is on the visa pages, so check what applies to passports), https://photogov.net/knowledge/requirements/canada-passport-photo-requirements/ (found 2026-10-31; a vendor, to compare with the official page), ICAO Doc 9303 (find the current URL; our guess returned 404).
 - **Internal links:** /tools/photo/passport-photo-maker/, /tools/photo/us-passport-photo/, /tools/photo/uk-passport-photo/, /tools/photo/india-passport-photo/, /tools/photo/compress-image-to-50kb/.
+- **Bar:** cares ✓ (`passport photo size` level 4) · evergreen ✓ (specs change rarely; one dated table) · own research ✓ (a table gathered from each government page, plus our measured output) · new ✓ (pixel, file and print specs in one place, each from the official page).
 - **Status:** todo
 
 ### 46. llms.txt and robots.txt: what AI bots actually read · `later`
@@ -428,6 +500,9 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the adoption figures clash because the samples do: 28% of Ahrefs' 137,210 domains (an upper bound, by its own note), 10.13% of SE Ranking's 300,000, 7.4% of the Fortune 500, and 36,120 files in Originality.ai's 3M sites. Reconcile them, then pair the file with what bots did: 97% of files had zero requests in May 2026, AI retrieval bots made 1.1% of the requests, and SE Ranking found no link to citations. For robots.txt, use Kim et al.'s table: GPTBot 1.000 and ClaudeBot 1.000 on disallow-all, Bytespider 0.000 (all Table 6; its Table 7 gives Bytespider 0.02, unexplained). Table 5's 0.307 is the "Directive average" for disallow-all, a figure across bot categories whose formula the paper doesn't give, so don't call it the average bot, and don't mix it with Table 6. It feeds topic 24.
 - **Sources:** https://ahrefs.com/blog/llmstxt-study/ *(read 2026-10-31)*, https://www.searchenginejournal.com/llms-txt-shows-no-clear-effect-on-ai-citations-based-on-300k-domains/ *(read 2026-10-31; find SE Ranking's original)*, https://ppc.land/llms-txt-adoption-rises-8-8x-but-97-of-files-get-zero-ai-requests/ *(read 2026-10-31)*, https://originality.ai/blog/llms-txt-tracking-study (found 2026-10-31), https://arxiv.org/html/2505.21733v2 *(read 2026-10-31; a preprint)*.
 - **Internal links:** /tools/seo/robots-txt-generator/, /tools/seo/robots-txt-tester/, /tools/seo/sitemap-generator/.
+- **Bar:** cares ✓ (`llms txt` level 3; HN 66) · evergreen ✓ (the question "do bots read it" lasts; the numbers are rerun) · own research ✓ (our own server logs, below) · new ✓ (what AI bots fetched on a real site, by user agent).
+- **Experiment (2026-12-01):** Count, from buffermint.com's own access logs over at least 8 weeks, fetches of `/robots.txt`, `/llms.txt` and `/tools/llms.txt` by AI crawler user agents (GPTBot, ClaudeBot, PerplexityBot and others, verified by their published IP ranges where possible), and whether disallowed paths were fetched anyway. The logs are on the VPS; the coordinator may need to give the lane read access, so ask before assuming it.
+- **Blocker:** buffermint.com is served by Cloudflare Pages, so its requests never reach the VPS (`/var/log/caddy/buffermint.log` covers only the noindex preview host, `stats.log` only GoatCounter hits). Needs Cloudflare request logs or a Pages Function that logs bot fetches before the experiment can run (review, 2026-12-01).
 - **Status:** todo
 
 ### 47. Launching on Hacker News: what 12 months of Show HN scores show · `later`
@@ -436,6 +511,163 @@ Rank = demand evidence × how well we can add something new × fit with the read
 - **New angle:** the most-cited numbers are from 2014 (Minimaxir, a dataset of about 20,000 Show HN posts: on average 19.33% of a day's Show HN posts hit the front page in the months before the Show HN section launched, 16.37% after; there is no single overall figure), and search found no recent study. Pull 12 months from the Algolia API and report score distribution, title patterns, and link type (repo, site, demo). A first query for 1 Oct 2025 – 30 Sep 2026: 3,799 posts at 10+ points and 767 at 100+ (both exact counts). The total came back as an estimate we don't trust, so page through for the denominator. Say which traffic results come from founders' own write-ups, not from us.
 - **Sources:** https://hn.algolia.com/api (the data), https://minimaxir.com/2014/07/show-hn/ *(read 2026-10-31)*, https://www.amplifypartners.com/blog-posts/what-gets-to-the-front-page-of-hacker-news (found 2026-10-31), https://www.lucasfcosta.com/blog/hn-launch (found 2026-10-31), https://www.indiehackers.com/post/front-page-of-hn-the-full-postmortem-traffic-lessons-surprises-cbe9e0a7f6 (found 2026-10-31).
 - **Internal links:** /articles/launch-your-micro-saas-product, /articles/when-is-the-right-time-to-launch-an-mvp, /tools/seo/headline-analyzer/.
+- **Bar:** cares ~ (weak search, level 2, but founders ask it; kept for the data) · evergreen ✓ (rerun yearly) · own research ✓ (12 months of Show HN from the Algolia API) · new ✓ (a 2025–26 distribution; the most-cited one is from 2014).
+- **Status:** parked 2026-12-01: weak demand (level 2), so it fails test 1, as topic 32 does; it comes back with stronger demand evidence.
+
+### 48. How many pages is 1,000 words? We typeset it 48 ways · `next`
+- **Keyword:** `how many pages is 1000 words` (Content studio band high, score 100, Google and Bing; 38 ideas, 10 high, most of them the same question with "single spaced", "double spaced", "MLA", "APA", "handwritten"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** a student or writer with a word limit wants to know how many pages it fills, and why the answers online differ.
+- **Demand:** the band above, and the long tail of format variants shows people ask it for their own setup. We also have a tool that answers it (`/tools/education/words-to-pages/`), so the post can test our own estimate.
+- **Search intent:** a quick answer, then "for my format".
+- **Experiment:** cut 3 public-domain texts (Project Gutenberg: a novel, an essay, a technical manual) to exactly 1,000 words, typeset each with LibreOffice headless in 4 metric-compatible fonts (Liberation Serif = Times New Roman, Liberation Sans = Arial, Carlito = Calibri, Caladea = Cambria) × 11 and 12 pt × single, 1.5 and double spacing, on US Letter and A4, plus the MLA and APA presets; count pages from the PDFs. Then run the same texts through our words-to-pages tool and report how far its estimate is from the measured count.
+- **Expected finding:** one sentence like "1,000 words runs from about 1.6 to 4.3 pages; spacing moves it 2×, the font up to 20%, and the text itself (dialogue vs dense prose) about 10%", with the exact numbers from the run.
+- **Sources:** https://style.mla.org/formatting-papers/ (to open), https://apastyle.apa.org/style-grammar-guidelines/paper-format (to open), https://github.com/liberationfonts/liberation-fonts (metric compatibility, to open), https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html (headless conversion, to open), https://www.gutenberg.org/ (the texts).
+- **Internal links:** /tools/education/words-to-pages/, /tools/text/word-counter/, /tools/text/word-frequency-counter/.
+- **Bar:** cares ✓ · evergreen ✓ (fonts and page sizes don't change) · own research ✓ (48+ typesetting runs) · new ✓ (a measured range by font, spacing and text type; ranking pages give one rule of thumb).
+- **Status:** todo
+
+### 49. How many words is a 5-minute speech? Timed from 100 speeches · `next`
+- **Keyword:** `how many words is a 5 minute speech` (Content studio band high, score 100, Google and Bing; 28 ideas, 8 high; Wikipedia "Words per minute" 4,101/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** someone writing a talk, toast or video script wants to know how many words fit in their time.
+- **Demand:** the band above; the variants (3–5, 5–7 minutes, "on average") show the same question at other lengths.
+- **Search intent:** a number to write to.
+- **Experiment:** build a data set of 100 speeches with an official transcript and a known running time (US presidential addresses from the American Presidency Project, TED talks with transcripts, UK parliamentary speeches with video timestamps). Count words with our word counter, divide by time, and report words per minute by setting (scripted address, talk, debate), with the median and the 10th–90th percentile range. Compare with text-to-speech defaults.
+- **Expected finding:** "a 5-minute speech is about N words, but real speakers range from A to B wpm; scripted addresses run slower than talks", with N, A and B from the data, and whether the common 130 wpm rule holds.
+- **Sources:** https://www.presidency.ucsb.edu/ (transcripts, to open), https://www.ted.com/talks (transcripts and durations, to open), https://hansard.parliament.uk/ (to open), https://en.wikipedia.org/wiki/Words_per_minute (the rule of thumb to test).
+- **Internal links:** /tools/text/teleprompter/, /tools/text/word-counter/, /tools/text/text-to-speech/.
+- **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a timed data set) · new ✓ (a measured spread by setting, not one quoted rate).
+- **Status:** todo
+
+### 50. 128 vs 320 kbps: what an objective listening test hears · `next`
+- **Keyword:** `128 vs 320 kbps` (Content studio band high, score 100, Google and Bing; 18 ideas, 6 high, including "is 128 or 320 kbps better"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** is a 320 kbps file worth twice the space of 128, and at what bitrate does the difference stop being audible?
+- **Demand:** the band above.
+- **Search intent:** a decision with a reason.
+- **Experiment:** take 10 CC-licensed music clips across genres (Free Music Archive, licences noted), encode with LAME at 96, 128, 192, 256 and 320 kbps CBR and V0/V2, and with AAC at 96–256; score each against the lossless original with ViSQOL (Google, Apache-2.0) and record each encode's lowpass cutoff from a spectrogram. Report score against size, and the cutoff against published hearing thresholds by age.
+- **Expected finding:** "scores plateau at about X kbps for MP3 and Y for AAC; 128 kbps MP3 cuts everything above ~16–17 kHz, which most adults over Z can't hear", with the numbers from the run.
+- **Sources:** https://github.com/google/visqol (to open), https://lame.sourceforge.io/using.php (to open), https://www.itu.int/rec/R-REC-BS.1534 (MUSHRA, the listening-test standard, to open), https://freemusicarchive.org/ (clips and licences).
+- **Internal links:** /tools/files/m4a-to-mp3/, /tools/files/video-to-mp3/, /tools/files/mp3-to-wav/.
+- **Bar:** cares ✓ · evergreen ✓ (MP3 and AAC are fixed formats) · own research ✓ (encodes scored with an open metric) · new ✓ (where the score stops rising, per codec, on stated clips).
+- **Status:** todo
+
+### 51. How long to crack a password: the table, worked from benchmarks · `next`
+- **Keyword:** `how long to crack a password` (Content studio band high, score 65, Google; 18 ideas, 5 high; "how long to crack a password calculator" scores 100 on both engines; Wikipedia "Password cracking" 2,995/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** how long does my password need to be, and does the widely shared cracking chart apply to me?
+- **Demand:** the band above; "by length", "chart" and "calculator" variants.
+- **Search intent:** a number and a rule to act on.
+- **Experiment:** take hashcat's own published benchmark rates (and run `hashcat -b` on the VPS CPU for a stated baseline), then work out the time to exhaust each length × character set for MD5, SHA-256, bcrypt cost 10 and 12, and Argon2id at OWASP's parameters, for one GPU and a rented cluster. Measure the entropy of 10,000 outputs from our password generator and passphrase mode to show what they reach.
+- **Expected finding:** "the hash decides more than the length: a 10-character random password falls in about A under unsalted MD5 but takes B under bcrypt cost 12", with the numbers worked and the sheet published.
+- **Sources:** https://hashcat.net/hashcat/ (to open), https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (to open), https://pages.nist.gov/800-63-4/sp800-63b.html (to open), https://www.rfc-editor.org/rfc/rfc9106 (Argon2, to open).
+- **Internal links:** /tools/privacy/password-generator/, /tools/privacy/password-strength-checker/, /tools/dev/hash/.
+- **Bar:** cares ✓ · evergreen ✓ (the method; GPU rates are one updatable column) · own research ✓ (a calculation readers can rerun, plus a measured baseline) · new ✓ (the table split by hash, which the widely shared chart leaves out).
+- **Status:** todo
+
+### 52. OCR accuracy: what scan quality does to the error rate · `next`
+- **Keyword:** `ocr accuracy` (Content studio band high, score 100, Google and Bing; 35 ideas, 9 high, including "ocr accuracy benchmark" and "ocr accuracy rate"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** how accurate is OCR on my scans and phone photos, and what should I change to get fewer errors?
+- **Demand:** the band above.
+- **Search intent:** a number, then a fix.
+- **Experiment:** render 10 pages of known text (public-domain books and a form) to images at 72, 100, 150, 200 and 300 dpi, then add skew, blur, JPEG compression and a phone-photo shot of a printout; run Tesseract (the engine our OCR tool uses in the browser) on each and score character and word error rate against the known text with the ISRI evaluation tools.
+- **Expected finding:** "below about N dpi the word error rate jumps from A% to B%; a 3° skew costs more than JPEG compression", with the measured numbers.
+- **Sources:** https://github.com/tesseract-ocr/tesseract (to open), https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html (to open), https://github.com/eddieantonio/ocreval (ISRI tools, to open), https://ocr-d.de/en/gt-guidelines/trans/ (ground-truth transcription rules, to open), https://www.gutenberg.org/ (texts).
+- **Internal links:** /tools/pdf/ocr-pdf/, /tools/pdf/pdf-to-word/, /tools/photo/resize-image/.
+- **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a controlled degradation test) · new ✓ (error rate per input change, on one stated engine).
+- **Status:** todo
+
+### 53. How big is a 1-minute video, and which format is smallest · `next`
+- **Keyword:** `how big is a 1 minute video` (Content studio band high, score 100, Google and Bing; 5 ideas, 4 high). Also `best video format for small file size` (band high, score 100, Google and Bing). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** how much space does a minute of video take at each resolution, and which format makes it smallest at the same quality?
+- **Demand:** both phrases above, each high on both engines.
+- **Search intent:** a number, then a choice.
+- **Experiment:** encode CC-BY open-movie footage (Blender Studio films) at 720p, 1080p and 4K, 30 and 60 fps, with H.264, HEVC, VP9 and AV1 through FFmpeg, at the bitrates phones record at and at matched quality (VMAF 93); report MB per minute for each, and run our video compressor's presets on the same clips.
+- **Expected finding:** "a minute of 1080p30 is about A MB as a phone records it and B MB at the same quality in AV1; HEVC saves about C% over H.264", from the run.
+- **Sources:** https://trac.ffmpeg.org/wiki/Encode/H.264 (to open), https://github.com/Netflix/vmaf (to open), https://studio.blender.org/films/ (footage and licences, to open), https://developer.android.com/media/platform/supported-formats (to open), https://aomedia.org/ (AV1, to open).
+- **Internal links:** /tools/files/video-compressor/, /tools/files/video-converter/, /tools/files/video-trimmer/.
+- **Bar:** cares ✓ · evergreen ✓ (the codecs are stable; device bitrates are one table) · own research ✓ (measured encodes at matched quality) · new ✓ (MB per minute at equal quality per codec).
+- **Status:** todo
+
+### 54. How many photos fit in 1 GB? Counted on real camera files · `next`
+- **Keyword:** `how many photos in 1gb` (Content studio band high, score 100, Google and Bing; 30 ideas, 10 high). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** how many photos will my storage hold, by camera and format?
+- **Demand:** the band above.
+- **Search intent:** a number for my phone or camera.
+- **Experiment:** collect 300 original camera files with intact EXIF from Wikimedia Commons (JPEG and HEIC, phones and cameras, 12–50 MP) and CC0 RAW files from raw.pixls.us; read model, megapixels and size with ExifTool; report the median MB per photo and photos per GB by megapixel and format, and what our JPEG compressor and HEIC converter do to the count.
+- **Expected finding:** "a 12 MP phone photo is about A MB as JPEG and B MB as HEIC, so roughly C and D per GB; RAW holds about E", from the data set.
+- **Sources:** https://commons.wikimedia.org/ (originals, to open), https://exiftool.org/ (to open), https://raw.pixls.us/ (RAW samples, to open), https://github.com/strukturag/libheif (to open).
+- **Internal links:** /tools/photo/compress-jpeg/, /tools/files/heic-to-jpg/, /articles/heic-to-jpg-what-you-lose.
+- **Bar:** cares ✓ · evergreen ✓ (megapixels move slowly; the table is rerun) · own research ✓ (a gathered data set) · new ✓ (medians from real files, not a single "average photo" size).
+- **Status:** todo
+
+### 55. PNG vs JPG file size, measured on four kinds of image · `next`
+- **Keyword:** `png vs jpg file size` (Content studio band high, score 100, Google and Bing; 10 ideas, 3 high; Wikipedia "PNG" 17,180/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** which format gives the smaller file for my image, and when does PNG win?
+- **Demand:** the band above, plus the questions "is png smaller than jpg".
+- **Search intent:** a rule by image type.
+- **Experiment:** a 40-image corpus in four kinds (photos, screenshots with text, logos and flat graphics, scanned documents), saved as optimised PNG (oxipng), JPEG at q75/q85/q95 (mozjpeg) and WebP; record size and SSIM, and find where PNG is both smaller and sharper.
+- **Expected finding:** "for screenshots with text, PNG is smaller than JPEG q85 in A of 10 cases and always sharper; for photos JPEG is B× smaller at SSIM ≥0.98", from the run.
+- **Sources:** https://www.w3.org/TR/png-3/ (to open), https://github.com/shssoichiro/oxipng (to open), https://github.com/mozilla/mozjpeg (to open), https://developers.google.com/speed/webp/docs/webp_study (to open), https://web.dev/articles/choose-the-right-image-format (to open).
+- **Internal links:** /tools/photo/png-to-jpg/, /tools/photo/jpg-to-png/, /tools/photo/compress-png/, /articles/webp-avif-real-site-lcp.
+- **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a measured corpus) · new ✓ (the crossover by image type, with sizes and quality).
+- **Status:** todo
+
+### 56. JPEG quality loss: what saving the same photo 100 times does · `later`
+- **Keyword:** `jpeg quality loss` (Content studio band medium, score 50, Google; 8 ideas, 2 high; "is jpeg quality 100 lossless" asked as a question; Wikipedia "Generation loss" 2,238/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** does a JPEG get worse every time I open and save it, and is quality 100 lossless?
+- **Demand:** the band above (medium, so ranked lower).
+- **Search intent:** a yes/no with the why.
+- **Experiment:** re-encode 10 photos 100 times with libjpeg-turbo at q75, q85 and q95, with and without a crop, resize or quality change between saves; plot SSIM per generation; and check whether q100 round-trips bit for bit.
+- **Expected finding:** "re-saving at the same setting stops losing quality after about N saves; a crop or a quality change between saves keeps degrading; q100 is not lossless", with the numbers.
+- **Sources:** https://www.w3.org/Graphics/JPEG/itu-t81.pdf (the standard, to open), https://libjpeg-turbo.org/ (to open), https://jpeg.org/jpeg/ (to open), https://en.wikipedia.org/wiki/Generation_loss.
+- **Internal links:** /tools/photo/compress-jpeg/, /tools/photo/image-compress/, /tools/photo/jpg-to-png/.
+- **Bar:** cares ✓ (medium band) · evergreen ✓ · own research ✓ (a generation-loss run) · new ✓ (when the loss stops and what restarts it).
+- **Status:** todo
+
+### 57. How to find an available domain name: we checked 5,000 · `later`
+- **Keyword:** `how to find an available domain name` (Content studio band high, score 100, Google and Bing; 11 ideas, 5 high). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** a founder naming a product wants a free .com; what kinds of name are still available?
+- **Demand:** the band above; every high idea is a variant of the same question.
+- **Search intent:** a method that works.
+- **Experiment:** generate 5,000 candidates in five kinds (single English words, two-word compounds, invented 5–8 letter names, word + suffix like -ly/-io/-hq, a verb + noun), check each .com with RDAP and DNS on one date, and report the share free by kind and length. Publish the method so readers can rerun it on their own list.
+- **Expected finding:** "almost every dictionary word is taken, A% of two-word compounds and B% of invented six-letter names are free", from the run.
+- **Sources:** https://www.icann.org/rdap (to open), https://www.rfc-editor.org/rfc/rfc9083 (RDAP, to open), https://www.verisign.com/en_US/domain-names/dnib/index.xhtml (registered .com counts, to open), https://github.com/dwyl/english-words (word list, to open).
+- **Internal links:** /articles/how-to-get-successful-startup-ideas, /articles/launch-your-micro-saas-product.
+- **Bar:** cares ✓ · evergreen ✓ (the shares move slowly; the method lasts) · own research ✓ (5,000 lookups) · new ✓ (availability by kind of name, measured).
+- **Status:** todo
+
+### 58. SaaS pricing page examples: what 100 small SaaS show · `later`
+- **Keyword:** `saas pricing page examples` (Content studio band high, score 100, Google and Bing; 9 ideas, 3 high). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** a founder writing a pricing page wants to know what is normal: how many plans, a free tier or a trial, how long, how big an annual discount.
+- **Demand:** the band above. It also answers "how long should a free trial be", whose own seed returned only other products' trial lengths (see the tool notes).
+- **Search intent:** examples, then a pattern to copy.
+- **Experiment:** take 100 small SaaS with a public pricing page (from Show HN launches through the Algolia API, as topic 16's DNS survey did), read every page on one date, and code tier count, free plan, trial and its length, card required, annual discount, a "contact us" tier and the anchor price. Publish the sheet.
+- **Expected finding:** "the typical small SaaS shows N plans, A% offer a trial (median B days), and the median annual discount is C%", from the data set.
+- **Sources:** https://hn.algolia.com/api (the product list), https://www.kalzumeus.com/greatest-hits/ (pricing essays, to open), https://www.saas-capital.com/research/ (to open), https://chartmogul.com/reports/ (to open).
+- **Internal links:** /tools/business/pricing-tier-calculator/, /tools/business/conversion-rate-calculator/, /articles/credit-based-pricing-12-tools.
+- **Bar:** cares ✓ · evergreen ✓ (rerun yearly) · own research ✓ (a gathered data set of 100 pages) · new ✓ (distributions from small SaaS, not from big-company galleries).
+- **Status:** todo
+
+### 59. Micro-SaaS ideas: where 50 that make money got theirs · `later`
+- **Keyword:** `micro saas ideas` (Content studio band medium, score 50, Google; 38 ideas, 10 high: "best micro saas ideas" 95 and "micro saas ideas reddit" 100 on both engines). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** where do micro-SaaS ideas that actually earn come from?
+- **Demand:** the band above; and our own stats: `how-to-get-successful-startup-ideas` was our second most-read article, 23 Oct–4 Nov 2026 (7 of 87 article views).
+- **Search intent:** ideas, and a way to find one.
+- **Experiment:** collect 50 small products with public, verified revenue (revenue-verified listings and founder interviews), code where each idea came from (the founder's own job, a gap in a bigger tool, a platform add-on, a rule or format change, a copied product for a new market), its market and its price. Report the shares and five examples per origin.
+- **Expected finding:** "A of 50 came from the founder's own work; B were add-ons to one platform", from the data set.
+- **Sources:** https://www.indiehackers.com/products (to open), https://acquire.com/ (listings, to open), https://paulgraham.com/startupideas.html (to open), https://hn.algolia.com/api.
+- **Internal links:** /articles/how-to-get-successful-startup-ideas, /articles/launch-your-micro-saas-product. It is a new post with its own slug (the scheduled lane writes new files only); once it is live, a refresh task 301s the 2021 `/articles/micro-saas-ideas` to it (`buffermint-pages/static/_redirects`).
+- **Bar:** cares ✓ (and our own stats) · evergreen ✓ (origins don't date; the examples are one section) · own research ✓ (a coded data set) · new ✓ (origins of ideas that earn, counted).
+- **Status:** todo
+
+### 60. How 50 SaaS founders got their first 10 customers · `later`
+- **Keyword:** `how to get first customers for saas` (Content studio band high, score 65, Google; 2 ideas). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
+- **Lasting question:** a founder who just launched wants to know where the first customers actually come from, and how long it takes.
+- **Demand:** the band above; and our own stats: `when-is-the-right-time-to-launch-an-mvp` was our most-read article, 23 Oct–4 Nov 2026 (8 of 87 article views), so launch questions are what our readers come for.
+- **Search intent:** a method, with proof it worked for someone.
+- **Experiment:** read 50 first-person founder write-ups (Indie Hackers interviews, Show HN postmortems) and code the channel of the first 10 customers (own network, a community post, cold outreach, a marketplace listing, search), days from launch to first payment, and price. Report the shares and medians, with each write-up linked.
+- **Expected finding:** "A% of the first 10 customers came from B; the median wait for the first payment was C days", from the data set.
+- **Sources:** https://www.indiehackers.com/interviews (to open), https://paulgraham.com/ds.html (to open), https://hn.algolia.com/api, https://www.ycombinator.com/library (to open).
+- **Internal links:** /articles/when-is-the-right-time-to-launch-an-mvp, /articles/launch-your-micro-saas-product.
+- **Bar:** cares ✓ (and our own stats) · evergreen ✓ · own research ✓ (a coded data set) · new ✓ (channels and timing, counted, rather than a list of tactics).
 - **Status:** todo
 
 **Measured and dropped as targets** (no autosuggest trace): `micro saas costs`, `schema markup for saas`, `vat on saas eu`, `dmarc for cold email`, `european accessibility act saas`, `how much does it cost to build a saas`, `how to validate a saas idea`. Fold them into the topics above as H2s, not titles.
@@ -460,6 +692,33 @@ Rank = demand evidence × how well we can add something new × fit with the read
 **Still unchecked, left for the writing lane:** topic 16's 0.3% spam-rate figure (search again found it only on vendor sites; open Google's page). *(Checked 2026-11-15 by lane t-20261115-blog-post: it is in Google's own sender guidelines and FAQ, support.google.com/a/answer/81126 and /14229414.)*
 
 **Measured, not chosen:** `soc 2 for startups` (level 4; we'd have no data of our own, only vendor ranges), and `invoice generator`, `json formatter`, `merge pdf`, `password generator` and other level 3–4 tool terms where a post can't beat the tool page. In topics 35, 37 and 39, `uuid generator`, `qr code generator` and `compress video` are the same kind: context, not the post's `keyword:`, which is always the first one listed.
+
+## The 2026 posts against the new bar (2026-12-01)
+
+Scored on the four tests (cares · evergreen · own research · new). Nothing is removed in this replan; the proposals wait for the owner or a later task.
+
+| Topic → post | Passes? | Why | Proposal |
+|---|---|---|---|
+| 1 compress-pdf-to-100kb | yes | own Ghostscript sweep; lasting upload-limit question | leave |
+| 2 are-online-pdf-converters-safe | yes | own network test of 6 sites | leave; rerun the test yearly (one dated table) |
+| 3 eu-ai-act-small-saas-llm-api | no (evergreen, research) | an EU rule with dates; our part is reading the final text | leave; no refresh until the 2027 dates pass |
+| 4 european-accessibility-act-small-saas | partly | an EU rule, but with our own axe fix log and a decision tree | leave |
+| 5 merchant-of-record-fees | partly (evergreen) | own calculation, but a price list that dates in months | rewrite later around the fee formula, with prices in one dated table |
+| 6 ai-feature-cost-per-user | yes | measured token counts; prices are one section | leave; reprice twice a year |
+| 7 ai-overviews-zero-click-studies | no (research) | mostly other people's studies plus one week of our stats | rewrite once Search Console gives our own click data |
+| 8 vibe-coded-app-security-scans | yes | our own Postgres reproduction of the RLS hole | leave |
+| 9 credit-based-pricing-12-tools | partly (evergreen) | a gathered data set, but plans change in months | leave; fold into topic 58's data set when that is written |
+| 10 remove-background-browser-models | yes | own benchmark | leave |
+| 11 heic-to-jpg-what-you-lose | yes | own quality sweep | leave |
+| 13 webp-avif-real-site-lcp | yes | own measurements | leave |
+| 14 core-web-vitals-small-site | yes | own Lighthouse runs over 7 builds | leave |
+| 15 cookieless-analytics-small-saas | yes | own server footprint; consent rules are one section | leave |
+| 16 gmail-bulk-sender-requirements | partly (cares as framed) | a rule explainer, but our DNS survey of 163 domains is real research | rewrite to lead with the survey finding (36% of mail domains without DMARC), rules as one section |
+| 17 eu-e-invoicing-2026-small-saas | no (cares, evergreen) | a dated rule that touches few readers; the Peppol counts are ours | merge into 18 as one "EU tax for a non-EU SaaS" post, with a 301 |
+| 18 eu-vat-digital-services-saas | partly (cares) | weak demand; OSS is stable; VIES checks and the calculation are ours | leave; target of the 17 merge |
+| 19 gst-export-of-services-saas-india | no (evergreen: one-country rule) | the rule is stable since 2017; the worked example is ours | leave; no refresh priority |
+| 28 how-to-leverage-ai-and-build-an-app-without-coding | partly (evergreen) | worked credit maths, but plans date in months | leave; refresh the plan table yearly |
+| 20 saas-churn-rate-formulas (held, not merged) | yes | one sample month through each documented formula: 5.00% to 8.26% | merge only on the owner's word; first publish the sample month as a file readers can rerun |
 
 ## Old posts (21, all dated 2021)
 
@@ -723,3 +982,26 @@ Older keywords rerun on 2026-10-31 (open topics 12–32; compare with Appendix A
 | oss vat | 2 | google –/9; bing –/11; youtube –/1 | 0 |
 | peppol | 2 | google –/9; bing –/23; youtube –/8 | 50 |
 | saas price increase | 2 | google –/8; bing –/3; youtube –/0 | 0 |
+
+## Appendix D: demand evidence (2026-12-01)
+
+Content studio's keyword research (`node ../bin/content-studio run keywords.ideas`, one run per candidate, 1 Dec 2026; the full objects stay outside this public repo). Band and score are Content studio's: how strongly Google and Bing suggest the phrase, high/medium/low, 0–100. Like the autosuggest levels in Appendix A and C, they show that people type a phrase, not how many. Wikipedia is Content studio's matched article, average views per month, shown only where the article matches.
+
+| keyword | band (score) | engines | ideas returned (high) | Wikipedia article, avg views per month |
+|---|---|---|---|---|
+| how many pages is 1000 words | high (100) | Google, Bing | 38 (10) | — (no matching article; "Words per minute" is about speaking speed) |
+| how big is a 1 minute video | high (100) | Google, Bing | 5 (4) | — (matched a song) |
+| best video format for small file size | high (100) | Google, Bing | 1 (1) | — |
+| png vs jpg file size | high (100) | Google, Bing | 10 (3) | PNG: 17,180/mo |
+| how many words is a 5 minute speech | high (100) | Google, Bing | 28 (8) | Words per minute: 4,101/mo |
+| ocr accuracy | high (100) | Google, Bing | 35 (9) | — |
+| how long to crack a password | high (65) | Google | 18 (5) | Password cracking: 2,995/mo |
+| 128 vs 320 kbps | high (100) | Google, Bing | 18 (6) | — |
+| how many photos in 1gb | high (100) | Google, Bing | 30 (10) | — |
+| jpeg quality loss | medium (50) | Google | 8 (2) | Generation loss: 2,238/mo |
+| how to find an available domain name | high (100) | Google, Bing | 11 (5) | Domain Name System: 33,052/mo (topic, not the question) |
+| saas pricing page examples | high (100) | Google, Bing | 9 (3) | — |
+| micro saas ideas | medium (50) | Google | 38 (10) | — |
+| how to get first customers for saas | high (65) | Google | 2 (1) | — |
+
+Seeds that returned nothing, or only other things (not used as targets): `does saving a jpeg reduce quality`, `how long to get first customer saas` and `saas annual discount` (no keywords); `how long should a free trial be` (only other products' trial lengths; folded into topic 58); `best jpeg quality setting` (1 idea); `how long does it take to transcribe 1 hour of audio` (medium, 1 idea; topic 30 keeps its own keyword).
