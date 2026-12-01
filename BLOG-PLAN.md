@@ -105,17 +105,15 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 17. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
 18. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
 19. **36** Are AI detectors accurate? (with our own false-positive run)
-20. **47** Launching on Hacker News: what 12 months of Show HN scores show
-21. **46** llms.txt and robots.txt: what AI bots actually read (from our own logs)
-22. **59** Micro-SaaS ideas: where 50 that make money got theirs
-23. **37** Do QR codes expire? Static vs dynamic, and the fine print
-24. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
-25. **45** Passport photo sizes by country, from each government's own page
-26. **39** Compress a video for Discord: the math for the 20 MB limit
-27. **44** Free trial conversion rates: why the benchmarks disagree
-28. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
+20. **59** Micro-SaaS ideas: where 50 that make money got theirs
+21. **37** Do QR codes expire? Static vs dynamic, and the fine print
+22. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
+23. **45** Passport photo sizes by country, from each government's own page
+24. **39** Compress a video for Discord: the math for the 20 MB limit
+25. **44** Free trial conversion rates: why the benchmarks disagree
+26. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
 
-**Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written and held by the owner. **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43. A parked topic comes back only with a new angle that passes all four tests.
+**Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written and held by the owner; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
 
 **How the new topics were found (2026-12-01).** Content studio's keyword research, one `keywords.ideas` run per candidate ([Appendix D](#appendix-d-demand-evidence-2026-12-01)); our own article views, 23 Oct–4 Nov 2026 (GoatCounter, from the parent session's handoff): of 1,012 page views 87 were articles, almost all on 2021 founder posts (`when-is-the-right-time-to-launch-an-mvp` 8, `how-to-get-successful-startup-ideas` 7), while each new rule explainer had 2. Readers come for lasting questions (launching, ideas) and for tools, not for rules. Each candidate also had to have an experiment a lane can run on the VPS with open tools and our own.
 
@@ -504,6 +502,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Internal links:** /tools/seo/robots-txt-generator/, /tools/seo/robots-txt-tester/, /tools/seo/sitemap-generator/.
 - **Bar:** cares ✓ (`llms txt` level 3; HN 66) · evergreen ✓ (the question "do bots read it" lasts; the numbers are rerun) · own research ✓ (our own server logs, below) · new ✓ (what AI bots fetched on a real site, by user agent).
 - **Experiment (2026-12-01):** Count, from buffermint.com's own access logs over at least 8 weeks, fetches of `/robots.txt`, `/llms.txt` and `/tools/llms.txt` by AI crawler user agents (GPTBot, ClaudeBot, PerplexityBot and others, verified by their published IP ranges where possible), and whether disallowed paths were fetched anyway. The logs are on the VPS; the coordinator may need to give the lane read access, so ask before assuming it.
+- **Blocker:** buffermint.com is served by Cloudflare Pages, so its requests never reach the VPS (`/var/log/caddy/buffermint.log` covers only the noindex preview host, `stats.log` only GoatCounter hits). Needs Cloudflare request logs or a Pages Function that logs bot fetches before the experiment can run (review, 2026-12-01).
 - **Status:** todo
 
 ### 47. Launching on Hacker News: what 12 months of Show HN scores show · `later`
@@ -513,14 +512,14 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://hn.algolia.com/api (the data), https://minimaxir.com/2014/07/show-hn/ *(read 2026-10-31)*, https://www.amplifypartners.com/blog-posts/what-gets-to-the-front-page-of-hacker-news (found 2026-10-31), https://www.lucasfcosta.com/blog/hn-launch (found 2026-10-31), https://www.indiehackers.com/post/front-page-of-hn-the-full-postmortem-traffic-lessons-surprises-cbe9e0a7f6 (found 2026-10-31).
 - **Internal links:** /articles/launch-your-micro-saas-product, /articles/when-is-the-right-time-to-launch-an-mvp, /tools/seo/headline-analyzer/.
 - **Bar:** cares ~ (weak search, level 2, but founders ask it; kept for the data) · evergreen ✓ (rerun yearly) · own research ✓ (12 months of Show HN from the Algolia API) · new ✓ (a 2025–26 distribution; the most-cited one is from 2014).
-- **Status:** todo
+- **Status:** parked 2026-12-01: weak demand (level 2), so it fails test 1, as topic 32 does; it comes back with stronger demand evidence.
 
 ### 48. How many pages is 1,000 words? We typeset it 48 ways · `next`
 - **Keyword:** `how many pages is 1000 words` (Content studio band high, score 100, Google and Bing; 38 ideas, 10 high, most of them the same question with "single spaced", "double spaced", "MLA", "APA", "handwritten"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
 - **Lasting question:** a student or writer with a word limit wants to know how many pages it fills, and why the answers online differ.
 - **Demand:** the band above, and the long tail of format variants shows people ask it for their own setup. We also have a tool that answers it (`/tools/education/words-to-pages/`), so the post can test our own estimate.
 - **Search intent:** a quick answer, then "for my format".
-- **Experiment:** cut 3 public-domain texts (Project Gutenberg: a novel, an essay, a technical manual) to exactly 1,000 words, typeset each with LibreOffice headless in 4 metric-compatible fonts (Liberation Serif = Times New Roman, Liberation Sans = Arial, Carlito = Calibri, and one more) × 11 and 12 pt × single, 1.5 and double spacing, on US Letter and A4, plus the MLA and APA presets; count pages from the PDFs. Then run the same texts through our words-to-pages tool and report how far its estimate is from the measured count.
+- **Experiment:** cut 3 public-domain texts (Project Gutenberg: a novel, an essay, a technical manual) to exactly 1,000 words, typeset each with LibreOffice headless in 4 metric-compatible fonts (Liberation Serif = Times New Roman, Liberation Sans = Arial, Carlito = Calibri, Caladea = Cambria) × 11 and 12 pt × single, 1.5 and double spacing, on US Letter and A4, plus the MLA and APA presets; count pages from the PDFs. Then run the same texts through our words-to-pages tool and report how far its estimate is from the measured count.
 - **Expected finding:** one sentence like "1,000 words runs from about 1.6 to 4.3 pages; spacing moves it 2×, the font up to 20%, and the text itself (dialogue vs dense prose) about 10%", with the exact numbers from the run.
 - **Sources:** https://style.mla.org/formatting-papers/ (to open), https://apastyle.apa.org/style-grammar-guidelines/paper-format (to open), https://github.com/liberationfonts/liberation-fonts (metric compatibility, to open), https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html (headless conversion, to open), https://www.gutenberg.org/ (the texts).
 - **Internal links:** /tools/education/words-to-pages/, /tools/text/word-counter/, /tools/text/word-frequency-counter/.
@@ -990,7 +989,7 @@ Content studio's keyword research (`node ../bin/content-studio run keywords.idea
 
 | keyword | band (score) | engines | ideas returned (high) | Wikipedia article, avg views per month |
 |---|---|---|---|---|
-| how many pages is 1000 words | high (100) | Google, Bing | 38 (10) | Words per minute: 4,101/mo (a near match) |
+| how many pages is 1000 words | high (100) | Google, Bing | 38 (10) | — (no matching article; "Words per minute" is about speaking speed) |
 | how big is a 1 minute video | high (100) | Google, Bing | 5 (4) | — (matched a song) |
 | best video format for small file size | high (100) | Google, Bing | 1 (1) | — |
 | png vs jpg file size | high (100) | Google, Bing | 10 (3) | PNG: 17,180/mo |

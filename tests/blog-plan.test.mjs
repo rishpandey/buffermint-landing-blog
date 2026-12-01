@@ -68,6 +68,11 @@ function barProblems(plan) {
     seen.add(n);
     const t = byNumber.get(n);
     if (!t) problems.push(`ranked queue: topic ${n} does not exist`);
+    // A queued todo topic is what the next lane writes, so it must pass all four tests outright and be startable.
+    else if (t.status === 'todo') {
+      if (/[~✗]/.test(t.field('Bar'))) problems.push(`ranked queue: topic ${n} does not pass all four tests`);
+      if (t.field('Blocker').trim()) problems.push(`ranked queue: topic ${n} has a Blocker`);
+    }
   }
   const todo = queue.filter((n) => byNumber.get(n)?.status === 'todo').length;
   if (todo < QUEUE_MIN) problems.push(`ranked queue holds ${todo} todo topics, need ${QUEUE_MIN}`);
@@ -369,8 +374,9 @@ test('barProblems catches a missing Bar, an unexplained park, missing bar fields
   const done = good.replace(/(### 100\.[\s\S]*?- \*\*Status:\*\* )todo/, '$1writing 2026-12-02')
     .replace(/(### 101\.[\s\S]*?- \*\*Status:\*\* )todo/, '$1parked 2026-12-02: no experiment possible');
   assert.deepEqual(barProblems(done), [], 'a queued topic that moved on to writing or parked is fine');
-  const bad = queue([100, 100, 1, 999]) + topic(100, 'todo', '- **Lasting question:** q\n') + topic(2, 'parked') + topic(4, 'parked 2026-12-01:')
-    + topic(5, 'todo', '- **Bar:** ok\n') + topic(1, 'published 2026-10-01');
+  const bad = queue([100, 100, 1, 999, 6, 7]) + topic(100, 'todo', '- **Lasting question:** q\n') + topic(2, 'parked') + topic(4, 'parked 2026-12-01:')
+    + topic(5, 'todo', '- **Bar:** ok\n') + topic(1, 'published 2026-10-01')
+    + topic(6, 'todo', '- **Bar:** cares ~ (weak) · new ✓\n') + topic(7, 'todo', '- **Bar:** ok\n- **Blocker:** no logs\n');
   assert.deepEqual(barProblems(bad), [
     'topic 100: open with no Bar line',
     'topic 100: no Demand',
@@ -380,7 +386,9 @@ test('barProblems catches a missing Bar, an unexplained park, missing bar fields
     'topic 4: parked with no date and reason',
     'ranked queue: topic 100 twice',
     'ranked queue: topic 999 does not exist',
-    'ranked queue holds 2 todo topics, need 5',
+    'ranked queue: topic 6 does not pass all four tests',
+    'ranked queue: topic 7 has a Blocker',
+    'ranked queue holds 4 todo topics, need 5',
     'topic 5: todo but not in the ranked queue and no Blocker',
   ]);
 });
