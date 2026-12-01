@@ -470,3 +470,17 @@ test('gitPublished reads a post as it is on origin/main, and null for one that i
   assert.match(gitPublished(name), /^---\r?\n/);
   assert.equal(gitPublished('not-a-post-on-main.blade.md'), null);
 });
+
+// The scheduled post's brief (ops repo, a sibling checkout on the VPS) must send lanes to the ranked queue and hold
+// them to the owner's bar (2026-12-01), or the plan's order and rules are bypassed. Skipped, with the reason, without it.
+test('the scheduled post brief takes the ranked queue and holds the bar', (t) => {
+  const file = join(root, '..', 'company', 'templates', 'blog-post.md');
+  if (!existsSync(file)) return t.skip('no ../company/templates/blog-post.md here (the ops repo is a sibling checkout on the VPS)');
+  const brief = readFileSync(file, 'utf8');
+  assert.match(brief, /first `todo` topic in the ranked queue/);
+  assert.match(brief, /four tests/);
+  assert.match(brief, /Reject the post if it misses any one of the four/);
+  assert.match(brief, /Run the topic's experiment/);
+  assert.doesNotMatch(brief, /1,200–2,500 words/, 'the fixed length pushes padding');
+  assert.ok(parseQueue(plan).length >= QUEUE_MIN, 'the queue it points at is there');
+});
