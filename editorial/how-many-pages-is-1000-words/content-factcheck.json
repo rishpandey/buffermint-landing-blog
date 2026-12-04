@@ -1,0 +1,417 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How many pages is 1000 words? We typeset it 144 ways (16 to fix)",
+  "created_at": "2026-12-04T13:17:39.687Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "f83210a78482ba797a3ac8fcc6c5417e",
+    "checked_at": "2026-12-04T13:17:39.686Z",
+    "blockers": [
+      "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/results.csv (answered 404)",
+      "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/pages.py (answered 404)",
+      "Unsupported claim (50%): add a source link or put it in the facts sheet: \"The answer most pages give, 4 pages double spaced and 2 single, is about 50% too high for an essay.\"",
+      "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"Typeset the same way, 1,000 words from a novel's opening chapters filled 3.4 pages.\"",
+      "Unsupported claim (26%): add a source link or put it in the facts sheet: \"That gap between kinds of text, 26% on average, was bigger than the gap between fonts.\"",
+      "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"We typeset three 1,000-word texts in 48 setups each and measured every page.\"",
+      "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"Across all 144 typesettings (both sizes and both paper sizes included), 1,000 words ran from 1.07 pages (the essay, 11-p\"",
+      "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"On 4 December 2026 we took the first 1,000 words of three public-domain texts from Project Gutenberg, chosen because the\"",
+      "Unsupported claim (66%): add a source link or put it in the facts sheet: \"LibreOffice 26.2 turned each one into a PDF, and poppler's pdftotext read where the last line ends, so 2.66 means two fu\"",
+      "Unsupported claim (1.98 times, 19%): add a source link or put it in the facts sheet: \"1. Line spacing. Double spacing gave 1.98 times the pages of single spacing (1.92–2.04). 2. Font size. Going from 11 to \"",
+      "Unsupported claim (26%, 35%, 9.5%, 14%): add a source link or put it in the facts sheet: \"The novel needed 26% more pages on average, and up to 35% more. 4. The font. The widest font in the same setup took 9.5%\"",
+      "Unsupported claim (5%, 9%): add a source link or put it in the facts sheet: \"Times New Roman was the most compact in all 36 comparisons; Arial took the most room in 25 and Calibri in the other 11. \"",
+      "Unsupported claim (7%): add a source link or put it in the facts sheet: \"It does fit 5–7% more words on each line than Arial.\"",
+      "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the title page counts.\"",
+      "Unsupported claim (5%, 32%, 25%): add a source link or put it in the facts sheet: \"Across 108 of our setups (it has no Cambria option) it was 5% high for the novel on average but 32% high for the essay a\"",
+      "Unsupported claim (5%): add a source link or put it in the facts sheet: \"- Essay or report, normal paragraphs: about 365 words per page in Times New Roman, 335 in Arial or Calibri. - Lots of di\""
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-pages-is-1000-words (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-pages-is-1000-words)",
+      "Not checked: https://www.gutenberg.org/ebooks/1342 (www.gutenberg.org/robots.txt could not be read, so nothing is fetched)",
+      "Not checked: https://www.gutenberg.org/ebooks/71 (www.gutenberg.org/robots.txt could not be read, so nothing is fetched)",
+      "Not checked: https://www.gutenberg.org/ebooks/1228 (www.gutenberg.org/robots.txt could not be read, so nothing is fetched)"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/results.csv",
+        "text": "our measurement",
+        "external": true,
+        "verdict": "dead",
+        "status": 404,
+        "detail": "answered 404"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/pages.py",
+        "text": "pages.py",
+        "external": true,
+        "verdict": "dead",
+        "status": 404,
+        "detail": "answered 404"
+      },
+      {
+        "url": "/tools/education/words-to-pages/",
+        "text": "words to pages calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/text/word-counter/",
+        "text": "word counter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-pages-is-1000-words",
+        "text": "pages.py, results.csv and the three texts",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-pages-is-1000-words"
+      },
+      {
+        "url": "https://www.gutenberg.org/ebooks/1342",
+        "text": "Pride and Prejudice",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "www.gutenberg.org/robots.txt could not be read, so nothing is fetched"
+      },
+      {
+        "url": "https://www.gutenberg.org/ebooks/71",
+        "text": "On the Duty of Civil Disobedience",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "www.gutenberg.org/robots.txt could not be read, so nothing is fetched"
+      },
+      {
+        "url": "https://www.gutenberg.org/ebooks/1228",
+        "text": "On the Origin of Species",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "www.gutenberg.org/robots.txt could not be read, so nothing is fetched"
+      },
+      {
+        "url": "https://www.grammarly.com/blog/frequently-asked-questions/how-many-pages-is-1000-words/",
+        "text": "How many pages is 1,000 words?",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://reedsy.com/blog/how-many-pages-is-1000-words",
+        "text": "How many pages is 1,000 words?",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.wps.com/blog/how-many-pages-is-a-1000-word-essay-length-guide/",
+        "text": "How many pages is a 1000-word essay?",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://owl.purdue.edu/owl/research_and_citation/mla_style/mla_formatting_and_style_guide/mla_general_format.html",
+        "text": "MLA general format",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html",
+        "text": "APA general format",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.trentu.ca/academicskills/node/5235",
+        "text": "APA 7 student paper format",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.dummies.com/article/technology/software/microsoft-products/word/how-to-update-the-normal-style-in-word-2016-140293",
+        "text": "How to update the Normal style in Word 2016",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/liberationfonts/liberation-fonts",
+        "text": "Liberation fonts",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/googlefonts/carlito",
+        "text": "Carlito",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://packages.fedoraproject.org/pkgs/google-crosextra-caladea-fonts/google-crosextra-caladea-fonts",
+        "text": "Caladea package",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "In 12-point Times New Roman, double spaced, on US Letter with 1-inch margins, 1,000 words of essay prose fill 2.7 pages in our measurement: the third page about two-thirds full.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [
+          "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/results.csv"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "The answer most pages give, 4 pages double spaced and 2 single, is about 50% too high for an essay.",
+        "numbers": [
+          "50%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Typeset the same way, 1,000 words from a novel's opening chapters filled 3.4 pages.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That gap between kinds of text, 26% on average, was bigger than the gap between fonts.",
+        "numbers": [
+          "26%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We typeset three 1,000-word texts in 48 setups each and measured every page.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Across all 144 typesettings (both sizes and both paper sizes included), 1,000 words ran from 1.07 pages (the essay, 11-point Times, single spaced, A4) to 3.62 pages (the novel, 12-point Arial, double spaced, Letter).",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On 4 December 2026 we took the first 1,000 words of three public-domain texts from Project Gutenberg, chosen because they're built differently:",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "LibreOffice 26.2 turned each one into a PDF, and poppler's pdftotext read where the last line ends, so 2.66 means two full pages and 66% of the third page's text area.",
+        "numbers": [
+          "66%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "1. Line spacing. Double spacing gave 1.98 times the pages of single spacing (1.92–2.04). 2. Font size. Going from 11 to 12 point added 19% on average.",
+        "numbers": [
+          "1.98 times",
+          "19%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The novel needed 26% more pages on average, and up to 35% more. 4. The font. The widest font in the same setup took 9.5% more pages than the narrowest, at most 14%.",
+        "numbers": [
+          "26%",
+          "35%",
+          "9.5%",
+          "14%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Times New Roman was the most compact in all 36 comparisons; Arial took the most room in 25 and Calibri in the other 11. 5. Paper. A4 is taller and narrower than Letter, and held about 5% more text (up to 9%).",
+        "numbers": [
+          "5%",
+          "9%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "It does fit 5–7% more words on each line than Arial.",
+        "numbers": [
+          "7%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the title page counts.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Across 108 of our setups (it has no Cambria option) it was 5% high for the novel on average but 32% high for the essay and 25% high for the science writing.",
+        "numbers": [
+          "5%",
+          "32%",
+          "25%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- Essay or report, normal paragraphs: about 365 words per page in Times New Roman, 335 in Arial or Calibri. - Lots of dialogue, lists or short paragraphs: about 295 in Times, 275 in Arial or Calibri. - Single spaced: double those. 11 point: add about a fifth. A4: add 5%.",
+        "numbers": [
+          "5%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- Our measurement: pages.py, results.csv and the three texts (LibreOffice 26.2.6.3, poppler 26.01, Liberation fonts 2.1, Carlito 1.10, Caladea 1.00; run 4 December 2026). - Project Gutenberg: Pride and Prejudice, On the Duty of Civil Disobedience, On the Origin of Species. - Grammarly, How many pages is 1,000 words? (updated June 2025). - Reedsy, How many pages is 1,000 words? (March 2025). - WPS,",
+        "numbers": [
+          "1,000",
+          "1,000"
+        ],
+        "cues": [],
+        "links": [
+          "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-pages-is-1000-words",
+          "https://www.gutenberg.org/ebooks/1342",
+          "https://www.gutenberg.org/ebooks/71",
+          "https://www.gutenberg.org/ebooks/1228",
+          "https://www.grammarly.com/blog/frequently-asked-questions/how-many-pages-is-1000-words/",
+          "https://reedsy.com/blog/how-many-pages-is-1000-words",
+          "https://www.wps.com/blog/how-many-pages-is-a-1000-word-essay-length-guide/",
+          "https://owl.purdue.edu/owl/research_and_citation/mla_style/mla_formatting_and_style_guide/mla_general_format.html",
+          "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html",
+          "https://www.trentu.ca/academicskills/node/5235",
+          "https://www.dummies.com/article/technology/software/microsoft-products/word/how-to-update-the-normal-style-in-word-2016-140293",
+          "https://github.com/liberationfonts/liberation-fonts",
+          "https://github.com/googlefonts/carlito",
+          "https://packages.fedoraproject.org/pkgs/google-crosextra-caladea-fonts/google-crosextra-caladea-fonts"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      }
+    ],
+    "guard": []
+  }
+}
