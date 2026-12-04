@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: how big is a 1 minute video",
-  "created_at": "2026-12-04T21:13:14.159Z",
+  "created_at": "2026-12-04T21:22:20.697Z",
   "data": {
     "score": 94,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "1 time in 1591 words."
+        "detail": "1 time in 1626 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1591 words."
+        "detail": "1626 words."
       },
       {
         "id": "links.internal",
@@ -126,7 +126,7 @@
       }
     ],
     "stats": {
-      "words": 1591,
+      "words": 1626,
       "sentences": 85,
       "reading_ease": 82,
       "reading_minutes": 7,

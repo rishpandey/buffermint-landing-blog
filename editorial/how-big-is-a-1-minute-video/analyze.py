@@ -114,7 +114,7 @@ def report(rows):
                 cells.append(f'CRF {v}: {st.mean(r["mb_per_min"] for r in rs):.1f}')
         lines.append(f'{h}p ' + ', '.join(cells))
     lines.append('')
-    lines.append('## Encode time per 5 s clip at the matched-quality neighbourhood (s, mean of scenes, CRF ladder midpoint)')
+    lines.append('## Encode time per 5 s clip at each codec\'s CRF ladder midpoint (different quality levels; s, mean of scenes; shared busy server, order only)')
     for h in heights:
         cells = []
         for c in CODECS:

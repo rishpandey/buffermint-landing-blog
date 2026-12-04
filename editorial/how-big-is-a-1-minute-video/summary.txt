@@ -63,7 +63,7 @@ per scene saving vs H.264 (ssim):
 1080p CRF 20: 66.5, CRF 23: 42.1, CRF 26: 28.7, CRF 29: 20.3, CRF 32: 14.8
 1440p CRF 20: 123.8, CRF 23: 69.5, CRF 26: 46.1, CRF 29: 32.5, CRF 32: 23.6
 
-## Encode time per 5 s clip at the matched-quality neighbourhood (s, mean of scenes, CRF ladder midpoint)
+## Encode time per 5 s clip at each codec's CRF ladder midpoint (different quality levels; s, mean of scenes; shared busy server, order only)
 720p H.264 (x264) CRF 26: 7 s, HEVC (x265) CRF 28: 15 s, VP9 (libvpx) CRF 36: 19 s, AV1 (SVT-AV1) CRF 36: 14 s
 1080p H.264 (x264) CRF 26: 11 s, HEVC (x265) CRF 28: 25 s, VP9 (libvpx) CRF 36: 30 s, AV1 (SVT-AV1) CRF 36: 18 s
 1440p H.264 (x264) CRF 26: 28 s, HEVC (x265) CRF 28: 48 s, VP9 (libvpx) CRF 36: 61 s, AV1 (SVT-AV1) CRF 36: 49 s

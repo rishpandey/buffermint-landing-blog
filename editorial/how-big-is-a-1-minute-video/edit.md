@@ -15,6 +15,7 @@ Reread the whole draft as an editor on 2026-12-05, in the order the workflow ask
 - "Most people who compress a video never touch the quality setting": an unsourced claim about people; now "Many comparisons, and many people … leave the quality setting alone", and "mostly measures" softened to "partly measures" (half of HEVC's apparent saving is quality, not all of it).
 - Compressor paragraph: "The preset is a bitrate, not a quality level" → "sets a bitrate, not a quality".
 - Second pass after Content studio: "the most common format" (unsourced) → "the format nearly every device plays" (MDN: broadly compatible); "visibly lower quality" → "measurably" (we measured scores, not viewers); split the four paragraphs over 120 words; keyword phrase into the description and one H2.
+- Code review fixes: run date "5 December 2026" → "December 2026" (the post is dated 12-02, and a later day in the body breaks the owner's date rule); "We traced where that figure comes from" → our defaults "show how a gap that size can appear in a test" (we didn't trace MDN's figure); VP9/SSIM on the street scene now gives the numbers (−7%, +4%, +11%) instead of "slightly ahead … a tie at best"; encode times labelled as each ladder's midpoint CRF.
 
 ## Date
 `date: 2026-12-02`, not today (2026-12-05): the newest post is dated 2026-12-04 and `tests/posts.test.mjs` wants no future dates and 2+ days between posts, so no date from 12-03 to today passes; 12-02 is free and keeps 11-30, 12-02, 12-04 two days apart. The review may redate to 12-06 or later if it merges then.

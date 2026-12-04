@@ -1,15 +1,15 @@
 {
   "type": "content.fact_check",
-  "title": "Fact check: How big is a 1-minute video? 4 formats at the same quality (15 to fix)",
-  "created_at": "2026-12-04T21:13:18.196Z",
+  "title": "Fact check: How big is a 1-minute video? 4 formats at the same quality (16 to fix)",
+  "created_at": "2026-12-04T21:22:22.736Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "3f679ef6a161474a147ff3cc3ea33a05",
-    "checked_at": "2026-12-04T21:13:18.196Z",
+    "content_md5": "41b3ba46023cbfdfbee5ea67d0f30ceb",
+    "checked_at": "2026-12-04T21:22:22.735Z",
     "blockers": [
       "Unsupported claim (29%, 14%, 39%): add a source link or put it in the facts sheet: \"That's 29%, 14% and 39% smaller than H.264, a smaller saving than the \"half the size\" figure often quoted for HEVC.\"",
-      "Unsupported claim (60%): add a source link or put it in the facts sheet: \"We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, \"",
+      "Unsupported claim (60%): add a source link or put it in the facts sheet: \"Our defaults show how a gap that size can appear in a test: run each encoder at its own default setting and HEVC does co\"",
       "Unsupported claim (29%, 14%, 39%): add a source link or put it in the facts sheet: \"| Resolution | H.264 | HEVC (H.265) | VP9 | AV1 | |---|---|---|---|---| | 720p | 21.7 (11.9–30.9) | 16.3 (8.1–22.2) | 19\"",
       "Unsupported claim (51%, 39%): add a source link or put it in the facts sheet: \"It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at\"",
       "Unsupported claim (1,000,000): add a source link or put it in the facts sheet: \"- To turn a bitrate into a size: every 1 Mbit/s is 7.5 MB per minute (1,000,000 bits × 60 seconds ÷ 8 bits per byte; MB \"",
@@ -19,6 +19,7 @@
       "Unsupported claim (52%): add a source link or put it in the facts sheet: \"The AV1 default is 52% smaller and 1.2 dB lower.\"",
       "Unsupported claim (52%): add a source link or put it in the facts sheet: \"Switching format, by comparison, saved at most about half (52% on XPSNR, for AV1 on the conversation).\"",
       "Unsupported claim (28%, 52%, 17%, 35%, 5%, 12%, 21%, 25%): add a source link or put it in the facts sheet: \"- AV1 saved 28% to 52% across the nine scene and resolution pairs, most on the quiet conversation. - HEVC saved 17% to 3\"",
+      "Unsupported claim (7%, 4%, 11%): add a source link or put it in the facts sheet: \"SSIM disagreed at the larger sizes: it had VP9 7% behind at 720p but 4% and 11% ahead at 1080p and 1440p, so on this sce\"",
       "Unsupported claim (2.25 times, 1.94 times, 1.78 times, 1.65 times): add a source link or put it in the facts sheet: \"Size also grows more slowly than the picture. 1080p has 2.25 times the pixels of 720p and needed 1.94 times the data in \"",
       "Unsupported claim (4K): add a source link or put it in the facts sheet: \"We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.\"",
       "Unsupported claim (4K, 4K, 1,714): add a source link or put it in the facts sheet: \"More frames per second need more data, though less than in proportion, because neighbouring frames are more alike. - No \"",
@@ -152,7 +153,7 @@
       },
       {
         "kind": "number",
-        "text": "We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.",
+        "text": "Our defaults show how a gap that size can appear in a test: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.",
         "numbers": [
           "60%"
         ],
@@ -282,6 +283,21 @@
           "12%",
           "21%",
           "25%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "SSIM disagreed at the larger sizes: it had VP9 7% behind at 720p but 4% and 11% ahead at 1080p and 1440p, so on this scene the two metrics don't settle it.",
+        "numbers": [
+          "7%",
+          "4%",
+          "11%"
         ],
         "cues": [],
         "links": [],

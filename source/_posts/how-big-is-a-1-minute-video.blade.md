@@ -14,7 +14,7 @@ extends: _layouts.post
 
 A minute of 1080p video at 24 frames per second took **42 MB** as H.264, the format nearly every device plays, at the quality FFmpeg's H.264 encoder gives by default. That's the average of three film scenes, and the scene alone moved it from **24 MB** (two people talking indoors) to **59 MB** (a robot fight full of smoke). At 720p the same minute averaged 22 MB, and at 1440p 70 MB.
 
-At the *same* measured quality, the newer formats needed less: **30 MB** for HEVC, **36 MB** for VP9 and **26 MB** for AV1. That's 29%, 14% and 39% smaller than H.264, a smaller saving than the "half the size" figure often quoted for HEVC. We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.
+At the *same* measured quality, the newer formats needed less: **30 MB** for HEVC, **36 MB** for VP9 and **26 MB** for AV1. That's 29%, 14% and 39% smaller than H.264, a smaller saving than the "half the size" figure often quoted for HEVC. Our defaults show how a gap that size can appear in a test: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.
 
 We encoded three lossless scenes 243 ways and scored every file against the original.
 
@@ -61,13 +61,13 @@ The savings themselves depended on the scene:
 
 - **AV1** saved 28% to 52% across the nine scene and resolution pairs, most on the quiet conversation.
 - **HEVC** saved 17% to 35%, least on the street scene.
-- **VP9** lost to H.264 on the street scene at every resolution on XPSNR, needing 5% to 12% *more* data for the same score; on the other two scenes it saved 21% to 25%. SSIM had VP9 slightly ahead at 1080p and 1440p on that scene, so call it a tie at best. Fine, static detail such as leaves and iron railings is where VP9 did worst here.
+- **VP9** lost to H.264 on the street scene at every resolution on XPSNR, needing 5% to 12% *more* data for the same score; on the other two scenes it saved 21% to 25%. SSIM disagreed at the larger sizes: it had VP9 7% behind at 720p but 4% and 11% ahead at 1080p and 1440p, so on this scene the two metrics don't settle it. Fine, static detail such as leaves and iron railings is where VP9 did worst here.
 
 Size also grows more slowly than the picture. 1080p has 2.25 times the pixels of 720p and needed 1.94 times the data in H.264; 1440p has 1.78 times the pixels of 1080p and needed 1.65 times. So don't scale a per-minute figure by the pixel count: it overestimates.
 
 ## How we measured
 
-On 5 December 2026 we took three 5-second scenes (120 frames each at 24 fps) from *Tears of Steel*, the Blender Foundation's 2012 live-action short, released under CC-BY 3.0. We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.
+In December 2026 we took three 5-second scenes (120 frames each at 24 fps) from *Tears of Steel*, the Blender Foundation's 2012 live-action short, released under CC-BY 3.0. We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.
 
 It's camera footage with grain and visual effects, closer to what a phone records than an animated film would be.
 
@@ -83,7 +83,7 @@ The limits, so you can judge the numbers:
 - **24 fps, not 30 or 60.** Phones usually record at 30 fps or more. More frames per second need more data, though less than in proportion, because neighbouring frames are more alike.
 - **No 4K UHD.** The film's 4K frame is 1,714 lines tall once cropped to 16:9, so 3840 × 2160 would have meant upscaling. We stopped at 1440p.
 - **Not VMAF.** We had planned to match quality on VMAF, Netflix's metric, but the FFmpeg build on our server lacks it, so we used the two metrics FFmpeg has built in. That's why we report both.
-- **Encoder speed is rough.** The runs shared a busy six-core server. Only the order is worth quoting: per 5-second 1080p clip, x264 took about 11 seconds, SVT-AV1 18, x265 25 and VP9 30.
+- **Encoder speed is rough.** The runs shared a busy six-core server. Only the order is worth quoting: per 5-second 1080p clip at the middle of each quality range (x264 CRF 26, x265 CRF 28, VP9 and AV1 CRF 36), x264 took about 11 seconds, SVT-AV1 18, x265 25 and VP9 30.
 
 ## Which format to use for a smaller file
 
@@ -100,7 +100,7 @@ If you need a file under a size limit, set the target size in the compressor and
 
 ## Sources
 
-- Our measurement: [prepare.sh, bench.py, analyze.py and results.csv](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video) (FFmpeg 8.0.1, x264 core 165, x265 4.1, libvpx 1.16.0, SVT-AV1 2.3.0; run 5 December 2026).
+- Our measurement: [prepare.sh, bench.py, analyze.py and results.csv](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video) (FFmpeg 8.0.1, x264 core 165, x265 4.1, libvpx 1.16.0, SVT-AV1 2.3.0; run December 2026).
 - Blender Foundation, *Tears of Steel* (2012), CC-BY 3.0: [frames and licence on Xiph.Org's media server](https://media.xiph.org/tearsofsteel/README.txt).
 - FFmpeg, [filter documentation: xpsnr and ssim](https://ffmpeg.org/ffmpeg-filters.html#xpsnr), and the authors' page for Helmrich et al., [A study of XPSNR for video compression with different resolutions and bit depths](http://www.ecodis.de/xpsnr.htm) (ITU Journal: ICT Discoveries, 2020).
 - x265 project, [command line options](https://x265.readthedocs.io/en/master/cli.html) (default rate factor 28, preset medium).

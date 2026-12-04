@@ -9,7 +9,7 @@
 | 3 | 720p averaged 22 MB, 1440p 70 MB | ours: summary.txt H.264 CRF ladder | 21.7 and 69.5 |
 | 4 | Same quality: 30 MB HEVC, 36 MB VP9, 26 MB AV1; 29%, 14%, 39% smaller | ours: summary.txt, matched on xpsnr, 1080p row | 30.0, 36.3, 25.8; hevc 29%, vp9 14%, av1 39% |
 | 5 | "Half the size" figure often quoted for HEVC | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "Theoretically, HEVC can achieve compressed file sizes half that of AVC but with comparable image quality." |
-| 6 | At defaults HEVC comes out 60% smaller, at lower quality | ours: summary.txt defaults 1080p | x264 42.1 MB XPSNR 37.56; x265 16.7 MB XPSNR 35.91; 1 − 16.7/42.1 = 60% |
+| 6 | At defaults HEVC comes out 60% smaller, at lower quality (the post says this shows how a gap that size can appear in a test, not that it is the figure's origin) | ours: summary.txt defaults 1080p | x264 42.1 MB XPSNR 37.56; x265 16.7 MB XPSNR 35.91; 1 − 16.7/42.1 = 60% |
 | 7 | 243 encodes | ours: results.csv | 243 data rows (180 CRF ladder, 36 defaults, 27 compressor bitrates) |
 | 8 | Full table of MB/min per resolution and codec with min–max | ours: summary.txt, matched on xpsnr | the table cells as printed |
 | 9 | XPSNR is a perceptually weighted measure built into FFmpeg | https://ffmpeg.org/ffmpeg-filters.html#xpsnr | "eXtended Perceptually weighted peak Signal-to-Noise Ratio"; "psychovisually motivated" |
@@ -26,7 +26,7 @@
 | 20 | AV1 saved 28–52% across nine pairs, most on the conversation | ours: summary.txt per scene (xpsnr) | min 28% (1440p street), max 52% (dialogue) |
 | 21 | HEVC saved 17–35%, least on the street scene | ours: summary.txt per scene (xpsnr) | min 17% (720p street), max 35% (1080p dialogue) |
 | 22 | VP9 lost on the street scene at every resolution on XPSNR, 5–12% more; 21–25% saved on the other two | ours: summary.txt per scene (xpsnr) | street −7%, −5%, −12%; others 21–25% |
-| 23 | SSIM had VP9 slightly ahead at 1080p and 1440p on the street scene | ours: summary.txt per scene (ssim) | street 720p −7%, 1080p 4%, 1440p 11% |
+| 23 | SSIM had VP9 7% behind at 720p but 4% and 11% ahead at 1080p and 1440p on the street scene | ours: summary.txt per scene (ssim) | street 720p −7%, 1080p 4%, 1440p 11% |
 | 24 | 1080p has 2.25× the pixels of 720p and needed 1.94× the data; 1440p 1.78× and 1.65× | ours: calculation from summary.txt H.264 CRF 23 | 2,073,600/921,600 = 2.25; 42.1/21.7 = 1.94; 3,686,400/2,073,600 = 1.78; 69.5/42.1 = 1.65 |
 | 25 | Tears of Steel, Blender Foundation, 2012, CC-BY 3.0, live action | https://media.xiph.org/tearsofsteel/README.txt | "(CC) Blender Foundation"; "Creative Commons Attribution 3.0 license"; "Mango Blender Open Movie Project from 2012"; "compositing computer generated elements with live action video" |
 | 26 | Graded 4K frames as uncompressed TIFF | https://media.xiph.org/tearsofsteel/tearsofsteel-4k-tiff/ | graded_edit_NNNNN.tif files, 4096 × 1714, rgb48le (ffprobe) |
@@ -36,7 +36,7 @@
 | 30 | Sizes are video only, × 12 for a minute; interpolated between two nearest steps | ours: bench.py, analyze.py | mb_per_min = bytes × 60 / 5; size_at() |
 | 31 | 4K frame is 1,714 lines once cropped to 16:9 | ours: ffprobe of graded_edit_05000.tif | 4096 × 1714 |
 | 32 | FFmpeg build on our server lacks VMAF | ours: `ffmpeg -filters` shows no libvmaf (only vmafmotion) | – |
-| 33 | Per 5-s 1080p clip: x264 ~11 s, SVT-AV1 18, x265 25, VP9 30 | ours: summary.txt encode time 1080p | 11, 18, 25, 30 s |
+| 33 | Per 5-s 1080p clip at each ladder midpoint (x264 CRF 26, x265 28, VP9/AV1 36): x264 ~11 s, SVT-AV1 18, x265 25, VP9 30 | ours: summary.txt encode time 1080p | 11, 18, 25, 30 s |
 | 34 | iPhones record H.264 under "Most Compatible", HEVC under "High Efficiency", which uses less space | https://support.apple.com/en-us/116944 | "Most Compatible": new videos use JPEG or H.264; HEIF/HEVC "use less storage space" |
 | 35 | Apple calls H.264 the more broadly compatible choice | https://support.apple.com/en-us/116944 | JPEG/H.264 described as more broadly compatible with other devices and operating systems |
 | 36 | HEVC is covered by patents; AV1 and VP9 royalty-free | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "HEVC is a proprietary format and is covered by a number of patents"; AV1 "fully royalty-free"; VP9 "entirely open and royalty-free" |
