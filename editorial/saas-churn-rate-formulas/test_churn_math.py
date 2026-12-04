@@ -106,6 +106,8 @@ def test_growth_table():
     _, _, c200, b200 = cm.growth((200,))[0]
     assert 3.5 < b200 / c200 < 4
     expect("nearly four times ChartMogul's figure")
+    s0, s200 = cm.growth((0,))[0][1], cm.growth((200,))[0][1]
+    expect(f"push it up, from {s0:.2f}% to {s200:.2f}% across the table")
 
 
 def test_ltv_and_benchmarks():
@@ -126,6 +128,44 @@ def test_ltv_and_benchmarks():
     expect(f"came out at **{low:.2f}%** churn by ChartMogul's formula and **{high:.2f}%** by Stripe's")
     assert f"{cm.implied_monthly(91):.2f}%" == "0.78%"
     expect("about 0.78% of revenue lost a month")
+
+
+def test_edge_cases():
+    """The script stays right for other months a reader might try."""
+    cs = cm.build()
+    # a $49 customer who downgrades and then cancels is $49 of churn, not $49 + $30 contraction
+    down = next(c for c in cs if c["start"] == 49 and any(e[1] == "price" for e in c["events"]))
+    down["events"].append((29, "cancel", None))
+    churn, base = cm.chartmogul_gross_mrr(cs)
+    assert (churn, base) == (460 - 30 + 49, 5000)
+    # a 49 -> 19 -> 49 customer nets to no contraction
+    cs = cm.build()
+    down = next(c for c in cs if c["start"] == 49 and any(e[1] == "price" for e in c["events"]))
+    down["events"].append((29, "price", 49))
+    assert cm.chartmogul_gross_mrr(cs) == (460 - 30, 5000)
+    # a renewal more than 30 days delinquent is lost revenue in Baremetrics, as it is a lost customer
+    cs = cm.build()
+    failed = [c for c in cs if cm.unpaid_since(c) is not None]
+    failed[0]["events"] = [(-5, "failed", None)]
+    assert cm.baremetrics_user(cs) == (15, 200) and cm.baremetrics_revenue(cs) == (536 + 19, 5000)
+    # the daily formula skips a cancel-and-come-back on the same day
+    cs = cm.build()
+    base = cm.chartmogul_daily(cs)
+    quiet = next(c for c in cs if c["start"] == 19 and not c["events"])
+    quiet["events"] = [(12, "cancel", None), (12, "reactivate", 19)]
+    assert cm.chartmogul_daily(cs) == base
+
+
+def test_late_failure():
+    """A renewal failing late in the month is still being retried at the window's end: not churn yet anywhere."""
+    old = cm.FIRST_FAILURE
+    try:
+        cm.FIRST_FAILURE = 20  # retries would end on day 34, after the window
+        cs = cm.build()
+        assert cm.stripe_subscriber(cs) == (16, 230)
+        assert cm.textbook(cs) == (10, 200)
+    finally:
+        cm.FIRST_FAILURE = old
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 The data set is invented (the post says so) and kept small enough to follow by hand: 200 paying customers on
 1 November (160 on $19, 40 on $49, so $5,000 MRR), monthly plans only, a 30-day window (days 1-30).
-Formulas, as documented (all read 2026-11-30):
+Formulas, as documented (all read November 2026):
 - Stripe Billing: churned subscribers in the past 30 days / (active subscribers 30 days ago + new subscribers in those
   30 days); a subscriber whose subscriptions are canceled or `unpaid` has churned.
   https://docs.stripe.com/billing/subscriptions/analytics/glossary
@@ -41,7 +41,10 @@ def build(new_signups=30, new_cancels=4):
     # 3 existing $19 customers whose renewal fails on day 8; Stripe's default retries (up to 8 within 2 weeks for new
     # accounts) run out and mark the subscription unpaid on day 22
     for _ in range(3):
-        add(19, events=[(FIRST_FAILURE, "failed", None), (FIRST_FAILURE + RETRY_DAYS, "unpaid", None)])
+        ev = [(FIRST_FAILURE, "failed", None)]
+        if FIRST_FAILURE + RETRY_DAYS <= DAYS:  # still retrying (past_due) at the window's end otherwise
+            ev.append((FIRST_FAILURE + RETRY_DAYS, "unpaid", None))
+        add(19, events=ev)
     # 5 downgrades $49 -> $19, 3 upgrades $19 -> $49
     for d in (4, 10, 16, 21, 27):
         add(49, events=[(d, "price", 19)])
@@ -74,7 +77,7 @@ def start_mrr(cs):
 
 def stripe_subscriber(cs):
     # distinct subscribers who churned (canceled or unpaid) in the window
-    churned = sum(1 for c in cs if any(e[1] in ("cancel", "unpaid") for e in c["events"]))
+    churned = sum(1 for c in cs if any(e[1] in ("cancel", "unpaid") and e[0] <= DAYS for e in c["events"]))
     new = sum(1 for c in cs if c["joined"] is not None)
     return churned, len(starting(cs)) + new
 
@@ -96,6 +99,19 @@ def unpaid_since(c):
     return since
 
 
+def ends_unpaid(c):
+    """Marked unpaid inside the window and not paid or reactivated since (a card still being retried isn't lost yet)."""
+    state = None
+    for d, kind, _ in sorted(c["events"]):
+        if d > DAYS:
+            break
+        if kind == "unpaid":
+            state = "unpaid"
+        elif kind in ("paid", "reactivate"):
+            state = None
+    return state == "unpaid"
+
+
 def chartmogul_standard(cs):
     churned = {c["id"] for c in cs if any(e[1] == "cancel" for e in c["events"])}  # unpaid stays past due by default
     joined_and_churned = {c["id"] for c in cs if c["id"] in churned and c["joined"] is not None}
@@ -112,9 +128,10 @@ def chartmogul_daily(cs):
         base = len(active)
         lost = 0
         for c in cs:
-            for d, kind, _ in c["events"]:
-                if d == day and kind == "cancel" and c["id"] in active:
-                    lost += 1
+            today = {kind for d, kind, _ in c["events"] if d == day}
+            # a customer who cancels and comes back on the same day isn't lost that day
+            if "cancel" in today and "reactivate" not in today and c["id"] in active:
+                lost += 1
         if base:
             total += lost / base
         for c in cs:  # apply the day's changes after measuring it
@@ -145,14 +162,25 @@ def textbook(cs):
     """Customers paying on day 1 who aren't paying at the end; churn that came back within the month isn't counted."""
     lost = 0
     for c in starting(cs):
-        if ends_cancelled(c) or unpaid_since(c) is not None:
+        if ends_cancelled(c) or ends_unpaid(c):
             lost += 1
     return lost, len(starting(cs))
 
 
+def end_price(c):
+    """The customer's price after the window's price changes (cancellation aside)."""
+    price = c["start"]
+    for d, kind, val in sorted(c["events"]):
+        if kind == "price":
+            price = val
+    return price
+
+
 def chartmogul_gross_mrr(cs):
+    """Net movements per customer over the interval: a customer who ends cancelled is churn at their starting MRR
+    (earlier price changes net into it); otherwise a lower end price than start price is contraction."""
     churn = sum(c["start"] for c in starting(cs) if ends_cancelled(c))
-    contraction = sum(c["start"] - e[2] for c in starting(cs) for e in c["events"] if e[1] == "price" and e[2] < c["start"])
+    contraction = sum(max(0, c["start"] - end_price(c)) for c in starting(cs) if not ends_cancelled(c))
     return churn + contraction, start_mrr(cs)
 
 
@@ -170,6 +198,11 @@ def baremetrics_revenue(cs, count_reactivated=False):
                 if val < price:
                     lost += price - val
                 price = val
+        # delinquent for more than 30 days counts as cancelled (as in baremetrics_user)
+        since = unpaid_since(c)
+        if (since is not None and delinquent_days(since) > BAREMETRICS_DELINQUENT
+                and not any(e[1] == "cancel" for e in c["events"])):
+            lost += price
     return lost, start_mrr(cs)
 
 

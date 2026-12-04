@@ -90,7 +90,7 @@ We ran the same test on our month. The existing 200 customers behave exactly as 
 | 100 | 9.33% | 5.00% | 11.50% |
 | 200 | 10.50% | 5.00% | 18.50% |
 
-ChartMogul's Standard formula ignores new customers on both sides, so it doesn't move. Stripe adds new customers to both sides, so new customers who leave quickly raise it a little. Read literally, Baremetrics counts every cancellation in the window against the old customer base. In a launch month with 200 new customers, it then reports nearly four times ChartMogul's figure for the same old customers. We built this from the documented formula, not from a Baremetrics account. If your launch month looks alarming there, check how its numbers split before you act on them.
+ChartMogul's Standard formula ignores new customers on both sides, so it doesn't move. Stripe adds new customers to both sides, so new customers who leave quickly push it up, from 7.50% to 10.50% across the table. Read literally, Baremetrics counts every cancellation in the window against the old customer base. In a launch month with 200 new customers, it then reports nearly four times ChartMogul's figure for the same old customers. We built this from the documented formula, not from a Baremetrics account. If your launch month looks alarming there, check how its numbers split before you act on them.
 
 None of these is a bug. Early churn is real: Noble writes that for virtually all businesses new customers churn more than mature ones. But "do new customers stick?" is a different question from "are established customers leaving?", and one number can't answer both.
 

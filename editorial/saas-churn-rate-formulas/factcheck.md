@@ -53,6 +53,8 @@ Missing claims: I found none. The table cells repeat rows 1–10, and the Stripe
 I read it as the target reader: a small-SaaS founder whose dashboards disagree.
 - **Opening:** it answers the keyword in the first paragraph and gives the finding (5.00% vs 8.26%) in the second. Kept as is.
 - **Changed:** the Baremetrics revenue-churn sentence stated our reading of its formula as fact. It now says "Read literally", like the growth section does for user churn (claims row 20).
+- **Changed:** "new customers who leave quickly raise it a little" understated the table under it (Stripe goes from 7.50% to 10.50%). It now gives the range, and the test checks it.
+- **Script:** churn-math.py is linked for readers to rerun, so the review made it hold for other months as well (no figure changed): a late failure that is still being retried isn't churn, a downgrade followed by a cancellation isn't counted twice in gross MRR churn, a renewal more than 30 days late is lost revenue in Baremetrics too, and a same-day cancel-and-return isn't lost in the daily formula. Each has a test. The docstring now says the sources were read in November 2026, as the post does.
 - **Bar** (company/blog-workflow.md, 2026-12-01; research predates it, so it has no `## Bar` or `## Method`, and I judged the bar here):
   - people care: `churn rate formula` is band high on Google and Bing, with close variants;
   - evergreen: the lasting question is why churn numbers differ, and the vendor definitions are one dated, updatable table;
@@ -60,5 +62,5 @@ I read it as the target reader: a small-SaaS founder whose dashboards disagree.
   - new: no source puts the formulas side by side on one data set.
   It passes all four.
 - **Not generic:** six publishers, plus our own calculation, and the disagreements are shown with numbers.
-- **Public copy:** neutral, and it describes no funnel. Tool links are practical steps. The vendors are named as data sources, not as rivals of a BufferMint product, so the no-competitor-names rule doesn't apply.
+- **Public copy:** neutral. Tool links are practical steps in the how-to list. The vendors are named because their formulas are the subject.
 - **Dates:** the post is dated 2026-11-28, as the owner said ("Backdate to 28 Nov"). Sources say "read November 2026", which is true of a 30 Nov read and doesn't put a later date in a 28 Nov post. Recurly's "July 2026 data" was available by 28 Nov. Nothing in it is in the future.
