@@ -32,7 +32,7 @@ tool error, arial: mean +27.6%
 tool error, calibri: mean +10.7%
 tool mean absolute error: 21.8% over 108 setups
 
-12 pt single, letter, page 1: lines on the page, words per line (pdftotext word count / lines)
+12 pt single, letter, page 1: lines on the page, words per line (pdftotext words / lines)
   novel    times 46 lines x 12.5  arial 45 lines x 11.6  calibri 43 lines x 12.2  cambria 46 lines x 12.5
   essay    times 46 lines x 16.3  arial 46 lines x 14.8  calibri 44 lines x 15.8  cambria 46 lines x 16.0
   science  times 46 lines x 15.6  arial 46 lines x 14.1  calibri 43 lines x 15.1  cambria 45 lines x 15.2

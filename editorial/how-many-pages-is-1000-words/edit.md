@@ -24,3 +24,13 @@ Separate pass after the draft (2026-12-04), reading it as a student with a 1,000
 ## Content studio check
 - First run (score 79, 1 failed): keyword not in the title. Fixed: title and description now start with "How many pages is 1000 words?" (the form people type; the body keeps "1,000"), one `##` heading uses a close variant, and the opening links the results file. Second run: score 91, 0 failed. The one remaining warning (a paragraph over 120 words) is the numbered list of five factors, read by the checker as one paragraph; kept as a list.
 - Fact check, 16 blockers stay, for two reasons. (1) Two "dead links": `pages.py` and `results.csv` on GitHub `blob/main` answer 404 until this branch merges; the repo is public (the churn post's `blob/main/editorial/.../churn-math.py` answers 200). (2) Fourteen "unsupported claim" rows are our own measurements (page counts, ratios, percentages); each is a row of `claims.md` with its `ours:` source in `results.csv`/`summary.txt`, which the checker doesn't read. The four warnings are links it may not fetch (github.com tree, gutenberg.org robots), opened by hand on 2026-12-04.
+
+## Code review (medium, inline, 2026-12-04): 8 findings, 7 fixed
+- The post said our calculator "used the same 250 and 500 rule"; it uses 500/560/580 by font. Now says 500 to 580 (250 to 290 double), present tense.
+- No test for `pages.py`: added `test_pages.py` (tool formula, the page-fraction maths, every quoted ratio and count recomputed from the committed `results.csv`), run by `tests/editorial-scripts.test.mjs`.
+- `summary` needed the gitignored PDFs: `run` now stores `words_page1` in `results.csv`, so `summary` works on a fresh clone; usage lists `summary` and the test. Rerun: every figure unchanged.
+- `measure()` crashed on a last page with no text: now steps back over empty trailing pages and `measured_pages()` raises a clear error (tested).
+- Texts described as whole chapters: now "the opening of chapter 1" and "chapter 1 and the start of chapter 2".
+- "250 isn't reached" read backwards: now "every text fit more than 250 ... none came close to 500".
+- MLA "a fifth to a quarter" missed the science text's 0.276: now "a fifth to more than a quarter".
+- Not changed: naming Grammarly, Reedsy and WPS as sources. BLOG-PLAN's public-copy rule lets a post name what it tests and cites, every fact must link its source, and earlier posts name the sites they cite; flagged for the reviewer in the handoff.

@@ -4,6 +4,8 @@
 Usage (from this folder):
   python3 -I pages.py cut <gutenberg-dir>    # writes texts/*.txt (exactly 1,000 words each)
   python3 -I pages.py run                    # writes build/*.fodt, build/*.pdf, results.csv
+  python3 -I pages.py summary                # prints the post's figures from results.csv alone
+  python3 -I test_pages.py                   # tests the arithmetic against the committed results.csv
 
 Needs LibreOffice (soffice), poppler-utils (pdfinfo, pdftotext) and the fonts Liberation Serif,
 Liberation Sans, Carlito and Caladea. The matrix is 4 fonts x 2 sizes x 3 line spacings x 2 paper
@@ -112,19 +114,34 @@ def setups():
     yield 'word2013', dict(font='calibri', size=11, spacing=1.08, paper='letter', indent=0, after_pt=8)
 
 
-def measure(pdf, paper, body_words):
-    w, h = PAPERS[paper]
+LINE_BOTTOM = re.compile(r'<line xMin="[\d.]+" yMin="[\d.]+" xMax="[\d.]+" yMax="([\d.]+)"')
+
+
+def measured_pages(pages, line_bottoms, paper):
+    """Full pages before the last, plus the share of the last page's text area above its lowest line (points)."""
+    if pages < 1 or not line_bottoms:
+        raise ValueError(f'no text on the last of {pages} pages')
+    h = PAPERS[paper][1]
+    top, area = MARGIN * 72, (h - 2 * MARGIN) * 72
+    return round(pages - 1 + min(1.0, max(0.0, (max(line_bottoms) - top) / area)), 3)
+
+
+def bbox(pdf, page):
+    return subprocess.run(['pdftotext', '-bbox-layout', '-f', str(page), '-l', str(page), pdf, '-'],
+                          capture_output=True, text=True).stdout
+
+
+def measure(pdf, paper):
     info = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
     pages = int(re.search(r'Pages:\s+(\d+)', info).group(1))
-    xml = subprocess.run(['pdftotext', '-bbox-layout', '-f', str(pages), '-l', str(pages), pdf, '-'],
-                         capture_output=True, text=True).stdout
-    ymax = max(float(m) for m in re.findall(r'<line xMin="[\d.]+" yMin="[\d.]+" xMax="[\d.]+" yMax="([\d.]+)"', xml))
-    top, area = MARGIN * 72, (h - 2 * MARGIN) * 72
-    frac = min(1.0, max(0.0, (ymax - top) / area))
+    last = pages
+    while last > 1 and not LINE_BOTTOM.search(bbox(pdf, last)):
+        last -= 1  # an empty trailing page (a spilled paragraph gap) is not text
+    m = measured_pages(last, [float(y) for y in LINE_BOTTOM.findall(bbox(pdf, last))], paper)
     got = len(subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout.split())
-    # lines on page 1 (a full page of body text in the plain setups)
-    p1 = subprocess.run(['pdftotext', '-bbox-layout', '-f', '1', '-l', '1', pdf, '-'], capture_output=True, text=True).stdout
-    return pages, round(pages - 1 + frac, 3), got, p1.count('<line ')
+    # lines and words on page 1 (a full page of body text in the plain setups)
+    p1 = bbox(pdf, 1)
+    return pages, m, got, p1.count('<line '), p1.count('<word ')
 
 
 def tool_estimate(font, size, spacing, paper, n=WORDS):
@@ -156,11 +173,11 @@ def run():
     rows = []
     for tname, sid, cfg, path in jobs:
         pdf = path[:-5] + '.pdf'
-        pages, measured, got, lines1 = measure(pdf, cfg['paper'], WORDS)
+        pages, measured, got, lines1, words1 = measure(pdf, cfg['paper'])
         est = tool_estimate(cfg['font'], cfg['size'], cfg['spacing'], cfg['paper']) if '-' in sid else ''
         rows.append(dict(text=tname, setup=sid, font=cfg['font'], size=cfg['size'], spacing=cfg['spacing'],
                          paper=cfg['paper'], pdf_pages=pages, measured_pages=measured, words_in_pdf=got,
-                         lines_page1=lines1, tool_estimate=est))
+                         lines_page1=lines1, words_page1=words1, tool_estimate=est))
     with open(os.path.join(HERE, 'results.csv'), 'w', newline='') as fh:
         wr = csv.DictWriter(fh, fieldnames=list(rows[0]))
         wr.writeheader()
@@ -204,14 +221,13 @@ def summary():
         print(f'tool error, {f}: mean {100 * sum(e) / len(e):+.1f}%')
     e = [abs(float(r['tool_estimate']) - r['m']) / r['m'] for r in est]
     print(f'tool mean absolute error: {100 * sum(e) / len(e):.1f}% over {len(e)} setups')
-    print('\n12 pt single, letter, page 1: lines on the page, words per line (pdftotext word count / lines)')
+    print('\n12 pt single, letter, page 1: lines on the page, words per line (pdftotext words / lines)')
     for t in TEXTS:
         out = []
         for f in FONTS:
-            pdf = os.path.join(HERE, 'build', f'{t}--{f}-12-1.0-letter.pdf')
-            n = len(subprocess.run(['pdftotext', '-f', '1', '-l', '1', pdf, '-'], capture_output=True, text=True).stdout.split())
-            lines = next(int(r['lines_page1']) for r in grid if r['setup'] == f'{f}-12-1.0-letter' and r['text'] == t)
-            out.append(f'{f} {lines} lines x {n / lines:.1f}')
+            r = next(r for r in grid if r['setup'] == f'{f}-12-1.0-letter' and r['text'] == t)
+            lines = int(r['lines_page1'])
+            out.append(f'{f} {lines} lines x {int(r["words_page1"]) / lines:.1f}')
         print(f'  {t:8}', '  '.join(out))
     print('\naverage words per page (1,000 / measured pages), 12 pt letter:')
     for t in TEXTS:

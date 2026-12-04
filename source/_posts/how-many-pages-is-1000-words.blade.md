@@ -35,15 +35,15 @@ US Letter, 12 pt, 1-inch margins, half-inch paragraph indents. Each cell is page
 
 Across all 144 typesettings (both sizes and both paper sizes included), 1,000 words ran from **1.07 pages** (the essay, 11-point Times, single spaced, A4) to **3.62 pages** (the novel, 12-point Arial, double spaced, Letter). The full table, with Calibri and Cambria for every text, is in [results.csv](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/results.csv).
 
-Put as words per page, the way rules of thumb are usually stated: a double-spaced 12-point page on Letter held 343–376 words of the essay, 318–359 of the science writing and 276–297 of the novel. The common figure of 250 words per double-spaced page isn't reached by any of them, and the 500 that some guides give for a double-spaced page isn't reached either.
+Put as words per page, the way rules of thumb are usually stated: a double-spaced 12-point page on Letter held 343–376 words of the essay, 318–359 of the science writing and 276–297 of the novel. Every text fit more than the common figure of 250 words per double-spaced page, and none came close to the 500 that some guides give.
 
 ## How we measured
 
 On 4 December 2026 we took the first 1,000 words of three public-domain texts from Project Gutenberg, chosen because they're built differently:
 
 - **Essay:** Thoreau's *Civil Disobedience*, 6 paragraphs, close to how a student essay is built.
-- **Science writing:** the first chapter of Darwin's *On the Origin of Species*, 5 long paragraphs of longer words.
-- **Novel:** the first two chapters of Austen's *Pride and Prejudice*, 39 paragraphs, mostly short lines of dialogue.
+- **Science writing:** the opening of chapter 1 of Darwin's *On the Origin of Species*, 5 long paragraphs of longer words.
+- **Novel:** chapter 1 and the start of chapter 2 of Austen's *Pride and Prejudice*, 39 paragraphs, mostly short lines of dialogue.
 
 Each was set in 4 fonts × 11 and 12 point × single, 1.5 and double spacing × US Letter and A4: 48 setups per text, 144 PDFs. We used the free fonts built to match the widths of the usual ones: Liberation Serif for Times New Roman, Liberation Sans for Arial, Carlito for Calibri and Caladea for Cambria. Paragraphs had a half-inch first-line indent and no gap between them, with no hyphenation, as in a typical essay.
 
@@ -73,13 +73,13 @@ We also set the three texts the way the usual formats ask.
 | APA 7 student paper | Times 12, double, a title page, the bold title again on page 2 | 3.70 | 3.87 | 4.49 |
 | Word 2013–2021 Normal style | Calibri 11, line spacing 1.08, 8 pt after each paragraph, no indents | 1.34 | 1.43 | 2.10 |
 
-So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the title page counts. MLA's heading and title add a fifth to a quarter of a page. Word's Normal style of 2013–2021 fits the essay on 1.34 pages, but its gap after every paragraph costs the novel more: 2.1 pages, since it has 39 paragraphs to the essay's 6.
+So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the title page counts. MLA's heading and title add a fifth to more than a quarter of a page. Word's Normal style of 2013–2021 fits the essay on 1.34 pages, but its gap after every paragraph costs the novel more: 2.1 pages, since it has 39 paragraphs to the essay's 6.
 
 ## Why "4 pages" sticks, and how to get your own count
 
 The 4-page answer comes from 250 words per double-spaced page, a figure that comes closest to dialogue and other text with many short paragraphs. Grammarly gives it for 12-point Times or Arial on Letter. Reedsy gives the same numbers for A4. WPS says the opposite: 2 pages, at 500 words per double-spaced page. For an essay we measured 343–376.
 
-Our own [words to pages calculator](/tools/education/words-to-pages/) used the same 250 and 500 rule. Across 108 of our setups (it has no Cambria option) it was 5% high for the novel on average but 32% high for the essay and 25% high for the science writing. For essay prose, read its result as an upper limit.
+Our own [words to pages calculator](/tools/education/words-to-pages/) works from close to the same rule: 500 to 580 words per single-spaced 12-point page depending on the font, so 250 to 290 double spaced. Across 108 of our setups (it has no Cambria option) it is 5% high for the novel on average but 32% high for the essay and 25% high for the science writing. For essay prose, read its result as an upper limit.
 
 For an exact count, paste your text into your word processor with the assignment's settings and look at the last page. If you only have a word count, divide by these, measured double spaced at 12 point on Letter:
 
