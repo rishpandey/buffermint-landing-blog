@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/how-big-is-a-1-minute-video-cover-674995-1200.jpeg
+featured_thumbnail: assets/img/uploads/how-big-is-a-1-minute-video-cover-674995-600.jpeg
 title: "How big is a 1-minute video? 4 formats at the same quality"
 seo_description: "How big is a 1 minute video? 1080p took 42 MB in H.264 and 26 MB in AV1 at the same measured quality. 720p to 1440p in 4 formats, 243 encodes."
 keyword: how big is a 1 minute video
