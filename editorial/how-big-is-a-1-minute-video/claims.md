@@ -49,3 +49,4 @@
 | 43 | Trimmer cuts the ends without re-encoding where it can | ours: buffermint-tools/src/files/_tools.json video-trimmer about | "copied without re-encoding" at High quality, same format |
 | 44 | XPSNR paper: Helmrich et al., ITU Journal ICT Discoveries, 2020 | http://www.ecodis.de/xpsnr.htm | authors' page: paper "accepted for publication in the ITU Journal: ICT Discoveries" (March 2020); FFmpeg docs cite vol. 3, no. 1, May 2020 |
 | 45 | H.264 is the format nearly every device plays | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "AVC is broadly compatible and many platforms support hardware encoding and decoding of AVC media" |
+| 46 | Phones usually record at 30 fps or more | https://support.apple.com/guide/iphone/change-video-recording-settings-iphc1827d32f/ios | added by the review: Cinematic "set to record at 1080 HD at 30 fps", options "4K at 60 fps or 1080 HD at 60 fps" |

@@ -80,7 +80,7 @@ The scripts and all 243 rows are in [our editorial folder](https://github.com/ri
 
 The limits, so you can judge the numbers:
 
-- **24 fps, not 30 or 60.** Phones usually record at 30 fps or more. More frames per second need more data, though less than in proportion, because neighbouring frames are more alike.
+- **24 fps, not 30 or 60.** Phones usually record at 30 fps or more ([Apple's iPhone guide](https://support.apple.com/guide/iphone/change-video-recording-settings-iphc1827d32f/ios) lists 30 and 60 fps settings). More frames per second need more data, though less than in proportion, because neighbouring frames are more alike.
 - **No 4K UHD.** The film's 4K frame is 1,714 lines tall once cropped to 16:9, so 3840 × 2160 would have meant upscaling. We stopped at 1440p.
 - **Not VMAF.** We had planned to match quality on VMAF, Netflix's metric, but the FFmpeg build on our server lacks it, so we used the two metrics FFmpeg has built in. That's why we report both.
 - **Encoder speed is rough.** The runs shared a busy six-core server. Only the order is worth quoting: per 5-second 1080p clip at the middle of each quality range (x264 CRF 26, x265 CRF 28, VP9 and AV1 CRF 36), x264 took about 11 seconds, SVT-AV1 18, x265 25 and VP9 30.
@@ -106,4 +106,5 @@ If you need a file under a size limit, set the target size in the compressor and
 - x265 project, [command line options](https://x265.readthedocs.io/en/master/cli.html) (default rate factor 28, preset medium).
 - Mozilla, MDN, [Web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) (browser support, compression claims and licensing for AV1, HEVC, VP9 and AVC).
 - Apple, [Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944) ("High Efficiency" and "Most Compatible").
+- Apple, [Change video recording settings on iPhone](https://support.apple.com/guide/iphone/change-video-recording-settings-iphc1827d32f/ios) (30 and 60 fps recording).
 - Android Developers, [Supported media formats](https://developer.android.com/media/platform/supported-formats) (AV1 encoder mandatory from Android 14).
