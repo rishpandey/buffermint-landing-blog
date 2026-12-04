@@ -6,7 +6,8 @@
 "Same quality" = the quality x264 reaches at CRF 23 (FFmpeg's default for H.264) on the same scene and resolution.
 For every other codec we find the size that reaches that score by interpolating between the two ladder points
 around it (log of size against the score, which is close to a straight line over a few CRF steps).
-We do it twice, once on XPSNR and once on SSIM, and report both; they agree on the order of codecs.
+We do it twice, once on XPSNR and once on SSIM, and report both; their per-resolution means agree on the order of codecs
+(per scene they don't always: see the per-scene lines).
 A minute of video = the three 5-second scenes weighted equally (20 s of each), so a minute's size is their mean.
 """
 import csv, math, os, statistics as st

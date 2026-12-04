@@ -73,7 +73,7 @@ def done_keys():
 
 
 def write(row):
-    new = not os.path.exists(OUT)
+    new = not os.path.exists(OUT) or os.path.getsize(OUT) == 0
     with open(OUT, 'a', newline='') as f:
         w = csv.DictWriter(f, FIELDS)
         if new:

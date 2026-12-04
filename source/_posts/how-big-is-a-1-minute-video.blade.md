@@ -53,11 +53,11 @@ x265's own documentation gives 28 as its default rate factor, and FFmpeg passes 
 
 VP9's default comes closest to H.264's quality (0.3 dB lower) and is 25% smaller. The AV1 default is 52% smaller and 1.2 dB lower.
 
-## What's in the frame matters more than the format
+## What's in the frame matters as much as the format
 
-In H.264 at 1080p, the indoor conversation needed 24 MB a minute, the canal street with trees and railings 43 MB, and the robot fight 59 MB: two and a half times from the calmest scene to the busiest. Switching format, by comparison, saved at most about half (52% on XPSNR, for AV1 on the conversation).
+In H.264 at 1080p, the indoor conversation needed 24 MB a minute, the canal street with trees and railings 43 MB, and the robot fight 59 MB: two and a half times from the calmest scene to the busiest. Switching format saved at most about half on XPSNR (52%, AV1 on the conversation); SSIM put that best case at 72%, so the scene and the format are each worth a factor of two or more.
 
-The savings themselves depended on the scene:
+The savings themselves depended on the scene (on XPSNR; SSIM gave AV1 39% to 77%):
 
 - **AV1** saved 28% to 52% across the nine scene and resolution pairs, most on the quiet conversation.
 - **HEVC** saved 17% to 35%, least on the street scene.
@@ -74,7 +74,7 @@ It's camera footage with grain and visual effects, closer to what a phone record
 - **Scenes:** an indoor conversation with little movement (frames 4561–4680), a man walking past a canal railing with trees behind (6241–6360), and a robot fight with smoke and a fast cut (11161–11280).
 - **Masters:** each frame cropped to 16:9 from the film's wider frame, scaled to 1280 × 720, 1920 × 1080 and 2560 × 1440, and stored losslessly in 8-bit 4:2:0 colour.
 - **Encoders:** FFmpeg 8.0.1 with x264 (core 165, preset medium), x265 4.1 (preset medium), libvpx 1.16.0 for VP9 (good quality, cpu-used 3) and SVT-AV1 2.3.0 (preset 6), each at five quality (CRF) steps; plus each one at its defaults; plus H.264 at the three bitrates our compressor uses. That's 243 files.
-- **Scoring:** each file against its lossless master with FFmpeg's XPSNR and SSIM. Sizes are the video data alone, multiplied by 12 for a minute. A format's size at H.264's score is interpolated between its two nearest quality steps.
+- **Scoring:** each file against its lossless master with FFmpeg's XPSNR (brightness channel only) and SSIM (all three colour channels), so part of the gap between them may come from colour. Sizes are the video data alone, multiplied by 12 for a minute. A format's size at H.264's score is interpolated between its two nearest quality steps.
 
 The scripts and all 243 rows are in [our editorial folder](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video): `prepare.sh` builds the masters, `bench.py` encodes and scores, `analyze.py` makes the tables.
 
@@ -88,8 +88,8 @@ The limits, so you can judge the numbers:
 ## Which format to use for a smaller file
 
 - **To send or upload anywhere:** H.264 in an MP4 file. Every phone, browser and editing app plays it. Apple's iPhones record it when the camera format is set to "Most Compatible".
-- **For your own storage on Apple devices:** HEVC. It's what iPhones record under "High Efficiency", which Apple says uses less space. On our scenes, less meant about 29% at equal quality. HEVC is covered by patents, and Apple itself calls H.264 the more broadly compatible choice, so convert before you share outside Apple's devices.
-- **For the smallest file that still plays widely:** AV1. Every major browser supports it, with Safari limited to devices that have a hardware decoder (MDN). Android requires an AV1 encoder on every phone from Android 14. It's royalty-free, as VP9 is, but slow to encode in software.
+- **For your own storage on Apple devices:** HEVC. It's what iPhones record under "High Efficiency", which Apple says uses less space. On our scenes, less meant 25% to 29% at equal quality. HEVC is covered by patents, and Apple itself calls H.264 the more broadly compatible choice, so convert before you share outside Apple's devices.
+- **For the smallest file that still plays widely:** AV1. Every major browser supports it, with Safari limited to devices that have a hardware decoder (MDN). Android requires an AV1 encoder on every phone from Android 14. It's royalty-free, as VP9 is, but slower to encode than H.264: in our run SVT-AV1 took about 18 seconds per 1080p clip to x264's 11, though it beat x265 and VP9.
 - **Fastest win of all:** cut what you don't need. Size is bitrate times length, so trimming 20 seconds off a minute saves a third, more than switching from H.264 to HEVC.
 
 Our [video compressor](/tools/files/video-compressor/) runs in your browser using its built-in H.264 or VP9 encoder. It picks a bitrate from the picture size and a quality preset.

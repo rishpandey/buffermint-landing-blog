@@ -14,7 +14,7 @@ for scene in dialogue street action; do
   if [ -f "$WORK/masters/$scene-1440.mkv" ] && [ -f "$WORK/masters/$scene-1080.mkv" ] && [ -f "$WORK/masters/$scene-720.mkv" ]; then continue; fi
   tmp="$WORK/tiff-$scene"; mkdir -p "$tmp"
   # each frame lands under a .part name and is renamed only when curl finished, so a cut-off download is fetched again
-  seq $s $((s+N-1)) | xargs -P4 -I{} sh -c 'f=$(printf "graded_edit_%05d.tif" {}); [ -s "'"$tmp"'/$f" ] || { curl -sf --retry 3 -o "'"$tmp"'/$f.part" "'"$BASE"'/$f" && mv "'"$tmp"'/$f.part" "'"$tmp"'/$f"; }'
+  seq $s $((s+N-1)) | xargs -P4 -I{} sh -c 'f=$(printf "graded_edit_%05d.tif" {}); [ -s "'"$tmp"'/$f" ] || { curl -sf --retry 3 --retry-all-errors -o "'"$tmp"'/$f.part" "'"$BASE"'/$f" && mv "'"$tmp"'/$f.part" "'"$tmp"'/$f"; }' || true   # the count below reports a failed frame
   rm -f "$tmp"/*.part
   [ "$(ls "$tmp" | wc -l)" -eq $N ] || { echo "missing frames for $scene" >&2; exit 1; }
   for h in 1440 1080 720; do

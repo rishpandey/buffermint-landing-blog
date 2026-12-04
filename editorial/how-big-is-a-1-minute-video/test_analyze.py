@@ -68,6 +68,27 @@ class PostFigures(unittest.TestCase):
         v = sorted(r['mb_per_min'] for r in self.rows if r['codec'] == 'h264' and r['mode'] == 'crf' and r['value'] == 23 and r['height'] == 1080)
         self.assertEqual((round(v[0]), round(v[-1])), (24, 59))
 
+    def saving(self, metric, height, scene, codec):
+        m = analyze.matched(self.rows, metric)[(scene, height)]
+        return round(100 * (1 - m[codec] / m['h264']))
+
+    def test_scene_and_format_each_a_factor_of_two(self):
+        # the post: format saved at most 52% on XPSNR, 72% on SSIM (AV1, 1080p conversation); scene spread 2.46x
+        self.assertEqual(self.saving('xpsnr', 1080, 'dialogue', 'av1'), 52)
+        self.assertEqual(self.saving('ssim', 1080, 'dialogue', 'av1'), 72)
+        ssim_av1 = [self.saving('ssim', h, s, 'av1') for h in (720, 1080, 1440) for s in ('dialogue', 'street', 'action')]
+        self.assertEqual((min(ssim_av1), max(ssim_av1)), (39, 77))
+
+    def test_hevc_saving_25_to_29_percent(self):
+        got = [round(100 * (1 - self.mean_matched('xpsnr', h, 'hevc') / self.mean_matched('xpsnr', h, 'h264'))) for h in (720, 1080, 1440)]
+        self.assertEqual(got, [25, 29, 25])
+
+    def test_av1_slower_than_h264_but_faster_than_x265_and_vp9(self):
+        mid = {'h264': 26, 'hevc': 28, 'vp9': 36, 'av1': 36}
+        t = {c: round(sum(float(r['encode_s']) for r in self.rows if r['codec'] == c and r['mode'] == 'crf' and r['value'] == v and r['height'] == 1080) / 3)
+             for c, v in mid.items()}
+        self.assertEqual(t, {'h264': 11, 'av1': 18, 'hevc': 25, 'vp9': 30})
+
 
 if __name__ == '__main__':
     unittest.main()

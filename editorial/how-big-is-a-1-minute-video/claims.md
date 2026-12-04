@@ -22,9 +22,9 @@
 | 16 | VP9 default 0.3 dB lower and 25% smaller | ours: summary.txt | 37.56 − 37.30 = 0.26; 1 − 31.7/42.1 = 24.7% |
 | 17 | AV1 default 52% smaller and 1.2 dB lower | ours: summary.txt | 1 − 20.1/42.1 = 52%; 37.56 − 36.39 = 1.17 |
 | 18 | H.264 1080p: conversation 24, street 43, fight 59 MB; two and a half times | ours: results.csv | 23.99, 43.31, 59.13; 59.13/23.99 = 2.46 |
-| 19 | Switching format saved at most about half (52% XPSNR, AV1 on the conversation) | ours: summary.txt per-scene savings (xpsnr) | max av1 52% (720p and 1080p dialogue) |
+| 19 | Switching format saved at most about half on XPSNR (52%, AV1 on the conversation); SSIM put that best case at 72% | ours: summary.txt per-scene savings (xpsnr) | max av1 52% (720p and 1080p dialogue) on xpsnr; 1080p dialogue av1 72% on ssim |
 | 20 | AV1 saved 28–52% across nine pairs, most on the conversation | ours: summary.txt per scene (xpsnr) | min 28% (1440p street), max 52% (dialogue) |
-| 21 | HEVC saved 17–35%, least on the street scene | ours: summary.txt per scene (xpsnr) | min 17% (720p street), max 35% (1080p dialogue) |
+| 21 | HEVC saved 17–35%, least on the street scene (XPSNR); SSIM gave AV1 39–77% | ours: summary.txt per scene (xpsnr) | min 17% (720p street), max 35% (1080p dialogue); ssim per scene av1 min 39% (720p action), max 77% (1440p dialogue) |
 | 22 | VP9 lost on the street scene at every resolution on XPSNR, 5–12% more; 21–25% saved on the other two | ours: summary.txt per scene (xpsnr) | street −7%, −5%, −12%; others 21–25% |
 | 23 | SSIM had VP9 7% behind at 720p but 4% and 11% ahead at 1080p and 1440p on the street scene | ours: summary.txt per scene (ssim) | street 720p −7%, 1080p 4%, 1440p 11% |
 | 24 | 1080p has 2.25× the pixels of 720p and needed 1.94× the data; 1440p 1.78× and 1.65× | ours: calculation from summary.txt H.264 CRF 23 | 2,073,600/921,600 = 2.25; 42.1/21.7 = 1.94; 3,686,400/2,073,600 = 1.78; 69.5/42.1 = 1.65 |
@@ -50,3 +50,7 @@
 | 44 | XPSNR paper: Helmrich et al., ITU Journal ICT Discoveries, 2020 | http://www.ecodis.de/xpsnr.htm | authors' page: paper "accepted for publication in the ITU Journal: ICT Discoveries" (March 2020); FFmpeg docs cite vol. 3, no. 1, May 2020 |
 | 45 | H.264 is the format nearly every device plays | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "AVC is broadly compatible and many platforms support hardware encoding and decoding of AVC media" |
 | 46 | Phones usually record at 30 fps or more | https://support.apple.com/guide/iphone/change-video-recording-settings-iphc1827d32f/ios | added by the review: Cinematic "set to record at 1080 HD at 30 fps", options "4K at 60 fps or 1080 HD at 60 fps" |
+| 47 | HEVC on our scenes: 25% to 29% less at equal quality | ours: summary.txt matched on xpsnr, saving column | hevc 25% (720p), 29% (1080p), 25% (1440p) |
+| 48 | AV1 slower to encode than H.264: about 18 s vs 11 s per 1080p clip, but faster than x265 and VP9 | ours: summary.txt encode time 1080p | x264 11 s, SVT-AV1 18 s, x265 25 s, VP9 30 s |
+| 49 | XPSNR scored on the brightness channel only, SSIM on all three colour channels | ours: bench.py score() (XPSNR y, SSIM All) | added by the review |
+| 50 | Scene and format are each worth a factor of two or more | ours: summary.txt and results.csv | scene 59.13/23.99 = 2.46×; best format saving 52% xpsnr (2.08×), 72% ssim (3.6×) |

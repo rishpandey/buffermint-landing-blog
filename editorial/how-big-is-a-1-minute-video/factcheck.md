@@ -22,9 +22,9 @@ Review lane t-20261204-blog-post-review, 2026-12-05, a fresh session that didn't
 | 16 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
 | 17 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
 | 18 | verified | results.csv 1080p h264 crf 23: dialogue 23.99, street 43.31, action 59.13; 59.13/23.99 = 2.46 |
-| 19 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
+| 19 | fixed | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |; the post said format saved 'at most about half' under a heading that the frame matters more than the format, true on XPSNR only (SSIM: AV1 72%); heading now 'as much as', SSIM best case added
 | 20 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
-| 21 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
+| 21 | fixed | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |; ranges now labelled XPSNR, SSIM AV1 range 39–77% added
 | 22 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
 | 23 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
 | 24 | verified | ours: rerun of analyze.py on results.csv (output identical to summary.txt; test_analyze.py 8 tests OK); figure matches the post |
@@ -50,9 +50,14 @@ Review lane t-20261204-blog-post-review, 2026-12-05, a fresh session that didn't
 | 44 | verified | ecodis.de/xpsnr.htm (fetched 2026-12-05): "accepted for publication in the ITU Journal: ICT Discoveries" (March 2020) |
 | 45 | verified | MDN: "AVC is broadly compatible and many platforms support hardware encoding and decoding" |
 | 46 | fixed | added by me: Apple iPhone guide (fetched 2026-12-05): Cinematic "1080 HD at 30 fps", options "60 fps"; the post now links it and lists it in Sources |
+| 47 | fixed | summary.txt hevc saving 25/29/25%; the post said "about 29%", the 1080p figure only; now "25% to 29%" |
+| 48 | fixed | summary.txt 1080p encode times 11/18/25/30 s; the post called AV1 "slow to encode in software" though it beat x265 and VP9 in our run; now "slower than H.264" with the numbers |
+| 49 | fixed | bench.py score() keeps XPSNR y and SSIM All; added to the Scoring bullet so readers see the metrics differ in what they score |
+| 50 | verified | 2.46× scene spread vs 2.08×/3.6× format; test_analyze.py pins both |
 
 ## Editor
 
 Read as someone wondering how much space a minute of phone video takes. The opening answers it in the first sentence (42 MB at 1080p H.264), then the finding that matters: at equal measured quality HEVC saves 29%, not "half", and defaults exaggerate it to 60%. Each section earns its place (table, defaults, scene effect, method and limits, what to do). No filler, no tip list padding; the limits section is honest (24 fps, no 4K, no VMAF). Neutral copy: only public /tools pages and one earlier article are linked; no products, no funnel. Dates: "as of" not needed (no prices); the run is stated as December 2026, and browser/device support sits in one updatable section.
+- Changed (code review findings, confirmed against summary.txt): heading "matters more than" → "matters as much as" with SSIM's 72% best case; XPSNR labels on the scene ranges; AV1 speed line matched to our timings; HEVC saving 25–29%; Scoring bullet says XPSNR is luma-only, SSIM all planes.
 - Changed: the "Phones usually record at 30 fps or more" line had no source; I linked Apple's iPhone recording-settings guide and added it to Sources (claims row 46).
 - Date: kept 2026-12-02 (passes the 2-day gap between 11-30 and 12-04; 12-05 would be 1 day after 12-04 and 12-06 is in the future). The owner accepted a backdate before (topic 47, "Backdate to 28 Nov"), and the text only says "December 2026" for the run, which is true.
