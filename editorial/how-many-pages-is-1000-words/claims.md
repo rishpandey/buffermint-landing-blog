@@ -30,7 +30,7 @@
 | 24 | (12 ÷ 11)² is 1.19 | ours: calculation | 1.190 |
 | 25 | Novel took the most pages and the essay the fewest in every setup; 26% more on average, up to 35% | ours: summary.txt "longest/shortest" equals "novel / essay" | (1.195, 1.259, 1.353) |
 | 26 | Widest font 9.5% more pages than narrowest, at most 14% | ours: summary.txt "widest font / narrowest font" | (1.063, 1.095, 1.139) |
-| 27 | Times most compact in all 36 comparisons; Arial most room in 25, Calibri in 11 | ours: count over results.csv grid grouped by text, size, spacing, paper (edit.md) | narrowest times 36; widest arial 25, calibri 11 |
+| 27 | Times most compact in all 36 comparisons (level with Cambria in 18); Arial most room in 25, Calibri in 11 | ours: count over results.csv grid grouped by text, size, spacing, paper (edit.md) | narrowest times 36 (Cambria equal to 3 decimals in 18: novel 8, essay 4, science 6); widest arial 25, calibri 11 |
 | 28 | A4 held about 5% more text (up to 9%) | ours: summary.txt "letter / a4" | (0.995, 1.048, 1.093) |
 | 29 | Full single-spaced 12-pt Times page: essay 16.3 words per line, novel 12.5 | ours: summary.txt "12 pt single, letter, page 1" (results.csv words_page1 / lines_page1) | times 46 lines × 16.3 (essay), × 12.5 (novel) |
 | 30 | Reedsy gives the same numbers for A4 | https://reedsy.com/blog/how-many-pages-is-1000-words | 2 pages single "(A4)", about 4 pages double spaced |
@@ -45,7 +45,7 @@
 | 39 | MLA essay ends on page 3, APA on page 4 | ours: results.csv pdf_pages essay mla 3, essay apa 4 | |
 | 40 | MLA heading and title add a fifth to more than a quarter of a page | ours: mla − times-12-2.0-letter | essay 0.213, science 0.276, novel 0.213 |
 | 41 | WPS: 2 pages at 500 words per double-spaced page | https://www.wps.com/blog/how-many-pages-is-a-1000-word-essay-length-guide/ | "about 2 pages double-spaced"; ~500 per page |
-| 42 | Our calculator works from 500 to 580 words per single-spaced 12-pt page by font, 250 to 290 double | ours: buffermint-tools src/education/words-to-pages.html (2026-10-20), BASE arial 500, times 560, calibri 580; FAQ says 2 single / 4 double | |
+| 42 | Our calculator works from 500 to 580 words per single-spaced 12-pt page for Arial, Times New Roman and Calibri, 250 to 290 double | ours: buffermint-tools src/education/words-to-pages.html (2026-10-20), BASE arial 500, times 560, calibri 580; FAQ says 2 single / 4 double | |
 | 43 | Across 108 setups the calculator is 5% high for the novel, 32% high for the essay, 25% high for science | ours: summary.txt "tool error" | novel +5.1%, essay +32.1%, science +25.2% over 36 each |
 | 44 | Rules: essay ~365 (Times), ~335 (Arial/Calibri); dialogue ~295 (Times), ~275 (Arial/Calibri) | ours: summary.txt average words per page, 2.0 | essay/science Times 376, 359; Arial/Calibri 343, 352, 318, 326; novel 297, 276, 277 |
 | 45 | Single spaced: double; 11 pt: add about a fifth; A4: add 5% | ours: summary.txt ratios 1.98, 1.185, 1.048 | |

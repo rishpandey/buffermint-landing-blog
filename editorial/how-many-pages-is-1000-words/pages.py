@@ -153,7 +153,19 @@ def tool_estimate(font, size, spacing, paper, n=WORDS):
     return round(n / per, 3)
 
 
+def fc_match(family):
+    return subprocess.run(['fc-match', '-f', '%{family}', family], capture_output=True, text=True).stdout
+
+
+def missing_fonts(match=fc_match):
+    """Families in FONTS that fontconfig would swap for another font (LibreOffice substitutes silently)."""
+    return [f for f in FONTS.values() if f.lower() not in match(f).lower()]
+
+
 def run():
+    gone = missing_fonts()
+    if gone:
+        sys.exit(f'missing fonts (LibreOffice would substitute and change every figure): {", ".join(gone)}')
     build = os.path.join(HERE, 'build')
     shutil.rmtree(build, ignore_errors=True)
     os.makedirs(build)

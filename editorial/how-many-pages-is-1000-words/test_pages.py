@@ -2,7 +2,7 @@
 
 Run: python3 -I test_pages.py (the landing check runs it through tests/editorial-scripts.test.mjs).
 """
-import contextlib, csv, io, os, sys, unittest
+import contextlib, csv, io, os, re, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pages  # noqa: E402
@@ -95,8 +95,42 @@ class CommittedResults(unittest.TestCase):
                 groups.setdefault((r['text'], r['size'], r['spacing'], r['paper']), {})[r['font']] = float(r['measured_pages'])
         self.assertEqual(len(groups), 36)
         self.assertTrue(all(min(g, key=g.get) == 'times' for g in groups.values()))
+        # the post says Times is level with Cambria in 18 of the 36 (equal to 3 decimals)
+        self.assertEqual(sum(g['times'] == g['cambria'] for g in groups.values()), 18)
+        self.assertTrue(all(g['times'] < min(g['arial'], g['calibri']) for g in groups.values()))
         widest = [max(g, key=g.get) for g in groups.values()]
         self.assertEqual((widest.count('arial'), widest.count('calibri')), (25, 11))
+
+    def test_every_pdf_holds_the_whole_text(self):
+        # pdftotext splits or joins a word at a dash now and then, so allow +-2 of the 1,000 put in;
+        # the MLA heading and title add 13 words, the APA title (twice) 8
+        extra = {'mla': 13, 'apa': 8, 'word2013': 0}
+        for r in self.rows:
+            want = pages.WORDS + extra.get(r['setup'], 0)
+            self.assertLessEqual(abs(int(r['words_in_pdf']) - want), 2, (r['text'], r['setup']))
+
+
+class PostRanking(unittest.TestCase):
+    """'What moves the page count, biggest first' must list the effects in the order of their mean ratios."""
+
+    def test_list_order_matches_the_data(self):
+        with open(os.path.join(HERE, '..', '..', 'source', '_posts', 'how-many-pages-is-1000-words.blade.md'), encoding='utf-8') as fh:
+            post = fh.read()
+        section = post.split('## What moves the page count, biggest first', 1)[1].split('\n## ', 1)[0]
+        items = re.findall(r'^\d\. \*\*(.+?)\.\*\*', section, flags=re.M)
+        self.assertEqual(items, ['Line spacing', 'The kind of text', 'Font size', 'The font', 'Paper'])
+        text = summary_text()
+        mean = lambda label: float(re.search(re.escape(label) + r'.*?\(([\d.]+), ([\d.]+), ([\d.]+)\)', text).group(2))
+        ratios = [mean('double / single'), mean('longest text / shortest text'), mean('12 pt / 11 pt'),
+                  mean('widest font / narrowest font'), mean('letter / a4')]
+        self.assertEqual(ratios, sorted(ratios, reverse=True))
+
+
+class FontGuard(unittest.TestCase):
+    def test_missing_font_stops_the_run(self):
+        matched = {'Liberation Serif': 'Liberation Serif', 'Liberation Sans': 'Liberation Sans', 'Carlito': 'DejaVu Sans', 'Caladea': 'Caladea'}
+        self.assertEqual(pages.missing_fonts(lambda fam: matched[fam]), ['Carlito'])
+        self.assertEqual(pages.missing_fonts(lambda fam: fam), [])
 
 
 if __name__ == '__main__':

@@ -52,9 +52,9 @@ LibreOffice 26.2 turned each one into a PDF, and poppler's `pdftotext` read wher
 ## What moves the page count, biggest first
 
 1. **Line spacing.** Double spacing gave 1.98 times the pages of single spacing (1.92–2.04).
-2. **Font size.** Going from 11 to 12 point added 19% on average. Each line holds fewer words *and* each page holds fewer lines, so size counts roughly as its square: (12 ÷ 11)² is 1.19.
-3. **The kind of text.** In the same setup the novel always took the most pages and the essay the fewest. The novel needed 26% more pages on average, and up to 35% more.
-4. **The font.** The widest font in the same setup took 9.5% more pages than the narrowest, at most 14%. Times New Roman was the most compact in all 36 comparisons; Arial took the most room in 25 and Calibri in the other 11.
+2. **The kind of text.** In the same setup the novel always took the most pages and the essay the fewest. The novel needed 26% more pages on average, and up to 35% more.
+3. **Font size.** Going from 11 to 12 point added 19% on average. Each line holds fewer words *and* each page holds fewer lines, so size counts roughly as its square: (12 ÷ 11)² is 1.19.
+4. **The font.** The widest font in the same setup took 9.5% more pages than the narrowest, at most 14%. Times New Roman was the most compact in all 36 comparisons (level with Cambria in 18 of them); Arial took the most room in 25 and Calibri in the other 11.
 5. **Paper.** A4 is taller and narrower than Letter, and held about 5% more text (up to 9%).
 
 The text beats the font because of short paragraphs. Every paragraph ends in a part-empty line, and dialogue is made of short paragraphs. On a full single-spaced page in 12-point Times, the essay averaged 16.3 words per line and the novel 12.5. Long words matter less: the science writing has the longest words of the three and still came out between the other two.
@@ -79,7 +79,7 @@ So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the t
 
 The 4-page answer comes from 250 words per double-spaced page, a figure that comes closest to dialogue and other text with many short paragraphs. Grammarly gives it for 12-point Times or Arial on Letter. Reedsy gives the same numbers for A4. WPS says the opposite: 2 pages, at 500 words per double-spaced page. For an essay we measured 343–376.
 
-Our own [words to pages calculator](/tools/education/words-to-pages/) works from close to the same rule: 500 to 580 words per single-spaced 12-point page depending on the font, so 250 to 290 double spaced. Across 108 of our setups (it has no Cambria option) it is 5% high for the novel on average but 32% high for the essay and 25% high for the science writing. For essay prose, read its result as an upper limit.
+Our own [words to pages calculator](/tools/education/words-to-pages/) works from close to the same rule: 500 to 580 words per single-spaced 12-point page for Arial, Times New Roman and Calibri, so 250 to 290 double spaced. Across 108 of our setups (it has no Cambria option) it is 5% high for the novel on average but 32% high for the essay and 25% high for the science writing. For essay prose, read its result as an upper limit.
 
 For an exact count, paste your text into your word processor with the assignment's settings and look at the last page. If you only have a word count, divide by these, measured double spaced at 12 point on Letter:
 
