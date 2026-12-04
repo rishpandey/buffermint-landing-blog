@@ -584,7 +584,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://trac.ffmpeg.org/wiki/Encode/H.264 (to open), https://github.com/Netflix/vmaf (to open), https://studio.blender.org/films/ (footage and licences, to open), https://developer.android.com/media/platform/supported-formats (to open), https://aomedia.org/ (AV1, to open).
 - **Internal links:** /tools/files/video-compressor/, /tools/files/video-converter/, /tools/files/video-trimmer/.
 - **Bar:** cares ✓ · evergreen ✓ (the codecs are stable; device bitrates are one table) · own research ✓ (measured encodes at matched quality) · new ✓ (MB per minute at equal quality per codec).
-- **Status:** todo
+- **Status:** writing 2026-12-05 (lane t-20261204-blog-post)
 
 ### 54. How many photos fit in 1 GB? Counted on real camera files · `next`
 - **Keyword:** `how many photos in 1gb` (Content studio band high, score 100, Google and Bing; 30 ideas, 10 high). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
