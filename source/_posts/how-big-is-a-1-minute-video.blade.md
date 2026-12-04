@@ -29,9 +29,7 @@ Megabytes per minute of video, no sound, at the quality x264 reaches at its defa
 | 1440p | 69.5 (41.7–96.0) | 51.9 (28.5–69.1) | 61.6 (32.9–79.7) | 44.5 (23.5–59.2) |
 | Saving vs H.264 at 1080p | – | 29% | 14% | 39% |
 
-"Same quality" here means the same score on XPSNR, a perceptually weighted measure built into FFmpeg. We checked every result with a second metric, SSIM. It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at 1080p instead of 39%.
-
-Read the AV1 saving as "somewhere between the two".
+"Same quality" here means the same score on XPSNR, a perceptually weighted measure built into FFmpeg. We checked every result with a second metric, SSIM. It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at 1080p instead of 39%. Read the AV1 saving as "somewhere between the two".
 
 Two rules of thumb fall out of the table:
 
