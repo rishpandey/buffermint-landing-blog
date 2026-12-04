@@ -6,13 +6,8 @@
 @section('content')
 
 @php
-$featuredPosts = $posts->filter(function($post){
-return $post->featured;
-});
-
-$recentPosts = $posts->filter(function($post){
-return !$post->featured;
-});
+$featuredPosts = $page->featuredPosts($posts);
+$recentPosts = $posts->diffKeys($featuredPosts);
 @endphp
 
 <div class="gradient-mint-to-white min-vh-60">

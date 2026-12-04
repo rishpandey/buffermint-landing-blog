@@ -53,7 +53,8 @@ $category = $category ?? [];
 </div>
 
 @php
-$postsList = $recentPosts->skip(6)->take(6)
+// every other post, so no post (an older refreshed one included) is left unlinked from the listing pages
+$postsList = $recentPosts->skip(6)
 @endphp
 
 @if ($postsList && count($postsList) > 0)

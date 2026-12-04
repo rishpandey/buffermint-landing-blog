@@ -7,7 +7,6 @@ seo_description: "Dropbox, Instagram, Airbnb, WhatsApp, Dollar Shave Club and Li
 keyword: idea validation examples
 author: Rishabh Pandey
 category: idea_validation
-featured: true
 show_meta: true
 date: 2021-08-10
 updated: 2026-10-29
