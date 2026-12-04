@@ -1,0 +1,547 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: Churn rate formula: one month, five different answers (21 to fix)",
+  "created_at": "2026-11-30T15:20:33.549Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "5531f7b27882cefc81a3fc651c5d5430",
+    "checked_at": "2026-11-30T15:20:33.548Z",
+    "blockers": [
+      "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/saas-churn-rate-formulas/churn-math.py (answered 404)",
+      "Unsupported claim (5.00%, 8.26%): add a source link or put it in the facts sheet: \"The same month of customers came out at 5.00% churn by ChartMogul's formula and 8.26% by Stripe's, with Baremetrics and \"",
+      "Unsupported claim (54%, 35.5%): add a source link or put it in the facts sheet: \"Kept constant for a year, that's the difference between keeping 54% of your customers and keeping 35.5%.\"",
+      "Unsupported claim (1,000, 9.1%): add a source link or put it in the facts sheet: \"Its own example is 100 ÷ (1,000 + 100) = 9.1%.\"",
+      "Unsupported claim ($19, $49,, $5,000): add a source link or put it in the facts sheet: \"On 1 November the business has 200 paying customers on monthly plans: 160 on $19 and 40 on $49, which is $5,000 of MRR.\"",
+      "Unsupported claim ($19,, $49): add a source link or put it in the facts sheet: \"- 10 customers cancel for good (6 on $19, 4 on $49). - 2 customers cancel and come back on the same plan about a week la\"",
+      "Unsupported claim (8.26%, 35.5%, 8.00%, 36.8%, 7.00%, 41.9%, 6.50%, 44.6%, 5.00%, 54.0%): add a source link or put it in the facts sheet: \"| Formula | Lost | Counted | Churn rate | Customers left after 12 months at this rate | |---|---|---|---|---| | Stripe B\"",
+      "Unsupported claim (7.86%): add a source link or put it in the facts sheet: \"ChartMogul's older daily formula, which it calls the Shopify formula, gives a sixth answer: 7.86%.\"",
+      "Unsupported claim ($310, $150, $5,000, 9.20%): add a source link or put it in the facts sheet: \"Here that's ($310 + $150) ÷ $5,000 = 9.20%.\"",
+      "Unsupported claim ($76, $536, $5,000, 10.72%): add a source link or put it in the facts sheet: \"Baremetrics' revenue churn counts their $76 of MRR, so it gives $536 ÷ $5,000 = 10.72%.\"",
+      "Unsupported claim (5.02%, 6.3%): add a source link or put it in the facts sheet: \"In his example, two months with the same behaviour came out at 5.02% and 6.3%.\"",
+      "Unsupported claim (7.50%, 5.00%, 5.00%, 8.26%, 5.00%, 7.00%, 9.33%, 5.00%, 11.50%, 10.50%, 5.00%, 18.50%): add a source link or put it in the facts sheet: \"| New customers in the month | Stripe | ChartMogul Standard | Baremetrics (comebacks not counted) | |---|---|---|---| | \"",
+      "Unsupported claim ($5,000, $25.): add a source link or put it in the facts sheet: \"In our month, ARPU is $5,000 ÷ 200 = $25.\"",
+      "Unsupported claim (5.00%, $500.): add a source link or put it in the facts sheet: \"At ChartMogul's 5.00% that's an LTV of $500.\"",
+      "Unsupported claim (8.26%, $303.): add a source link or put it in the facts sheet: \"At Stripe's 8.26% it's $303.\"",
+      "Unsupported claim (40%): add a source link or put it in the facts sheet: \"If you set an ad budget or a hire from LTV, the choice of formula alone moves that ceiling by about 40%.\"",
+      "Unsupported claim (5%, 54%, 8.26%, 35.5%): add a source link or put it in the facts sheet: \"A steady 5% a month leaves 54% of a cohort after 12 months; 8.26% leaves 35.5%.\"",
+      "Unsupported claim (3.04%): add a source link or put it in the facts sheet: \"Another section of the same page gives 3.04% for software businesses.\"",
+      "Unsupported claim (3.22%): add a source link or put it in the facts sheet: \"Which one the 3.22% is, we can't settle from outside.\"",
+      "Unsupported claim (91%, 89%): add a source link or put it in the facts sheet: \"Median gross revenue retention was 91%, and 89% for month-to-month contracts.\"",
+      "Unsupported claim (91%, 0.78%): add a source link or put it in the facts sheet: \"Compounded, 91% a year is about 0.78% of revenue lost a month.\""
+    ],
+    "warnings": [
+      "The cited page doesn't show $19,, $49, $19,, $19, $49.: \"Here the retries use the full window of Stripe's default for new accounts (up to 8 retries within 2 weeks), run out on d\""
+    ],
+    "links": [
+      {
+        "url": "https://docs.stripe.com/billing/subscriptions/analytics/glossary",
+        "text": "Billing analytics glossary",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.chartmogul.com/hc/en-us/articles/203359321",
+        "text": "Customer Churn Rate",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.chartmogul.com/article/303-handling-past-due-subscriptions",
+        "text": "past due and still counts toward MRR",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn",
+        "text": "Baremetrics",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.recurly.com/docs/subscriber-churn-benchmarks",
+        "text": "benchmark documentation",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/saas-churn-rate-formulas/churn-math.py",
+        "text": "churn-math.py",
+        "external": true,
+        "verdict": "dead",
+        "status": 404,
+        "detail": "answered 404"
+      },
+      {
+        "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "text": "default for new accounts",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate",
+        "text": "retired the setting on 15 August 2022",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate",
+        "text": "gross MRR churn rate",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.chartmogul.com/hc/en-us/articles/5927418559644",
+        "text": "\"Subscribed & Churned\" movement",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.stripe.com/billing/subscriptions/overview",
+        "text": "failed payment settings",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://shopify.engineering/defining-churn-rate-no-really-this-actually-requires-an-entire-blog-post",
+        "text": "Defining churn rate",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://recurly.com/research/churn-rate-benchmarks",
+        "text": "Recurly",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf",
+        "text": "2025 retention brief",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/business/mrr-calculator/",
+        "text": "MRR calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/business/clv-calculator/",
+        "text": "customer lifetime value calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/business/unit-economics-calculator/",
+        "text": "unit economics calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/merchant-of-record-fees/",
+        "text": "merchant of record fee comparison",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522",
+        "text": "Calculating churn rate in Billing",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "The same month of customers came out at 5.00% churn by ChartMogul's formula and 8.26% by Stripe's, with Baremetrics and the textbook in between.",
+        "numbers": [
+          "5.00%",
+          "8.26%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Kept constant for a year, that's the difference between keeping 54% of your customers and keeping 35.5%.",
+        "numbers": [
+          "54%",
+          "35.5%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its own example is 100 ÷ (1,000 + 100) = 9.1%.",
+        "numbers": [
+          "1,000",
+          "9.1%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On 1 November the business has 200 paying customers on monthly plans: 160 on $19 and 40 on $49, which is $5,000 of MRR.",
+        "numbers": [
+          "$19",
+          "$49,",
+          "$5,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- 10 customers cancel for good (6 on $19, 4 on $49). - 2 customers cancel and come back on the same plan about a week later. - 3 customers' renewals fail on day 8.",
+        "numbers": [
+          "$19,",
+          "$49"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Here the retries use the full window of Stripe's default for new accounts (up to 8 retries within 2 weeks), run out on day 22, and the subscriptions are marked unpaid. - 30 new customers sign up at $19, and 4 of them cancel a week after signing up. - 5 customers downgrade from $49 to $19, and 3 upgrade from $19 to $49.",
+        "numbers": [
+          "$19,",
+          "$49",
+          "$19,",
+          "$19",
+          "$49."
+        ],
+        "cues": [],
+        "links": [
+          "https://docs.stripe.com/billing/revenue-recovery/smart-retries"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": false,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "| Formula | Lost | Counted | Churn rate | Customers left after 12 months at this rate | |---|---|---|---|---| | Stripe Billing | 19 | 230 | 8.26% | 35.5% | | Baremetrics, comebacks counted | 16 | 200 | 8.00% | 36.8% | | Baremetrics, comebacks not counted | 14 | 200 | 7.00% | 41.9% | | Textbook | 13 | 200 | 6.50% | 44.6% | | ChartMogul Standard | 10 | 200 | 5.00% | 54.0% |",
+        "numbers": [
+          "8.26%",
+          "35.5%",
+          "8.00%",
+          "36.8%",
+          "7.00%",
+          "41.9%",
+          "6.50%",
+          "44.6%",
+          "5.00%",
+          "54.0%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "ChartMogul's older daily formula, which it calls the Shopify formula, gives a sixth answer: 7.86%.",
+        "numbers": [
+          "7.86%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Here that's ($310 + $150) ÷ $5,000 = 9.20%.",
+        "numbers": [
+          "$310",
+          "$150",
+          "$5,000",
+          "9.20%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Baremetrics' revenue churn counts their $76 of MRR, so it gives $536 ÷ $5,000 = 10.72%.",
+        "numbers": [
+          "$76",
+          "$536",
+          "$5,000",
+          "10.72%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In his example, two months with the same behaviour came out at 5.02% and 6.3%.",
+        "numbers": [
+          "5.02%",
+          "6.3%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| New customers in the month | Stripe | ChartMogul Standard | Baremetrics (comebacks not counted) | |---|---|---|---| | 0 | 7.50% | 5.00% | 5.00% | | 30 | 8.26% | 5.00% | 7.00% | | 100 | 9.33% | 5.00% | 11.50% | | 200 | 10.50% | 5.00% | 18.50% |",
+        "numbers": [
+          "7.50%",
+          "5.00%",
+          "5.00%",
+          "8.26%",
+          "5.00%",
+          "7.00%",
+          "9.33%",
+          "5.00%",
+          "11.50%",
+          "10.50%",
+          "5.00%",
+          "18.50%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In our month, ARPU is $5,000 ÷ 200 = $25.",
+        "numbers": [
+          "$5,000",
+          "$25."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At ChartMogul's 5.00% that's an LTV of $500.",
+        "numbers": [
+          "5.00%",
+          "$500."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At Stripe's 8.26% it's $303.",
+        "numbers": [
+          "8.26%",
+          "$303."
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "If you set an ad budget or a hire from LTV, the choice of formula alone moves that ceiling by about 40%.",
+        "numbers": [
+          "40%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "A steady 5% a month leaves 54% of a cohort after 12 months; 8.26% leaves 35.5%.",
+        "numbers": [
+          "5%",
+          "54%",
+          "8.26%",
+          "35.5%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its research page shows SaaS at 3.22% (2.16% voluntary, 1.06% involuntary) and calls it \"a median annual churn rate of 3.22% for SaaS businesses (July 2026 data)\" (Recurly).",
+        "numbers": [
+          "3.22%",
+          "2.16%",
+          "1.06%",
+          "3.22%"
+        ],
+        "cues": [],
+        "links": [
+          "https://recurly.com/research/churn-rate-benchmarks"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "Another section of the same page gives 3.04% for software businesses.",
+        "numbers": [
+          "3.04%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Which one the 3.22% is, we can't settle from outside.",
+        "numbers": [
+          "3.22%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- SaaS Capital surveyed more than 1,000 private B2B SaaS companies for its 2025 retention brief.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [
+          "https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": null,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "Median gross revenue retention was 91%, and 89% for month-to-month contracts.",
+        "numbers": [
+          "91%",
+          "89%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Compounded, 91% a year is about 0.78% of revenue lost a month.",
+        "numbers": [
+          "91%",
+          "0.78%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": []
+  }
+}
