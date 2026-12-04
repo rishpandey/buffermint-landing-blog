@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/how-many-pages-is-1000-words-cover-32c66c-1200.jpeg
+featured_thumbnail: assets/img/uploads/how-many-pages-is-1000-words-cover-32c66c-600.jpeg
 title: "How many pages is 1000 words? We typeset it 144 ways"
 seo_description: "How many pages is 1000 words? Typeset 144 ways, an essay fills 2.7–2.9 pages double spaced and dialogue 3.4–3.6. By font, size, MLA and APA."
 keyword: how many pages is 1000 words
