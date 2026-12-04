@@ -47,4 +47,5 @@
 | 41 | x264 at those bitrates: 1080p 17 MB "Small file", 33 MB "Medium", XPSNR 34.0 and 36.7 vs 37.6 | ours: summary.txt compressor rows 1080p | 17.1 MB 33.98; 33.4 MB 36.70; CRF 23 37.56 |
 | 42 | Compressor has a target size option | ours: video-converter.html line 16 ("Target size (MB, optional)") | – |
 | 43 | Trimmer cuts the ends without re-encoding where it can | ours: buffermint-tools/src/files/_tools.json video-trimmer about | "copied without re-encoding" at High quality, same format |
-| 44 | XPSNR paper: Helmrich et al., ITU Journal ICT Discoveries, May 2020 | https://ffmpeg.org/ffmpeg-filters.html#xpsnr | cites "ITU Journal: ICT Discoveries, vol. 3, no. 1, pp. 65 - 72, May 2020. http://handle.itu.int/11.1002/pub/8" |
+| 44 | XPSNR paper: Helmrich et al., ITU Journal ICT Discoveries, 2020 | http://www.ecodis.de/xpsnr.htm | authors' page: paper "accepted for publication in the ITU Journal: ICT Discoveries" (March 2020); FFmpeg docs cite vol. 3, no. 1, May 2020 |
+| 45 | H.264 is the format nearly every device plays | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "AVC is broadly compatible and many platforms support hardware encoding and decoding of AVC media" |

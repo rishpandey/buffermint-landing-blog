@@ -1,0 +1,353 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How big is a 1-minute video? 4 formats at the same quality (15 to fix)",
+  "created_at": "2026-12-04T21:13:18.196Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "3f679ef6a161474a147ff3cc3ea33a05",
+    "checked_at": "2026-12-04T21:13:18.196Z",
+    "blockers": [
+      "Unsupported claim (29%, 14%, 39%): add a source link or put it in the facts sheet: \"That's 29%, 14% and 39% smaller than H.264, a smaller saving than the \"half the size\" figure often quoted for HEVC.\"",
+      "Unsupported claim (60%): add a source link or put it in the facts sheet: \"We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, \"",
+      "Unsupported claim (29%, 14%, 39%): add a source link or put it in the facts sheet: \"| Resolution | H.264 | HEVC (H.265) | VP9 | AV1 | |---|---|---|---|---| | 720p | 21.7 (11.9–30.9) | 16.3 (8.1–22.2) | 19\"",
+      "Unsupported claim (51%, 39%): add a source link or put it in the facts sheet: \"It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at\"",
+      "Unsupported claim (1,000,000): add a source link or put it in the facts sheet: \"- To turn a bitrate into a size: every 1 Mbit/s is 7.5 MB per minute (1,000,000 bits × 60 seconds ÷ 8 bits per byte; MB \"",
+      "Unsupported claim (60%): add a source link or put it in the facts sheet: \"HEVC's default file is 60% smaller than H.264's, but it scores 1.7 dB lower.\"",
+      "Unsupported claim (29%): add a source link or put it in the facts sheet: \"To match H.264's quality it needs 30 MB, which makes the real saving 29%.\"",
+      "Unsupported claim (25%): add a source link or put it in the facts sheet: \"VP9's default comes closest to H.264's quality (0.3 dB lower) and is 25% smaller.\"",
+      "Unsupported claim (52%): add a source link or put it in the facts sheet: \"The AV1 default is 52% smaller and 1.2 dB lower.\"",
+      "Unsupported claim (52%): add a source link or put it in the facts sheet: \"Switching format, by comparison, saved at most about half (52% on XPSNR, for AV1 on the conversation).\"",
+      "Unsupported claim (28%, 52%, 17%, 35%, 5%, 12%, 21%, 25%): add a source link or put it in the facts sheet: \"- AV1 saved 28% to 52% across the nine scene and resolution pairs, most on the quiet conversation. - HEVC saved 17% to 3\"",
+      "Unsupported claim (2.25 times, 1.94 times, 1.78 times, 1.65 times): add a source link or put it in the facts sheet: \"Size also grows more slowly than the picture. 1080p has 2.25 times the pixels of 720p and needed 1.94 times the data in \"",
+      "Unsupported claim (4K): add a source link or put it in the facts sheet: \"We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.\"",
+      "Unsupported claim (4K, 4K, 1,714): add a source link or put it in the facts sheet: \"More frames per second need more data, though less than in proportion, because neighbouring frames are more alike. - No \"",
+      "Unsupported claim (29%): add a source link or put it in the facts sheet: \"On our scenes, less meant about 29% at equal quality.\""
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video)",
+      "Not checked: https://media.xiph.org/tearsofsteel/README.txt (media.xiph.org/robots.txt disallows /tearsofsteel/README.txt)"
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video",
+        "text": "our editorial folder",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video"
+      },
+      {
+        "url": "/tools/files/video-compressor/",
+        "text": "video compressor",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/files/video-trimmer/",
+        "text": "video trimmer",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/files/mute-video/",
+        "text": "mute video",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/files/video-converter/",
+        "text": "video converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/webp-avif-real-site-lcp",
+        "text": "WebP and AVIF test on a real site",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://media.xiph.org/tearsofsteel/README.txt",
+        "text": "frames and licence on Xiph.Org's media server",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "media.xiph.org/robots.txt disallows /tearsofsteel/README.txt"
+      },
+      {
+        "url": "https://ffmpeg.org/ffmpeg-filters.html#xpsnr",
+        "text": "filter documentation: xpsnr and ssim",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "http://www.ecodis.de/xpsnr.htm",
+        "text": "A study of XPSNR for video compression with different resolutions and bit depths",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://x265.readthedocs.io/en/master/cli.html",
+        "text": "command line options",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs",
+        "text": "Web video codec guide",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://support.apple.com/en-us/116944",
+        "text": "Using HEIF or HEVC media on Apple devices",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://developer.android.com/media/platform/supported-formats",
+        "text": "Supported media formats",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "That's 29%, 14% and 39% smaller than H.264, a smaller saving than the \"half the size\" figure often quoted for HEVC.",
+        "numbers": [
+          "29%",
+          "14%",
+          "39%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.",
+        "numbers": [
+          "60%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Resolution | H.264 | HEVC (H.265) | VP9 | AV1 | |---|---|---|---|---| | 720p | 21.7 (11.9–30.9) | 16.3 (8.1–22.2) | 19.0 (8.9–24.1) | 13.7 (5.7–20.9) | | 1080p | 42.1 (24.0–59.1) | 30.0 (15.5–41.0) | 36.3 (18.7–45.5) | 25.8 (11.6–37.8) | | 1440p | 69.5 (41.7–96.0) | 51.9 (28.5–69.1) | 61.6 (32.9–79.7) | 44.5 (23.5–59.2) | | Saving vs H.264 at 1080p | – | 29% | 14% | 39% |",
+        "numbers": [
+          "29%",
+          "14%",
+          "39%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at 1080p instead of 39%.",
+        "numbers": [
+          "51%",
+          "39%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- To turn a bitrate into a size: every 1 Mbit/s is 7.5 MB per minute (1,000,000 bits × 60 seconds ÷ 8 bits per byte; MB here is a million bytes, as in all our tables). - Sound adds little: AAC audio at 128 kbit/s is 0.96 MB a minute by the same sum, a few percent of a 1080p file.",
+        "numbers": [
+          "1,000,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "HEVC's default file is 60% smaller than H.264's, but it scores 1.7 dB lower.",
+        "numbers": [
+          "60%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "To match H.264's quality it needs 30 MB, which makes the real saving 29%.",
+        "numbers": [
+          "29%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "VP9's default comes closest to H.264's quality (0.3 dB lower) and is 25% smaller.",
+        "numbers": [
+          "25%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The AV1 default is 52% smaller and 1.2 dB lower.",
+        "numbers": [
+          "52%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Switching format, by comparison, saved at most about half (52% on XPSNR, for AV1 on the conversation).",
+        "numbers": [
+          "52%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- AV1 saved 28% to 52% across the nine scene and resolution pairs, most on the quiet conversation. - HEVC saved 17% to 35%, least on the street scene. - VP9 lost to H.264 on the street scene at every resolution on XPSNR, needing 5% to 12% more data for the same score; on the other two scenes it saved 21% to 25%.",
+        "numbers": [
+          "28%",
+          "52%",
+          "17%",
+          "35%",
+          "5%",
+          "12%",
+          "21%",
+          "25%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Size also grows more slowly than the picture. 1080p has 2.25 times the pixels of 720p and needed 1.94 times the data in H.264; 1440p has 1.78 times the pixels of 1080p and needed 1.65 times.",
+        "numbers": [
+          "2.25 times",
+          "1.94 times",
+          "1.78 times",
+          "1.65 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.",
+        "numbers": [
+          "4K"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "More frames per second need more data, though less than in proportion, because neighbouring frames are more alike. - No 4K UHD. The film's 4K frame is 1,714 lines tall once cropped to 16:9, so 3840 × 2160 would have meant upscaling.",
+        "numbers": [
+          "4K",
+          "4K",
+          "1,714"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On our scenes, less meant about 29% at equal quality.",
+        "numbers": [
+          "29%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": []
+  }
+}

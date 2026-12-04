@@ -1,6 +1,6 @@
 ---
 title: "How big is a 1-minute video? 4 formats at the same quality"
-seo_description: "A minute of 1080p video took 42 MB in H.264 and 26 MB in AV1 at the same measured quality. Sizes from 720p to 1440p in 4 formats, from 243 encodes."
+seo_description: "How big is a 1 minute video? 1080p took 42 MB in H.264 and 26 MB in AV1 at the same measured quality. 720p to 1440p in 4 formats, 243 encodes."
 keyword: how big is a 1 minute video
 author: Rishabh Pandey
 show_meta: true
@@ -10,13 +10,13 @@ date: 2026-12-02
 extends: _layouts.post
 ---
 
-A minute of 1080p video at 24 frames per second took **42 MB** as H.264, the most common format, at the quality FFmpeg's H.264 encoder gives by default. That's the average of three film scenes, and the scene alone moved it from **24 MB** (two people talking indoors) to **59 MB** (a robot fight full of smoke). At 720p the same minute averaged 22 MB, and at 1440p 70 MB.
+A minute of 1080p video at 24 frames per second took **42 MB** as H.264, the format nearly every device plays, at the quality FFmpeg's H.264 encoder gives by default. That's the average of three film scenes, and the scene alone moved it from **24 MB** (two people talking indoors) to **59 MB** (a robot fight full of smoke). At 720p the same minute averaged 22 MB, and at 1440p 70 MB.
 
-At the *same* measured quality, the newer formats needed less: **30 MB** for HEVC, **36 MB** for VP9 and **26 MB** for AV1. That's 29%, 14% and 39% smaller than H.264, a smaller saving than the "half the size" figure often quoted for HEVC. We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a visibly lower quality.
+At the *same* measured quality, the newer formats needed less: **30 MB** for HEVC, **36 MB** for VP9 and **26 MB** for AV1. That's 29%, 14% and 39% smaller than H.264, a smaller saving than the "half the size" figure often quoted for HEVC. We traced where that figure comes from: run each encoder at its own default setting and HEVC does come out 60% smaller, but at a measurably lower quality.
 
 We encoded three lossless scenes 243 ways and scored every file against the original.
 
-## How big a minute of video is, by format and resolution
+## How big is a 1 minute video, by format and resolution
 
 Megabytes per minute of video, no sound, at the quality x264 reaches at its default setting (CRF 23). Each cell is the average of three scenes, with the lowest and highest scene in brackets.
 
@@ -27,7 +27,9 @@ Megabytes per minute of video, no sound, at the quality x264 reaches at its defa
 | 1440p | 69.5 (41.7–96.0) | 51.9 (28.5–69.1) | 61.6 (32.9–79.7) | 44.5 (23.5–59.2) |
 | Saving vs H.264 at 1080p | – | 29% | 14% | 39% |
 
-"Same quality" here means the same score on XPSNR, a perceptually weighted measure built into FFmpeg. We checked every result with a second metric, SSIM. It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at 1080p instead of 39%. Read the AV1 saving as "somewhere between the two".
+"Same quality" here means the same score on XPSNR, a perceptually weighted measure built into FFmpeg. We checked every result with a second metric, SSIM. It ranked the formats in the same order, AV1 first and H.264 last, but gave AV1 a bigger lead: 51% smaller than H.264 at 1080p instead of 39%.
+
+Read the AV1 saving as "somewhere between the two".
 
 Two rules of thumb fall out of the table:
 
@@ -45,7 +47,9 @@ Many comparisons, and many people compressing a video, leave the quality setting
 | AV1 (SVT-AV1, CRF 35, preset 10) | 20.1 | 36.4 |
 | HEVC (x265, CRF 28) | 16.7 | 35.9 |
 
-HEVC's default file is 60% smaller than H.264's, but it scores 1.7 dB lower. To match H.264's quality it needs 30 MB, which makes the real saving 29%. x265's own documentation gives 28 as its default rate factor, and FFmpeg passes it through unchanged. Defaults are each project's own trade-off, not a common quality level, so a "which format is smallest" test that keeps them partly measures how much quality each one gives up.
+HEVC's default file is 60% smaller than H.264's, but it scores 1.7 dB lower. To match H.264's quality it needs 30 MB, which makes the real saving 29%.
+
+x265's own documentation gives 28 as its default rate factor, and FFmpeg passes it through unchanged. Defaults are each project's own trade-off, not a common quality level, so a "which format is smallest" test that keeps them partly measures how much quality each one gives up.
 
 VP9's default comes closest to H.264's quality (0.3 dB lower) and is 25% smaller. The AV1 default is 52% smaller and 1.2 dB lower.
 
@@ -63,7 +67,9 @@ Size also grows more slowly than the picture. 1080p has 2.25 times the pixels of
 
 ## How we measured
 
-On 5 December 2026 we took three 5-second scenes (120 frames each at 24 fps) from *Tears of Steel*, the Blender Foundation's 2012 live-action short, released under CC-BY 3.0. We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format. It's camera footage with grain and visual effects, closer to what a phone records than an animated film would be.
+On 5 December 2026 we took three 5-second scenes (120 frames each at 24 fps) from *Tears of Steel*, the Blender Foundation's 2012 live-action short, released under CC-BY 3.0. We used its graded 4K frames as uncompressed TIFF files, so no earlier compression could flatter any format.
+
+It's camera footage with grain and visual effects, closer to what a phone records than an animated film would be.
 
 - **Scenes:** an indoor conversation with little movement (frames 4561–4680), a man walking past a canal railing with trees behind (6241–6360), and a robot fight with smoke and a fast cut (11161–11280).
 - **Masters:** each frame cropped to 16:9 from the film's wider frame, scaled to 1280 × 720, 1920 × 1080 and 2560 × 1440, and stored losslessly in 8-bit 4:2:0 colour.
@@ -86,13 +92,17 @@ The limits, so you can judge the numbers:
 - **For the smallest file that still plays widely:** AV1. Every major browser supports it, with Safari limited to devices that have a hardware decoder (MDN). Android requires an AV1 encoder on every phone from Android 14. It's royalty-free, as VP9 is, but slow to encode in software.
 - **Fastest win of all:** cut what you don't need. Size is bitrate times length, so trimming 20 seconds off a minute saves a third, more than switching from H.264 to HEVC.
 
-Our [video compressor](/tools/files/video-compressor/) runs in your browser using its built-in H.264 or VP9 encoder. It picks a bitrate from the picture size and a quality preset. Encoded with x264 at those bitrates on our scenes, a 1080p minute came to 17 MB on "Small file" and 33 MB on "Medium", both below H.264's default quality (34.0 and 36.7 dB against 37.6). That's x264's best case; a browser's real-time encoder will score lower at the same size. The preset sets a bitrate, not a quality, so a calm scene comes out cleaner than a busy one. If you need a file under a size limit, set the target size in the compressor and it works out the bitrate for you. The [video trimmer](/tools/files/video-trimmer/) cuts the ends without re-encoding where it can, [mute video](/tools/files/mute-video/) drops the sound, and the [video converter](/tools/files/video-converter/) changes the format. For still images, our [WebP and AVIF test on a real site](/articles/webp-avif-real-site-lcp) measured the same kind of trade-off.
+Our [video compressor](/tools/files/video-compressor/) runs in your browser using its built-in H.264 or VP9 encoder. It picks a bitrate from the picture size and a quality preset.
+
+Encoded with x264 at those bitrates on our scenes, a 1080p minute came to 17 MB on "Small file" and 33 MB on "Medium", both below H.264's default quality (34.0 and 36.7 dB against 37.6). That's x264's best case; a browser's real-time encoder will score lower at the same size. The preset sets a bitrate, not a quality, so a calm scene comes out cleaner than a busy one.
+
+If you need a file under a size limit, set the target size in the compressor and it works out the bitrate for you. The [video trimmer](/tools/files/video-trimmer/) cuts the ends without re-encoding where it can, [mute video](/tools/files/mute-video/) drops the sound, and the [video converter](/tools/files/video-converter/) changes the format. For still images, our [WebP and AVIF test on a real site](/articles/webp-avif-real-site-lcp) measured the same kind of trade-off.
 
 ## Sources
 
 - Our measurement: [prepare.sh, bench.py, analyze.py and results.csv](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-big-is-a-1-minute-video) (FFmpeg 8.0.1, x264 core 165, x265 4.1, libvpx 1.16.0, SVT-AV1 2.3.0; run 5 December 2026).
 - Blender Foundation, *Tears of Steel* (2012), CC-BY 3.0: [frames and licence on Xiph.Org's media server](https://media.xiph.org/tearsofsteel/README.txt).
-- FFmpeg, [filter documentation: xpsnr and ssim](https://ffmpeg.org/ffmpeg-filters.html#xpsnr), and Helmrich et al., [A study of XPSNR for video compression with different resolutions and bit depths](http://handle.itu.int/11.1002/pub/8) (ITU Journal: ICT Discoveries, May 2020).
+- FFmpeg, [filter documentation: xpsnr and ssim](https://ffmpeg.org/ffmpeg-filters.html#xpsnr), and the authors' page for Helmrich et al., [A study of XPSNR for video compression with different resolutions and bit depths](http://www.ecodis.de/xpsnr.htm) (ITU Journal: ICT Discoveries, 2020).
 - x265 project, [command line options](https://x265.readthedocs.io/en/master/cli.html) (default rate factor 28, preset medium).
 - Mozilla, MDN, [Web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs) (browser support, compression claims and licensing for AV1, HEVC, VP9 and AVC).
 - Apple, [Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944) ("High Efficiency" and "Most Compatible").
