@@ -1,0 +1,698 @@
+{
+  "type": "content.keywords",
+  "title": "how many pages is 1000 words: 38 ideas, 12 pieces",
+  "created_at": "2026-12-04T13:07:26.938Z",
+  "data": {
+    "seed": "how many pages is 1000 words",
+    "topic": "how many pages is 1000 words",
+    "keywords": [
+      {
+        "keyword": "how many pages is 1000 words",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 12,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words single spaced",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 8,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words double spaced",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 10,
+        "best_rank": 2,
+        "score": 99,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in mla format",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 13,
+        "best_rank": 3,
+        "score": 98,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words handwritten",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 12,
+        "best_rank": 4,
+        "score": 97,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in apa format",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 5,
+        "score": 96,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in a book",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 8,
+        "best_rank": 6,
+        "score": 95,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words mla",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 8,
+        "best_rank": 7,
+        "score": 94,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words on google docs",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 3,
+        "best_rank": 5,
+        "score": 91,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words double-spaced",
+        "engines": [
+          "bing"
+        ],
+        "lists": 7,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words double spaced 12 font",
+        "engines": [
+          "google"
+        ],
+        "lists": 6,
+        "best_rank": 3,
+        "score": 63,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages are 1000 words",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 4,
+        "score": 62,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words 1.5 spaced 12 font",
+        "engines": [
+          "google"
+        ],
+        "lists": 5,
+        "best_rank": 8,
+        "score": 58,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in a novel",
+        "engines": [
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 10,
+        "score": 56,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many book pages is 1000 words",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 55,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words typed",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 55,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words for a book",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words front and back",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 10000 words for a book",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "what many pages is 1000 words",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages for 1000 words and double spaced paper",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words essay",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words for an essay",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many typed pages is 1000 words",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 7,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words apa",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 8,
+        "score": 48,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words for a novel",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how.many pages is 1000 words",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages does 1000 words take up",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in a4 paper",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in word",
+        "engines": [
+          "bing"
+        ],
+        "lists": 2,
+        "best_rank": 9,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 10000 words",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words double spaced times new roman 12",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words on word",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in mla",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in microsoft word",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in times new roman 12",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in 12 font",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how many pages is 1000 words in 12 size font",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 11,
+        "score": 40,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      }
+    ],
+    "topic_interest": {
+      "keyword": "how many pages is 1000 words",
+      "article": "List of last words",
+      "months": [
+        {
+          "month": "202512",
+          "views": 13621
+        },
+        {
+          "month": "202601",
+          "views": 13737
+        },
+        {
+          "month": "202602",
+          "views": 12823
+        },
+        {
+          "month": "202603",
+          "views": 24795
+        },
+        {
+          "month": "202604",
+          "views": 25554
+        },
+        {
+          "month": "202605",
+          "views": 29475
+        },
+        {
+          "month": "202606",
+          "views": 28089
+        },
+        {
+          "month": "202607",
+          "views": 12403
+        },
+        {
+          "month": "202608",
+          "views": 20846
+        },
+        {
+          "month": "202609",
+          "views": 19657
+        },
+        {
+          "month": "202610",
+          "views": 15316
+        },
+        {
+          "month": "202611",
+          "views": 27077
+        }
+      ],
+      "monthly": 20683,
+      "prev": 20446,
+      "trend": 0.01,
+      "cached": 0,
+      "requests": 2
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "blocked_by_robots",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "duckduckgo.com/robots.txt disallows /ac/?…",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "6 of 6 topics matched an article",
+        "requests": 11,
+        "cached": 1
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "grade": "V",
+        "status": "off",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "off by design, no key turns it on: google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-12-04T13:07:26.887Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": {
+          "article": "List of last words",
+          "monthly": 20683,
+          "trend": 0.01
+        }
+      },
+      {
+        "key": "spaced",
+        "band": "high",
+        "wikipedia": {
+          "article": "Orders of magnitude (numbers)",
+          "monthly": 7964,
+          "trend": 0.18
+        }
+      },
+      {
+        "key": "mla",
+        "band": "high",
+        "wikipedia": {
+          "article": "Vehicle registration plates of New York",
+          "monthly": 2518,
+          "trend": -0.21
+        }
+      },
+      {
+        "key": "apa",
+        "band": "high",
+        "wikipedia": {
+          "article": "Apostrophe",
+          "monthly": 22856,
+          "trend": -0.04
+        }
+      },
+      {
+        "key": "book",
+        "band": "high",
+        "wikipedia": {
+          "article": "The Story of the Jews (book)",
+          "monthly": 409,
+          "trend": 0.14
+        }
+      },
+      {
+        "key": "novel",
+        "band": "medium",
+        "wikipedia": {
+          "article": "Ducks, Newburyport",
+          "monthly": 2582,
+          "trend": -0.18
+        }
+      },
+      {
+        "key": "typed",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "essay",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "paper",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "10000",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "12",
+        "band": "low",
+        "wikipedia": null
+      },
+      {
+        "key": "more",
+        "band": "high",
+        "wikipedia": null
+      }
+    ]
+  }
+}
