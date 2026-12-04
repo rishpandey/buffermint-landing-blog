@@ -1,0 +1,69 @@
+## MB per minute at the quality of x264 CRF 23, matched on xpsnr
+height | H.264 (x264) | HEVC (x265) | VP9 (libvpx) | AV1 (SVT-AV1) | saving vs H.264
+720p | 21.7 (11.9-30.9) | 16.3 (8.1-22.2) | 19.0 (8.9-24.1) | 13.7 (5.7-20.9) | hevc 25%, vp9 13%, av1 37%
+1080p | 42.1 (24.0-59.1) | 30.0 (15.5-41.0) | 36.3 (18.7-45.5) | 25.8 (11.6-37.8) | hevc 29%, vp9 14%, av1 39%
+1440p | 69.5 (41.7-96.0) | 51.9 (28.5-69.1) | 61.6 (32.9-79.7) | 44.5 (23.5-59.2) | hevc 25%, vp9 11%, av1 36%
+per scene saving vs H.264 (xpsnr):
+  720p action: hevc 28%, vp9 22%, av1 32%
+  720p dialogue: hevc 32%, vp9 25%, av1 52%
+  720p street: hevc 17%, vp9 -7%, av1 36%
+  1080p action: hevc 31%, vp9 24%, av1 36%
+  1080p dialogue: hevc 35%, vp9 22%, av1 52%
+  1080p street: hevc 23%, vp9 -5%, av1 35%
+  1440p action: hevc 28%, vp9 25%, av1 38%
+  1440p dialogue: hevc 32%, vp9 21%, av1 43%
+  1440p street: hevc 18%, vp9 -12%, av1 28%
+
+## MB per minute at the quality of x264 CRF 23, matched on ssim
+height | H.264 (x264) | HEVC (x265) | VP9 (libvpx) | AV1 (SVT-AV1) | saving vs H.264
+720p | 21.7 (11.9-30.9) | 16.7 (8.0-23.8) | 18.7 (8.6-24.0) | 12.2 (4.4-18.9) | hevc 23%, vp9 14%, av1 44%
+1080p | 42.1 (24.0-59.1) | 30.5 (15.0-43.6) | 32.5 (16.4-41.4) | 20.5 (6.8-32.4) | hevc 28%, vp9 23%, av1 51%
+1440p | 69.5 (41.7-96.0) | 49.9 (25.1-69.2) | 50.5 (28.3-63.0) | 30.2 (9.6-49.3) | hevc 28%, vp9 27%, av1 57%
+per scene saving vs H.264 (ssim):
+  720p action: hevc 23%, vp9 25%, av1 39%
+  720p dialogue: hevc 33%, vp9 27%, av1 63%
+  720p street: hevc 18%, vp9 -7%, av1 41%
+  1080p action: hevc 26%, vp9 33%, av1 45%
+  1080p dialogue: hevc 38%, vp9 32%, av1 72%
+  1080p street: hevc 24%, vp9 4%, av1 49%
+  1440p action: hevc 28%, vp9 37%, av1 49%
+  1440p dialogue: hevc 40%, vp9 32%, av1 77%
+  1440p street: hevc 22%, vp9 11%, av1 56%
+
+## Each encoder at its own defaults (MB per minute, mean of scenes; XPSNR dB; SSIM)
+720p H.264 (x264): 21.7 MB/min, XPSNR 36.87, SSIM 0.9719
+720p HEVC (x265): 9.7 MB/min, XPSNR 34.97, SSIM 0.9613
+720p VP9 (libvpx): 18.1 MB/min, XPSNR 36.80, SSIM 0.9728
+720p AV1 (SVT-AV1): 12.0 MB/min, XPSNR 35.63, SSIM 0.9664
+1080p H.264 (x264): 42.1 MB/min, XPSNR 37.56, SSIM 0.9701
+1080p HEVC (x265): 16.7 MB/min, XPSNR 35.91, SSIM 0.9613
+1080p VP9 (libvpx): 31.7 MB/min, XPSNR 37.30, SSIM 0.9710
+1080p AV1 (SVT-AV1): 20.1 MB/min, XPSNR 36.39, SSIM 0.9657
+1440p H.264 (x264): 69.5 MB/min, XPSNR 38.26, SSIM 0.9658
+1440p HEVC (x265): 24.8 MB/min, XPSNR 36.63, SSIM 0.9581
+1440p VP9 (libvpx): 49.4 MB/min, XPSNR 37.93, SSIM 0.9667
+1440p AV1 (SVT-AV1): 28.8 MB/min, XPSNR 37.04, SSIM 0.9619
+
+## Our compressor's bitrates (x264 two-pass at that bitrate) vs x264 CRF 23
+720p x264 CRF 23: 21.7 MB/min, XPSNR 36.87, SSIM 0.9719
+720p ours low (968 kbps asked): 7.6 MB/min, XPSNR 31.97, SSIM 0.9410
+720p ours medium (1935 kbps asked): 14.7 MB/min, XPSNR 35.33, SSIM 0.9633
+720p ours high (3318 kbps asked): 25.0 MB/min, XPSNR 37.35, SSIM 0.9732
+1080p x264 CRF 23: 42.1 MB/min, XPSNR 37.56, SSIM 0.9701
+1080p ours low (2177 kbps asked): 17.1 MB/min, XPSNR 33.98, SSIM 0.9513
+1080p ours medium (4355 kbps asked): 33.4 MB/min, XPSNR 36.70, SSIM 0.9660
+1080p ours high (7465 kbps asked): 56.9 MB/min, XPSNR 38.28, SSIM 0.9724
+1440p x264 CRF 23: 69.5 MB/min, XPSNR 38.26, SSIM 0.9658
+1440p ours low (3871 kbps asked): 30.5 MB/min, XPSNR 35.52, SSIM 0.9528
+1440p ours medium (7741 kbps asked): 60.4 MB/min, XPSNR 37.68, SSIM 0.9632
+1440p ours high (13271 kbps asked): 103.2 MB/min, XPSNR 38.99, SSIM 0.9677
+
+## H.264 CRF ladder, MB per minute (mean of scenes)
+720p CRF 20: 32.5, CRF 23: 21.7, CRF 26: 15.0, CRF 29: 10.7, CRF 32: 7.7
+1080p CRF 20: 66.5, CRF 23: 42.1, CRF 26: 28.7, CRF 29: 20.3, CRF 32: 14.8
+1440p CRF 20: 123.8, CRF 23: 69.5, CRF 26: 46.1, CRF 29: 32.5, CRF 32: 23.6
+
+## Encode time per 5 s clip at each codec's CRF ladder midpoint (different quality levels; s, mean of scenes; shared busy server, order only)
+720p H.264 (x264) CRF 26: 7 s, HEVC (x265) CRF 28: 15 s, VP9 (libvpx) CRF 36: 19 s, AV1 (SVT-AV1) CRF 36: 14 s
+1080p H.264 (x264) CRF 26: 11 s, HEVC (x265) CRF 28: 25 s, VP9 (libvpx) CRF 36: 30 s, AV1 (SVT-AV1) CRF 36: 18 s
+1440p H.264 (x264) CRF 26: 28 s, HEVC (x265) CRF 28: 48 s, VP9 (libvpx) CRF 36: 61 s, AV1 (SVT-AV1) CRF 36: 49 s
