@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""python3 -m unittest test_analyze (run in this folder)"""
-import math, unittest
-import analyze
+"""Tests for analyze.py: the interpolation, and the post's headline figures from the committed results.csv.
+
+Run: python3 -I test_analyze.py (the landing check runs it through tests/editorial-scripts.test.mjs).
+"""
+import math, os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import analyze  # noqa: E402
 
 
 class SizeAt(unittest.TestCase):
@@ -30,6 +35,38 @@ class Matched(unittest.TestCase):
         m = analyze.matched(self.rows(), 'xpsnr')[('s', 720)]
         self.assertAlmostEqual(m['h264'], 12.0)
         self.assertAlmostEqual(m['av1'], 6.0)
+
+
+class PostFigures(unittest.TestCase):
+    """The numbers the post quotes, recomputed from results.csv."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = analyze.load()
+
+    def mean_matched(self, metric, height, codec):
+        m = analyze.matched(self.rows, metric)
+        return sum(m[(s, height)][codec] for s in ('dialogue', 'street', 'action')) / 3
+
+    def test_243_encodes(self):
+        self.assertEqual(len(self.rows), 243)
+
+    def test_1080p_same_quality_table(self):
+        got = {c: round(self.mean_matched('xpsnr', 1080, c), 1) for c in analyze.CODECS}
+        self.assertEqual(got, {'h264': 42.1, 'hevc': 30.0, 'vp9': 36.3, 'av1': 25.8})
+
+    def test_ssim_gives_av1_51_percent_at_1080p(self):
+        h, a = self.mean_matched('ssim', 1080, 'h264'), self.mean_matched('ssim', 1080, 'av1')
+        self.assertEqual(round(100 * (1 - a / h)), 51)
+
+    def test_hevc_default_60_percent_smaller_at_lower_quality(self):
+        mean = lambda c, k: sum(r[k] for r in self.rows if r['mode'] == 'default' and r['height'] == 1080 and r['codec'] == c) / 3
+        self.assertEqual(round(100 * (1 - mean('hevc', 'mb_per_min') / mean('h264', 'mb_per_min'))), 60)
+        self.assertAlmostEqual(mean('h264', 'xpsnr') - mean('hevc', 'xpsnr'), 1.65, delta=0.05)
+
+    def test_scene_range_1080p_h264(self):
+        v = sorted(r['mb_per_min'] for r in self.rows if r['codec'] == 'h264' and r['mode'] == 'crf' and r['value'] == 23 and r['height'] == 1080)
+        self.assertEqual((round(v[0]), round(v[-1])), (24, 59))
 
 
 if __name__ == '__main__':

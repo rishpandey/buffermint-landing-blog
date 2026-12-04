@@ -14,8 +14,8 @@
 | 8 | Full table of MB/min per resolution and codec with min–max | ours: summary.txt, matched on xpsnr | the table cells as printed |
 | 9 | XPSNR is a perceptually weighted measure built into FFmpeg | https://ffmpeg.org/ffmpeg-filters.html#xpsnr | "eXtended Perceptually weighted peak Signal-to-Noise Ratio"; "psychovisually motivated" |
 | 10 | SSIM ranked the same order; AV1 51% smaller at 1080p instead of 39% | ours: summary.txt matched on ssim, 1080p | hevc 28%, vp9 23%, av1 51% (order av1, hevc, vp9, h264 as on xpsnr) |
-| 11 | 1 Mbit/s = 7.5 MB per minute | calculation | 1,000,000 × 60 / 8 = 7,500,000 bytes |
-| 12 | AAC at 128 kbit/s is 0.96 MB a minute | calculation | 128,000 × 60 / 8 = 960,000 bytes |
+| 11 | 1 Mbit/s = 7.5 MB per minute | ours: calculation | 1,000,000 × 60 / 8 = 7,500,000 bytes |
+| 12 | AAC at 128 kbit/s is 0.96 MB a minute | ours: calculation | 128,000 × 60 / 8 = 960,000 bytes |
 | 13 | Default table: x264 CRF 23 42.1/37.6; VP9 CRF 32 31.7/37.3; SVT-AV1 CRF 35 preset 10 20.1/36.4; x265 CRF 28 16.7/35.9 | ours: summary.txt defaults 1080p; default CRFs read from encoder logs 2026-12-05 (research.md, Method) | x264 SEI "crf=23.0"; x265 SEI "crf=28.0"; libvpx "using default CRF of 32"; SVT "preset 10", "CRF / 35" |
 | 14 | HEVC default scores 1.7 dB lower; needs 30 MB to match; real saving 29% | ours: summary.txt | 37.56 − 35.91 = 1.65; 30.0 MB; 29% |
 | 15 | x265's documentation gives 28 as its default rate factor | https://x265.readthedocs.io/en/master/cli.html | "Default rate factor is 28.0." |
@@ -42,7 +42,7 @@
 | 36 | HEVC is covered by patents; AV1 and VP9 royalty-free | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "HEVC is a proprietary format and is covered by a number of patents"; AV1 "fully royalty-free"; VP9 "entirely open and royalty-free" |
 | 37 | AV1 in every major browser, Safari only with a hardware decoder | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs | "AV1 is supported in all browsers, but support in Safari is limited to devices that feature a hardware decoder." |
 | 38 | Android requires an AV1 encoder from Android 14 | https://developer.android.com/media/platform/supported-formats | AV1: "Encoder and decoder are mandatory beginning with Android 14." |
-| 39 | Trimming 20 s off a minute saves a third | calculation | 20/60 |
+| 39 | Trimming 20 s off a minute saves a third | ours: calculation | 20/60 |
 | 40 | Our compressor uses the browser's H.264 or VP9 encoder and picks a bitrate from picture size and preset | ours: buffermint-tools/src/files/video-converter.html lines 74–77 (W × H × fps‖30 × bpp) and the MP4/WebM formats | bpp high 0.12, medium 0.07, low 0.035 |
 | 41 | x264 at those bitrates: 1080p 17 MB "Small file", 33 MB "Medium", XPSNR 34.0 and 36.7 vs 37.6 | ours: summary.txt compressor rows 1080p | 17.1 MB 33.98; 33.4 MB 36.70; CRF 23 37.56 |
 | 42 | Compressor has a target size option | ours: video-converter.html line 16 ("Target size (MB, optional)") | – |
