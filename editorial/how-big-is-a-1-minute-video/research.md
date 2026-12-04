@@ -34,7 +34,13 @@
 - Per-minute sizes quoted around the web are from one phone at one setting; phones record at a fixed high bitrate, so they don't tell you what the same minute needs.
 
 ## New angle
-(written after the run)
+At the same measured quality, a minute of 1080p took 42 MB in H.264, 30 MB in HEVC, 36 MB in VP9 and 26 MB in AV1 (mean of 3 scenes, XPSNR-matched; the scene alone moved H.264 from 24 to 59 MB). Running each encoder at its own defaults makes HEVC look 60% smaller than H.264, but half of that is a quietly lower quality: at equal quality the saving is 29%, and VP9 lost to H.264 outright on the most detailed scene.
 
 ## Outline
-(written after the run)
+1. **Answer first:** MB per minute at 720p/1080p/1440p, H.264 at FFmpeg's default quality, with the scene range; the 7.5 MB per Mbps rule to read any file.
+2. **Table: the same quality in four formats** (XPSNR-matched), savings vs H.264, and the SSIM cross-check (agrees on order, gives AV1 more).
+3. **Defaults lie:** each encoder with no options; x265's default is 60% smaller but lower quality; why "HEVC halves the size" comes from this.
+4. **What the content does:** dialogue vs street vs action; VP9 losing on fine detail; size grows slower than pixel count.
+5. **How we measured:** footage, masters, encoders and versions, metrics, interpolation, limits (24 fps, no 4K UHD, no VMAF, one machine under load so speeds are rough).
+6. **Which format to pick:** compatibility (Apple, Android, MDN) vs size; our compressor's presets measured; audio adds ~1 MB/min at 128 kbps.
+7. **Sources.**
