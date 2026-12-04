@@ -1,0 +1,49 @@
+grid: 144 PDFs, 1.072 (essay times-11-1.0-a4) to 3.618 (novel arial-12-2.0-letter)
+double / single (min, mean, max): (1.916, 1.98, 2.042)
+12 pt / 11 pt: (1.094, 1.185, 1.25)
+letter / a4: (0.995, 1.048, 1.093)
+widest font / narrowest font, same text and setup: (1.063, 1.095, 1.139)
+longest text / shortest text, same setup: (1.195, 1.259, 1.353)
+novel / essay: (1.195, 1.259, 1.353)
+
+letter, 12 pt (single | 1.5 | double) per text and font:
+  novel    times    1.66 | 2.53 | 3.36
+  novel    arial    1.81 | 2.69 | 3.62
+  novel    calibri  1.79 | 2.67 | 3.61
+  novel    cambria  1.68 | 2.56 | 3.36
+  essay    times    1.34 | 2.05 | 2.66
+  essay    arial    1.47 | 2.21 | 2.92
+  essay    calibri  1.43 | 2.19 | 2.84
+  essay    cambria  1.36 | 2.05 | 2.70
+  science  times    1.41 | 2.12 | 2.79
+  science  arial    1.55 | 2.31 | 3.15
+  science  calibri  1.54 | 2.29 | 3.07
+  science  cambria  1.47 | 2.18 | 2.92
+
+presets:
+  mla          novel 3.58  essay 2.87  science 3.06 (pdf pages: 4/3/4)
+  apa          novel 4.49  essay 3.70  science 3.87 (pdf pages: 5/4/4)
+  word2013     novel 2.10  essay 1.34  science 1.43 (pdf pages: 3/2/2)
+tool error, novel: mean +5.1%, range -8.8% to +17.0% (36 setups)
+tool error, essay: mean +32.1%, range +18.0% to +43.2% (36 setups)
+tool error, science: mean +25.2%, range +11.7% to +36.3% (36 setups)
+tool error, times: mean +24.1%
+tool error, arial: mean +27.6%
+tool error, calibri: mean +10.7%
+tool mean absolute error: 21.8% over 108 setups
+
+12 pt single, letter, page 1: lines on the page, words per line (pdftotext word count / lines)
+  novel    times 46 lines x 12.5  arial 45 lines x 11.6  calibri 43 lines x 12.2  cambria 46 lines x 12.5
+  essay    times 46 lines x 16.3  arial 46 lines x 14.8  calibri 44 lines x 15.8  cambria 46 lines x 16.0
+  science  times 46 lines x 15.6  arial 46 lines x 14.1  calibri 43 lines x 15.1  cambria 45 lines x 15.2
+
+average words per page (1,000 / measured pages), 12 pt letter:
+  novel    1.0: times 602  arial 553  calibri 558  cambria 595
+  novel    1.5: times 395  arial 371  calibri 375  cambria 390
+  novel    2.0: times 297  arial 276  calibri 277  cambria 297
+  essay    1.0: times 746  arial 681  calibri 699  cambria 734
+  essay    1.5: times 487  arial 452  calibri 456  cambria 487
+  essay    2.0: times 376  arial 343  calibri 352  cambria 370
+  science  1.0: times 712  arial 644  calibri 648  cambria 681
+  science  1.5: times 472  arial 433  calibri 436  cambria 459
+  science  2.0: times 359  arial 318  calibri 326  cambria 343

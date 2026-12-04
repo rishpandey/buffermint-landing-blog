@@ -524,7 +524,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://style.mla.org/formatting-papers/ (to open), https://apastyle.apa.org/style-grammar-guidelines/paper-format (to open), https://github.com/liberationfonts/liberation-fonts (metric compatibility, to open), https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html (headless conversion, to open), https://www.gutenberg.org/ (the texts).
 - **Internal links:** /tools/education/words-to-pages/, /tools/text/word-counter/, /tools/text/word-frequency-counter/.
 - **Bar:** cares ✓ · evergreen ✓ (fonts and page sizes don't change) · own research ✓ (48+ typesetting runs) · new ✓ (a measured range by font, spacing and text type; ranking pages give one rule of thumb).
-- **Status:** todo
+- **Status:** writing 2026-12-04 (t-20261202-blog-post)
 
 ### 49. How many words is a 5-minute speech? Timed from 100 speeches · `next`
 - **Keyword:** `how many words is a 5 minute speech` (Content studio band high, score 100, Google and Bing; 28 ideas, 8 high; Wikipedia "Words per minute" 4,101/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
