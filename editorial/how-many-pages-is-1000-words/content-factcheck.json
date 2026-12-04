@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: How many pages is 1000 words? We typeset it 144 ways (16 to fix)",
-  "created_at": "2026-12-04T13:17:39.687Z",
+  "created_at": "2026-12-04T13:24:00.075Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "f83210a78482ba797a3ac8fcc6c5417e",
-    "checked_at": "2026-12-04T13:17:39.686Z",
+    "content_md5": "5b0be45f47afa8c29cf58b3d7ae22e77",
+    "checked_at": "2026-12-04T13:24:00.074Z",
     "blockers": [
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/results.csv (answered 404)",
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-many-pages-is-1000-words/pages.py (answered 404)",
@@ -22,7 +22,7 @@
       "Unsupported claim (5%, 9%): add a source link or put it in the facts sheet: \"Times New Roman was the most compact in all 36 comparisons; Arial took the most room in 25 and Calibri in the other 11. \"",
       "Unsupported claim (7%): add a source link or put it in the facts sheet: \"It does fit 5–7% more words on each line than Arial.\"",
       "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"So a 1,000-word essay in MLA ends on page 3, and in APA on page 4, because the title page counts.\"",
-      "Unsupported claim (5%, 32%, 25%): add a source link or put it in the facts sheet: \"Across 108 of our setups (it has no Cambria option) it was 5% high for the novel on average but 32% high for the essay a\"",
+      "Unsupported claim (5%, 32%, 25%): add a source link or put it in the facts sheet: \"Across 108 of our setups (it has no Cambria option) it is 5% high for the novel on average but 32% high for the essay an\"",
       "Unsupported claim (5%): add a source link or put it in the facts sheet: \"- Essay or report, normal paragraphs: about 365 words per page in Times New Roman, 335 in Arial or Calibri. - Lots of di\""
     ],
     "warnings": [
@@ -356,7 +356,7 @@
       },
       {
         "kind": "number",
-        "text": "Across 108 of our setups (it has no Cambria option) it was 5% high for the novel on average but 32% high for the essay and 25% high for the science writing.",
+        "text": "Across 108 of our setups (it has no Cambria option) it is 5% high for the novel on average but 32% high for the essay and 25% high for the science writing.",
         "numbers": [
           "5%",
           "32%",
