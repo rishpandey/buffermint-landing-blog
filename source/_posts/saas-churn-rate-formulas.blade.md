@@ -20,7 +20,7 @@ None of the tools is wrong: they answer slightly different questions. Below are 
 
 ## The churn rate formula in each tool
 
-These are the definitions from each vendor's own documentation, read on 30 November 2026.
+These are the definitions from each vendor's own documentation, as they read in November 2026.
 
 | | Customers lost (top) | Customers counted (bottom) | A failed card is churn | Window |
 |---|---|---|---|---|
@@ -128,10 +128,10 @@ If churn decides how much you can spend to get a customer, plug both your low an
 
 ## Sources
 
-- Stripe, [Billing analytics: metric definitions](https://docs.stripe.com/billing/subscriptions/analytics/glossary), [Calculating churn rate in Billing](https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522), [How subscriptions work](https://docs.stripe.com/billing/subscriptions/overview) and [Automate payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (read 30 Nov 2026).
-- ChartMogul help: [Customer Churn Rate](https://help.chartmogul.com/hc/en-us/articles/203359321), [All Subscriber Churn Rate](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), [Gross MRR Churn Rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate), [Handling past-due subscriptions](https://help.chartmogul.com/article/303-handling-past-due-subscriptions), [Net MRR Movements](https://help.chartmogul.com/hc/en-us/articles/5927418559644) (read 30 Nov 2026).
-- Baremetrics help, [User and revenue churn](https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn) (read 30 Nov 2026).
+- Stripe, [Billing analytics: metric definitions](https://docs.stripe.com/billing/subscriptions/analytics/glossary), [Calculating churn rate in Billing](https://support.stripe.com/questions/26646ee8-d686-4da0-a777-49741f249522), [How subscriptions work](https://docs.stripe.com/billing/subscriptions/overview) and [Automate payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries) (read November 2026).
+- ChartMogul help: [Customer Churn Rate](https://help.chartmogul.com/hc/en-us/articles/203359321), [All Subscriber Churn Rate](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), [Gross MRR Churn Rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate), [Handling past-due subscriptions](https://help.chartmogul.com/article/303-handling-past-due-subscriptions), [Net MRR Movements](https://help.chartmogul.com/hc/en-us/articles/5927418559644) (read November 2026).
+- Baremetrics help, [User and revenue churn](https://help.baremetrics.com/en/articles/5380347-user-and-revenue-churn) (read November 2026).
 - Steven H. Noble, Shopify Engineering, [Defining churn rate (no really, this actually requires an entire blog post)](https://shopify.engineering/defining-churn-rate-no-really-this-actually-requires-an-entire-blog-post), 28 Nov 2011.
-- Recurly, [Subscriber churn benchmarks](https://docs.recurly.com/docs/subscriber-churn-benchmarks) (docs) and [Churn rate benchmarks](https://recurly.com/research/churn-rate-benchmarks) (July 2026 data; read 30 Nov 2026).
+- Recurly, [Subscriber churn benchmarks](https://docs.recurly.com/docs/subscriber-churn-benchmarks) (docs) and [Churn rate benchmarks](https://recurly.com/research/churn-rate-benchmarks) (July 2026 data; read November 2026).
 - SaaS Capital, [2025 B2B SaaS Retention Benchmarks](https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf), Research Brief 32, September 2025.
 - Our calculation: [churn-math.py](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/saas-churn-rate-formulas/churn-math.py), the invented month and each formula as documented above.

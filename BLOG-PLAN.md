@@ -113,7 +113,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 25. **44** Free trial conversion rates: why the benchmarks disagree
 26. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
 
-**Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written and held by the owner; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
+**Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written: held by the owner 2026-12-01, released 2026-12-04 and dated 2026-11-28, it goes live when its review merges; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
 
 **How the new topics were found (2026-12-01).** Content studio's keyword research, one `keywords.ideas` run per candidate ([Appendix D](#appendix-d-demand-evidence-2026-12-01)); our own article views, 23 Oct–4 Nov 2026 (GoatCounter, from the parent session's handoff): of 1,012 page views 87 were articles, almost all on 2021 founder posts (`when-is-the-right-time-to-launch-an-mvp` 8, `how-to-get-successful-startup-ideas` 7), while each new rule explainer had 2. Readers come for lasting questions (launching, ideas) and for tools, not for rules. Each candidate also had to have an experiment a lane can run on the VPS with open tools and our own.
 
@@ -718,7 +718,7 @@ Scored on the four tests (cares · evergreen · own research · new). Nothing is
 | 18 eu-vat-digital-services-saas | partly (cares) | weak demand; OSS is stable; VIES checks and the calculation are ours | leave; target of the 17 merge |
 | 19 gst-export-of-services-saas-india | no (evergreen: one-country rule) | the rule is stable since 2017; the worked example is ours | leave; no refresh priority |
 | 28 how-to-leverage-ai-and-build-an-app-without-coding | partly (evergreen) | worked credit maths, but plans date in months | leave; refresh the plan table yearly |
-| 20 saas-churn-rate-formulas (held, not merged) | yes | one sample month through each documented formula: 5.00% to 8.26% | merge only on the owner's word; first publish the sample month as a file readers can rerun |
+| 20 saas-churn-rate-formulas (released by the owner 2026-12-04, dated 2026-11-28, merges after its review) | yes | one sample month through each documented formula: 5.00% to 8.26% | the sample month is `editorial/saas-churn-rate-formulas/churn-math.py`, linked from the post for readers to rerun |
 
 ## Old posts (21, all dated 2021)
 
