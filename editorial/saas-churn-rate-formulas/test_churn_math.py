@@ -91,7 +91,7 @@ def test_daily_and_revenue():
     expect("($310 + $150) ÷ $5,000 = 9.20%")
     assert cm.baremetrics_revenue(cs) == (536, 5000)
     expect("$536 ÷ $5,000 = 10.72%")
-    expect("Baremetrics' revenue churn counts their $76 of MRR")
+    expect("Read literally, Baremetrics' revenue churn counts their $76 of MRR as lost")
     expect("\"Subscribed & Churned\" movement")
 
 

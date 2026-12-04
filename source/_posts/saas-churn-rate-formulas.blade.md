@@ -69,7 +69,7 @@ What moves each one:
 
 ChartMogul's older daily formula, which it calls the Shopify formula, gives a sixth answer: 7.86%. That formula adds up each day's rate. ChartMogul [retired the setting on 15 August 2022](https://help.chartmogul.com/article/308-chart-all-subscriber-churn-rate), and only accounts that had already chosen it still use it.
 
-Revenue churn spreads the same way. ChartMogul's [gross MRR churn rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate) is net churn MRR plus net contraction MRR over starting MRR. Here that's ($310 + $150) ÷ $5,000 = 9.20%. ChartMogul files the 4 new customers who left under a separate ["Subscribed & Churned" movement](https://help.chartmogul.com/hc/en-us/articles/5927418559644), not churn. Baremetrics' revenue churn counts their $76 of MRR, so it gives $536 ÷ $5,000 = 10.72%. Stripe reports "churned revenue" as an amount (churned plus contraction MRR), not as a rate.
+Revenue churn spreads the same way. ChartMogul's [gross MRR churn rate](https://help.chartmogul.com/article/204-chart-gross-mrr-churn-rate) is net churn MRR plus net contraction MRR over starting MRR. Here that's ($310 + $150) ÷ $5,000 = 9.20%. ChartMogul files the 4 new customers who left under a separate ["Subscribed & Churned" movement](https://help.chartmogul.com/hc/en-us/articles/5927418559644), not churn. Read literally, Baremetrics' revenue churn counts their $76 of MRR as lost, so it gives $536 ÷ $5,000 = 10.72%. Stripe reports "churned revenue" as an amount (churned plus contraction MRR), not as a rate.
 
 ## A failed card is churn now, later or never
 
