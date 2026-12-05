@@ -65,6 +65,7 @@ Last updated: 2026-12-05 (blog post topic 53, how big is a 1-minute video, on it
 - Published with `./deploy.sh` from `.landing-release` (the landing checkout stays on `lane/t-20261104-blog-post`, waiting on the owner): bm-www copied, Pages a849c386, IndexNow 31 URLs. `.lane/landing-live` = d85fca0, so autopublish counts from here.
 - Live (curl): home says 694 tools; `/blog`, `/blog/` and `/blog/<slug>` 301 to `/articles...` (buffermint-pages 2090c79).
 - A toolCount check here is not needed: the tools build already fails when brand toolCount no longer matches the listed count (brand build.mjs); the gap was only this repo's pointer lagging. Bumping brand here with each brand release keeps it current.
+
 ## Brand bump to d6c1f0b + indexnow temp ignore 2026-12-05 (lane `lane/t-20261205-landing-indexnow-brand`, BM-1102)
 - `.gitignore` also ignores `.indexnow-state.json.*.tmp` (brand indexnow's temp file from a crashed run); `tests/gitignore.test.mjs` checks it with `git check-ignore`.
 - `brand/` moved from 112428c to d6c1f0b (indexnow writes a symlinked state through, uptime alert text). The diff touches only `scripts/indexnow.mjs`, `.github/workflows/uptime.yml`, brand tests and STATUS, not `dist`, so the site output is unchanged.

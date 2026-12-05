@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ignored = (p) =>
-  spawnSync('git', ['check-ignore', '-q', p], { cwd: root }).status === 0;
+const ignored = (p) => {
+  const r = spawnSync('git', ['check-ignore', '-q', p], { cwd: root });
+  assert.ifError(r.error);
+  return r.status === 0;
+};
 
 test('brand indexnow state file and its temp files are git-ignored', () => {
   assert.ok(ignored('.indexnow-state.json'));
