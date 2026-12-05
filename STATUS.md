@@ -65,6 +65,10 @@ Last updated: 2026-12-05 (blog post topic 53, how big is a 1-minute video, on it
 - Published with `./deploy.sh` from `.landing-release` (the landing checkout stays on `lane/t-20261104-blog-post`, waiting on the owner): bm-www copied, Pages a849c386, IndexNow 31 URLs. `.lane/landing-live` = d85fca0, so autopublish counts from here.
 - Live (curl): home says 694 tools; `/blog`, `/blog/` and `/blog/<slug>` 301 to `/articles...` (buffermint-pages 2090c79).
 - A toolCount check here is not needed: the tools build already fails when brand toolCount no longer matches the listed count (brand build.mjs); the gap was only this repo's pointer lagging. Bumping brand here with each brand release keeps it current.
+## Brand bump to d6c1f0b + indexnow temp ignore 2026-12-05 (lane `lane/t-20261205-landing-indexnow-brand`, BM-1102)
+- `.gitignore` also ignores `.indexnow-state.json.*.tmp` (brand indexnow's temp file from a crashed run); `tests/gitignore.test.mjs` checks it with `git check-ignore`.
+- `brand/` moved from 112428c to d6c1f0b (indexnow writes a symlinked state through, uptime alert text). The diff touches only `scripts/indexnow.mjs`, `.github/workflows/uptime.yml`, brand tests and STATUS, not `dist`, so the site output is unchanged.
+
 ## Brand pointer and shas-logo 2026-11-04 (lane `lane/t-20261104-landing-logo-and-brand-pointer`, BM-383, BM-537)
 - `deploy.sh` now always runs `git submodule update --init brand` after the dirty check (it used to run only when `brand/dist/brand.json` was missing), then checks out the brand commit HEAD records if brand is elsewhere (a staged bump too) and stops if it still isn't there, so an `ALLOW_DIRTY=1` deploy builds and gates on the recorded brand. Uncommitted edits inside `brand/` still pass under `ALLOW_DIRTY=1` while brand sits on the recorded commit; if brand was moved and the edits clash with the checkout, git stops the deploy. Tests: `tests/deploy.test.mjs` runs that block in scratch repos (moved, staged, already right).
 - `shas-logo.png` (BM-537) needs no resize: D4 removed it with the testimonials (merged 4feb66c); `tests/home-copy.test.mjs` keeps it out of the build.
