@@ -1,0 +1,150 @@
+{
+  "type": "content.seo_check",
+  "title": "SEO check: png vs jpg file size",
+  "created_at": "2026-12-07T06:12:37.173Z",
+  "data": {
+    "score": 100,
+    "items": [
+      {
+        "id": "title.length",
+        "group": "title",
+        "label": "SEO title length",
+        "status": "pass",
+        "detail": "51 characters."
+      },
+      {
+        "id": "title.keyword",
+        "group": "title",
+        "label": "Keyword in the title",
+        "status": "pass",
+        "detail": "Contains \"png vs jpg file size\"."
+      },
+      {
+        "id": "meta.length",
+        "group": "meta",
+        "label": "Meta description length",
+        "status": "pass",
+        "detail": "154 characters."
+      },
+      {
+        "id": "meta.keyword",
+        "group": "meta",
+        "label": "Keyword in the description",
+        "status": "pass",
+        "detail": "Search engines bold it in results."
+      },
+      {
+        "id": "meta.slug",
+        "group": "meta",
+        "label": "URL slug",
+        "status": "pass",
+        "detail": "/png-vs-jpg-file-size"
+      },
+      {
+        "id": "headings.h1",
+        "group": "headings",
+        "label": "One h1",
+        "status": "pass",
+        "detail": "PNG vs JPG file size: 40 images measured in 4 kinds"
+      },
+      {
+        "id": "headings.h2",
+        "group": "headings",
+        "label": "Sections (h2)",
+        "status": "pass",
+        "detail": "7 sections."
+      },
+      {
+        "id": "headings.order",
+        "group": "headings",
+        "label": "Heading levels in order",
+        "status": "pass",
+        "detail": "No skipped levels."
+      },
+      {
+        "id": "headings.keyword",
+        "group": "headings",
+        "label": "Keyword in a subheading",
+        "status": "pass",
+        "detail": "Yes."
+      },
+      {
+        "id": "keyword.intro",
+        "group": "keyword",
+        "label": "Keyword in the first paragraph",
+        "status": "pass",
+        "detail": "Readers and search engines see the topic at once."
+      },
+      {
+        "id": "keyword.density",
+        "group": "keyword",
+        "label": "Keyword use",
+        "status": "pass",
+        "detail": "3 times in 1512 words."
+      },
+      {
+        "id": "keyword.length",
+        "group": "keyword",
+        "label": "Length",
+        "status": "pass",
+        "detail": "1512 words."
+      },
+      {
+        "id": "links.internal",
+        "group": "links",
+        "label": "Internal links",
+        "status": "pass",
+        "detail": "6 to your own pages."
+      },
+      {
+        "id": "links.external",
+        "group": "links",
+        "label": "Sources linked",
+        "status": "pass",
+        "detail": "13 outside links; check each one still works."
+      },
+      {
+        "id": "links.alt",
+        "group": "links",
+        "label": "Image alt text",
+        "status": "pass",
+        "detail": "1 images, all described."
+      },
+      {
+        "id": "readability.ease",
+        "group": "readability",
+        "label": "Reading ease",
+        "status": "pass",
+        "detail": "Flesch 81 (60+ is plain English; shorter sentences and words raise it)."
+      },
+      {
+        "id": "readability.sentences",
+        "group": "readability",
+        "label": "Sentence length",
+        "status": "pass",
+        "detail": "17 words per sentence on average."
+      },
+      {
+        "id": "readability.paragraphs",
+        "group": "readability",
+        "label": "Paragraph length",
+        "status": "pass",
+        "detail": "Short paragraphs."
+      }
+    ],
+    "stats": {
+      "words": 1512,
+      "sentences": 89,
+      "reading_ease": 81,
+      "reading_minutes": 7,
+      "h1": 1,
+      "h2": 7,
+      "h3": 0,
+      "links": 19,
+      "internal_links": 6,
+      "external_links": 13,
+      "images": 1,
+      "images_without_alt": 0
+    }
+  }
+}

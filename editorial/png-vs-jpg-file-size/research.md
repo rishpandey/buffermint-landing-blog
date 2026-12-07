@@ -8,7 +8,7 @@
 
 ## Method
 - **Corpus (2026-12-07):** `prepare.mjs` builds 8-bit lossless masters.
-  - **Photos (10):** frames of *Tears of Steel* (Blender Foundation 2012, CC-BY 3.0; 16-bit TIFF from media.xiph.org, a Sony F65 cinema camera), centre crop to 3:2 at native resolution, 2571 × 1714 (4.4 MP). Grainy real-camera footage: harder for JPEG than a denoised phone photo.
+  - **Photos (10):** frames of *Tears of Steel* (Blender Foundation 2012, CC-BY 3.0; 16-bit TIFF from media.xiph.org, live-action footage with VFX, per its README), centre crop to 3:2 at native resolution, 2571 × 1714 (4.4 MP). Grainy real-camera footage: harder for JPEG than a denoised phone photo.
   - **Screenshots (10):** 10 text-heavy public pages (our tools index and one article, two Wikipedia pages, MDN, an RFC in plain text, two GitHub pages, Hacker News, Python docs) at 1440 × 900, Chromium (Playwright) at device pixel ratio 1; the same 10 at ratio 2 (2880 × 1800) as an extra set (`screenshots.mjs`, URLs inside).
   - **Graphics (10):** 5 public-domain flag SVGs from Wikimedia Commons (Japan, South Africa, Nepal, Brazil, Bhutan), the BufferMint logo, and a bar chart, line chart, pie chart and flow diagram drawn in `prepare.mjs`, rendered 1200 px wide on white (librsvg via sharp).
   - **Scans (10):** uncompressed public-domain TIFF scans from Wikimedia Commons (`scans.json`: NARA and DPLA letters, a typed report, two newspaper pages, a 1799 manuscript, a book title page, a poster, an 1832 printed page, a Japanese title page), longest side capped at 3300 px (300 dpi Letter). 5 are 8-bit greyscale, 5 colour.
