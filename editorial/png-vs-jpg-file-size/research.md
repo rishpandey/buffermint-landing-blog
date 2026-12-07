@@ -34,7 +34,7 @@
 
 ## Disagreements
 - **Screenshots:** MDN says lossless (PNG); web.dev groups screenshots with photos under JPEG. Our run: both half right. At q85 JPEG was smaller on 6 of 10 screenshots but visibly blurred text (SSIM 0.97–0.99); PNG was smaller than JPEG q95 on 9 of 10. A 256-colour PNG beat both on all 20 screenshots.
-- **"Text means PNG":** common advice puts anything with text in PNG. Scanned pages are text but behave like photos: paper grain and scanner noise make lossless files 5–18× bigger than JPEG q85.
+- **"Text means PNG":** common advice puts anything with text in PNG. Scanned pages are text but behave like photos: paper grain and scanner noise make lossless files 3.1–17× bigger than JPEG q85 (median 9×; figures from the final summary.txt, corrected by the review).
 - **WebP savings:** Google's lossless study says 42% vs libpng on web images; ours was 45–52% smaller than our best PNG on screenshots and graphics (median per set), but only 18% on photos and 3% on scans; on screenshots it matched the 256-colour PNG's size with no loss at all.
 
 ## New angle
@@ -43,7 +43,7 @@ On all 30 screenshots and graphics, a 256-colour PNG was smaller than JPEG even 
 ## Outline
 1. **Answer first:** the rule in four lines, with the numbers; the 256-colour PNG is the finding.
 2. **Table:** median size per kind and format.
-3. **Photos:** PNG 11–19× JPEG q85 (10× at our converter's q90), never smaller; PNG-8 doesn't save photos (banding, SSIM 0.86–0.97).
+3. **Photos:** PNG 11–19× JPEG q85 (8.6–11.7× at our converter's q90), never smaller; PNG-8 doesn't save photos (banding, SSIM 0.86–0.97).
 4. **Screenshots and graphics:** plain PNG vs JPEG q85 is a coin toss, and JPEG blurs and greys coloured text (crop figure); 256-colour PNG wins 30 of 30. Where it can fail: photos inside a screenshot, gradients.
 5. **Scans:** text, but noise makes them photos; numbers; the exception (clean 1-bit scans aren't in our set).
 6. **WebP:** lossless WebP halves PNG on screenshots; lossy WebP smaller still; support line (the only dated section).

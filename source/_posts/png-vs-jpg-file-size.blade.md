@@ -2,7 +2,7 @@
 featured_image: assets/img/uploads/png-vs-jpg-file-size-cover-fe6e81-1200.jpeg
 featured_thumbnail: assets/img/uploads/png-vs-jpg-file-size-cover-fe6e81-600.jpeg
 title: "PNG vs JPG file size: 40 images measured in 4 kinds"
-seo_description: "PNG vs JPG file size, measured: photos were 14x bigger as PNG, screenshots a coin toss, and a 256-colour PNG beat JPEG on all 30 screenshots and graphics."
+seo_description: "PNG vs JPG file size, measured: photos were 14x bigger as PNG, screenshots a coin toss, and a 256-colour PNG beat JPEG on every screenshot and graphic."
 keyword: png vs jpg file size
 author: Rishabh Pandey
 show_meta: true
@@ -16,7 +16,7 @@ The usual rule is photos as JPG, screenshots and graphics as PNG. We saved 40 im
 
 - **Photos:** PNG was **11 to 19 times** the size of a quality-85 JPEG, median 14×. It was never smaller, even against JPEG at quality 95.
 
-- **Screenshots and flat graphics:** a coin toss. A lossless PNG was smaller than the quality-85 JPEG on 14 of 30 images, but the JPEG blurred the edges of the text and greyed out coloured text.
+- **Screenshots and flat graphics:** a coin toss. A lossless PNG was smaller than the quality-85 JPEG on 14 of 30 (10 web pages, each captured at two pixel densities, and 10 graphics), but the JPEG blurred the edges of the text and greyed out coloured text.
 
 - **The winner for screenshots and graphics was neither:** a PNG cut to **256 colours** was smaller than the JPEG on all 30, even at JPEG quality 75. It was about half the size of the quality-85 JPEG and looked the same as the original (SSIM 0.998 or higher, where 1 means identical).
 
@@ -60,7 +60,7 @@ The exception is a screenshot that is mostly photo, such as a photo gallery or a
 
 ## Scans: text that behaves like a photo
 
-"Anything with text should be PNG" is common advice, and scans break it. We took ten public-domain scans from archives: typed and handwritten letters, newspaper pages, a manuscript, printed book pages and a poster. Lossless PNG was 3.1 to 17 times the size of a quality-85 JPEG, median 9×.
+"Anything with text should be PNG" is common advice, and scans break it. We took ten public-domain scans from archives: typed reports, handwritten letter drafts, newspaper pages and a newspaper layout sheet, a 1799 manuscript, and printed book pages. Lossless PNG was 3.1 to 17 times the size of a quality-85 JPEG, median 9×.
 
 The reason is the paper. A scan records paper grain, toner speckle and scanner noise, so to a compressor it looks like a photograph with letters on it. Five of our scans were greyscale, so a 256-colour PNG stored them losslessly, and they were still 3 to 7 times the JPEG. On an enlarged crop of typed text from one of them, the quality-85 JPEG smoothed the speckle in the paper, and the letters stayed sharp.
 

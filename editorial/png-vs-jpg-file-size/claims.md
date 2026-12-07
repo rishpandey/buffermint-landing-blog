@@ -27,7 +27,7 @@
 | 21 | Distinct colours 54 to 33,733 in screenshots and graphics; 94,000 to 849,000 in photos | ours: `colours` column | graphic-south_africa 54, shot2x-wikipedia-png 33,733; photos 94,176–848,729 |
 | 22 | 256-colour PNG smallest PNG or JPEG file on all 30; Japanese flag tied with lossless PNG | ours: summary.txt "smallest … SSIM >= 0.98"; results-oxipng.csv | shot png8 10, shot2x png8 10, graphic png8 9 + png 1 (graphic-japan png_oxipng 5940 = png8_oxipng 5940) |
 | 23 | q85 JPEG SSIM 0.954 to 0.997 on screenshots and graphics, lowest Nepal flag and logo | ours: per-image SSIM | graphic-nepal 0.9536, graphic-logo 0.9616; max graphic-diagram 0.9968 |
-| 24 | Ten public-domain scans from archives (letters, newspapers, manuscript, book pages, poster) | ours: `scans.json` (Wikimedia Commons, licence "Public domain", NARA/DPLA/LOC sources) | 10 titles listed |
+| 24 | Ten public-domain scans from archives (typed reports, handwritten letter drafts, newspaper pages and a layout sheet, a 1799 manuscript, printed book pages; corrected by the review from "typed letters … a poster") | ours: `scans.json` (Wikimedia Commons, licence "Public domain", NARA/DPLA/LOC sources) | 10 titles listed |
 | 25 | Five scans greyscale; PNG-8 stores them losslessly; still 3 to 7 times the JPEG | ours: per-image (scan-2…6: 248–256 colours, png8 SSIM 1) | png/jpeg85 3.14–7.00 |
 | 26 | On an enlarged crop of typed text from one scan, q85 JPEG smoothed the speckle, letters stayed sharp | ours: `compare.mjs` on scan-2 (600,700) viewed 2026-12-07 | visual check, one crop |
 | 27 | Lossless WebP 45 to 52% smaller than best PNG on screenshots and graphics | ours: query webp_lossless/png medians | shot 0.55, shot2x 0.51, graphic 0.48 |
