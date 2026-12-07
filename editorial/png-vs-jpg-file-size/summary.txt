@@ -1,0 +1,188 @@
+# sharp 0.35.5 libvips 8.18.7 libpng 1.6.58 zlib-ng 2.3.3 mozjpeg 0826579 libwebp 1.6.0 libimagequant 2.4.1; ffmpeg ssim/psnr; 2026-12-07T05:23:49.568Z
+# sharp 0.35.5 libvips 8.18.7 libpng 1.6.58 zlib-ng 2.3.3 mozjpeg 0826579 libwebp 1.6.0 libimagequant 2.4.1; ffmpeg ssim/psnr; 2026-12-07T05:56:51.773Z
+# jSquash oxipng 2.3.0 (wasm, from buffermint-tools), level 2; 2026-12-07T06:40:31.348Z
+
+## graphic (10 images, median 0.95 MP, colours 54–4929)
+variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
+png                    26             0.031       1.0000    1.0000           inf  1.000
+png8                   12             0.014       1.0000    1.0000          72.1  0.478
+jpeg75                 19             0.023       0.9839    0.9505          38.0  0.741
+jpeg85                 24             0.029       0.9867    0.9536          39.1  0.915
+jpeg95                 36             0.044       0.9909    0.9571          40.9  1.370
+jpeg85_444             34             0.041       0.9955    0.9638          43.3  1.283
+webp_lossless          12             0.013       1.0000    1.0000           inf  0.481
+webp80                 14             0.015       0.9758    0.8650          40.7  0.520
+jpeg90                 29             0.034       0.9888    0.9550          39.8  1.080
+png_libpng             27             0.031       1.0000    1.0000           inf  1.008
+png8_libpng            13             0.015       1.0000    1.0000          72.1  0.502
+PNG smaller than jpeg75: 3 of 10
+PNG smaller than jpeg85: 4 of 10
+PNG smaller than jpeg90: 6 of 10
+PNG smaller than jpeg95: 10 of 10
+PNG smaller than jpeg85_444: 8 of 10
+PNG smaller than webp80: 1 of 10
+PNG-8 smaller than jpeg85: 10 of 10; WebP lossless smaller than PNG: 10 of 10
+smallest PNG/JPEG file with SSIM >= 0.98: {"png8":9,"png":1}
+smallest PNG/JPEG file with SSIM >= 0.99: {"png8":9,"png":1}
+smallest PNG/JPEG file with SSIM >= 0.995: {"png8":9,"png":1}
+per image: colours, PNG KB, JPEG85 KB, PNG/JPEG85, JPEG85 SSIM, PNG-8 SSIM
+  graphic-south_africa             54       5      24   0.22 0.9804 1.0000
+  graphic-japan                   248       6      10   0.60 0.9960 1.0000
+  graphic-bar-chart               257      17      15   1.16 0.9934 1.0000
+  graphic-nepal                   495      42      56   0.74 0.9536 1.0000
+  graphic-logo                    509      20      25   0.80 0.9616 1.0000
+  graphic-line-chart              784      30      28   1.07 0.9929 1.0000
+  graphic-diagram                1163      23      20   1.12 0.9968 1.0000
+  graphic-brazil                 1200      41      34   1.22 0.9752 1.0000
+  graphic-pie-chart              1430      31      24   1.30 0.9913 1.0000
+  graphic-bhutan                 4929     120      80   1.50 0.9821 1.0000
+
+## photo (10 images, median 4.41 MP, colours 94176–848729)
+variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
+png                  5189             1.206       1.0000    1.0000           inf  1.000
+png8                 1663             0.386       0.9518    0.8630          39.9  0.366
+jpeg75                231             0.054       0.9378    0.7731          38.6  0.048
+jpeg85                354             0.082       0.9506    0.8113          39.8  0.073
+jpeg95                816             0.190       0.9711    0.8967          42.4  0.164
+jpeg85_444            530             0.123       0.9623    0.8317          41.1  0.104
+webp_lossless        4225             0.982       1.0000    1.0000           inf  0.822
+webp80                189             0.044       0.9334    0.8067          38.6  0.040
+jpeg90                512             0.119       0.9598    0.8441          40.8  0.103
+png_libpng           5337             1.240       1.0000    1.0000           inf  1.030
+png8_libpng          1803             0.419       0.9518    0.8630          39.9  0.395
+PNG smaller than jpeg75: 0 of 10
+PNG smaller than jpeg85: 0 of 10
+PNG smaller than jpeg90: 0 of 10
+PNG smaller than jpeg95: 0 of 10
+PNG smaller than jpeg85_444: 0 of 10
+PNG smaller than webp80: 0 of 10
+PNG-8 smaller than jpeg85: 0 of 10; WebP lossless smaller than PNG: 10 of 10
+smallest PNG/JPEG file with SSIM >= 0.98: {"png":7,"jpeg95":1,"jpeg75":1,"jpeg90":1}
+smallest PNG/JPEG file with SSIM >= 0.99: {"png":10}
+smallest PNG/JPEG file with SSIM >= 0.995: {"png":10}
+per image: colours, PNG KB, JPEG85 KB, PNG/JPEG85, JPEG85 SSIM, PNG-8 SSIM
+  photo-11200                   94176    2462     173  14.26 0.9861 0.9736
+  photo-03500                  179829    6740     364  18.53 0.8600 0.9741
+  photo-02500                  215506    3937     324  12.16 0.9722 0.9731
+  photo-04600                  232433    5091     381  13.36 0.9541 0.9647
+  photo-08800                  260275    5440     345  15.77 0.9375 0.9483
+  photo-13500                  283848    3080     247  12.45 0.9761 0.9354
+  photo-07600                  423373    7370     448  16.47 0.8113 0.9488
+  photo-06300                  511865    7078     501  14.11 0.9031 0.9547
+  photo-10000                  630587    3901     342  11.41 0.9657 0.8740
+  photo-01200                  848729    5287     454  11.66 0.9470 0.8630
+
+## scan (10 images, median 7.67 MP, colours 248–289895)
+variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
+png                  4840             0.697       1.0000    1.0000           inf  1.000
+png8                 2858             0.462       0.9964    0.9626           inf  0.775
+jpeg75                315             0.048       0.9465    0.8540          38.4  0.072
+jpeg85                480             0.076       0.9607    0.8902          39.8  0.115
+jpeg95               1032             0.169       0.9821    0.9419          43.8  0.265
+jpeg85_444            687             0.114       0.9652    0.9000          40.7  0.136
+webp_lossless        4410             0.684       1.0000    1.0000           inf  0.967
+webp80                245             0.035       0.9486    0.8837          39.4  0.064
+jpeg90                654             0.109       0.9690    0.9126          41.0  0.163
+png_libpng           5758             0.901       1.0000    1.0000           inf  1.301
+png8_libpng          3554             0.562       0.9964    0.9626           inf  0.901
+PNG smaller than jpeg75: 0 of 10
+PNG smaller than jpeg85: 0 of 10
+PNG smaller than jpeg90: 0 of 10
+PNG smaller than jpeg95: 0 of 10
+PNG smaller than jpeg85_444: 0 of 10
+PNG smaller than webp80: 0 of 10
+PNG-8 smaller than jpeg85: 0 of 10; WebP lossless smaller than PNG: 10 of 10
+smallest PNG/JPEG file with SSIM >= 0.98: {"png":1,"png8":3,"jpeg90":2,"jpeg95":3,"jpeg85_444":1}
+smallest PNG/JPEG file with SSIM >= 0.99: {"png":8,"png8":2}
+smallest PNG/JPEG file with SSIM >= 0.995: {"png":9,"png8":1}
+per image: colours, PNG KB, JPEG85 KB, PNG/JPEG85, JPEG85 SSIM, PNG-8 SSIM
+  scan-3                          248    1508     258   5.84 0.9781 1.0000
+  scan-4                          248    3020     431   7.00 0.9728 1.0000
+  scan-2                          256    3160     697   4.54 0.9779 1.0000
+  scan-5                          256    4423    1144   3.87 0.9590 1.0000
+  scan-6                          256    5124    1633   3.14 0.9442 1.0000
+  scan-9                        89690    5594     488  11.46 0.8902 0.9928
+  scan-1                       137721    4555     266  17.12 0.9333 0.9885
+  scan-7                       154283    5295     428  12.37 0.9755 0.9825
+  scan-8                       280581   10855     638  17.02 0.9403 0.9835
+  scan-0                       289895    6059     472  12.85 0.9623 0.9626
+
+## shot (10 images, median 1.30 MP, colours 1548–20688)
+variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
+png                   125             0.099       1.0000    1.0000           inf  1.000
+png8                   64             0.051       0.9998    0.9988          49.0  0.506
+jpeg75                 87             0.069       0.9792    0.9618          29.3  0.690
+jpeg85                115             0.091       0.9838    0.9680          30.3  0.911
+jpeg95                184             0.146       0.9894    0.9762          31.4  1.435
+jpeg85_444            187             0.148       0.9904    0.9838          35.6  1.435
+webp_lossless          67             0.053       1.0000    1.0000           inf  0.555
+webp80                 83             0.065       0.9887    0.9775          31.4  0.603
+jpeg90                140             0.111       0.9866    0.9716          30.8  1.101
+png_libpng            129             0.102       1.0000    1.0000           inf  1.017
+png8_libpng            65             0.051       0.9998    0.9988          49.0  0.510
+PNG smaller than jpeg75: 2 of 10
+PNG smaller than jpeg85: 4 of 10
+PNG smaller than jpeg90: 7 of 10
+PNG smaller than jpeg95: 9 of 10
+PNG smaller than jpeg85_444: 9 of 10
+PNG smaller than webp80: 0 of 10
+PNG-8 smaller than jpeg85: 10 of 10; WebP lossless smaller than PNG: 10 of 10
+smallest PNG/JPEG file with SSIM >= 0.98: {"png8":10}
+smallest PNG/JPEG file with SSIM >= 0.99: {"png8":10}
+smallest PNG/JPEG file with SSIM >= 0.995: {"png8":10}
+per image: colours, PNG KB, JPEG85 KB, PNG/JPEG85, JPEG85 SSIM, PNG-8 SSIM
+  shot-rfc-text                  1548      78     107   0.73 0.9903 1.0000
+  shot-hn-front                  4476     161     116   1.39 0.9680 0.9988
+  shot-python-docs               5314     127     152   0.84 0.9853 0.9999
+  shot-github-code               5757     108      91   1.19 0.9868 0.9999
+  shot-tools-index               6068      80     110   0.72 0.9823 0.9998
+  shot-mdn-image-types           6551     134     149   0.90 0.9857 0.9996
+  shot-github-readme             8522     122     114   1.07 0.9804 0.9998
+  shot-wikipedia-table           9525     187     166   1.13 0.9766 0.9997
+  shot-article                  10887      84      51   1.65 0.9919 0.9999
+  shot-wikipedia-png            20688     267     202   1.32 0.9729 0.9988
+
+## shot2x (10 images, median 5.18 MP, colours 1564–33733)
+variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
+png                   279             0.055       1.0000    1.0000           inf  1.000
+png8                  155             0.031       0.9999    0.9985          52.5  0.534
+jpeg75                228             0.045       0.9901    0.9791          33.1  0.780
+jpeg85                300             0.059       0.9929    0.9825          34.2  1.017
+jpeg95                482             0.095       0.9956    0.9875          35.8  1.620
+jpeg85_444            456             0.090       0.9960    0.9911          38.8  1.497
+webp_lossless         151             0.030       1.0000    1.0000           inf  0.507
+webp80                209             0.041       0.9952    0.9871          35.6  0.648
+jpeg90                366             0.072       0.9940    0.9847          34.9  1.239
+png_libpng            297             0.059       1.0000    1.0000           inf  1.043
+png8_libpng           160             0.032       0.9999    0.9985          52.5  0.552
+PNG smaller than jpeg75: 3 of 10
+PNG smaller than jpeg85: 6 of 10
+PNG smaller than jpeg90: 7 of 10
+PNG smaller than jpeg95: 9 of 10
+PNG smaller than jpeg85_444: 9 of 10
+PNG smaller than webp80: 1 of 10
+PNG-8 smaller than jpeg85: 10 of 10; WebP lossless smaller than PNG: 10 of 10
+smallest PNG/JPEG file with SSIM >= 0.98: {"png8":10}
+smallest PNG/JPEG file with SSIM >= 0.99: {"png8":10}
+smallest PNG/JPEG file with SSIM >= 0.995: {"png8":10}
+per image: colours, PNG KB, JPEG85 KB, PNG/JPEG85, JPEG85 SSIM, PNG-8 SSIM
+  shot2x-rfc-text                1564     189     270   0.70 0.9951 1.0000
+  shot2x-hn-front                4161     399     318   1.26 0.9825 0.9990
+  shot2x-python-docs             5774     279     376   0.74 0.9945 0.9999
+  shot2x-tools-index             6533     178     280   0.64 0.9906 0.9999
+  shot2x-github-code             8181     261     216   1.21 0.9951 0.9999
+  shot2x-mdn-image-types         8654     327     356   0.92 0.9937 0.9996
+  shot2x-wikipedia-table        11210     410     418   0.98 0.9898 0.9998
+  shot2x-github-readme          11364     278     281   0.99 0.9920 0.9999
+  shot2x-article                23293     218     122   1.79 0.9962 0.9999
+  shot2x-wikipedia-png          33733     638     499   1.28 0.9877 0.9985
+
+## size ratios per image (min / median / max)
+graphic: png/jpeg85 0.22/1.09/1.50, png<jpeg85 4; png/jpeg90 0.19/0.93/1.25, png<jpeg90 6; png/jpeg95 0.15/0.73/0.98, png<jpeg95 10; png8/jpeg75 0.25/0.64/0.92, png8<jpeg75 10; png8/jpeg85 0.20/0.50/0.72, png8<jpeg85 10; webp_lossless/png 0.37/0.48/0.66, webp_lossless<png 10; webp_lossless/png8 0.56/0.96/1.33, webp_lossless<png8 7; webp80/jpeg85 0.42/0.58/0.67, webp80<jpeg85 10
+photo: png/jpeg85 11.41/13.74/18.53, png<jpeg85 0; png/jpeg90 8.56/9.75/11.70, png<jpeg90 0; png/jpeg95 5.79/6.10/6.73, png<jpeg95 0; png8/jpeg75 4.89/7.86/14.53, png8<jpeg75 0; png8/jpeg85 3.42/4.98/7.67, png8<jpeg85 0; webp_lossless/png 0.77/0.82/0.90, webp_lossless<png 10; webp_lossless/png8 1.86/2.25/2.82, webp_lossless<png8 0; webp80/jpeg85 0.42/0.52/0.80, webp80<jpeg85 10
+scan: png/jpeg85 3.14/9.23/17.12, png<jpeg85 0; png/jpeg90 2.50/6.66/11.76, png<jpeg90 0; png/jpeg95 1.81/4.21/7.26, png<jpeg95 0; png8/jpeg75 4.30/8.48/15.55, png8<jpeg75 0; png8/jpeg85 3.14/5.59/9.42, png8<jpeg85 0; webp_lossless/png 0.81/0.97/0.99, webp_lossless<png 10; webp_lossless/png8 0.95/1.34/2.49, webp_lossless<png8 5; webp80/jpeg85 0.39/0.48/0.85, webp80<jpeg85 10
+shot: png/jpeg85 0.72/1.10/1.65, png<jpeg85 4; png/jpeg90 0.59/0.91/1.35, png<jpeg90 7; png/jpeg95 0.46/0.70/1.05, png<jpeg95 9; png8/jpeg75 0.51/0.70/0.97, png8<jpeg75 10; png8/jpeg85 0.38/0.53/0.75, png8<jpeg85 10; webp_lossless/png 0.38/0.55/0.79, webp_lossless<png 10; webp_lossless/png8 0.68/1.09/1.74, webp_lossless<png8 3; webp80/jpeg85 0.59/0.70/0.76, webp80<jpeg85 10
+shot2x: png/jpeg85 0.64/0.98/1.79, png<jpeg85 6; png/jpeg90 0.53/0.81/1.49, png<jpeg90 7; png/jpeg95 0.40/0.62/1.16, png<jpeg95 9; png8/jpeg75 0.45/0.69/0.98, png8<jpeg75 10; png8/jpeg85 0.35/0.53/0.76, png8<jpeg85 10; webp_lossless/png 0.38/0.51/0.79, webp_lossless<png 10; webp_lossless/png8 0.56/0.93/1.85, webp_lossless<png8 8; webp80/jpeg85 0.53/0.67/0.74, webp80<jpeg85 10
+
+## colour count vs PNG beating JPEG q85 (40 images, sorted by distinct colours)
+54:P 248:P 248:J 248:J 256:J 256:J 256:J 257:J 495:P 509:P 784:J 1163:J 1200:J 1430:J 1548:P 4476:J 4929:J 5314:P 5757:J 6068:P 6551:P 8522:J 9525:J 10887:J 20688:J 89690:J 94176:J 137721:J 154283:J 179829:J 215506:J 232433:J 260275:J 280581:J 283848:J 289895:J 423373:J 511865:J 630587:J 848729:J

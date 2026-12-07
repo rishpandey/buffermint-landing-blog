@@ -1,0 +1,289 @@
+{
+  "type": "content.keywords",
+  "title": "png vs jpg file size: 10 ideas, 2 pieces",
+  "created_at": "2026-12-07T05:24:05.901Z",
+  "data": {
+    "seed": "png vs jpg file size",
+    "topic": "png vs jpg file size",
+    "keywords": [
+      {
+        "keyword": "png vs jpg file size",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 10,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "png or jpg file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 6,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "jpg vs png file size",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 1,
+        "score": 60,
+        "band": "high",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "is png or jpg smaller file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is png smaller file size than jpg",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "png or jpg for file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "is png or jpg lower file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "is png or jpg bigger file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "png or jpg smaller file size",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "png jpg file size comparison",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "low",
+        "intent": "commercial",
+        "question": false
+      }
+    ],
+    "topic_interest": {
+      "keyword": "png vs jpg file size",
+      "article": "PNG",
+      "months": [
+        {
+          "month": "202512",
+          "views": 19346
+        },
+        {
+          "month": "202601",
+          "views": 20125
+        },
+        {
+          "month": "202602",
+          "views": 19710
+        },
+        {
+          "month": "202603",
+          "views": 21532
+        },
+        {
+          "month": "202604",
+          "views": 17970
+        },
+        {
+          "month": "202605",
+          "views": 18159
+        },
+        {
+          "month": "202606",
+          "views": 16413
+        },
+        {
+          "month": "202607",
+          "views": 17001
+        },
+        {
+          "month": "202608",
+          "views": 17317
+        },
+        {
+          "month": "202609",
+          "views": 19397
+        },
+        {
+          "month": "202610",
+          "views": 17761
+        },
+        {
+          "month": "202611",
+          "views": 14381
+        }
+      ],
+      "monthly": 17180,
+      "prev": 16910,
+      "trend": 0.02,
+      "cached": 1,
+      "requests": 1
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "blocked_by_robots",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "duckduckgo.com/robots.txt disallows /ac/?…",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "1 of 2 topics matched an article",
+        "requests": 2,
+        "cached": 2
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "grade": "V",
+        "status": "off",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "off by design, no key turns it on: google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-12-07T05:24:05.840Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": {
+          "article": "PNG",
+          "monthly": 17180,
+          "trend": 0.02
+        }
+      },
+      {
+        "key": "smaller",
+        "band": "medium",
+        "wikipedia": null
+      },
+      {
+        "key": "more",
+        "band": "medium",
+        "wikipedia": null
+      }
+    ]
+  }
+}

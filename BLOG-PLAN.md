@@ -608,7 +608,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://www.w3.org/TR/png-3/ (to open), https://github.com/shssoichiro/oxipng (to open), https://github.com/mozilla/mozjpeg (to open), https://developers.google.com/speed/webp/docs/webp_study (to open), https://web.dev/articles/choose-the-right-image-format (to open).
 - **Internal links:** /tools/photo/png-to-jpg/, /tools/photo/jpg-to-png/, /tools/photo/compress-png/, /articles/webp-avif-real-site-lcp.
 - **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a measured corpus) · new ✓ (the crossover by image type, with sizes and quality).
-- **Status:** todo
+- **Status:** published 2026-12-07 (lane t-20261207-blog-post; goes live when its review merges) → `/articles/png-vs-jpg-file-size` (40 images in 4 kinds + 10 screenshots at 2×, 9 variants each with sharp 0.35.5/mozjpeg/libpng+OxiPNG/libimagequant/libwebp, FFmpeg SSIM: photos PNG 11–19× JPEG q85; lossless PNG beat q85 on only 14 of 30 screenshots and graphics, a 256-colour PNG on 30 of 30, even vs q75, SSIM ≥0.9985; scans PNG 3–17×)
 
 ### 56. JPEG quality loss: what saving the same photo 100 times does · `later`
 - **Keyword:** `jpeg quality loss` (Content studio band medium, score 50, Google; 8 ideas, 2 high; "is jpeg quality 100 lossless" asked as a question; Wikipedia "Generation loss" 2,238/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
