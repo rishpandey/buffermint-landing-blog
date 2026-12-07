@@ -1,5 +1,5 @@
 // Encode every master in <masters> as PNG, PNG-8, JPEG and WebP; score each against the master with FFmpeg SSIM and PSNR.
-// Usage: node bench.mjs <node_modules-with-sharp> <masters> <results.csv>
+// Usage: node bench.mjs <node_modules-with-sharp> <masters> <results.csv>   (ONLY=jpeg90,png runs just those variants)
 // Encoders: sharp (libvips, libpng, mozjpeg, libwebp, libimagequant; versions printed into the CSV header line).
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -16,6 +16,7 @@ export const VARIANTS = {
   png8: (s) => s.png({ palette: true, colours: 256, quality: 100, effort: 10, dither: 1, compressionLevel: 9 }),
   jpeg75: (s) => s.jpeg({ quality: 75, mozjpeg: true }),
   jpeg85: (s) => s.jpeg({ quality: 85, mozjpeg: true }),
+  jpeg90: (s) => s.jpeg({ quality: 90, mozjpeg: true }), // the default of our PNG to JPG converter (quality 0.9)
   jpeg95: (s) => s.jpeg({ quality: 95, mozjpeg: true }),
   jpeg85_444: (s) => s.jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' }),
   webp_lossless: (s) => s.webp({ lossless: true, effort: 6 }),
@@ -43,7 +44,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.png')).sort()) {
   const src = path.join(dir, f), name = f.replace('.png', ''), kind = name.split('-')[0];
   const meta = await sharp(src).metadata();
   const base = [name, kind, meta.width, meta.height, meta.channels, await colours(src)];
-  for (const [variant, enc] of Object.entries(VARIANTS)) {
+  const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
+  for (const [variant, enc] of Object.entries(VARIANTS).filter(([k]) => !only || only.includes(k))) {
     let bytes;
     const file = path.join(tmp, `${variant}.out`);
     if (variant === 'png') {
