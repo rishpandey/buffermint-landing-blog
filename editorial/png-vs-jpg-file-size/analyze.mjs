@@ -59,6 +59,17 @@ const main = (files) => {
     for (const i of set.sort((a, b) => a.colours - b.colours)) lines.push(`  ${i.image.padEnd(26)} ${String(i.colours).padStart(8)} ${kb(i.v.png.bytes).padStart(7)} ${kb(i.v.jpeg85.bytes).padStart(7)} ${(i.v.png.bytes / i.v.jpeg85.bytes).toFixed(2).padStart(6)} ${i.v.jpeg85.ssim.toFixed(4)} ${i.v.png8.ssim.toFixed(4)}`);
     lines.push('');
   }
+  // size ratios per image (min / median / max), the numbers the post quotes
+  lines.push('## size ratios per image (min / median / max)');
+  const pairs = [['png', 'jpeg85'], ['png', 'jpeg90'], ['png', 'jpeg95'], ['png8', 'jpeg75'], ['png8', 'jpeg85'], ['webp_lossless', 'png'], ['webp_lossless', 'png8'], ['webp80', 'jpeg85']];
+  for (const k of kinds) {
+    const set = imgs.filter((i) => i.kind === k);
+    lines.push(`${k}: ` + pairs.filter(([a, b]) => set[0].v[a] && set[0].v[b]).map(([a, b]) => {
+      const r = set.map((i) => i.v[a].bytes / i.v[b].bytes);
+      return `${a}/${b} ${Math.min(...r).toFixed(2)}/${median(r).toFixed(2)}/${Math.max(...r).toFixed(2)}, ${a}<${b} ${r.filter((x) => x < 1).length}`;
+    }).join('; '));
+  }
+  lines.push('');
   // the colour-count rule across the 40-image corpus (2x screenshots kept apart)
   const core = imgs.filter((i) => i.kind !== 'shot2x').sort((a, b) => a.colours - b.colours);
   lines.push('## colour count vs PNG beating JPEG q85 (40 images, sorted by distinct colours)');
