@@ -22,7 +22,8 @@ for (const dpr of [1, 2]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: dpr, colorScheme: 'light' });
   for (const [name, url] of PAGES) {
     const page = await ctx.newPage();
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch((e) => console.error(name, e.message));
+    // a page that didn't load would go into the corpus as a blank or half page, so a failed load stops the run
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(async (e) => { console.error(name, e.message); await browser.close(); process.exit(1); });
     await page.waitForTimeout(1500);
     await page.screenshot({ path: path.join(out, `${name}@${dpr}x.png`) });
     console.log(dpr, name, url);

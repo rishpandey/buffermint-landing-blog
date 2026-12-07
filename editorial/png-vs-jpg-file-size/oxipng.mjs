@@ -1,6 +1,7 @@
 // Re-optimise each lossless PNG and 256-colour PNG with OxiPNG, the build our free image tools run in the browser
 // (jSquash oxipng 2.3.0 WebAssembly, level 2 as in buffermint-tools src/assets/codecs-worker.js). Lossless, so SSIM stays 1
-// for png_oxipng; png8_oxipng keeps the PNG-8 pixels, so its SSIM is copied from the png8 row by analyze.mjs's merge.
+// for png_oxipng; png8_oxipng re-optimises a PNG-8 made with bench.mjs's settings; its png8_requant row (that file's size) must equal bench's png8 size,
+// which analyze.mjs checks, so the SSIM it copies from the png8 row belongs to the same pixels.
 // Usage: node oxipng.mjs <node_modules-with-sharp> <buffermint-tools/src/assets/vendor/jsquash/oxipng-2.3.0> <masters> <out.csv>
 import { createRequire } from 'node:module';
 import fs from 'node:fs'; import path from 'node:path';
@@ -19,6 +20,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.png')).sort()) {
   // colours left blank: analyze.mjs keeps the value from results.csv
   rows.push([name, kind, meta.width, meta.height, meta.channels, '', 'png_oxipng', full.length, '1.00000', 'inf'].join(','));
   rows.push([name, kind, meta.width, meta.height, meta.channels, '', 'png8_oxipng', Math.min(palOpt.length, pal.length), '', ''].join(','));
+  // the PNG-8 re-made here must be the same file bench.mjs scored (same settings, deterministic); analyze.mjs refuses a mismatch
+  rows.push([name, kind, meta.width, meta.height, meta.channels, '', 'png8_requant', pal.length, '', ''].join(','));
   console.log(name, full.length, palOpt.length);
 }
 fs.writeFileSync(out, `# jSquash oxipng 2.3.0 (wasm, from buffermint-tools), level 2; ${new Date().toISOString()}\n` + rows.join('\n') + '\n');

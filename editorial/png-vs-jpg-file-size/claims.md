@@ -29,7 +29,7 @@
 | 23 | q85 JPEG SSIM 0.954 to 0.997 on screenshots and graphics, lowest Nepal flag and logo | ours: per-image SSIM | graphic-nepal 0.9536, graphic-logo 0.9616; max graphic-diagram 0.9968 |
 | 24 | Ten public-domain scans from archives (letters, newspapers, manuscript, book pages, poster) | ours: `scans.json` (Wikimedia Commons, licence "Public domain", NARA/DPLA/LOC sources) | 10 titles listed |
 | 25 | Five scans greyscale; PNG-8 stores them losslessly; still 3 to 7 times the JPEG | ours: per-image (scan-2…6: 248–256 colours, png8 SSIM 1) | png/jpeg85 3.14–7.00 |
-| 26 | On the crops of typed text we looked at, q85 JPEG smoothed the speckle, letters stayed sharp | ours: `compare.mjs` on scan-2 (600,700) viewed 2026-12-07 | visual check, one crop |
+| 26 | On an enlarged crop of typed text from one scan, q85 JPEG smoothed the speckle, letters stayed sharp | ours: `compare.mjs` on scan-2 (600,700) viewed 2026-12-07 | visual check, one crop |
 | 27 | Lossless WebP 45 to 52% smaller than best PNG on screenshots and graphics | ours: query webp_lossless/png medians | shot 0.55, shot2x 0.51, graphic 0.48 |
 | 28 | About the same size as the 256-colour PNG | ours: query webp_lossless/png8 medians | 1.09, 0.93, 0.96 |
 | 29 | On photos and scans lossless WebP saved 18% and 3% | ours: query webp_lossless/png medians | photo 0.82, scan 0.97 |
@@ -37,7 +37,7 @@
 | 31 | WebP supported by every current browser (as of Dec 2026) | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types | "All versions of Chrome, Edge, Firefox, Opera, and Safari" (Safari on macOS needs 14+ and Big Sur) |
 | 32 | Lossy WebP q80 30 to 52% smaller than q85 JPEG (median per kind) | ours: query webp80/jpeg85 | shot 0.70, shot2x 0.67, graphic 0.58, photo 0.52, scan 0.48 |
 | 33 | Lossy WebP scored lower SSIM than JPEG on the graphics | ours: summary.txt graphic | webp80 median 0.9758 vs jpeg85 0.9867 |
-| 34 | Our WebP and AVIF test: WebP saved 16.6% of bytes at equal quality | /articles/webp-avif-real-site-lcp (source/_posts/webp-avif-real-site-lcp.blade.md line 54) | "WebP saved 16.6% of total bytes" |
+| 34 | Our WebP and AVIF test: WebP saved 16.6% of bytes at equal quality | https://buffermint.com/articles/webp-avif-real-site-lcp (ours: source/_posts/webp-avif-real-site-lcp.blade.md line 54) | "WebP saved 16.6% of total bytes" |
 | 35 | Google's study: 25 to 34% | https://developers.google.com/speed/webp/docs/webp_study | "additional 25%-34% compression gains compared to JPEG at equal or slightly better SSIM index" |
 | 36 | Tears of Steel, Blender Foundation, CC-BY 3.0, 16-bit TIFF on media.xiph.org | https://media.xiph.org/tearsofsteel/README.txt | CC-BY 3.0, Blender Foundation |
 | 37 | Scans capped at 3300 px, 300 dpi for Letter | ours: `prepare.mjs`; 11 in × 300 = 3300 | arithmetic |
@@ -45,7 +45,7 @@
 | 39 | OxiPNG is the WebAssembly build our image tools run, level 2 | ours: buffermint-tools `src/assets/codecs-worker.js` lines 11–13, 28 | imports oxipng-2.3.0, `optimise(…, level ?? 2, …)` |
 | 40 | FFmpeg 8.0.1 SSIM and PSNR; run 7 December 2026 | ours: `ffmpeg -version`; results.csv header timestamps | 8.0.1-3ubuntu2; 2026-12-07 |
 | 41 | Photos scored a median SSIM 0.95 at quality 85 (a cleaner phone photo "may" score higher) | ours: summary.txt photo jpeg85 median SSIM 0.9506 | the phone-photo line is hedged as a possibility, not a finding |
-| 42 | Compress PNG uses its own median-cut palette | buffermint-tools `src/photo/_tools.json` compress-png about text | "picks the best 256 (or fewer) colors with a median-cut algorithm" |
+| 42 | Compress PNG uses its own median-cut palette | ours: buffermint-tools `src/photo/_tools.json` compress-png about text | "picks the best 256 (or fewer) colors with a median-cut algorithm" |
 | 43 | JPEG has no transparency; PNG and WebP keep it | https://www.w3.org/TR/png-3/ (truecolour with alpha types); MDN image types (WebP transparency) | PNG colour types 4 and 6 have alpha; MDN: WebP supports transparency; T.81 has no alpha channel |
-| 44 | Nothing is uploaded by our converters | buffermint-tools `src/photo/_tools.json` png-to-jpg desc | "Nothing is uploaded." |
+| 44 | Nothing is uploaded by our converters | ours: buffermint-tools `src/photo/_tools.json` png-to-jpg desc | "Nothing is uploaded." |
 | 45 | PNG is lossless (DEFLATE) — background | https://www.w3.org/TR/png-3/ | "lossless, portable, well-compressed storage"; compression method 0 = deflate |

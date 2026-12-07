@@ -62,7 +62,7 @@ The exception is a screenshot that is mostly photo, such as a photo gallery or a
 
 "Anything with text should be PNG" is common advice, and scans break it. We took ten public-domain scans from archives: typed and handwritten letters, newspaper pages, a manuscript, printed book pages and a poster. Lossless PNG was 3.1 to 17 times the size of a quality-85 JPEG, median 9×.
 
-The reason is the paper. A scan records paper grain, toner speckle and scanner noise, so to a compressor it looks like a photograph with letters on it. Five of our scans were greyscale, so a 256-colour PNG stored them losslessly, and they were still 3 to 7 times the JPEG. On the enlarged crops of typed text we looked at, the quality-85 JPEG smoothed the speckle in the paper, and the letters stayed sharp.
+The reason is the paper. A scan records paper grain, toner speckle and scanner noise, so to a compressor it looks like a photograph with letters on it. Five of our scans were greyscale, so a 256-colour PNG stored them losslessly, and they were still 3 to 7 times the JPEG. On an enlarged crop of typed text from one of them, the quality-85 JPEG smoothed the speckle in the paper, and the letters stayed sharp.
 
 So if an upload portal wants a scanned form under a size limit, save it as JPEG. Our [guide to compressing a PDF to 100 KB](/articles/compress-pdf-to-100kb) covers the same trade-off inside a PDF.
 

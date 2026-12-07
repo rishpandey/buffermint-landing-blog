@@ -14,5 +14,5 @@ const pw = W * Z, ph = H * Z + LABEL;
 const label = (t) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${LABEL}"><text x="4" y="24" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#111">${t}</text></svg>`);
 await sharp({ create: { width: pw, height: ph * 3 + PAD * 2, channels: 3, background: '#ffffff' } })
   .composite(panels.flatMap(([t, img], i) => [{ input: label(t), left: 0, top: i * (ph + PAD) }, { input: img, left: 0, top: i * (ph + PAD) + LABEL }]))
-  .png({ palette: true, colours: 256, quality: 100 }).toFile(out);
+  .png({ compressionLevel: 9 }).toFile(out); // lossless, so the figure shows each panel's pixels as they are
 console.log(out);

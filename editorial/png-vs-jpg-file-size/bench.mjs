@@ -33,7 +33,8 @@ const score = (ref, test) => {
 const colours = async (file) => {
   const { data, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
   const set = new Set(); const c = info.channels;
-  for (let i = 0; i < data.length; i += c) set.add(c === 1 ? data[i] : (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+  // 1 = grey, 2 = grey + alpha (alpha ignored), 3/4 = RGB(A) (alpha ignored)
+  for (let i = 0; i < data.length; i += c) set.add(c <= 2 ? data[i] : (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
   return set.size;
 };
 

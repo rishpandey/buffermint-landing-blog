@@ -1,6 +1,6 @@
 # sharp 0.35.5 libvips 8.18.7 libpng 1.6.58 zlib-ng 2.3.3 mozjpeg 0826579 libwebp 1.6.0 libimagequant 2.4.1; ffmpeg ssim/psnr; 2026-12-07T05:23:49.568Z
 # sharp 0.35.5 libvips 8.18.7 libpng 1.6.58 zlib-ng 2.3.3 mozjpeg 0826579 libwebp 1.6.0 libimagequant 2.4.1; ffmpeg ssim/psnr; 2026-12-07T05:56:51.773Z
-# jSquash oxipng 2.3.0 (wasm, from buffermint-tools), level 2; 2026-12-07T06:06:48.377Z
+# jSquash oxipng 2.3.0 (wasm, from buffermint-tools), level 2; 2026-12-07T06:40:31.348Z
 
 ## graphic (10 images, median 0.95 MP, colours 54–4929)
 variant         median KB   median bytes/px  median SSIM  min SSIM   median PSNR  vs PNG (median ratio)
