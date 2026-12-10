@@ -1,9 +1,10 @@
 // Shared helpers for collect.mjs and analyze.mjs (topic 49).
 
-// Words counted the way our word counter (buffermint.com/tools/text/word-counter/) and Microsoft Word count English:
-// every run of non-space characters is one word, so "don't", "state-of-the-art", "3.5" and a lone "--" each count once.
+// Words counted the way the American Presidency Project counts its State of the Union texts, so all three sets match:
+// every run of non-space characters is one word (Word's rule, and our word counter's), so "don't", "state-of-the-art"
+// and "3.5" each count once; a dash standing alone between clauses ("--", "—") is left out, as the Project removes them.
 export function countWords(text) {
-  return String(text).split(/\s+/).filter(Boolean).length;
+  return String(text).split(/\s+/).filter((t) => t && !/^[-\u2013\u2014]+$/.test(t)).length;
 }
 
 // TED transcripts mark audience sounds in brackets: "(Laughter)", "(Applause)", "(Audience) Good."

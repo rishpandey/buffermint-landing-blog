@@ -3,10 +3,13 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { countWords, cleanTed, parseCsv, percentile, csvRow } from './lib.mjs';
 import { wpm, spread, shareIn, tedRates, oyezRates, report } from './analyze.mjs';
+import { apTable } from './collect.mjs';
 
-test('countWords counts like Word and our word counter: every whitespace-separated run, a lone dash included', () => {
-  assert.equal(countWords("Don't stop — it's state-of-the-art, 3.5 times."), 7);
-  assert.equal(countWords('this -- that'), 3);
+test('countWords counts every whitespace-separated run but leaves out lone dashes, as the Presidency Project does', () => {
+  assert.equal(countWords("Don't stop — it's state-of-the-art, 3.5 times."), 6);
+  assert.equal(countWords('this -- that'), 2);
+  assert.equal(countWords('we tried \u2013 and failed'), 4);
+  assert.equal(countWords('well-known -ish x-'), 3, 'a token with letters and a dash is a word');
   assert.equal(countWords('  one\ntwo\tthree  '), 3);
   assert.equal(countWords(''), 0);
 });
@@ -72,4 +75,11 @@ test('report reads the four CSVs and counts every speech', () => {
   assert.match(out, /at or under 130 wpm on the clock: 25%/);
   // TED 150 and 140 wpm: one in 117-143, one above, none below, adding to 100
   assert.match(out, /within 117-143 wpm \(130 \+\/- 10%\): 50%; above 143: 50%; below 117: 0%/);
+});
+
+test('apTable keeps spoken State of the Union rows and leaves out the ones marked NOT a State of the Union', () => {
+  const row = (...c) => '<tr>' + c.map((x) => `<td>${x}</td>`).join('') + '</tr>';
+  const html = '<table>' + row('Bush average', '0:45:32') + row('1989 NOT a "State of the Union"', 'February 9, 1989', 'spoken', '0:48:14')
+    + row('', 'January 31, 1990', 'spoken', '0:40:00') + row('', 'January 25, 1983', 'spoken', 'apx. 46 min.') + row('', 'December 1, 1980', 'written', 'NR') + '</table>';
+  assert.deepEqual(apTable(html), { 'January 31, 1990': '0:40:00', 'January 25, 1983': 'apx. 46 min.' });
 });

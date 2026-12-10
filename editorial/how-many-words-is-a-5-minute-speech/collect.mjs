@@ -11,10 +11,10 @@ async function get(url, { json = false } = {}) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow' });
-      if (r.status === 404) return null;
+      if (r.status === 404) { await sleep(1000); return null; }
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       await sleep(1000);
-      return json ? r.json() : r.text();
+      return json ? await r.json() : await r.text();
     } catch (e) { if (i === 2) throw e; await sleep(3000); }
   }
 }
@@ -94,11 +94,12 @@ async function oyez() {
 }
 
 // State of the Union: the American Presidency Project's two tables, spoken addresses only (minutes start 1964).
-function apTable(html) {
+// A new president's first address to Congress is marked 'NOT a "State of the Union"' in the cell before its date: left out.
+export function apTable(html) {
   const cells = html.replace(/<script[\s\S]*?<\/script>/g, '').split(/<\/t[dh]>/).map((c) => c.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim());
   const out = {};
   for (let i = 0; i + 2 < cells.length; i++) {
-    if (/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(cells[i]) && cells[i + 1] === 'spoken') out[cells[i]] = cells[i + 2];
+    if (/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(cells[i]) && cells[i + 1] === 'spoken' && !/NOT a/i.test(cells[i - 1] || '')) out[cells[i]] = cells[i + 2];
   }
   return out;
 }
@@ -108,7 +109,7 @@ async function sotu() {
   const words = apTable(await get(base + 'annual-messages-congress-the-state-the-union-3'));
   const rows = [];
   for (const [date, hms] of Object.entries(mins)) {
-    const w = words[date]; if (!w || !/^\d+:\d\d:\d\d$/.test(hms)) continue;
+    const w = words[date]; if (!w || !/^\d+:\d\d:\d\d$/.test(hms)) { process.stderr.write(`sotu: left out ${date} (length "${hms}", words "${w || ''}")\n`); continue; }
     const [h, m, s] = hms.split(':').map(Number);
     rows.push([date, h * 3600 + m * 60 + s, Number(w.replace(/,/g, ''))]);
   }
@@ -116,7 +117,8 @@ async function sotu() {
   write('sotu.csv', ['date', 'duration_s', 'words'], rows);
 }
 
-const what = process.argv[2] || 'all';
+const main = process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname;
+const what = main ? process.argv[2] || 'all' : '';
 if (what === 'ted' || what === 'all') await ted();
 if (what === 'oyez' || what === 'all') await oyez();
 if (what === 'sotu' || what === 'all') await sotu();

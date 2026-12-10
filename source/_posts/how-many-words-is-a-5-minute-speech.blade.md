@@ -1,8 +1,8 @@
 ---
-featured_image: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-14b6be-1200.jpeg
-featured_thumbnail: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-14b6be-600.jpeg
-title: "How many words is a 5-minute speech? We timed 218 speeches"
-seo_description: "How many words is a 5-minute speech? Timed on 218 real speeches: about 760 words for a talk, 520 with applause, 910 in live Q&A. 130 wpm is too slow."
+featured_image: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-1629c5-1200.jpeg
+featured_thumbnail: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-1629c5-600.jpeg
+title: "How many words is a 5-minute speech? We timed 211 speeches"
+seo_description: "How many words is a 5-minute speech? Timed on 211 real speeches: about 760 words for a talk, 520 with applause, 880 in live Q&A. 130 wpm is too slow."
 keyword: how many words is a 5 minute speech
 author: Rishabh Pandey
 show_meta: true
@@ -12,13 +12,13 @@ date: 2026-12-10
 extends: _layouts.post
 ---
 
-How many words is a 5 minute speech? About **760 words**, if you speak at the pace of a typical TED speaker, not the 650 that a 130-words-per-minute rule of thumb gives. The setting matters even more than the speaker. We timed 218 real speeches and divided their words by the time on the clock:
+How many words is a 5 minute speech? About **760 words**, if you speak at the pace of a typical TED speaker, not the 650 that a 130-words-per-minute rule of thumb gives. The setting matters even more than the speaker. We timed 211 real speeches and divided their words by the time on the clock:
 
-- **A talk to an audience (TED):** a median of **764 words** in 5 minutes, 153 words per minute. The middle 80% of speakers fell between 637 and 887 words.
+- **A talk to an audience (TED):** a median of **762 words** in 5 minutes, 152 words per minute. The middle 80% of speakers fell between 636 and 881 words.
 
-- **A speech that stops for applause (State of the Union):** **521 words** in 5 minutes, 104 per minute, because the clock keeps running while the room claps.
+- **A speech that stops for applause (State of the Union):** **523 words** in 5 minutes, 105 per minute, because the clock keeps running while the room claps.
 
-- **Live questions and answers (Supreme Court arguments):** **906 words** in 5 minutes, 181 per minute.
+- **Live questions and answers (Supreme Court arguments):** **882 words** in 5 minutes, 176 per minute.
 
 The 130 words per minute that our own [word counter](/tools/text/word-counter/) uses for speaking time was slower than 84 of the 100 TED speakers. If you write 650 words and speak like a typical TED speaker, you will finish in about 4 minutes 15 seconds.
 
@@ -29,41 +29,41 @@ These are the median rates, on the clock, rounded to the nearest 10 words.
 | Minutes | Applause address | Talk (TED) | Live Q&A (court) |
 |---|---|---|---|
 | 1 | 100 | 150 | 180 |
-| 2 | 210 | 310 | 360 |
-| 3 | 310 | 460 | 540 |
-| 5 | 520 | 760 | 910 |
-| 7 | 730 | 1,070 | 1,270 |
-| 10 | 1,040 | 1,530 | 1,810 |
+| 2 | 210 | 300 | 350 |
+| 3 | 310 | 460 | 530 |
+| 5 | 520 | 760 | 880 |
+| 7 | 730 | 1,070 | 1,230 |
+| 10 | 1,050 | 1,520 | 1,760 |
 
-For a 3-to-5-minute slot, a talk is 460 to 760 words. A slow, careful speaker (the 10th percentile of our TED sample, 127 words per minute) gets through about 640 words in 5 minutes; a fast one (the 90th, 177) gets through 890.
+For a 3-to-5-minute slot, a talk is 460 to 760 words. A slow, careful speaker (the 10th percentile of our TED sample, 127 words per minute) gets through about 640 words in 5 minutes; a fast one (the 90th, 176) gets through 880.
 
-## TED talks: 153 words per minute, not 130
+## TED talks: 152 words per minute, not 130
 
 We drew 100 talks at random from the 4,873 live talks in TED's English catalogue (stage talks, TEDx, TED Institute and Salon talks), recorded between 2002 and 2026, and counted the words in each transcript with the audience notes removed.
 
-- **The median speaker ran at 153 words per minute.** Only 4 of 100 ran under 117, and only 16 at or under 130.
+- **The median speaker ran at 152 words per minute.** Only 4 of 100 ran under 117, and only 16 at or under 130.
 
-- **Stage talks and TEDx talks were nearly the same:** a median of 154 and 152 words per minute.
+- **Stage talks and TEDx talks were nearly the same:** a median of 153 and 151 words per minute.
 
-- **Short talks weren't slower.** The 22 talks of 8 minutes or less had a median of 156 words per minute; the 78 longer ones, 151. A short slot doesn't buy you a slower pace.
+- **Short talks weren't slower.** The 22 talks of 8 minutes or less had a median of 156 words per minute; the 78 longer ones, 150. A short slot doesn't buy you a slower pace.
 
-- **The intro and the closing applause cost little.** The video before the first spoken line and after the last one took a median of 8 seconds per talk, so leaving them out raised the rate by under 2% (to 155). Laughter in the middle of a talk stays in both figures.
+- **The intro and the closing applause cost little.** The video before the first spoken line and after the last one took a median of 8 seconds per talk, so leaving them out raised the rate by about 1% (to 154). Laughter in the middle of a talk stays in both figures.
 
-The slowest talk in the sample ran at 105 words per minute and the fastest at 208, an on-stage conversation rather than a solo talk. The range is wide, which is why timing yourself beats any average.
+The slowest talk in the sample ran at 105 words per minute and the fastest at 206, an on-stage conversation rather than a solo talk. The range is wide, which is why timing yourself beats any average.
 
 ## With applause, a third fewer words
 
-The State of the Union is the clearest case of a speech that waits for its audience. The American Presidency Project records the spoken length of every address since 1964, with the clock starting when the president says "Mr. Speaker" or "Madam Speaker", and counts the words with applause notes removed. Over 57 addresses, the median was 104 words per minute.
+The State of the Union is the clearest case of a speech that waits for its audience. The American Presidency Project records the spoken length of the addresses since 1964, with the clock starting when the president says "Mr. Speaker" or "Madam Speaker", and counts the words with applause notes removed. It marks a new president's first address to Congress as not a State of the Union, so we left those 7 out, along with 4 Reagan addresses it gives only an estimated length for. Over the 50 addresses left, the median was 105 words per minute.
 
-That held across six decades: 101 for 1964–1979, 106 for 1980–1999 and 104 for 2000–2026. Single addresses ranged from 67 words per minute (2019) to 137 (1972).
+That held across six decades: 101 for 1964–1979, 106 for 1980–1999 and 105 for 2000–2026. Single addresses ranged from 67 words per minute (2019) to 137 (1972).
 
 These are scripted speeches by practised speakers. The clock includes every pause for applause and the word count doesn't, so much of the gap with TED is likely the time the room takes; our data can't separate that from a slower delivery. If your speech is a toast or a keynote where you expect laughter or applause, write fewer words than the TED figure and leave the pauses in.
 
 ## Questions and answers run fastest
 
-Speech that isn't performed runs faster. Oyez aligns the audio of every Supreme Court argument to its transcript, turn by turn. Across all 61 arguments of the October 2023 term, the median argument ran at 181 words per minute on the clock, counting everyone who spoke. Advocates, in their own turns of 30 seconds or more, ran at 190; the justices at 159.
+Speech that isn't performed runs faster. Oyez aligns the audio of every Supreme Court argument to its transcript, turn by turn. Across all 61 arguments of the October 2023 term, the median argument ran at 176 words per minute on the clock, counting everyone who spoke. Advocates, in their own turns of 30 seconds or more, ran at 186; the justices at 156.
 
-That matches research on conversation better than the coaching advice does. A University of Pennsylvania study of recorded phone conversations found 196 words per minute on the clock, while a speech-training site puts conversation at 120 to 150. The Court's Rule 28 discourages lawyers from reading a prepared text, so these turns show how fast prepared people talk when they aren't reading.
+That sits closer to research on conversation than to the coaching advice. A University of Pennsylvania study of recorded phone conversations found 196 words per minute on the clock, while a speech-training site puts conversation at 120 to 150. The Court's Rule 28 discourages lawyers from reading a prepared text, so these turns show how fast prepared people talk when they aren't reading.
 
 ## How to write to your time
 
@@ -81,9 +81,9 @@ If you're also printing the script, our test of [how many pages 1,000 words fill
 
 - **Supreme Court (61 arguments):** every argued case of the October 2023 term in the Oyez API. Words over the length of the recording, and for each turn of 30 seconds or more (3,159 turns), words over that turn's own time. We left out one turn whose aligned time ran over a long silence (51 words in 857 seconds).
 
-- **State of the Union (57 addresses):** the American Presidency Project's tables of length in minutes (from 1964) and length in words, spoken addresses only.
+- **State of the Union (50 addresses):** the American Presidency Project's tables of length in minutes (from 1964) and length in words, spoken addresses only. We left out the 7 first-year addresses it marks as not a State of the Union and the 4 (1983, 1985, 1986, 1988) whose length it gives only as an estimate.
 
-- **Counting:** a word is anything between spaces, the rule Microsoft Word and our word counter use, so "don't", "state-of-the-art" and a lone dash each count once. The Presidency Project counts with Word, so the three sets match.
+- **Counting:** a word is anything between spaces, the rule Microsoft Word and our word counter use, so "don't" and "state-of-the-art" each count once. The Presidency Project counts with Word after taking out dashes between clauses, so we left out dashes standing alone too, and the three sets match.
 
 - **Limits:** TED and Oyez transcripts drop most "um"s and false starts, so they count the words you would write, not every sound. Our TED sample holds polished, rehearsed talks; a first-time speaker may be faster from nerves or slower from reading.
 
