@@ -53,6 +53,10 @@ export function report(dir = here) {
   out.push(line('State of the Union, on the clock', spread(so.map((s) => s.clock))));
   for (const [a, b] of [[1964, 1979], [1980, 1999], [2000, 2026]]) out.push(line(`  ${a}-${b}`, spread(so.filter((s) => s.year >= a && s.year <= b).map((s) => s.clock))));
   out.push('');
+  const med = { 'State of the Union': spread(so.map((s) => s.clock)).median, 'TED talk': tc.median, 'Court argument': spread(oy.clock).median };
+  out.push('Words at the median rate, on the clock (rounded to 10)', `${'minutes'.padEnd(20)}${[1, 2, 3, 5, 7, 10].map((m) => String(m).padStart(7)).join('')}`);
+  for (const [k, r] of Object.entries(med)) out.push(`${k.padEnd(20)}${[1, 2, 3, 5, 7, 10].map((m) => String(Math.round((m * r) / 10) * 10).padStart(7)).join('')}`);
+  out.push('');
   const all = [...ted.map((t) => t.clock), ...oy.clock, ...so.map((s) => s.clock)];
   out.push(`Speeches in the data set: ${ted.length} TED talks + ${oy.clock.length} Supreme Court arguments + ${so.length} State of the Union addresses = ${all.length}`);
   out.push(`Rule of thumb check: 130 wpm x 5 = 650 words. Share of all ${all.length} speeches at or under 130 wpm on the clock: ${(100 * shareIn(all, 0, 130)).toFixed(0)}%`);
