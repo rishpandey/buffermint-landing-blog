@@ -18,4 +18,7 @@ Separate pass on 2026-12-10, after the draft, reading the whole post as the read
 6. Court paragraph: "everyone in the room together averaged a median" → "the median argument ran at 176 … counting everyone who spoke" (a median, not an average); "speech-training sites" → "a speech-training site" (one source); "told not to read" → Rule 28 "discourages" it (its word is "not favored").
 
 ## Content studio check
-See the end of this file once `content-studio check` has run.
+
+**Run 1** (score 88, 0 failed): the keyword phrase was missing from the opening and the headings, and three lists counted as paragraphs over 120 words. Fixed: the opening now asks the question in the reader's words, the table heading carries it, and list items are separate paragraphs. **Run 2:** score 97, 0 failed.
+
+**Fact-check blockers that stay (6), and why:** all six are our own measurements or a link title, each sourced in `claims.md` as `ours:` (the checker can't read `summary.txt` or `claims.md`): the 80% range (claim 3), the minutes table (9), 4,873 live talks (12), the 2% talking-time gap (16), "1,000 words" in the title of our related post (a link, not a claim), and 3,159 turns (31). **Warnings:** the GitHub folder isn't fetched (GitHub's robots.txt), and "the fastest" is from our data (claim 17).
