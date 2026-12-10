@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-14b6be-1200.jpeg
+featured_thumbnail: assets/img/uploads/how-many-words-is-a-5-minute-speech-cover-14b6be-600.jpeg
 title: "How many words is a 5-minute speech? We timed 218 speeches"
 seo_description: "How many words is a 5-minute speech? Timed on 218 real speeches: about 760 words for a talk, 520 with applause, 880 in live Q&A. 130 wpm is too slow."
 keyword: how many words is a 5 minute speech
