@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: how many words is a 5 minute speech",
-  "created_at": "2026-12-10T12:32:48.062Z",
+  "created_at": "2026-12-10T13:22:19.156Z",
   "data": {
     "score": 97,
     "items": [
@@ -45,7 +45,7 @@
         "group": "headings",
         "label": "One h1",
         "status": "pass",
-        "detail": "How many words is a 5-minute speech? We timed 218 speeches"
+        "detail": "How many words is a 5-minute speech? We timed 211 speeches"
       },
       {
         "id": "headings.h2",
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "1 time in 1207 words."
+        "detail": "1 time in 1286 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1207 words."
+        "detail": "1286 words."
       },
       {
         "id": "links.internal",
@@ -115,7 +115,7 @@
         "group": "readability",
         "label": "Sentence length",
         "status": "pass",
-        "detail": "17 words per sentence on average."
+        "detail": "18 words per sentence on average."
       },
       {
         "id": "readability.paragraphs",
@@ -126,10 +126,10 @@
       }
     ],
     "stats": {
-      "words": 1207,
-      "sentences": 69,
+      "words": 1286,
+      "sentences": 71,
       "reading_ease": 82,
-      "reading_minutes": 5,
+      "reading_minutes": 6,
       "h1": 1,
       "h2": 7,
       "h3": 0,
