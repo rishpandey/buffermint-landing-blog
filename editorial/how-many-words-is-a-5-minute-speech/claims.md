@@ -35,5 +35,5 @@
 | 29 | 150 words in 70 s = 129 wpm; 5 minutes ≈ 640 words | ours: calculation | 150 × 60 / 70 = 128.6; × 5 = 643 |
 | 30 | TED sample rules: English, 3–30 min, not music/dance/poetry/performance; 108 opened to keep 100 | ours: collect.mjs, ted-sampling.json | tried 108, kept 100 |
 | 31 | 3,159 turns of 30 s or more | ours: oyez-turns.csv | 3,159 data rows |
-| 32 | Presidency Project counts with Word | presidency.ucsb.edu …-3 (as row 19) | "computed by using the word count feature in Microsoft Word" |
-| 33 | Word and our word counter count "don't" and "state-of-the-art" as one word | buffermint-tools src/text/word-counter.html:103 | "'state-of-the-art', … and 'don't' … are one word" |
+| 32 | Presidency Project counts with Word | https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/annual-messages-congress-the-state-the-union-3 | "computed by using the word count feature in Microsoft Word" |
+| 33 | Word and our word counter count "don't" and "state-of-the-art" as one word | https://www.buffermint.com/tools/text/word-counter/ (buffermint-tools src/text/word-counter.html:103) | "'state-of-the-art', … and 'don't' … are one word" |
