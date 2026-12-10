@@ -41,6 +41,7 @@ export function report(dir = here) {
   const leads = ted.map((t) => t.lead);
   out.push(`  video time outside the talking (intro, applause): median ${f0(percentile(leads, 0.5))} s, p90 ${f0(percentile(leads, 0.9))} s`);
   out.push(`  TED whole-video rate within 117-143 wpm (130 +/- 10%): ${(100 * shareIn(ted.map((t) => t.clock), 117, 143)).toFixed(0)}%; above 143: ${(100 * shareIn(ted.map((t) => t.clock), 143.0001, Infinity)).toFixed(0)}%; below 117: ${(100 * shareIn(ted.map((t) => t.clock), 0, 116.9999)).toFixed(0)}%`);
+  out.push(`  TED talks at or under 130 wpm, whole video: ${ted.filter((t) => t.clock <= 130).length} of ${ted.length}`);
   out.push(`  TED talks 3-8 min long (n=${ted.filter((t) => t.duration_s <= 480).length}), whole video: median ${f0(spread(ted.filter((t) => t.duration_s <= 480).map((t) => t.clock)).median)} wpm; over 8 min (n=${ted.filter((t) => t.duration_s > 480).length}): median ${f0(spread(ted.filter((t) => t.duration_s > 480).map((t) => t.clock)).median)} wpm`);
   out.push('');
   const oy = oyezRates(read('oyez.csv'), read('oyez-turns.csv'));

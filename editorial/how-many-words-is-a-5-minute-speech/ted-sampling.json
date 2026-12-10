@@ -1,0 +1,12 @@
+{
+ "catalogue": 5326,
+ "live": 4873,
+ "tried": 108,
+ "kept": 100,
+ "skipped": {
+  "language": 2,
+  "performance": 6
+ },
+ "seed": 49,
+ "date": "2026-12-10"
+}

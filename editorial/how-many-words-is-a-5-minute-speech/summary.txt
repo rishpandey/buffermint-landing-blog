@@ -1,0 +1,24 @@
+Words per minute by setting (words counted like Microsoft Word; see collect.mjs and lib.mjs)
+
+TED talks, whole video             n= 100  min  104  p10  127  median  152  p90  176  max  206  | 5 min: 636-881 words (median 761)
+TED talks, talking time only       n= 100  min  106  p10  128  median  155  p90  178  max  208  | 5 min: 641-892 words (median 773)
+  TED Institute Talk, whole video  n=   3  min  123  p10  125  median  130  p90  167  max  176  | 5 min: 623-834 words (median 652)
+  TED Salon Talk (partner), whole video n=   1  min  161  p10  161  median  161  p90  161  max  161  | 5 min: 805-805 words (median 805)
+  TED Stage Talk, whole video      n=  75  min  104  p10  127  median  153  p90  176  max  206  | 5 min: 637-882 words (median 766)
+  TEDx Talk, whole video           n=  21  min  107  p10  128  median  151  p90  170  max  202  | 5 min: 642-848 words (median 757)
+  video time outside the talking (intro, applause): median 9 s, p90 15 s
+  TED whole-video rate within 117-143 wpm (130 +/- 10%): 33%; above 143: 63%; below 117: 4%
+  TED talks at or under 130 wpm, whole video: 16 of 100
+  TED talks 3-8 min long (n=22), whole video: median 156 wpm; over 8 min (n=78): median 150 wpm
+
+Supreme Court arguments, clock     n=  61  min  151  p10  167  median  176  p90  186  max  200  | 5 min: 836-930 words (median 882)
+  turns of 30 s+, advocates        n=1912  min  107  p10  153  median  186  p90  216  max  275  | 5 min: 763-1,081 words (median 929)
+  turns of 30 s+, justices         n=1247  min    4  p10  127  median  155  p90  183  max  257  | 5 min: 635-917 words (median 777)
+
+State of the Union, on the clock   n=  57  min   67  p10   82  median  104  p90  122  max  137  | 5 min: 412-610 words (median 521)
+  1964-1979                        n=  15  min   78  p10   94  median  101  p90  130  max  137  | 5 min: 468-649 words (median 503)
+  1980-1999                        n=  15  min   81  p10   95  median  106  p90  116  max  128  | 5 min: 475-579 words (median 529)
+  2000-2026                        n=  27  min   67  p10   81  median  104  p90  121  max  126  | 5 min: 403-606 words (median 521)
+
+Speeches in the data set: 100 TED talks + 61 Supreme Court arguments + 57 State of the Union addresses = 218
+Rule of thumb check: 130 wpm x 5 = 650 words. Share of all 218 speeches at or under 130 wpm on the clock: 33%
