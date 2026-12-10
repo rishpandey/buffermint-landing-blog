@@ -1,62 +1,62 @@
 media_id,docket,case,duration_s,words
-25607,22-1008,"Corner Post, Inc. v. Board of Governors of the Federal Reserve System",4211.3,12854
-25625,22-1025,Gonzalez v. Trevino,5142.9,14795
-25553,22-1074,"Sheetz v. County of El Dorado, California",5328.9,15477
-25608,22-1078,"Warner Chappell Music, Inc. v. Nealy",3196.5,9755
-25624,22-1079,"Truck Insurance Exchange v. Kaiser Gypsum Company, Inc.",4330.1,12543
-25558,22-1165,"Macquarie Infrastructure Corp. v. Moab Partners, L.P.",3950.4,10786
-25555,22-1178,Federal Bureau of Investigation v. Fikre,4905.5,14284
-25639,22-1218,Smith v. Spizzirri,2595.3,7193
-25561,22-1219,"Relentless, Inc. v. Department of Commerce",7902.3,24737
-25554,22-1238,"Office of the United States Trustee v. John Q. Hammons Fall 2006, LLC",3758.8,11479
-25503,22-193,"Muldrow v. City of St. Louis, Missouri",5800.6,16303
-25612,22-277,"Moody v. NetChoice, LLC",8549.2,25085
-25486,22-324,O'Connor-Ratcliff v. Garnier,6032.7,18296
-25478,22-340,Pulsifer v. United States,6013.8,16968
-25480,22-429,"Acheson Hotels, LLC v. Laufer",5079.0,15722
-25479,22-448,Consumer Financial Protection Bureau v. Community Financial Services Association of America,5653.1,16607
-25560,22-451,Loper Bright Enterprises v. Raimondo,4571.4,14476
-25481,22-500,"Great Lakes Insurance SE v. Raiders Retreat Realty Co., LLC",4249.8,12340
-25620,22-529,"Cantero v. Bank of America, N.A.",6464.6,19672
-25613,22-555,"NetChoice, LLC v. Paxton",4804.0,14883
-25485,22-585,Culley v. Marshall,5993.0,16987
-25487,22-611,Lindke v. Freed,4639.1,13928
-25497,22-6389,Brown v. United States,5086.6,14689
-25482,22-660,"Murray v. UBS Securities, LLC",5277.7,14561
-25499,22-666,Wilkinson v. Garland,5419.6,15955
-25556,22-674,Campos-Chaves v. Garland,6012.8,18455
-25495,22-704,Vidal v. Elster,4546.1,13017
-25498,22-721,McElrath v. Georgia,3555.8,10395
-25614,22-7386,McIntosh v. United States,2934.6,8170
-25502,22-800,Moore v. United States,7475.6,22384
-25483,22-807,Alexander v. South Carolina State Conference of the NAACP,7501.0,18907
-25622,22-842,National Rifle Association of America v. Vullo,4464.5,12448
-25490,22-846,Department of Agriculture Rural Development Rural Housing Service v. Kirtz,4706.0,14001
-25500,22-859,Securities and Exchange Commission v. Jarkesy,8198.4,24132
-25496,22-888,Rudisill v. McDonough,4213.9,11560
-25552,22-899,Smith v. Arizona,5330.8,15524
-25559,22-913,Devillier v. Texas,4313.8,13107
-25493,22-915,United States v. Rahimi,5558.2,16584
-25619,22-976,Garland v. Cargill,5424.0,18063
-25637,22-982,Thornell v. Jones,3873.8,11072
-25626,22O141,Texas v. New Mexico and Colorado,4119.1,11539
-25636,23-108 ,Snyder v. United States,5917.4,18181
-25501,23-124,Harrington v. Purdue Pharma L.P.,6212.9,18339
-25621,23-14,Diaz v. United States,5093.9,16168
-25630,23-146 ,Connelly v. United States,3221.5,9989
-25641,23-175,City of Grants Pass v. Johnson,8755.9,25044
-25628,23-21,Harrow v. Department of Defense,3038.0,9045
-25632,23-235 ,Food and Drug Administration v. Alliance for Hippocratic Medicine,5575.3,16013
-25629,23-250,Becerra v. San Carlos Apache Tribe,5186.8,15717
-25618,23-3,"Coinbase, Inc. v. Suski",2574.8,7289
-25642,23-334 ,Department of State v. Munoz,5483.8,16268
-25643,23-367,Starbucks Corporation v. McKinney,3136.0,9882
-25631,23-370,Erlinger v. United States,5585.3,16426
-25623,23-411,Murthy v. Missouri,6149.7,19884
-25634,23-50,"Chiaverini v. City of Napoleon, Ohio",3498.7,10696
-25606,23-51,"Bissonnette v. LePage Bakeries Park St., LLC",3616.4,10831
-25635,23-5572 ,Fischer v. United States,6033.6,17449
-25586,23-719,Trump v. Anderson,7743.3,22756
-25644,23-726,Moyle v. United States,6779.0,19674
-25645,23-939,Trump v. United States,9556.2,26688
-25610,23A349,Ohio v. Environmental Protection Agency,5344.3,15108
+25607,22-1008,"Corner Post, Inc. v. Board of Governors of the Federal Reserve System",4211.3,13222
+25625,22-1025,Gonzalez v. Trevino,5142.9,15127
+25553,22-1074,"Sheetz v. County of El Dorado, California",5328.9,16004
+25608,22-1078,"Warner Chappell Music, Inc. v. Nealy",3196.5,9926
+25624,22-1079,"Truck Insurance Exchange v. Kaiser Gypsum Company, Inc.",4330.1,12914
+25558,22-1165,"Macquarie Infrastructure Corp. v. Moab Partners, L.P.",3950.4,11042
+25555,22-1178,Federal Bureau of Investigation v. Fikre,4905.5,14722
+25639,22-1218,Smith v. Spizzirri,2595.3,7320
+25561,22-1219,"Relentless, Inc. v. Department of Commerce",7902.3,25422
+25554,22-1238,"Office of the United States Trustee v. John Q. Hammons Fall 2006, LLC",3758.8,11792
+25503,22-193,"Muldrow v. City of St. Louis, Missouri",5800.6,17050
+25612,22-277,"Moody v. NetChoice, LLC",8549.2,25766
+25486,22-324,O'Connor-Ratcliff v. Garnier,6032.7,18816
+25478,22-340,Pulsifer v. United States,6013.8,17611
+25480,22-429,"Acheson Hotels, LLC v. Laufer",5079.0,16243
+25479,22-448,Consumer Financial Protection Bureau v. Community Financial Services Association of America,5653.1,17064
+25560,22-451,Loper Bright Enterprises v. Raimondo,4571.4,14681
+25481,22-500,"Great Lakes Insurance SE v. Raiders Retreat Realty Co., LLC",4249.8,12783
+25620,22-529,"Cantero v. Bank of America, N.A.",6464.6,20192
+25613,22-555,"NetChoice, LLC v. Paxton",4804.0,15176
+25485,22-585,Culley v. Marshall,5993.0,17465
+25487,22-611,Lindke v. Freed,4639.1,14295
+25497,22-6389,Brown v. United States,5086.6,15107
+25482,22-660,"Murray v. UBS Securities, LLC",5277.7,15061
+25499,22-666,Wilkinson v. Garland,5419.6,16574
+25556,22-674,Campos-Chaves v. Garland,6012.8,18865
+25495,22-704,Vidal v. Elster,4546.1,13457
+25498,22-721,McElrath v. Georgia,3555.8,10822
+25614,22-7386,McIntosh v. United States,2934.6,8375
+25502,22-800,Moore v. United States,7475.6,22968
+25483,22-807,Alexander v. South Carolina State Conference of the NAACP,7501.0,19360
+25622,22-842,National Rifle Association of America v. Vullo,4464.5,12766
+25490,22-846,Department of Agriculture Rural Development Rural Housing Service v. Kirtz,4706.0,14505
+25500,22-859,Securities and Exchange Commission v. Jarkesy,8198.4,24961
+25496,22-888,Rudisill v. McDonough,4213.9,11998
+25552,22-899,Smith v. Arizona,5330.8,16069
+25559,22-913,Devillier v. Texas,4313.8,13510
+25493,22-915,United States v. Rahimi,5558.2,16942
+25619,22-976,Garland v. Cargill,5424.0,18460
+25637,22-982,Thornell v. Jones,3873.8,11316
+25626,22O141,Texas v. New Mexico and Colorado,4119.1,11911
+25636,23-108,Snyder v. United States,5917.4,18943
+25501,23-124,Harrington v. Purdue Pharma L.P.,6212.9,19031
+25621,23-14,Diaz v. United States,5093.9,16658
+25630,23-146,Connelly v. United States,3221.5,10106
+25641,23-175,City of Grants Pass v. Johnson,8755.9,26032
+25628,23-21,Harrow v. Department of Defense,3038.0,9261
+25632,23-235,Food and Drug Administration v. Alliance for Hippocratic Medicine,5575.3,16261
+25629,23-250,Becerra v. San Carlos Apache Tribe,5186.8,16123
+25618,23-3,"Coinbase, Inc. v. Suski",2574.8,7497
+25642,23-334,Department of State v. Munoz,5483.8,16748
+25643,23-367,Starbucks Corporation v. McKinney,3136.0,10115
+25631,23-370,Erlinger v. United States,5585.3,16844
+25623,23-411,Murthy v. Missouri,6149.7,20304
+25634,23-50,"Chiaverini v. City of Napoleon, Ohio",3498.7,10945
+25606,23-51,"Bissonnette v. LePage Bakeries Park St., LLC",3616.4,11098
+25635,23-5572,Fischer v. United States,6033.6,17833
+25586,23-719,Trump v. Anderson,7743.3,23285
+25644,23-726,Moyle v. United States,6779.0,20147
+25645,23-939,Trump v. United States,9556.2,27298
+25610,23A349,Ohio v. Environmental Protection Agency,5344.3,15487

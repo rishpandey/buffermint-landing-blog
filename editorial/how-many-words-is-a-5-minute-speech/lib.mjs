@@ -1,28 +1,26 @@
 // Shared helpers for collect.mjs and analyze.mjs (topic 49).
 
 // Words counted the way our word counter (buffermint.com/tools/text/word-counter/) and Microsoft Word count English:
-// anything between whitespace is one word, so "don't", "state-of-the-art" and "3.5" are one word each.
-// A lone dash or punctuation mark between spaces is not a word.
+// every run of non-space characters is one word, so "don't", "state-of-the-art", "3.5" and a lone "--" each count once.
 export function countWords(text) {
-  return String(text).split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
+  return String(text).split(/\s+/).filter(Boolean).length;
 }
 
 // TED transcripts mark audience sounds in brackets: "(Laughter)", "(Applause)", "(Audience) Good."
-// Drop the notes, and drop a paragraph the audience speaks. Returns the speaker's text and the
-// times (seconds) of the first and last cue that has any of it.
+// Drop the notes, and drop a paragraph the audience speaks. Returns the speaker's text, the time (seconds) of the
+// first spoken cue, and the end of the last one: the start of the cue after it (often "(Applause)"), or its own
+// start when it is the very last cue. Laughter and applause in the middle of a talk stay inside first..last.
 export function cleanTed(paragraphs) {
-  const parts = []; let first = null, last = null;
+  const cues = [];
   for (const p of paragraphs) {
-    const cues = p.cues || [];
-    if (cues.length && /^\s*\(Audience/i.test(cues[0].text)) continue;
-    for (const c of cues) {
-      const t = c.text.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!countWords(t)) continue;
-      parts.push(t);
-      const s = c.time / 1000; if (first === null) first = s; last = s;
-    }
+    const list = p.cues || [];
+    const audience = list.length && /^\s*\(Audience/i.test(list[0].text);
+    for (const c of list) cues.push({ time: c.time / 1000, text: audience ? '' : c.text.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim() });
   }
-  return { text: parts.join(' '), first: first ?? 0, last: last ?? 0 };
+  const spoken = cues.map((c, i) => (countWords(c.text) ? i : -1)).filter((i) => i >= 0);
+  if (!spoken.length) return { text: '', first: 0, last: 0 };
+  const lastI = spoken[spoken.length - 1];
+  return { text: spoken.map((i) => cues[i].text).join(' '), first: cues[spoken[0]].time, last: lastI + 1 < cues.length ? cues[lastI + 1].time : cues[lastI].time };
 }
 
 export function csvRow(cells) {

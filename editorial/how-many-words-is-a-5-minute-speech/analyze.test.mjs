@@ -2,15 +2,16 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { countWords, cleanTed, parseCsv, percentile, csvRow } from './lib.mjs';
-import { wpm, spread, shareIn, tedRates, report } from './analyze.mjs';
+import { wpm, spread, shareIn, tedRates, oyezRates, report } from './analyze.mjs';
 
-test('countWords counts like Word: whitespace-separated, lone dashes are not words', () => {
-  assert.equal(countWords("Don't stop — it's state-of-the-art, 3.5 times."), 6);
+test('countWords counts like Word and our word counter: every whitespace-separated run, a lone dash included', () => {
+  assert.equal(countWords("Don't stop — it's state-of-the-art, 3.5 times."), 7);
+  assert.equal(countWords('this -- that'), 3);
   assert.equal(countWords('  one\ntwo\tthree  '), 3);
   assert.equal(countWords(''), 0);
 });
 
-test('cleanTed drops audience notes and audience paragraphs, and keeps the first and last spoken cue', () => {
+test('cleanTed drops audience notes and audience paragraphs; the span ends where the cue after the last spoken one starts', () => {
   const paras = [
     { cues: [{ text: 'Good morning. How are you?', time: 2000 }] },
     { cues: [{ text: '(Audience) Good.', time: 4000 }] },
@@ -20,7 +21,9 @@ test('cleanTed drops audience notes and audience paragraphs, and keeps the first
   const r = cleanTed(paras);
   assert.equal(r.text, 'Good morning. How are you? It has been great.');
   assert.equal(countWords(r.text), 9);
-  assert.equal(r.first, 2); assert.equal(r.last, 6);
+  assert.equal(r.first, 2); assert.equal(r.last, 9, 'the last line ends when (Applause) starts');
+  assert.equal(cleanTed([{ cues: [{ text: 'Only line.', time: 1000 }] }]).last, 1, 'no cue after: its own start');
+  assert.deepEqual(cleanTed([{ cues: [{ text: '(Music)', time: 1000 }] }]), { text: '', first: 0, last: 0 });
 });
 
 test('csvRow and parseCsv round-trip quotes, commas and numbers', () => {
@@ -42,6 +45,13 @@ test('wpm, spread and the 5-minute word range', () => {
   const s = spread([100, 120, 140, 160, 180]);
   assert.equal(s.median, 140); assert.equal(s.words5.median, 700); assert.equal(s.min, 100); assert.equal(s.n, 5);
   assert.equal(shareIn([100, 130, 131, 200], 0, 130), 0.5);
+  assert.equal(shareIn([100, 130, NaN, 200], 0, 130), 2 / 3, 'NaN rates are not counted');
+  assert.equal(shareIn([116.99995, 117, 143], 0, 117, { below: true }), 1 / 3, 'below excludes the bound, with no gap under it');
+});
+
+test('oyezRates leaves out turns under 60 wpm (alignment over a silence) and counts them', () => {
+  const r = oyezRates([{ words: 600, duration_s: 240 }], [{ role: 'justice', words: 51, seconds: 857 }, { role: 'advocate', words: 180, seconds: 60 }]);
+  assert.equal(r.turns.length, 1); assert.equal(r.turns[0].rate, 180); assert.equal(r.dropped, 1); assert.deepEqual(r.clock, [150]);
 });
 
 test('tedRates: clock uses the whole video, talking uses first-to-last cue', () => {
@@ -60,4 +70,6 @@ test('report reads the four CSVs and counts every speech', () => {
   assert.match(out, /TED talks, whole video\s+n=\s+2/);
   // 150 and 140 wpm (TED), 150 (court), 78 (SOTU): one of four at or under 130
   assert.match(out, /at or under 130 wpm on the clock: 25%/);
+  // TED 150 and 140 wpm: one in 117-143, one above, none below, adding to 100
+  assert.match(out, /within 117-143 wpm \(130 \+\/- 10%\): 50%; above 143: 50%; below 117: 0%/);
 });

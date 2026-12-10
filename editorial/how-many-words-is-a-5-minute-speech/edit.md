@@ -15,10 +15,13 @@ Separate pass on 2026-12-10, after the draft, reading the whole post as the read
 3. Dropped "volunteer-run" for TEDx and "read from a teleprompter" for the State of the Union: true in general but not sourced here, and not needed.
 4. "Mr. Speaker" → "Mr. Speaker" or "Madam Speaker", as the Presidency Project's note says.
 5. The State of the Union extremes: replaced a sentence that called them "the spread within each period" (they span periods) with one plain range, 67 (2019) to 137 (1972).
-6. Court paragraph: "everyone in the room together averaged a median" → "the median argument ran at 176 … counting everyone who spoke" (a median, not an average); "speech-training sites" → "a speech-training site" (one source); "told not to read" → Rule 28 "discourages" it (its word is "not favored").
+6. Court paragraph: "everyone in the room together averaged a median" → "the median argument ran at … counting everyone who spoke" (a median, not an average); "speech-training sites" → "a speech-training site" (one source); "told not to read" → Rule 28 "discourages" it (its word is "not favored").
 
 ## Content studio check
 
 **Run 1** (score 88, 0 failed): the keyword phrase was missing from the opening and the headings, and three lists counted as paragraphs over 120 words. Fixed: the opening now asks the question in the reader's words, the table heading carries it, and list items are separate paragraphs. **Run 2:** score 97, 0 failed.
 
 **Fact-check blockers that stay (6), and why:** all six are our own measurements or a link title, each sourced in `claims.md` as `ours:` (the checker can't read `summary.txt` or `claims.md`): the 80% range (claim 3), the minutes table (9), 4,873 live talks (12), the 2% talking-time gap (16), "1,000 words" in the title of our related post (a link, not a claim), and 3,159 turns (31). **Warnings:** the GitHub folder isn't fetched (GitHub's robots.txt), and "the fastest" is from our data (claim 17).
+
+## Changes after the code review (2026-12-10)
+The review of the scripts found that the word count dropped lone dashes (Word and our word counter count them), that the TED "talking" span ended at the start of the last line, and that the copy credited laughter mid-talk to the 9 seconds outside it. Fixed in `lib.mjs`, `analyze.mjs` (also one 857-second Oyez turn left out, NaN-safe shares) and `collect.mjs`; TED (same 100 talks) and Oyez collected again and every number updated: TED 153 wpm (764 words), court 181 (906), advocates 190, justices 159; State of the Union unchanged. Copy: the TED bullet now says "before the first and after the last spoken line" (8 s, under 2%), and says laughter mid-talk stays in; the applause section no longer states the cause as measured ("much of the gap is likely the time the room takes"); its heading became "With applause, a third fewer words".

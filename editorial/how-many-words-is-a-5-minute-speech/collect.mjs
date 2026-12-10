@@ -35,7 +35,9 @@ async function catalogue() {
   for (;;) {
     const q = `{ videos(first: 500, language: "en"${after ? `, after: "${after}"` : ''}) { pageInfo { hasNextPage endCursor } nodes { slug type { name } } } }`;
     const r = await fetch('https://www.ted.com/graphql', { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json' }, body: JSON.stringify({ query: q }) });
-    const d = (await r.json()).data.videos; nodes.push(...d.nodes); await sleep(1000);
+    const body = r.ok ? await r.json() : null;
+    if (!body?.data?.videos) throw new Error(`TED catalogue: ${r.status} ${JSON.stringify(body?.errors || '').slice(0, 200)}`);
+    const d = body.data.videos; nodes.push(...d.nodes); await sleep(1000);
     if (!d.pageInfo.hasNextPage) return nodes;
     after = d.pageInfo.endCursor;
   }
@@ -47,7 +49,7 @@ async function ted() {
   for (const url of shuffle(urls, 49)) {
     if (rows.length >= 100) break;
     tried++;
-    const html = await get(url + '/transcript');
+    let html; try { html = await get(url + '/transcript'); } catch { skipped.fetch = (skipped.fetch || 0) + 1; continue; }
     const m = html && html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
     if (!m) { skipped.page = (skipped.page || 0) + 1; continue; }
     const pp = JSON.parse(m[1]).props.pageProps, v = pp.videoData || {};
@@ -72,18 +74,18 @@ async function ted() {
 async function oyez() {
   const cases = await get('https://api.oyez.org/cases?per_page=0&filter=term:2023', { json: true });
   const args = [], turns = [];
-  for (const c of cases.sort((a, b) => a.docket_number.localeCompare(b.docket_number))) {
+  for (const c of cases.sort((a, b) => (a.docket_number || '').trim().localeCompare((b.docket_number || '').trim()))) {
     const detail = await get(c.href, { json: true });
     for (const media of detail?.oral_argument_audio || []) {
       const a = await get(media.href, { json: true });
       const tr = a?.transcript; if (!tr?.sections) continue;
       let words = 0, end = 0;
       for (const s of tr.sections) for (const t of s.turns) {
-        const w = countWords(t.text_blocks.map((b) => b.text).join(' ')); words += w;
+        const w = countWords((t.text_blocks || []).map((b) => b.text).join(' ')); words += w;
         const secs = t.stop - t.start; end = Math.max(end, t.stop);
         if (secs >= 30) turns.push([media.id, t.speaker?.identifier || '', (t.speaker?.roles || []).some((r) => /justice/i.test(r.type || r.role_title || '')) ? 'justice' : 'advocate', secs.toFixed(2), w]);
       }
-      args.push([media.id, c.docket_number, c.name, (tr.duration || end).toFixed(1), words]); // Oyez leaves duration empty; the last turn's end is the recording's length
+      args.push([media.id, (c.docket_number || '').trim(), c.name, (tr.duration || end).toFixed(1), words]); // Oyez leaves duration empty; the last turn's end is the recording's length
       process.stderr.write(`oyez ${args.length} arguments\r`);
     }
   }

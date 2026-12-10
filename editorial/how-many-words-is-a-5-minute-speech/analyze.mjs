@@ -15,16 +15,19 @@ export function spread(rates) {
 }
 
 // Share of rates inside [lo, hi].
-export const shareIn = (rates, lo, hi) => rates.filter((x) => x >= lo && x <= hi).length / rates.length;
+export const shareIn = (rates, lo, hi, { below = false } = {}) => { const r = rates.filter(Number.isFinite); return r.filter((x) => x >= lo && (below ? x < hi : x <= hi)).length / r.length; };
 
-// TED: rate on the clock (whole video) and while talking (first to last spoken cue).
+// TED: rate on the clock (whole video) and over the captioned span (first spoken cue to the end of the last one;
+// laughter and applause mid-talk stay inside it). lead = video time outside that span.
 export function tedRates(rows) {
   return rows.map((r) => ({ ...r, clock: wpm(r.words, r.duration_s), talking: wpm(r.words, r.last_cue_s - r.first_cue_s), lead: r.duration_s - (r.last_cue_s - r.first_cue_s) }));
 }
 
 // Oyez: one rate per argument on the clock, and one per long turn (each speaker's own time).
 export function oyezRates(args, turns) {
-  return { clock: args.map((a) => wpm(a.words, a.duration_s)), turns: turns.map((t) => ({ role: t.role, rate: wpm(t.words, t.seconds) })) };
+  const all = turns.map((t) => ({ role: t.role, rate: wpm(t.words, t.seconds) }));
+  // A turn under 60 wpm is an alignment that spans a silence or recess (one 857 s turn holds 51 words): left out.
+  return { clock: args.map((a) => wpm(a.words, a.duration_s)), turns: all.filter((t) => t.rate >= 60), dropped: all.length - all.filter((t) => t.rate >= 60).length };
 }
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
@@ -35,12 +38,12 @@ export function report(dir = here) {
   const out = ['Words per minute by setting (words counted like Microsoft Word; see collect.mjs and lib.mjs)', ''];
   const ted = tedRates(read('ted.csv'));
   const tc = spread(ted.map((t) => t.clock)), tt = spread(ted.map((t) => t.talking));
-  out.push(line('TED talks, whole video', tc), line('TED talks, talking time only', tt));
+  out.push(line('TED talks, whole video', tc), line('TED talks, captioned span only', tt));
   const types = [...new Set(ted.map((t) => t.type))].sort();
   for (const ty of types) out.push(line(`  ${ty}, whole video`, spread(ted.filter((t) => t.type === ty).map((t) => t.clock))));
   const leads = ted.map((t) => t.lead);
-  out.push(`  video time outside the talking (intro, applause): median ${f0(percentile(leads, 0.5))} s, p90 ${f0(percentile(leads, 0.9))} s`);
-  out.push(`  TED whole-video rate within 117-143 wpm (130 +/- 10%): ${(100 * shareIn(ted.map((t) => t.clock), 117, 143)).toFixed(0)}%; above 143: ${(100 * shareIn(ted.map((t) => t.clock), 143.0001, Infinity)).toFixed(0)}%; below 117: ${(100 * shareIn(ted.map((t) => t.clock), 0, 116.9999)).toFixed(0)}%`);
+  out.push(`  video time outside the captioned span (intro, closing applause): median ${f0(percentile(leads, 0.5))} s, p90 ${f0(percentile(leads, 0.9))} s`);
+  out.push(`  TED whole-video rate within 117-143 wpm (130 +/- 10%): ${(100 * shareIn(ted.map((t) => t.clock), 117, 143)).toFixed(0)}%; above 143: ${(100 * (1 - shareIn(ted.map((t) => t.clock), 0, 143))).toFixed(0)}%; below 117: ${(100 * shareIn(ted.map((t) => t.clock), 0, 117, { below: true })).toFixed(0)}%`);
   out.push(`  TED talks at or under 130 wpm, whole video: ${ted.filter((t) => t.clock <= 130).length} of ${ted.length}`);
   out.push(`  TED talks 3-8 min long (n=${ted.filter((t) => t.duration_s <= 480).length}), whole video: median ${f0(spread(ted.filter((t) => t.duration_s <= 480).map((t) => t.clock)).median)} wpm; over 8 min (n=${ted.filter((t) => t.duration_s > 480).length}): median ${f0(spread(ted.filter((t) => t.duration_s > 480).map((t) => t.clock)).median)} wpm`);
   out.push('');
@@ -48,6 +51,7 @@ export function report(dir = here) {
   out.push(line('Supreme Court arguments, clock', spread(oy.clock)));
   out.push(line('  turns of 30 s+, advocates', spread(oy.turns.filter((t) => t.role === 'advocate').map((t) => t.rate))));
   out.push(line('  turns of 30 s+, justices', spread(oy.turns.filter((t) => t.role === 'justice').map((t) => t.rate))));
+  out.push(`  turns under 60 wpm left out (alignment spans a silence): ${oy.dropped}`);
   out.push('');
   const so = read('sotu.csv').map((r) => ({ ...r, year: Number(String(r.date).slice(-4)), clock: wpm(r.words, r.duration_s) }));
   out.push(line('State of the Union, on the clock', spread(so.map((s) => s.clock))));
