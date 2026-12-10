@@ -536,7 +536,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://www.presidency.ucsb.edu/ (transcripts, to open), https://www.ted.com/talks (transcripts and durations, to open), https://hansard.parliament.uk/ (to open), https://en.wikipedia.org/wiki/Words_per_minute (the rule of thumb to test).
 - **Internal links:** /tools/text/teleprompter/, /tools/text/word-counter/, /tools/text/text-to-speech/.
 - **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a timed data set) · new ✓ (a measured spread by setting, not one quoted rate).
-- **Status:** todo
+- **Status:** writing 2026-12-10 (lane t-20261209-blog-post)
 
 ### 50. 128 vs 320 kbps: what an objective listening test hears · `next`
 - **Keyword:** `128 vs 320 kbps` (Content studio band high, score 100, Google and Bing; 18 ideas, 6 high, including "is 128 or 320 kbps better"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
