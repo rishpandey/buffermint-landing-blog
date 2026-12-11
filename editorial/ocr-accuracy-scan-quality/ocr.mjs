@@ -124,6 +124,8 @@ export function conditions() {
   const add = (group, id, o, ds) => ds.forEach((d) => c.push({ group, cond: id, doc: d, dpi: o.dpi, scale: o.scale || 1, vf: o.vf || '', jpeg: o.jpeg || 0, data: o.data || 'best', tess: o.tess || [] }));
   for (const dpi of [50, 72, 100, 150, 200, 300, 400]) add('dpi', `gray-${dpi}`, { dpi }, all);
   for (const dpi of [100, 150, 200, 300]) add('mono', `mono-${dpi}`, { dpi, vf: thr }, all);
+  // page segmentation mode 6: one uniform block of text, no column detection (tesseract.js's default; PSM 3 is the CLI's)
+  for (const dpi of [100, 150, 200, 300]) add('psm6', `psm6-${dpi}`, { dpi, tess: ['--psm', '6'] }, all);
   for (const dpi of [100, 150, 300]) add('fast', `fast-${dpi}`, { dpi, data: 'fast' }, all);
   for (const dpi of [50, 72, 100]) for (const scale of [2, 3]) add('upscale', `up${scale}-${dpi}`, { dpi, scale, vf: `scale=iw*${scale}:ih*${scale}:flags=lanczos` }, all);
   for (const dpi of [150, 300]) {
@@ -165,13 +167,16 @@ async function ocrOne(c, tmp) {
     texts.push(stdout);
   }
   const s = score(truth(c.doc.text), texts.join('\n'));
+  const keep = path.join(BUILD, 'ocr', c.cond);  // the OCR text of every run, for rescoring and spot checks
+  fs.mkdirSync(keep, { recursive: true });
+  fs.writeFileSync(path.join(keep, `${c.doc.id}.txt`), texts.join('\n'));
   const xh = xHeightRatio(FONT_FILES[c.doc.font]) * c.doc.size * (c.dpi / 72) * c.scale;
   return { group: c.group, cond: c.cond, doc: c.doc.id, text: c.doc.text, font: c.doc.font, size: c.doc.size, dpi: c.dpi,
     scale: c.scale, data: c.data, xheight_px: xh.toFixed(2), pages: pages.length, chars: s.chars, words: s.words,
-    cer: s.cer.toFixed(5), wer: s.wer.toFixed(5), ocr_seconds: px.toFixed(1) };
+    cer: s.cer.toFixed(5), wer: s.wer.toFixed(5), bag: s.bag.toFixed(5), ocr_seconds: px.toFixed(1) };
 }
 
-export const COLS = ['group', 'cond', 'doc', 'text', 'font', 'size', 'dpi', 'scale', 'data', 'xheight_px', 'pages', 'chars', 'words', 'cer', 'wer', 'ocr_seconds'];
+export const COLS = ['group', 'cond', 'doc', 'text', 'font', 'size', 'dpi', 'scale', 'data', 'xheight_px', 'pages', 'chars', 'words', 'cer', 'wer', 'bag', 'ocr_seconds'];
 export function readCsv(file = RESULTS) {
   if (!fs.existsSync(file)) return [];
   const [head, ...lines] = fs.readFileSync(file, 'utf8').trim().split('\n');

@@ -36,6 +36,8 @@ export function distance(a, b) {
 }
 
 // Words are compared as whole tokens: a word with any wrong character counts as one error.
+// bag = the share of true words missing from the OCR words, counted as a multiset, so it ignores order: text read
+// right but in the wrong order (a line split into two columns by the page layout step) costs CER and WER, not bag.
 export function score(truth, ocr) {
   const t = normalize(truth), o = normalize(ocr);
   const tw = t.split(' ').filter(Boolean), ow = o.split(' ').filter(Boolean);
@@ -44,5 +46,14 @@ export function score(truth, ocr) {
     words: tw.length,
     cer: t.length ? distance([...t], [...o]) / t.length : 0,
     wer: tw.length ? distance(tw, ow) / tw.length : 0,
+    bag: tw.length ? 1 - bagMatches(tw, ow) / tw.length : 0,
   };
+}
+
+export function bagMatches(truthWords, ocrWords) {
+  const left = new Map();
+  for (const w of ocrWords) left.set(w, (left.get(w) || 0) + 1);
+  let n = 0;
+  for (const w of truthWords) { const c = left.get(w); if (c) { n++; left.set(w, c - 1); } }
+  return n;
 }
