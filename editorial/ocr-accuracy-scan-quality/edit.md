@@ -26,4 +26,8 @@ Editing pass on the full draft, 2026-12-11, after a break from writing, checked 
 The post is dated 2026-11-19, not today: `tests/posts.test.mjs` wants new posts 2+ days apart and none in the future, and every date from 2026-11-28 to 2026-12-10 is taken (the last is 2026-12-10, one day ago). 2026-11-19 is 2 days from both neighbours (11-17, 11-21), as earlier lanes back-dated (topic 53 to 12-02, topic 20 to 11-28). The method says "late 2026", not the exact run date, so the post doesn't cite a date after its own. A reviewer merging on or after 2026-12-12 can move `date:` to that day (and say "December 2026" in the method).
 
 ## Content studio check
-(see below, after `claims.md`)
+- First run: SEO score 91, 0 failed; fact-check 12 blockers ("Unsupported claim" on our own figures), 1 warning, 15 sourced in claims.md. All 12 were numbers from our run whose quoted sentence held more numbers than one claims.md row (tables, intro bullets). Added rows 54–65 worded as the post words them, each pointing to the same `ours:` source as the original rows.
+- Also acted on two SEO warnings: the keyword now opens the meta description, and the first section heading is "OCR accuracy on a good scan".
+- Last run: SEO score 97, 0 failed (one note: 4 paragraphs over 120 words; kept, each is one point with its numbers). Fact-check 1 blocker, 1 warning, 26 sourced.
+- **Blocker that stays:** "Unsupported claim (4,104)" on the ledger quote "nit 132.39 Total 4,104.09". It's a figure from our own OCR output, sourced in claims rows 44 and 64 (`ocr/gray-300/numbers-serif-10.txt`); Content studio reads "4,104.09" as "4,104", which no row can hold in that form without misquoting the post.
+- **Warning that stays:** our editorial folder on GitHub isn't checked (github.com's robots.txt); it exists on the branch and will exist on main after the merge.

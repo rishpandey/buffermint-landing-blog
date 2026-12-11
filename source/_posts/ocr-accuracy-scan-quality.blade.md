@@ -1,6 +1,6 @@
 ---
 title: "OCR accuracy: 1,064 test runs show what really breaks it"
-seo_description: "We ran Tesseract OCR on 1,889 pages of known text. Letter height in pixels, a 2° tilt and shadows decided the error rate; JPEG quality barely mattered."
+seo_description: "OCR accuracy, measured on 1,889 pages of known text: letter height in pixels, a 2° tilt and shadows decided the error rate; JPEG quality barely mattered."
 keyword: ocr accuracy
 author: Rishabh Pandey
 show_meta: true
@@ -18,7 +18,7 @@ We typeset 24 documents of known text, damaged them in controlled ways, and ran 
 - **JPEG compression barely mattered.** A 300 dpi page saved at JPEG quality 5, which looks awful, scored almost the same as the clean one.
 - **A small image is better enlarged than relabelled.** Enlarging a 100 dpi image 2× before OCR cut its errors tenfold. Telling Tesseract the same image was 300 dpi made them 15 times worse.
 
-## How accurate OCR is on a good scan
+## OCR accuracy on a good scan
 
 On clean printed pages at 150 dpi or more, Tesseract got **0.12% of characters and 0.71% of words wrong** across our three prose texts, pooled over both fonts and all three sizes. That's about 1 character in 800, or 1 word in 140.
 
