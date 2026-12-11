@@ -40,7 +40,7 @@ Word error rate on our prose texts (both fonts pooled):
 | 200 dpi | 0.72% | 0.65% | 0.60% |
 | 300 dpi | 0.65% | 0.58% | 0.70% |
 
-Sorted by the height of a lowercase "x" in pixels, every row lines up:
+Sorted by the height of a lowercase "x" in pixels, the same results show a single threshold across fonts, sizes and resolutions:
 
 | x-height | Word error rate |
 |---|---|
@@ -57,7 +57,7 @@ To check your own scan, zoom in until you can count pixels and measure a lowerca
 
 ## A tilted page loses text without telling you
 
-This was the biggest surprise. At 300 dpi, tilting the page by 0.5° or 1° changed almost nothing (0.83% and 0.88% word errors). At 2° the word error rate jumped to 39%, at 3° to 55%, and at 5° to 81%.
+At 300 dpi, tilting the page by 0.5° or 1° changed almost nothing (0.83% and 0.88% word errors). At 2° the word error rate jumped to 39%, at 3° to 55%, and at 5° to 81%.
 
 When we opened the output, the text that came back was mostly right. The rest simply wasn't there. At 2° only 61% of the characters came out, at 3° 47%, and at 5° a quarter. Whole paragraphs, including the first one on a page, were dropped. Nothing in the output says anything is missing.
 
@@ -76,14 +76,14 @@ Phone photos and book scans often have a shadow on one side. We darkened one edg
 | Sauvola | 0.72% | 0.82% |
 | No shadow, default | 0.58% | 0.75% |
 
-Tesseract's docs say its default, a single Otsu threshold for the whole page, can be "suboptimal" when the background is of uneven darkness. Version 5 added two local methods. On our pages, Sauvola removed the damage completely and cost nothing on pages without a shadow (0.78% against 0.75% at 150 dpi). On the command line it is `-c thresholding_method=2`.
+Tesseract's docs say its default, a single Otsu threshold for the whole page, can be "suboptimal" when the background is of uneven darkness. Version 5.0 added two methods that set the threshold locally, adaptive Otsu and Sauvola. On our pages, Sauvola removed almost all of the damage and cost nothing on pages without a shadow (0.78% against 0.75% at 150 dpi). On the command line it is `-c thresholding_method=2`.
 
-We couldn't photograph printouts from a server, so curved pages, glare and perspective weren't tested. For phone photos, straightening the page and evening the light first (which [Scan to PDF](/tools/pdf/scan-to-pdf/) does) covers the two problems we did measure.
+We couldn't photograph printouts from a server, so curved pages, glare and perspective weren't tested. For phone photos, straightening the page and evening the light first (which [Scan to PDF](/tools/pdf/scan-to-pdf/) does) deals with the two problems we did measure, tilt and uneven light.
 
 ## What barely matters
 
-- **JPEG quality.** At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean. At 150 dpi, quality 20 and up matched the clean scan and only quality 5 hurt (5.3%). Save scans for OCR however you like, as long as the resolution is right.
-- **Mild blur.** A blur of 2 pixels at 300 dpi changed nothing; at 3 pixels word errors rose to 4.6%.
+- **JPEG quality.** At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean. At 150 dpi, quality 20 and up matched the clean scan and only quality 5 hurt (5.3%). For OCR, any JPEG quality from 20 up is plenty, as long as the resolution is right.
+- **Mild blur.** A Gaussian blur with a radius (sigma) of 2 pixels at 300 dpi changed nothing; at 3 pixels word errors rose to 4.6%.
 - **Light noise.** Light speckle did nothing at 300 dpi. Heavy noise did: 13% word errors at our middle level, and the page was unreadable at the strongest.
 - **The language model.** The small "fast" English model that Linux distributions ship did better than the "best" model on 100 dpi pages (5.8% against 8.0% word errors) and slightly worse at 300 dpi (0.84% against 0.64%).
 
@@ -110,7 +110,7 @@ Our fourth text was 60 ledger lines of dates, invoice numbers and amounts. Tesse
 - **Texts:** three 1,000-word public-domain excerpts from Project Gutenberg (*Pride and Prejudice*, *Civil Disobedience*, *On the Origin of Species*) and 60 generated ledger lines.
 - **Pages:** typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 41 pages. We rendered them in greyscale with Poppler at 50 to 400 dpi. Then FFmpeg 8.0.1 added each kind of damage: tilt, blur, JPEG, noise, shadow, black-and-white, enlargement. Damage ran on the 10 pt pages at 150 and 300 dpi.
 - **Engine:** Tesseract 5.5.0 with the English "best_int" model from tessdata 4.0.0, the same model file our [Image to Text](/tools/pdf/image-to-text/) and [OCR PDF](/tools/pdf/ocr-pdf/) tools run in the browser, and the default automatic layout mode. We ran the native engine for speed; the browser tools run the same model in tesseract.js 5.1.1, a WebAssembly build of Tesseract 5.
-- **Scoring:** edit distance between the OCR text and the true text, in characters (CER) and in words (WER). Curly quotes, dashes and line breaks were folded first. That's the same measure the ISRI OCR evaluation tools report as accuracy. All 1,064 runs took 146 CPU-minutes, on our server, in late 2026.
+- **Scoring:** edit distance between the OCR text and the true text, in characters (CER) and in words (WER). Curly quotes, dashes and line breaks were folded first. The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER. All 1,064 runs took 146 CPU-minutes, on our server, in late 2026.
 - **Limits:** these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top. We tested one engine, English and printed text only, with no handwriting.
 
 The scripts, texts, every OCR output and every row of results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality).

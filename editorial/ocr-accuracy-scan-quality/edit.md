@@ -1,0 +1,29 @@
+# Edit: OCR accuracy (topic 52)
+
+Editing pass on the full draft, 2026-12-11, after a break from writing, checked against `summary.txt` and `results.csv` line by line.
+
+## Checks
+- **Opening answers the question:** yes. The first paragraph says what we did; five bullets give the answer (letter height threshold, 2° tilt drops text, shadow + one setting, JPEG doesn't matter, enlarge don't relabel). The "how accurate" number comes in the first section.
+- **Each section earns its place:** resolution (the main question), tilt (the biggest effect), shadow (the phone-photo case), what barely matters (saves readers wasted effort, in one list), small images (screenshots), tables (forms and receipts, the "invoice ocr accuracy" searches), method, checklist. The checklist repeats the findings as actions in six lines; kept because it's what a reader takes away, and it adds the concrete dpi per font size.
+- **Hype, filler, hedging:** cut "This was the biggest surprise", "every row lines up", "a common tip" (unsourced), "That is milder than many real photos" (unsourced), and the mechanism sentence for the dpi tag (we didn't test why).
+- **Numbers:** every figure rechecked against `summary.txt`. Two were wrong in the draft and are fixed (below).
+
+## Changes
+1. "one wrong word every page and a half" → "1 word in 140": 0.71% WER on ~500-word pages is about 3.5 wrong words a page, so the draft's phrase was wrong.
+2. Largest letters "26 pixels (12 pt at 400 dpi)" → "35 pixels (12 pt Arial at 400 dpi)": Liberation Sans x-height 0.528 em × 12 pt × 400/72 = 35.2 px (`xheight_px` in results.csv); the 30–99 px bin scored 0.70% WER.
+3. Ledger split: "U from the start of every line" → "from the start of a run of lines" (the OCR text shows it for some lines, not all); "at word error rates of 11 to 19%" → "put 11 to 19% of the ledger's words out of place at each of those resolutions" (the figures are pooled per resolution, not per document).
+4. Dpi tag paragraph: dropped the unsourced "a common tip" and the untested explanation; added the 72 dpi figure; "worked best" → "gave fewer errors on prose at every resolution we tried (72, 100 and 150 dpi)" (on the ledger at 150 dpi the tag removed the layout split, so "every" holds for prose only); our tools' setting stated as a fact and filed as a Later task.
+5. Enlargement: dropped the unsourced claim that Lanczos is "the best quality option in most image editors"; said the Resize Image tool uses browser smoothing, not Lanczos (checked in `buffermint-tools/src/photo/resize-image.html`: Lanczos3 is for downscaling only).
+6. "Sauvola removed the damage completely" → "almost all" (0.72% vs 0.58% clean at 300 dpi).
+7. "Version 5 added two local methods" → names them and the version (5.0.0, per the Tesseract docs).
+8. JPEG: "Save scans however you like" → "any quality from 20 up is plenty" (quality 5 at 150 dpi did hurt: 5.3%).
+9. Blur: said it is a Gaussian blur and what the number is (sigma).
+10. ISRI: "report as accuracy" → "report, as 100% minus accuracy" (precise).
+11. Engine line: replaced "an earlier 5.x version" (unverified) with what we know: tesseract.js 5.1.1, a WebAssembly build of Tesseract 5.
+12. Shadow section: the scan-to-PDF sentence now names the two problems (tilt, uneven light) instead of "the two problems".
+
+## Date
+The post is dated 2026-11-19, not today: `tests/posts.test.mjs` wants new posts 2+ days apart and none in the future, and every date from 2026-11-28 to 2026-12-10 is taken (the last is 2026-12-10, one day ago). 2026-11-19 is 2 days from both neighbours (11-17, 11-21), as earlier lanes back-dated (topic 53 to 12-02, topic 20 to 11-28). The method says "late 2026", not the exact run date, so the post doesn't cite a date after its own. A reviewer merging on or after 2026-12-12 can move `date:` to that day (and say "December 2026" in the method).
+
+## Content studio check
+(see below, after `claims.md`)
