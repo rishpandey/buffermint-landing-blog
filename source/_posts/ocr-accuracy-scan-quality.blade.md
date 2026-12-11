@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/ocr-accuracy-scan-quality-cover-ebd29e-1200.jpeg
+featured_thumbnail: assets/img/uploads/ocr-accuracy-scan-quality-cover-ebd29e-600.jpeg
 title: "OCR accuracy: 1,064 test runs show what really breaks it"
 seo_description: "OCR accuracy, measured on 1,889 pages of known text: letter height in pixels, a 2° tilt and shadows decided the error rate; JPEG quality barely mattered."
 keyword: ocr accuracy
