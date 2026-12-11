@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: ocr accuracy",
-  "created_at": "2026-12-11T07:38:23.231Z",
+  "created_at": "2026-12-11T08:03:16.743Z",
   "data": {
     "score": 97,
     "items": [
@@ -80,21 +80,21 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 1932 words."
+        "detail": "3 times in 1986 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1932 words."
+        "detail": "1986 words."
       },
       {
         "id": "links.internal",
         "group": "links",
         "label": "Internal links",
         "status": "pass",
-        "detail": "6 to your own pages."
+        "detail": "7 to your own pages."
       },
       {
         "id": "links.external",
@@ -108,7 +108,7 @@
         "group": "readability",
         "label": "Reading ease",
         "status": "pass",
-        "detail": "Flesch 81 (60+ is plain English; shorter sentences and words raise it)."
+        "detail": "Flesch 80 (60+ is plain English; shorter sentences and words raise it)."
       },
       {
         "id": "readability.sentences",
@@ -126,15 +126,15 @@
       }
     ],
     "stats": {
-      "words": 1932,
+      "words": 1986,
       "sentences": 117,
-      "reading_ease": 81,
-      "reading_minutes": 8,
+      "reading_ease": 80,
+      "reading_minutes": 9,
       "h1": 1,
       "h2": 10,
       "h3": 0,
-      "links": 15,
-      "internal_links": 6,
+      "links": 16,
+      "internal_links": 7,
       "external_links": 9,
       "images": 0,
       "images_without_alt": 0

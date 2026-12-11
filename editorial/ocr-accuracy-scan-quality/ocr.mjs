@@ -147,9 +147,24 @@ export function conditions() {
   return c;
 }
 
+// one call per key at a time: workers that need the same page images await the same render, so none deletes a
+// folder another is still rendering or reading
+export function onceAtATime(fn) {
+  const inflight = new Map();
+  return (key, ...args) => {
+    if (!inflight.has(key)) inflight.set(key, Promise.resolve().then(() => fn(key, ...args)).finally(() => inflight.delete(key)));
+    return inflight.get(key);
+  };
+}
+
+const renderOnce = onceAtATime((dir, pdf, dpi, jpeg) => renderInto(dir, pdf, dpi, jpeg));
 async function renderPages(doc, dpi, jpeg) {
   const dir = path.join(BUILD, 'raster', `${doc.id}-${dpi}${jpeg ? `-q${jpeg}` : ''}`);
-  const pdf = path.join(BUILD, 'docs', `${doc.id}.pdf`), stamp = String(fs.statSync(pdf).mtimeMs);
+  return renderOnce(dir, path.join(BUILD, 'docs', `${doc.id}.pdf`), dpi, jpeg);
+}
+
+async function renderInto(dir, pdf, dpi, jpeg) {
+  const stamp = String(fs.statSync(pdf).mtimeMs);
   const done = path.join(dir, 'done');  // holds the PDF's mtime: pages rendered from an older PDF are rendered again
   if (!fs.existsSync(done) || fs.readFileSync(done, 'utf8') !== stamp) {
     fs.rmSync(dir, { recursive: true, force: true });

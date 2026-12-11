@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
-  "title": "Fact check: OCR accuracy: 1,064 test runs show what really breaks it (27 to fix)",
-  "created_at": "2026-12-11T07:38:25.262Z",
+  "title": "Fact check: OCR accuracy: 1,064 test runs show what really breaks it (29 to fix)",
+  "created_at": "2026-12-11T08:03:18.763Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "89ea1bb6ed3db05c92422281fcc0cb71",
-    "checked_at": "2026-12-11T07:38:25.262Z",
+    "content_md5": "01067d02b9d8a8247fde9068d26f7490",
+    "checked_at": "2026-12-11T08:03:18.760Z",
     "blockers": [
       "Unsupported claim (4,104): add a source link or put it in the facts sheet: \"It returned \"U\" from the start of a run of lines, then later \"nit 132.39 Total 4,104.09\" and the rest of each.\""
     ],
@@ -443,6 +443,20 @@
       },
       {
         "kind": "number",
+        "text": "(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image about as readable as a 200 dpi scan (0.77% against 0.66%).",
+        "numbers": [
+          "0.77%",
+          "0.66%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
         "text": "Our Resize Image tool enlarges an image by percent in your browser (set 200%).",
         "numbers": [
           "200%"
@@ -464,6 +478,19 @@
           "30%",
           "33%",
           "80%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Our Image to Text tool enlarges any image under 2,400 pixels on its long side, up to 3×, before it runs Tesseract, so a 100 dpi page is read at about 300 dpi.",
+        "numbers": [
+          "2,400"
         ],
         "cues": [],
         "links": [],
@@ -526,7 +553,7 @@
       },
       {
         "kind": "number",
-        "text": "All 1,064 runs took 146 CPU-minutes, on our server, in late 2026. - Limits: these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top.",
+        "text": "All 1,064 runs took 146 minutes of single-threaded Tesseract time, on our server, in late 2026. - Limits: these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top.",
         "numbers": [
           "1,064"
         ],
@@ -661,6 +688,12 @@
         "source": "ours: summary.txt \"Upscaling\" (claim 37)"
       },
       {
+        "finding": "Unsupported claim (0.77%, 0.66%): add a source link or put it in the facts sheet: \"(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image about as \"",
+        "kind": "blocker",
+        "claim": "38",
+        "source": "ours: summary.txt"
+      },
+      {
         "finding": "Unsupported claim (200%): add a source link or put it in the facts sheet: \"Our Resize Image tool enlarges an image by percent in your browser (set 200%).\"",
         "kind": "blocker",
         "claim": "63",
@@ -671,6 +704,12 @@
         "kind": "blocker",
         "claim": "40",
         "source": "ours: summary.txt \"Resolution tag\" (prose CER / WER)"
+      },
+      {
+        "finding": "Unsupported claim (2,400): add a source link or put it in the facts sheet: \"Our Image to Text tool enlarges any image under 2,400 pixels on its long side, up to 3×, before it runs Tesseract, so a \"",
+        "kind": "blocker",
+        "claim": "42",
+        "source": "ours: buffermint-tools src/pdf/ocr.html lines 124–129 (`prepImage`)"
       },
       {
         "finding": "Unsupported claim (19%): add a source link or put it in the facts sheet: \"That happened on 5 of the 18 ledger documents at 150 to 300 dpi, and put 11 to 19% of the ledger's words out of place at\"",
@@ -691,7 +730,7 @@
         "source": "https://github.com/eddieantonio/ocreval (user-guide.pdf, §2.1)"
       },
       {
-        "finding": "Unsupported claim (1,064): add a source link or put it in the facts sheet: \"All 1,064 runs took 146 CPU-minutes, on our server, in late 2026. - Limits: these are clean, digitally rendered pages, s\"",
+        "finding": "Unsupported claim (1,064): add a source link or put it in the facts sheet: \"All 1,064 runs took 146 minutes of single-threaded Tesseract time, on our server, in late 2026. - Limits: these are clea\"",
         "kind": "blocker",
         "claim": "65",
         "source": "ours: summary.txt last line (claim 52)"

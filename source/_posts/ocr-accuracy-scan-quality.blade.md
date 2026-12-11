@@ -30,7 +30,7 @@ Most of what was left was one font problem. With the serif font (metrics of Time
 
 ## Resolution: count pixels, not dpi
 
-The usual advice is to scan at 300 dpi. The Tesseract docs say the engine "works best" at 300 dpi or more. That's safe advice, but the threshold we found depends on how tall the letters end up in pixels, and that depends on the font size as much as the scan resolution.
+The usual advice is to scan at 300 dpi. The Tesseract docs say the engine "works best" at 300 dpi or more, and US federal rules for digitizing permanent paper records set a minimum of 300 ppi. That's safe advice, but the threshold we found depends on how tall the letters end up in pixels, and that depends on the font size as much as the scan resolution.
 
 Word error rate on our prose texts (both fonts pooled):
 
@@ -110,9 +110,9 @@ Our fourth text was 60 ledger lines of dates, invoice numbers and amounts. Tesse
 ## How we measured
 
 - **Texts:** three 1,000-word public-domain excerpts from Project Gutenberg (*Pride and Prejudice*, *Civil Disobedience*, *On the Origin of Species*) and 60 generated ledger lines.
-- **Pages:** typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 43 pages. We rendered them in greyscale with Poppler at 50 to 400 dpi. Then FFmpeg 8.0.1 added each kind of damage: tilt, blur, JPEG, noise, shadow, black-and-white, enlargement. Damage ran on the 10 pt pages at 150 and 300 dpi.
+- **Pages:** typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 43 pages. We rendered them in greyscale with Poppler at 50 to 400 dpi. Then FFmpeg 8.0.1 added tilt, blur, noise, shadow, the black-and-white threshold and enlargement, and Poppler saved the JPEG copies. Tilt, blur, JPEG, noise and shadow ran on the 10 pt pages at 150 and 300 dpi.
 - **Engine:** Tesseract 5.5.0 with the English "best_int" model from tessdata 4.0.0, the same model file our [Image to Text](/tools/pdf/image-to-text/) and [OCR PDF](/tools/pdf/ocr-pdf/) tools run in the browser, and the default automatic layout mode. We ran the native engine for speed; the browser tools run the same model in tesseract.js 5.1.1, a WebAssembly build of Tesseract 5.
-- **Scoring:** edit distance between the OCR text and the true text, in characters (CER) and in words (WER). Curly quotes, dashes and line breaks were folded first. The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER. All 1,064 runs took 146 CPU-minutes, on our server, in late 2026.
+- **Scoring:** edit distance between the OCR text and the true text, in characters (CER) and in words (WER). Curly quotes, dashes and line breaks were folded first. The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER. All 1,064 runs took 146 minutes of single-threaded Tesseract time, on our server, in late 2026.
 - **Limits:** these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top. We tested one engine, English and printed text only, with no handwriting.
 
 The scripts, texts, every OCR output and every row of results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality).

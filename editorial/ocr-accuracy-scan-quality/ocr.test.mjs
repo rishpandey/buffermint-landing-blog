@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { numbersText, xHeightRatio, FONT_FILES, conditions, docs, pooled, summary, readCsv, COLS } from './ocr.mjs';
+import { numbersText, xHeightRatio, FONT_FILES, conditions, docs, pooled, summary, readCsv, COLS, onceAtATime } from './ocr.mjs';
 
 test('the numbers text is the same every run: 60 ledger lines', () => {
   const t = numbersText();
@@ -46,4 +46,15 @@ test('readCsv skips a row cut short, so a resume runs it again', () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].doc, 'novel-serif-10');
   assert.equal(rows[0].cer, 0.001);
+});
+
+test('page renders: callers of one folder share one render, so no worker deletes pages another is using', async () => {
+  let calls = 0, release;
+  const gate = new Promise((r) => { release = r; });
+  const render = onceAtATime(async (key) => { calls++; await gate; return `${key}:${calls}`; });
+  const a = render('doc-150'), b = render('doc-150'), c = render('doc-300');
+  release();
+  assert.deepEqual(await Promise.all([a, b, c]), ['doc-150:2', 'doc-150:2', 'doc-300:2']);
+  assert.equal(calls, 2);
+  assert.equal(await render('doc-150'), 'doc-150:3');  // a later call (after the first finished) checks again
 });
