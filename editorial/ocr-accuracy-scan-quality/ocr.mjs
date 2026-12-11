@@ -1,7 +1,8 @@
 // OCR accuracy vs scan quality: typeset known text, render it as page images at set resolutions with set damage,
 // run Tesseract on every page, and score the text against the original.
 //
-//   node ocr.mjs prepare            texts/numbers.txt (generated), build/docs/*.pdf (LibreOffice)
+//   node ocr.mjs prepare [--fresh]  texts/numbers.txt (generated), build/docs/*.pdf (LibreOffice); --fresh first
+//                                   deletes results.csv and build/ (refused without it once results.csv exists)
 //   node ocr.mjs run [group...]     appends to results.csv, skipping rows already there (so a run resumes)
 //   node ocr.mjs summary            prints the post's tables from results.csv alone (summary.txt)
 //   node --test score.test.mjs ocr.test.mjs
@@ -88,7 +89,10 @@ ${paras.map((p) => `<text:p>${esc(p)}</text:p>`).join('\n')}
 export const docs = () => TEXTS.flatMap((t) => Object.keys(FONTS).flatMap((f) => SIZES.map((s) => ({ id: `${t}-${f}-${s}`, text: t, font: f, size: s }))));
 const truth = (t) => fs.readFileSync(path.join(HERE, 'texts', `${t}.txt`), 'utf8');
 
-function prepare() {
+function prepare(fresh) {
+  // results.csv and the cached page images belong to the PDFs they came from: a new prepare starts both again
+  if (fs.existsSync(RESULTS) && !fresh) throw new Error('results.csv exists: rerun with `prepare --fresh` to start over (it deletes results.csv and build/)');
+  if (fresh) { fs.rmSync(RESULTS, { force: true }); fs.rmSync(BUILD, { recursive: true, force: true }); }
   const tdir = path.join(HERE, 'texts');
   fs.mkdirSync(tdir, { recursive: true });
   fs.writeFileSync(path.join(tdir, 'numbers.txt'), numbersText());
@@ -145,11 +149,14 @@ export function conditions() {
 
 async function renderPages(doc, dpi, jpeg) {
   const dir = path.join(BUILD, 'raster', `${doc.id}-${dpi}${jpeg ? `-q${jpeg}` : ''}`);
-  if (!fs.existsSync(path.join(dir, 'done'))) {
+  const pdf = path.join(BUILD, 'docs', `${doc.id}.pdf`), stamp = String(fs.statSync(pdf).mtimeMs);
+  const done = path.join(dir, 'done');  // holds the PDF's mtime: pages rendered from an older PDF are rendered again
+  if (!fs.existsSync(done) || fs.readFileSync(done, 'utf8') !== stamp) {
+    fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     const fmt = jpeg ? ['-jpeg', '-jpegopt', `quality=${jpeg}`] : ['-png'];
-    await run('pdftoppm', ['-r', String(dpi), '-gray', ...fmt, path.join(BUILD, 'docs', `${doc.id}.pdf`), path.join(dir, 'p')]);
-    fs.writeFileSync(path.join(dir, 'done'), '');
+    await run('pdftoppm', ['-r', String(dpi), '-gray', ...fmt, pdf, path.join(dir, 'p')]);
+    fs.writeFileSync(done, stamp);
   }
   return fs.readdirSync(dir).filter((f) => /^p-\d+\.(png|jpg)$/.test(f)).sort().map((f) => path.join(dir, f));
 }
@@ -183,7 +190,9 @@ export function readCsv(file = RESULTS) {
   if (!fs.existsSync(file)) return [];
   const [head, ...lines] = fs.readFileSync(file, 'utf8').trim().split('\n');
   const cols = head.split(',');
-  return lines.map((l) => Object.fromEntries(l.split(',').map((v, i) => [cols[i], isNaN(+v) || v === '' ? v : +v])));
+  // a row cut short (a run killed mid-write) is skipped, so a resume runs it again
+  return lines.map((l) => l.split(',')).filter((v) => v.length === cols.length)
+    .map((vals) => Object.fromEntries(vals.map((v, i) => [cols[i], isNaN(+v) || v === '' ? v : +v])));
 }
 
 async function runAll(groups) {
@@ -191,17 +200,20 @@ async function runAll(groups) {
   if (!fs.existsSync(RESULTS)) fs.writeFileSync(RESULTS, COLS.join(',') + '\n');
   const todo = conditions().filter((c) => (!groups.length || groups.includes(c.group)) && !done.has(`${c.cond}|${c.doc.id}`));
   const workers = Number(process.env.OCR_WORKERS || 3);
-  let next = 0, n = 0;
+  let next = 0, n = 0, failed = null;
   console.log(`${todo.length} runs, ${workers} workers`);
   await Promise.all(Array.from({ length: workers }, async (_, w) => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `ocr-w${w}-`));
-    while (next < todo.length) {
-      const c = todo[next++];
-      const r = await ocrOne(c, tmp);
-      fs.appendFileSync(RESULTS, COLS.map((k) => r[k]).join(',') + '\n');
-      if (++n % 25 === 0) console.log(`${n}/${todo.length}`);
+    try {
+      while (next < todo.length && !failed) {  // one failure stops every worker taking new runs
+        const c = todo[next++];
+        const r = await ocrOne(c, tmp).catch((e) => { failed = failed || e; throw e; });
+        fs.appendFileSync(RESULTS, COLS.map((k) => r[k]).join(',') + '\n');
+        if (++n % 25 === 0) console.log(`${n}/${todo.length}`);
+      }
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
     }
-    fs.rmSync(tmp, { recursive: true, force: true });
   }));
 }
 
@@ -274,7 +286,7 @@ export function summary(rows = readCsv()) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, ...rest] = process.argv.slice(2);
-  if (cmd === 'prepare') prepare();
+  if (cmd === 'prepare') prepare(rest.includes('--fresh'));
   else if (cmd === 'run') await runAll(rest);
   else if (cmd === 'summary') console.log(summary());
   else console.log('usage: node ocr.mjs prepare | run [group...] | summary');

@@ -1,13 +1,14 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: OCR accuracy: 1,064 test runs show what really breaks it (27 to fix)",
-  "created_at": "2026-12-11T07:30:18.785Z",
+  "created_at": "2026-12-11T07:38:01.246Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "af92f69cd92b628f4bca9830ae629562",
-    "checked_at": "2026-12-11T07:30:18.784Z",
+    "content_md5": "89ea1bb6ed3db05c92422281fcc0cb71",
+    "checked_at": "2026-12-11T07:38:01.246Z",
     "blockers": [
+      "Unsupported claim (4.6%): add a source link or put it in the facts sheet: \"For OCR, any JPEG quality from 20 up is plenty. - Mild blur. A Gaussian blur with a sigma of 2 pixels on a 300 dpi page \"",
       "Unsupported claim (4,104): add a source link or put it in the facts sheet: \"It returned \"U\" from the start of a run of lines, then later \"nit 132.39 Total 4,104.09\" and the rest of each.\""
     ],
     "warnings": [
@@ -156,7 +157,7 @@
       },
       {
         "kind": "number",
-        "text": "At 1° the error rate was still under 1%. - A shadow across the page caused 18% word errors with Tesseract's default settings, and 0.7% with one setting changed. - JPEG compression barely mattered. A 300 dpi page saved at JPEG quality 5, which looks awful, scored almost the same as the clean one. - A small image is better enlarged than relabelled. Enlarging a 100 dpi image 2× before OCR cut its err",
+        "text": "At 1° the error rate was still under 1%. - A shadow across the page caused 18% word errors with Tesseract's default settings, and 0.7% with one setting changed. - JPEG compression barely mattered. A 300 dpi page saved at JPEG quality 5, which looks awful, scored almost the same as the clean one. - A small image is better enlarged than relabelled. Enlarging a 100 dpi image 2× before OCR cut its wor",
         "numbers": [
           "1%",
           "18%",
@@ -171,7 +172,7 @@
       },
       {
         "kind": "number",
-        "text": "Telling Tesseract the same image was 300 dpi made them 15 times worse.",
+        "text": "Telling Tesseract the same image was 300 dpi made its character errors 15 times worse.",
         "numbers": [
           "15 times"
         ],
@@ -211,7 +212,7 @@
       },
       {
         "kind": "number",
-        "text": "With the sans-serif (metrics of Arial) it was 1.2%, and 92 of those 107 wrong words were the word \"I\".",
+        "text": "With the sans-serif (metrics of Arial) it was 1.2%, and 91 of the 107 words missing from the output were the word \"I\".",
         "numbers": [
           "1.2%"
         ],
@@ -376,8 +377,11 @@
       },
       {
         "kind": "number",
-        "text": "At 150 dpi, quality 20 and up matched the clean scan and only quality 5 hurt (5.3%).",
+        "text": "At 150 dpi, quality 20 and up matched the clean scan (0.73–0.77% against 0.75%), quality 10 nearly doubled the word errors (1.3%) and quality 5 made them seven times worse (5.3%).",
         "numbers": [
+          "0.77%",
+          "0.75%",
+          "1.3%",
           "5.3%"
         ],
         "cues": [],
@@ -389,7 +393,7 @@
       },
       {
         "kind": "number",
-        "text": "For OCR, any JPEG quality from 20 up is plenty, as long as the resolution is right. - Mild blur. A Gaussian blur with a radius (sigma) of 2 pixels at 300 dpi changed nothing; at 3 pixels word errors rose to 4.6%. - Light noise. Light speckle did nothing at 300 dpi.",
+        "text": "For OCR, any JPEG quality from 20 up is plenty. - Mild blur. A Gaussian blur with a sigma of 2 pixels on a 300 dpi page changed nothing; at sigma 3 word errors rose to 4.6%. - Light noise. Light speckle did nothing at 300 dpi.",
         "numbers": [
           "4.6%"
         ],
@@ -453,10 +457,12 @@
       },
       {
         "kind": "number",
-        "text": "Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character errors from 1.7% to 26%, and at 72 dpi from 33% to 80%.",
+        "text": "Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character errors from 1.7% to 26% (word errors from 8.0% to 30%), and at 72 dpi from 33% to 80%.",
         "numbers": [
           "1.7%",
           "26%",
+          "8.0%",
+          "30%",
           "33%",
           "80%"
         ],
@@ -495,7 +501,7 @@
       },
       {
         "kind": "number",
-        "text": "- Texts: three 1,000-word public-domain excerpts from Project Gutenberg (Pride and Prejudice, Civil Disobedience, On the Origin of Species) and 60 generated ledger lines. - Pages: typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 41 pages.",
+        "text": "- Texts: three 1,000-word public-domain excerpts from Project Gutenberg (Pride and Prejudice, Civil Disobedience, On the Origin of Species) and 60 generated ledger lines. - Pages: typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 43 pages.",
         "numbers": [
           "1,000"
         ],
@@ -554,7 +560,7 @@
         "source": "ours: summary.txt skew1-300, shadow0.5-t0-300, shadow0.5-t2-300 (claims 5, 6)"
       },
       {
-        "finding": "Unsupported claim (15 times): add a source link or put it in the facts sheet: \"Telling Tesseract the same image was 300 dpi made them 15 times worse.\"",
+        "finding": "Unsupported claim (15 times): add a source link or put it in the facts sheet: \"Telling Tesseract the same image was 300 dpi made its character errors 15 times worse.\"",
         "kind": "blocker",
         "claim": "9",
         "source": "ours: summary.txt \"Resolution tag\", 100 dpi"
@@ -572,7 +578,7 @@
         "source": "ours: results.csv dpi 300 prose by font; https://github.com/liberationfonts/liberation-fonts"
       },
       {
-        "finding": "Unsupported claim (1.2%): add a source link or put it in the facts sheet: \"With the sans-serif (metrics of Arial) it was 1.2%, and 92 of those 107 wrong words were the word \"I\".\"",
+        "finding": "Unsupported claim (1.2%): add a source link or put it in the facts sheet: \"With the sans-serif (metrics of Arial) it was 1.2%, and 91 of the 107 words missing from the output were the word \"I\".\"",
         "kind": "blocker",
         "claim": "56",
         "source": "ours: results.csv gray-300 prose sans; bag diff of ocr/gray-300/*-sans-*.txt (claims 12, 13)"
@@ -632,16 +638,10 @@
         "source": "ours: summary.txt jpeg5-300 (claim 7)"
       },
       {
-        "finding": "Unsupported claim (5.3%): add a source link or put it in the facts sheet: \"At 150 dpi, quality 20 and up matched the clean scan and only quality 5 hurt (5.3%).\"",
+        "finding": "Unsupported claim (0.77%, 0.75%, 1.3%, 5.3%): add a source link or put it in the facts sheet: \"At 150 dpi, quality 20 and up matched the clean scan (0.73–0.77% against 0.75%), quality 10 nearly doubled the word erro\"",
         "kind": "blocker",
         "claim": "33",
         "source": "ours: summary.txt jpeg rows, 150 dpi"
-      },
-      {
-        "finding": "Unsupported claim (4.6%): add a source link or put it in the facts sheet: \"For OCR, any JPEG quality from 20 up is plenty, as long as the resolution is right. - Mild blur. A Gaussian blur with a \"",
-        "kind": "blocker",
-        "claim": "60",
-        "source": "ours: summary.txt jpeg rows 150 dpi, blur3-300 (claims 33, 34)"
       },
       {
         "finding": "Unsupported claim (13%, 5.8%, 8.0%, 0.84%, 0.64%): add a source link or put it in the facts sheet: \"Heavy noise did: 13% word errors at our middle level, and the page was unreadable at the strongest. - The language model\"",
@@ -662,10 +662,10 @@
         "source": "ours: buffermint-tools src/photo/resize-image.html (claim 39)"
       },
       {
-        "finding": "Unsupported claim (1.7%, 26%, 33%, 80%): add a source link or put it in the facts sheet: \"Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character err\"",
+        "finding": "Unsupported claim (1.7%, 26%, 8.0%, 30%, 33%, 80%): add a source link or put it in the facts sheet: \"Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character err\"",
         "kind": "blocker",
         "claim": "40",
-        "source": "ours: summary.txt \"Resolution tag\" (prose CER)"
+        "source": "ours: summary.txt \"Resolution tag\" (prose CER / WER)"
       },
       {
         "finding": "Unsupported claim (19%): add a source link or put it in the facts sheet: \"That happened on 5 of the 18 ledger documents at 150 to 300 dpi, and put 11 to 19% of the ledger's words out of place at\"",

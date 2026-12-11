@@ -2,7 +2,7 @@
 featured_image: assets/img/uploads/ocr-accuracy-scan-quality-cover-ebd29e-1200.jpeg
 featured_thumbnail: assets/img/uploads/ocr-accuracy-scan-quality-cover-ebd29e-600.jpeg
 title: "OCR accuracy: 1,064 test runs show what really breaks it"
-seo_description: "OCR accuracy, measured on 1,889 pages of known text: letter height in pixels, a 2° tilt and shadows decided the error rate; JPEG quality barely mattered."
+seo_description: "OCR accuracy, measured on 1,889 page images of known text: letter height in pixels, a 2° tilt and shadows decided the error rate; JPEG barely mattered."
 keyword: ocr accuracy
 author: Rishabh Pandey
 show_meta: true
@@ -18,7 +18,7 @@ We typeset 24 documents of known text, damaged them in controlled ways, and ran 
 - **A page tilted 2° lost 39% of its text.** It wasn't garbled; it was missing, with no warning. At 1° the error rate was still under 1%.
 - **A shadow across the page caused 18% word errors** with Tesseract's default settings, and 0.7% with one setting changed.
 - **JPEG compression barely mattered.** A 300 dpi page saved at JPEG quality 5, which looks awful, scored almost the same as the clean one.
-- **A small image is better enlarged than relabelled.** Enlarging a 100 dpi image 2× before OCR cut its errors tenfold. Telling Tesseract the same image was 300 dpi made them 15 times worse.
+- **A small image is better enlarged than relabelled.** Enlarging a 100 dpi image 2× before OCR cut its word errors tenfold. Telling Tesseract the same image was 300 dpi made its character errors 15 times worse.
 
 ## OCR accuracy on a good scan
 
@@ -26,7 +26,7 @@ On clean printed pages at 150 dpi or more, Tesseract got **0.12% of characters a
 
 The two figures measure different things. The character error rate (CER) counts the letters you'd have to fix. The word error rate (WER) counts the words with any mistake in them, and it is the one you notice when you search the text. A single wrong letter makes a whole word wrong, so WER always runs higher.
 
-Most of what was left was one font problem. With the serif font (metrics of Times New Roman), only 0.09% of words were wrong at 300 dpi. With the sans-serif (metrics of Arial) it was 1.2%, and 92 of those 107 wrong words were the word "I". Arial's capital I is a plain vertical stroke, and Tesseract read it as "|" or "l". If your documents are in Arial or Helvetica, search for "|" after OCR.
+Most of what was left was one font problem. With the serif font (metrics of Times New Roman), only 0.09% of words were wrong at 300 dpi. With the sans-serif (metrics of Arial) it was 1.2%, and 91 of the 107 words missing from the output were the word "I". Arial's capital I is a plain vertical stroke, and Tesseract read it as "|" or "l". If your documents are in Arial or Helvetica, search for "|" after OCR.
 
 ## Resolution: count pixels, not dpi
 
@@ -84,8 +84,8 @@ We couldn't photograph printouts from a server, so curved pages, glare and persp
 
 ## What barely matters
 
-- **JPEG quality.** At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean. At 150 dpi, quality 20 and up matched the clean scan and only quality 5 hurt (5.3%). For OCR, any JPEG quality from 20 up is plenty, as long as the resolution is right.
-- **Mild blur.** A Gaussian blur with a radius (sigma) of 2 pixels at 300 dpi changed nothing; at 3 pixels word errors rose to 4.6%.
+- **JPEG quality.** At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean. At 150 dpi, quality 20 and up matched the clean scan (0.73–0.77% against 0.75%), quality 10 nearly doubled the word errors (1.3%) and quality 5 made them seven times worse (5.3%). For OCR, any JPEG quality from 20 up is plenty.
+- **Mild blur.** A Gaussian blur with a sigma of 2 pixels on a 300 dpi page changed nothing; at sigma 3 word errors rose to 4.6%.
 - **Light noise.** Light speckle did nothing at 300 dpi. Heavy noise did: 13% word errors at our middle level, and the page was unreadable at the strongest.
 - **The language model.** The small "fast" English model that Linux distributions ship did better than the "best" model on 100 dpi pages (5.8% against 8.0% word errors) and slightly worse at 300 dpi (0.84% against 0.64%).
 
@@ -101,7 +101,7 @@ A screenshot or an image saved from the web often has text only a few pixels tal
 
 (Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image as readable as a 200 dpi scan. It can't recover detail that isn't there: 72 dpi stayed well behind a real 150 dpi scan, and 50 dpi stayed unusable. Our [Resize Image](/tools/photo/resize-image/) tool enlarges an image by percent in your browser (set 200%). It uses the browser's own high-quality smoothing rather than Lanczos, so its results may differ a little from ours.
 
-**Don't just change the dpi number.** Telling Tesseract that a 100 dpi image is 300 dpi (`--dpi 300`) raised its character errors from 1.7% to 26%, and at 72 dpi from 33% to 80%. When an image has no dpi tag, leaving it out and letting Tesseract estimate gave fewer errors on prose at every resolution we tried (72, 100 and 150 dpi). Our own OCR tools currently set 300, and we've filed that for a fix.
+**Don't just change the dpi number.** Telling Tesseract that a 100 dpi image is 300 dpi (`--dpi 300`) raised its character errors from 1.7% to 26% (word errors from 8.0% to 30%), and at 72 dpi from 33% to 80%. When an image has no dpi tag, leaving it out and letting Tesseract estimate gave fewer errors on prose at every resolution we tried (72, 100 and 150 dpi). Our own OCR tools currently set 300, and we've filed that for a fix.
 
 ## Tables and forms: the layout step
 
@@ -110,7 +110,7 @@ Our fourth text was 60 ledger lines of dates, invoice numbers and amounts. Tesse
 ## How we measured
 
 - **Texts:** three 1,000-word public-domain excerpts from Project Gutenberg (*Pride and Prejudice*, *Civil Disobedience*, *On the Origin of Species*) and 60 generated ledger lines.
-- **Pages:** typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 41 pages. We rendered them in greyscale with Poppler at 50 to 400 dpi. Then FFmpeg 8.0.1 added each kind of damage: tilt, blur, JPEG, noise, shadow, black-and-white, enlargement. Damage ran on the 10 pt pages at 150 and 300 dpi.
+- **Pages:** typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 43 pages. We rendered them in greyscale with Poppler at 50 to 400 dpi. Then FFmpeg 8.0.1 added each kind of damage: tilt, blur, JPEG, noise, shadow, black-and-white, enlargement. Damage ran on the 10 pt pages at 150 and 300 dpi.
 - **Engine:** Tesseract 5.5.0 with the English "best_int" model from tessdata 4.0.0, the same model file our [Image to Text](/tools/pdf/image-to-text/) and [OCR PDF](/tools/pdf/ocr-pdf/) tools run in the browser, and the default automatic layout mode. We ran the native engine for speed; the browser tools run the same model in tesseract.js 5.1.1, a WebAssembly build of Tesseract 5.
 - **Scoring:** edit distance between the OCR text and the true text, in characters (CER) and in words (WER). Curly quotes, dashes and line breaks were folded first. The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER. All 1,064 runs took 146 CPU-minutes, on our server, in late 2026.
 - **Limits:** these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top. We tested one engine, English and printed text only, with no handwriting.
@@ -124,7 +124,7 @@ The scripts, texts, every OCR output and every row of results are in our [editor
 3. If there's a shadow, use Sauvola thresholding or even out the light first.
 4. Enlarge small images 2× before OCR, and don't set a false dpi.
 5. For tables and receipts, use single-block layout.
-6. Don't worry about JPEG quality.
+6. Any JPEG quality from 20 up is fine.
 
 ## Sources
 

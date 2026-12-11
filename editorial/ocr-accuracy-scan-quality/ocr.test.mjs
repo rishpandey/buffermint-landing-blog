@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { numbersText, xHeightRatio, FONT_FILES, conditions, docs, pooled, summary } from './ocr.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { numbersText, xHeightRatio, FONT_FILES, conditions, docs, pooled, summary, readCsv, COLS } from './ocr.mjs';
 
 test('the numbers text is the same every run: 60 ledger lines', () => {
   const t = numbersText();
@@ -33,4 +36,14 @@ test('summary reads a tiny results set without failing', () => {
   const s = summary([r]);
   assert.match(s, /300\t.*0\.10% \/ 0\.40%/);
   assert.match(s, /1 rows, 2 pages OCRed/);
+});
+
+test('readCsv skips a row cut short, so a resume runs it again', () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ocrcsv-')), 'r.csv');
+  const full = COLS.map((c) => (c === 'cer' ? '0.001' : c === 'doc' ? 'novel-serif-10' : '1')).join(',');
+  fs.writeFileSync(f, `${COLS.join(',')}\n${full}\nskew,skew2-300,novel-serif-10,nov\n`);
+  const rows = readCsv(f);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].doc, 'novel-serif-10');
+  assert.equal(rows[0].cer, 0.001);
 });
