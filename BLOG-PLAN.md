@@ -572,7 +572,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://github.com/tesseract-ocr/tesseract (to open), https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html (to open), https://github.com/eddieantonio/ocreval (ISRI tools, to open), https://ocr-d.de/en/gt-guidelines/trans/ (ground-truth transcription rules, to open), https://www.gutenberg.org/ (texts).
 - **Internal links:** /tools/pdf/ocr-pdf/, /tools/pdf/pdf-to-word/, /tools/photo/resize-image/.
 - **Bar:** cares ✓ · evergreen ✓ · own research ✓ (a controlled degradation test) · new ✓ (error rate per input change, on one stated engine).
-- **Status:** todo
+- **Status:** writing (lane t-20261211-blog-post, 2026-12-11)
 
 ### 53. How big is a 1-minute video, and which format is smallest · `next`
 - **Keyword:** `how big is a 1 minute video` (Content studio band high, score 100, Google and Bing; 5 ideas, 4 high). Also `best video format for small file size` (band high, score 100, Google and Bing). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
