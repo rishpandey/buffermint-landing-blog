@@ -89,29 +89,32 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 1. **48** How many pages is 1,000 words? We typeset it 48 ways
 2. **53** How big is a 1-minute video, and which format is smallest
 3. **55** PNG vs JPG file size, measured on four kinds of image
-4. **49** How many words is a 5-minute speech? Timed from 100 speeches
-5. **52** OCR accuracy: what scan quality does to the error rate
-6. **33** PDF to Word: what survives the conversion, measured
-7. **34** Redacting a PDF: four methods tested with pdftotext
-8. **51** How long to crack a password: the table, worked from benchmarks
-9. **50** 128 vs 320 kbps: what an objective listening test hears
-10. **54** How many photos fit in 1 GB? Counted on real camera files
-11. **56** JPEG quality loss: what saving the same photo 100 times does
-12. **35** UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included
-13. **60** How 50 SaaS founders got their first 10 customers
-14. **58** SaaS pricing page examples: what 100 small SaaS show
-15. **57** How to find an available domain name: we checked 5,000
-16. **38** Flesch Reading Ease: one text, different scores in every checker
-17. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
-18. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
-19. **36** Are AI detectors accurate? (with our own false-positive run)
-20. **59** Micro-SaaS ideas: where 50 that make money got theirs
-21. **37** Do QR codes expire? Static vs dynamic, and the fine print
-22. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
-23. **45** Passport photo sizes by country, from each government's own page
-24. **39** Compress a video for Discord: the math for the 20 MB limit
-25. **44** Free trial conversion rates: why the benchmarks disagree
-26. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
+4. **61** How many time zones are there? We counted them in tzdata
+5. **62** Does opening a CSV lose leading zeros? We tested 500 files
+6. **63** Why is my .xlsx or .docx so large? We unzipped 300
+7. **49** How many words is a 5-minute speech? Timed from 100 speeches
+8. **52** OCR accuracy: what scan quality does to the error rate
+9. **33** PDF to Word: what survives the conversion, measured
+10. **34** Redacting a PDF: four methods tested with pdftotext
+11. **51** How long to crack a password: the table, worked from benchmarks
+12. **50** 128 vs 320 kbps: what an objective listening test hears
+13. **54** How many photos fit in 1 GB? Counted on real camera files
+14. **56** JPEG quality loss: what saving the same photo 100 times does
+15. **35** UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included
+16. **60** How 50 SaaS founders got their first 10 customers
+17. **58** SaaS pricing page examples: what 100 small SaaS show
+18. **57** How to find an available domain name: we checked 5,000
+19. **38** Flesch Reading Ease: one text, different scores in every checker
+20. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
+21. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
+22. **36** Are AI detectors accurate? (with our own false-positive run)
+23. **59** Micro-SaaS ideas: where 50 that make money got theirs
+24. **37** Do QR codes expire? Static vs dynamic, and the fine print
+25. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
+26. **45** Passport photo sizes by country, from each government's own page
+27. **39** Compress a video for Discord: the math for the 20 MB limit
+28. **44** Free trial conversion rates: why the benchmarks disagree
+29. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
 
 **Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written: held by the owner 2026-12-01, released 2026-12-04 and dated 2026-11-28, it goes live when its review merges; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
 
@@ -670,6 +673,42 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Bar:** cares ✓ (and our own stats) · evergreen ✓ · own research ✓ (a coded data set) · new ✓ (channels and timing, counted, rather than a list of tactics).
 - **Status:** todo
 
+### 61. How many time zones are there? We counted them in tzdata · `later`
+- **Keyword:** `how many time zones are there` (Content studio band high, score 100, Google, Bing and YouTube; 65 ideas, 17 high: "how many time zones are there in the world" 100, "… and why" 95). Evidence: `company/research/blog-topics-2026-12b.md`, candidate J (ops f05f84c5), and the Appendix D row.
+- **Lasting question:** how many time zones are there, and why does the answer change with what you count?
+- **Demand:** the band above, the widest cluster of the round; people also ask country forms ("… in russia", "… in the us", "… in australia"). Wikipedia "Time zone" 70,357 a month (Content studio's match, on topic; the Wikimedia API agrees); "Tz database" 6,356 a month (Wikimedia API). GoatCounter: `/tools/math/time-zones/` has no non-crawler view, so it gives no demand evidence.
+- **Search intent:** a number, then why.
+- **Experiment:** count from the IANA time zone database (public domain; tzdata 2026f is on the VPS) with Python `zoneinfo`: zones, distinct UTC offsets in use on a given day, offsets that aren't whole hours, zones that change offset in the year (DST), and per-country counts. Then count how often some place changes its clock rules each year since 1970. A plain walk of transitions mostly counts the twice-yearly DST switches, so a rule change must be defined first: a zone's standard offset, DST offset or switch dates differ from the year before (from `zdump -v` per zone and year; `zoneinfo` has no public transitions API), with the tzdata NEWS file as a cross-check. Pilot run (11 Dec 2026): the VPS's compiled tzdata 2026f (`tzdata.zi`, whose header lists backzone among its inputs, so the post must say which build it counts) has 436 Zone lines and 162 links; `zoneinfo.available_timezones()` lists 486 names; `zone1970.tab` lists 312, one per region whose clocks have agreed since 1970. Across those 312: 39 distinct offsets across 15 Jan and 15 Jul 2026, 13 of them not whole hours (including +5:45, +8:45, +12:45 and +13:45); 105 zones have a different offset in January than in July. The post reruns this with the script published.
+- **Expected finding:** the measured answer is a set of numbers that depend on what you count (offsets in use today, zones, offsets ever used), each with the script that gives it, plus how often the world changes its clocks per year.
+- **Sources:** https://www.iana.org/time-zones (the database and its NEWS file, to open), https://docs.python.org/3/library/zoneinfo.html (to open), https://github.com/eggert/tz (zdump and sources, to open), https://en.wikipedia.org/wiki/Time_zone (to open).
+- **Internal links:** /tools/math/time-zones/, /tools/dev/timestamp/.
+- **Bar:** cares ✓ (widest cluster) · evergreen ✓ (the question is permanent; the counts change slowly and go in one table dated by tzdata version; a yearly rerun updates it) · own research ✓ (our own count from the database) · new ✓ ("24" is the common answer; ranking pages don't split the definitions or count rule changes per year). Risk (test 4): if the post stops at "39 offsets", which reference pages list, it fails; the new parts must be the definition split and the rate of rule changes. The country forms invite a list post: keep them to one table from the same script.
+- **Status:** todo
+
+### 62. Does opening a CSV lose leading zeros? We tested 500 files · `later`
+- **Keyword:** `does csv remove leading zeros` (Content studio band high, score 100, Google and Bing; 44 ideas, 13 high, nearly all the same problem: "does csv remove leading zeros" 100, "how to keep leading zeros in csv" 100, "csv drops leading zeros"). Also "why csv removes leading zeros". Evidence: `company/research/blog-topics-2026-12b.md`, candidate K.
+- **Lasting question:** does opening or converting a CSV silently change my values, and how often?
+- **Demand:** the band above. Wikipedia: Content studio matched nothing on topic (see its tool gaps); Wikimedia API "Comma-separated values" 21,176 a month, "Leading zero" 777. GoatCounter: no non-crawler view of the CSV tools.
+- **Search intent:** why it happens and how to stop it.
+- **Experiment:** sample 500 CSV files from a public open-data catalogue (a government CKAN catalogue's API lists CSV resources; record each file's licence and drop any without an open one). Convert each with LibreOffice headless (`soffice --convert-to xlsx`), recording the exact CSV filter options used, since headless defaults can differ from the import dialog a person sees; read the cells back with `zipfile` and the sheet XML and diff every value against the original text. Classify each change: leading zeros lost (postcodes, IDs, phone numbers), long numbers rounded past 15 significant digits, text turned into dates, "1E5"-style text turned into numbers, trimmed whitespace. Which of these LibreOffice's default import triggers must be checked first with a pilot file holding one example of each (date detection may be narrower than in other programs); the post reports only the classes the pilot confirms and says the others weren't tested. Cap each file at 20 MB and the sample at 2 GB, and check `df` first. Needs nothing new.
+- **Expected finding:** the share of real public CSV files where a default conversion silently changes at least one value, split by cause, and which column names are most at risk.
+- **Sources:** https://www.rfc-editor.org/rfc/rfc4180 (CSV, to open), https://docs.ckan.org/en/latest/api/ (the catalogue API, to open), https://help.libreoffice.org/latest/en-US/text/shared/guide/csv_params.html (import options, to open), https://en.wikipedia.org/wiki/Comma-separated_values (to open).
+- **Internal links:** /tools/files/csv-to-excel/, /tools/dev/csv-to-json/, /tools/files/excel-to-csv/.
+- **Bar:** cares ✓ · evergreen ✓ (CSV has no types, so every spreadsheet guesses; the tested version goes in one dated method line) · own research ✓ (500 files converted and diffed) · new ✓ (ranking pages explain the workaround; none measures how common it is). Risk (test 3): it rests on one spreadsheet program's defaults; say so plainly, don't claim other programs behave the same, and name no product beyond the open-source one used for the test. Test 4 if the post turns into a how-to list: lead with the counts.
+- **Status:** todo
+
+### 63. Why is my .xlsx or .docx so large? We unzipped 300 · `later`
+- **Keyword:** `why is my excel file so large` (Content studio band high, score 100, Google, Bing and YouTube; 21 ideas, 6 high: "… all of a sudden" 100, "… with little data", "… without formulas"); also `why is my word document so large` (high, 100, Google and Bing; 13 ideas, 4 high; "… file size so large" 98). The keywords name the programs: quote them only as search evidence in `research.md`; the title and post say ".xlsx" and ".docx" (the format), not a product. Evidence: `company/research/blog-topics-2026-12b.md`, candidate L.
+- **Lasting question:** why is my office file far bigger than its content?
+- **Demand:** the band above. Wikipedia: Content studio matched the two programs' own articles (36,325 and 48,831 a month), which are about the programs, not the question; Wikimedia API "Office Open XML" 6,211 a month. GoatCounter: no non-crawler view of the related tools.
+- **Search intent:** a cause and a fix.
+- **Experiment:** collect about 300 real `.xlsx` and `.docx` files from public government and university sites (licence recorded; the same open-data catalogue as topic 62 lists XLSX resources). Each file is a ZIP, so break its bytes down by part with `zipfile`: worksheet XML, shared strings, styles (count of cell formats), images and media, pivot caches, embedded fonts, thumbnails, printer settings, and for sheets the declared used range against the cells that hold data. Then apply one fix at a time and measure the saving: re-save with LibreOffice headless, drop unused styles, recompress images. Needs an image library for the recompression step (Pillow in a venv, or a Node one; Pillow isn't installed); the rest is stdlib plus `soffice`.
+- **Expected finding:** shares of total bytes by cause across real files, and the "little data, big file" cases explained by number (a used range of a million empty formatted rows, thousands of duplicate styles, an uncompressed image).
+- **Sources:** https://ecma-international.org/publications-and-standards/standards/ecma-376/ (Office Open XML, to open), https://docs.python.org/3/library/zipfile.html (to open), https://docs.ckan.org/en/latest/api/ (the catalogue API, to open), https://en.wikipedia.org/wiki/Office_Open_XML (to open).
+- **Internal links:** /tools/files/excel-viewer/, /tools/files/excel-to-csv/, /tools/text/text-to-word/.
+- **Bar:** cares ✓ · evergreen ✓ (the OOXML format is stable) · own research ✓ (300 real files unzipped and measured) · new ✓ (ranking pages list causes; they don't measure them). Risk: it mirrors the PDF-size candidate of the first research file (same method, different format); if that post is written first, link to it and keep this one to the Office-specific causes. No tool of ours slims these files (tool gap).
+- **Status:** todo
+
 **Measured and dropped as targets** (no autosuggest trace): `micro saas costs`, `schema markup for saas`, `vat on saas eu`, `dmarc for cold email`, `european accessibility act saas`, `how much does it cost to build a saas`, `how to validate a saas idea`. Fold them into the topics above as H2s, not titles.
 
 ## Plan check (2026-10-31, lane `t-20261031-blog-topics-research`)
@@ -1003,5 +1042,8 @@ Content studio's keyword research (`node ../bin/content-studio run keywords.idea
 | saas pricing page examples | high (100) | Google, Bing | 9 (3) | — |
 | micro saas ideas | medium (50) | Google | 38 (10) | — |
 | how to get first customers for saas | high (65) | Google | 2 (1) | — |
+| how many time zones are there | high (100) | Google, Bing, YouTube | 65 (17) | Time zone: 70,357/mo (Tz database: 6,356/mo, Wikimedia API) |
+| does csv remove leading zeros | high (100) | Google, Bing | 44 (13) | — (Content studio matched nothing on topic; Comma-separated values: 21,176/mo and Leading zero: 777/mo, Wikimedia API) |
+| why is my excel file so large | high (100) | Google, Bing, YouTube | 21 (6) | — (matched the program's own article, off topic; Office Open XML: 6,211/mo, Wikimedia API) |
 
 Seeds that returned nothing, or only other things (not used as targets): `does saving a jpeg reduce quality`, `how long to get first customer saas` and `saas annual discount` (no keywords); `how long should a free trial be` (only other products' trial lengths; folded into topic 58); `best jpeg quality setting` (1 idea); `how long does it take to transcribe 1 hour of audio` (medium, 1 idea; topic 30 keeps its own keyword).
