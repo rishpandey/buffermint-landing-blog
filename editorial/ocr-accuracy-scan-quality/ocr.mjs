@@ -126,11 +126,13 @@ export function conditions() {
   for (const dpi of [100, 150, 200, 300]) add('mono', `mono-${dpi}`, { dpi, vf: thr }, all);
   // page segmentation mode 6: one uniform block of text, no column detection (tesseract.js's default; PSM 3 is the CLI's)
   for (const dpi of [100, 150, 200, 300]) add('psm6', `psm6-${dpi}`, { dpi, tess: ['--psm', '6'] }, all);
+  // our OCR tools tell Tesseract the image is 300 dpi (user_defined_dpi); check that the tag doesn't change low-res results
+  for (const dpi of [72, 100, 150]) add('dpitag', `dpitag300-${dpi}`, { dpi, tess: ['--dpi', '300'] }, all);
   for (const dpi of [100, 150, 300]) add('fast', `fast-${dpi}`, { dpi, data: 'fast' }, all);
   for (const dpi of [50, 72, 100]) for (const scale of [2, 3]) add('upscale', `up${scale}-${dpi}`, { dpi, scale, vf: `scale=iw*${scale}:ih*${scale}:flags=lanczos` }, all);
   for (const dpi of [150, 300]) {
     const k = dpi / 300;  // damage scaled to the page, not to pixels: the same blur in mm at both resolutions
-    for (const a of [0.5, 1, 2, 3, 5, 10]) add('skew', `skew${a}-${dpi}`, { dpi, vf: `rotate=a=${a}*PI/180:ow=rotw(a):oh=roth(a):fillcolor=white` }, ten);
+    for (const a of [0.5, 1, 2, 3, 5, 10]) add('skew', `skew${a}-${dpi}`, { dpi, vf: `rotate=a=${a}*PI/180:ow=rotw(${a}*PI/180):oh=roth(${a}*PI/180):fillcolor=white` }, ten);
     for (const s of [1, 2, 3, 4]) add('blur', `blur${s}-${dpi}`, { dpi, vf: `gblur=sigma=${s * k}` }, ten);
     for (const q of [5, 10, 20, 40, 75]) add('jpeg', `jpeg${q}-${dpi}`, { dpi, jpeg: q }, ten);
     for (const n of [20, 40, 60]) add('noise', `noise${n}-${dpi}`, { dpi, vf: `noise=alls=${n}:all_seed=7` }, ten);
@@ -206,7 +208,7 @@ async function runAll(groups) {
 // ---- summary: the post's figures from results.csv alone
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 // pooled rate: total errors over total characters (or words) of the rows, so long documents weigh more
-export const pooled = (rows, k) => rows.reduce((a, r) => a + r[k] * (k === 'cer' ? r.chars : r.words), 0) / rows.reduce((a, r) => a + (k === 'cer' ? r.chars : r.words), 0);
+export const pooled = (rows, k) => rows.reduce((a, r) => a + (r[k] || 0) * (k === 'cer' ? r.chars : r.words), 0) / rows.reduce((a, r) => a + (k === 'cer' ? r.chars : r.words), 0);
 const pct = (x) => (100 * x).toFixed(x < 0.001 ? 3 : x < 0.1 ? 2 : 1) + '%';
 
 export function summary(rows = readCsv()) {
@@ -214,6 +216,11 @@ export function summary(rows = readCsv()) {
   const line = (...a) => out.push(a.join('\t'));
   const by = (pred) => rows.filter(pred);
   const cell = (rs) => rs.length ? `${pct(pooled(rs, 'cer'))} / ${pct(pooled(rs, 'wer'))}` : '-';
+  // prose CER / WER | numbers order-free word error: the ledger's layout scrambles (see the PSM table) would swamp the rest
+  const mix = (rs) => {
+    const pr = rs.filter((r) => r.text !== 'numbers'), nu = rs.filter((r) => r.text === 'numbers');
+    return rs.length ? `${cell(pr)} | ${nu.length ? pct(pooled(nu, 'bag')) : '-'}` : '-';
+  };
   out.push('# CER / WER pooled (errors over all characters or words), Tesseract 5.5.0, tessdata 4.0.0 best_int unless noted');
   out.push('\n## Resolution, grayscale, by font size (prose = novel+essay+science; numbers separate)');
   line('dpi', ...SIZES.flatMap((s) => [`prose ${s}pt`, `numbers ${s}pt`]));
@@ -222,30 +229,42 @@ export function summary(rows = readCsv()) {
   }
   out.push('\n## By x-height in pixels (all grayscale dpi rows, both fonts, all texts), bins');
   const bins = [[0, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 10], [10, 12], [12, 16], [16, 20], [20, 30], [30, 99]];
-  line('x-height px', 'rows', 'prose CER/WER', 'numbers CER/WER', 'worst prose WER');
+  line('x-height px', 'rows', 'prose CER/WER', 'numbers order-free word error', 'worst prose WER');
   for (const [a, b] of bins) {
     const rs = by((r) => r.group === 'dpi' && r.xheight_px >= a && r.xheight_px < b);
     const pr = rs.filter((r) => r.text !== 'numbers');
-    line(`${a}-${b}`, rs.length, cell(pr), cell(rs.filter((r) => r.text === 'numbers')), pr.length ? pct(Math.max(...pr.map((r) => r.wer))) : '-');
+    line(`${a}-${b}`, rs.length, cell(pr), (() => { const nu = rs.filter((r) => r.text === 'numbers'); return nu.length ? pct(pooled(nu, 'bag')) : '-'; })(), pr.length ? pct(Math.max(...pr.map((r) => r.wer))) : '-');
   }
+  out.push('\n## Cells below: prose CER / WER | numbers order-free word error');
   out.push('\n## Black-and-white (fixed threshold) vs grayscale, all docs');
   line('dpi', 'gray', 'mono');
-  for (const dpi of [100, 150, 200, 300]) line(dpi, cell(by((r) => r.group === 'dpi' && r.dpi === dpi)), cell(by((r) => r.group === 'mono' && r.dpi === dpi)));
+  for (const dpi of [100, 150, 200, 300]) line(dpi, mix(by((r) => r.group === 'dpi' && r.dpi === dpi)), mix(by((r) => r.group === 'mono' && r.dpi === dpi)));
+  out.push('\n## Page layout: PSM 3 (automatic, CLI default, our tool) vs PSM 6 (one block), CER / WER / bag (order-free word error)');
+  const cell3 = (rs) => rs.length ? `${pct(pooled(rs, 'cer'))} / ${pct(pooled(rs, 'wer'))} / ${pct(pooled(rs, 'bag'))}` : '-';
+  line('dpi', 'prose PSM 3', 'prose PSM 6', 'numbers PSM 3', 'numbers PSM 6', 'numbers docs PSM 3 with WER > 5%');
+  for (const dpi of [100, 150, 200, 300]) {
+    const p3 = by((r) => r.group === 'dpi' && r.dpi === dpi), p6 = by((r) => r.group === 'psm6' && r.dpi === dpi);
+    const pr = (rs) => rs.filter((r) => r.text !== 'numbers'), nu = (rs) => rs.filter((r) => r.text === 'numbers');
+    line(dpi, cell3(pr(p3)), cell3(pr(p6)), cell3(nu(p3)), cell3(nu(p6)), `${nu(p3).filter((r) => r.wer > 0.05).length} of ${nu(p3).length}`);
+  }
+  out.push('\n## Resolution tag: none (Tesseract estimates) vs --dpi 300 (what our tools set)');
+  line('dpi', 'no tag', '--dpi 300');
+  for (const dpi of [72, 100, 150]) line(dpi, mix(by((r) => r.group === 'dpi' && r.dpi === dpi)), mix(by((r) => r.group === 'dpitag' && r.dpi === dpi)));
   out.push('\n## Language data: best_int (our browser tool) vs Ubuntu fast, grayscale, all docs');
   line('dpi', 'best_int', 'fast');
-  for (const dpi of [100, 150, 300]) line(dpi, cell(by((r) => r.group === 'dpi' && r.dpi === dpi)), cell(by((r) => r.group === 'fast' && r.dpi === dpi)));
+  for (const dpi of [100, 150, 300]) line(dpi, mix(by((r) => r.group === 'dpi' && r.dpi === dpi)), mix(by((r) => r.group === 'fast' && r.dpi === dpi)));
   out.push('\n## Upscaling a low-resolution image before OCR (Lanczos), all docs');
   line('dpi', 'as is', '2x', '3x');
-  for (const dpi of [50, 72, 100]) line(dpi, cell(by((r) => r.group === 'dpi' && r.dpi === dpi)), cell(by((r) => r.cond === `up2-${dpi}`)), cell(by((r) => r.cond === `up3-${dpi}`)));
+  for (const dpi of [50, 72, 100]) line(dpi, mix(by((r) => r.group === 'dpi' && r.dpi === dpi)), mix(by((r) => r.cond === `up2-${dpi}`)), mix(by((r) => r.cond === `up3-${dpi}`)));
   for (const dpi of [300, 150]) {
     out.push(`\n## Damage at ${dpi} dpi, 10 pt docs (8: 4 texts x 2 fonts); baseline = clean grayscale`);
     const base = by((r) => r.group === 'dpi' && r.dpi === dpi && r.size === 10);
-    line('condition', 'prose', 'numbers');
-    line('clean', cell(base.filter((r) => r.text !== 'numbers')), cell(base.filter((r) => r.text === 'numbers')));
+    line('condition', 'prose CER / WER | numbers order-free');
+    line('clean', mix(base));
     const conds = [...new Set(by((r) => ['skew', 'blur', 'jpeg', 'noise', 'shadow'].includes(r.group) && r.dpi === dpi).map((r) => r.cond))];
     for (const c of conds) {
       const rs = by((r) => r.cond === c);
-      line(c, cell(rs.filter((r) => r.text !== 'numbers')), cell(rs.filter((r) => r.text === 'numbers')));
+      line(c, mix(rs));
     }
   }
   const secs = rows.reduce((a, r) => a + r.ocr_seconds, 0);

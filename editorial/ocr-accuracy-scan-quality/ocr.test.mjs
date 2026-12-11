@@ -14,9 +14,9 @@ test('x-height ratios of the Liberation fonts (Times and Arial metrics)', () => 
   assert.ok(Math.abs(xHeightRatio(FONT_FILES.sans) - 0.528) < 0.002);
 });
 
-test('the matrix: 24 documents, 992 document runs', () => {
+test('the matrix: 24 documents, 1064 document runs', () => {
   assert.equal(docs().length, 24);
-  assert.equal(conditions().length, 992);
+  assert.equal(conditions().length, 1064);
   const ids = conditions().map((c) => `${c.cond}|${c.doc.id}`);
   assert.equal(new Set(ids).size, ids.length);
 });
