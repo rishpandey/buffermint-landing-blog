@@ -84,7 +84,7 @@ Our keyless keyword tooling (the workspace evidence CLI: `node planner.mjs asses
 
 ### Ranked queue (2026-12-01)
 
-The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them.
+The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them. **2026-12-11:** 61–63 (candidates J, K, L of `company/research/blog-topics-2026-12b.md`) went in after 55, ahead of the older todo topics: that round ranks them its top three to write first, each has Content studio band high (100) with a wider cluster than 33, 34 or 51 got in Appendix C/D, and each experiment needs only what the VPS has (63: Pillow in a venv).
 
 1. **48** How many pages is 1,000 words? We typeset it 48 ways
 2. **53** How big is a 1-minute video, and which format is smallest
@@ -706,7 +706,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Expected finding:** shares of total bytes by cause across real files, and the "little data, big file" cases explained by number (a used range of a million empty formatted rows, thousands of duplicate styles, an uncompressed image).
 - **Sources:** https://ecma-international.org/publications-and-standards/standards/ecma-376/ (Office Open XML, to open), https://docs.python.org/3/library/zipfile.html (to open), https://docs.ckan.org/en/latest/api/ (the catalogue API, to open), https://en.wikipedia.org/wiki/Office_Open_XML (to open).
 - **Internal links:** /tools/files/excel-viewer/, /tools/files/excel-to-csv/, /tools/text/text-to-word/.
-- **Bar:** cares ✓ · evergreen ✓ (the OOXML format is stable) · own research ✓ (300 real files unzipped and measured) · new ✓ (ranking pages list causes; they don't measure them). Risk: it mirrors the PDF-size candidate of the first research file (same method, different format); if that post is written first, link to it and keep this one to the Office-specific causes. No tool of ours slims these files (tool gap).
+- **Bar:** cares ✓ · evergreen ✓ (the OOXML format, ISO/IEC 29500, is stable) · own research ✓ (300 real files unzipped and measured) · new ✓ (ranking pages list causes; they don't measure them). Risk: it mirrors candidate A ("Why is my PDF so large?") of `company/research/blog-topics-2026-12.md`, not yet a topic here (same method, different format); if that post is written first, link to it and keep this one to the Office-specific causes. No tool of ours slims these files (tool gap).
 - **Status:** todo
 
 **Measured and dropped as targets** (no autosuggest trace): `micro saas costs`, `schema markup for saas`, `vat on saas eu`, `dmarc for cold email`, `european accessibility act saas`, `how much does it cost to build a saas`, `how to validate a saas idea`. Fold them into the topics above as H2s, not titles.
@@ -1024,7 +1024,7 @@ Older keywords rerun on 2026-10-31 (open topics 12–32; compare with Appendix A
 
 ## Appendix D: demand evidence (2026-12-01)
 
-Content studio's keyword research (`node ../bin/content-studio run keywords.ideas`, one run per candidate, 1 Dec 2026; the full objects stay outside this public repo). Band and score are Content studio's: how strongly Google and Bing suggest the phrase, high/medium/low, 0–100. Like the autosuggest levels in Appendix A and C, they show that people type a phrase, not how many. Wikipedia is Content studio's matched article, average views per month, shown only where the article matches.
+Content studio's keyword research (`node ../bin/content-studio run keywords.ideas`, one run per candidate, 1 Dec 2026; the full objects stay outside this public repo). Band and score are Content studio's: how strongly Google and Bing suggest the phrase, high/medium/low, 0–100. Like the autosuggest levels in Appendix A and C, they show that people type a phrase, not how many. Wikipedia is Content studio's matched article, average views per month, shown only where the article matches. The last four rows (topics 61–63) are from the 11 Dec 2026 runs of `company/research/blog-topics-2026-12b.md` (fields in `blog-topics-2026-12b-evidence.json`): by then Content studio also asked YouTube, and figures marked "Wikimedia API" were looked up directly, Sep–Nov 2026 averages.
 
 | keyword | band (score) | engines | ideas returned (high) | Wikipedia article, avg views per month |
 |---|---|---|---|---|
@@ -1045,5 +1045,6 @@ Content studio's keyword research (`node ../bin/content-studio run keywords.idea
 | how many time zones are there | high (100) | Google, Bing, YouTube | 65 (17) | Time zone: 70,357/mo (Tz database: 6,356/mo, Wikimedia API) |
 | does csv remove leading zeros | high (100) | Google, Bing | 44 (13) | — (Content studio matched nothing on topic; Comma-separated values: 21,176/mo and Leading zero: 777/mo, Wikimedia API) |
 | why is my excel file so large | high (100) | Google, Bing, YouTube | 21 (6) | — (matched the program's own article, off topic; Office Open XML: 6,211/mo, Wikimedia API) |
+| why is my word document so large | high (100) | Google, Bing | 13 (4) | — (matched the program's own article, off topic) |
 
 Seeds that returned nothing, or only other things (not used as targets): `does saving a jpeg reduce quality`, `how long to get first customer saas` and `saas annual discount` (no keywords); `how long should a free trial be` (only other products' trial lengths; folded into topic 58); `best jpeg quality setting` (1 idea); `how long does it take to transcribe 1 hour of audio` (medium, 1 idea; topic 30 keeps its own keyword).
