@@ -1,0 +1,740 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: OCR accuracy: 1,064 test runs show what really breaks it (29 to fix)",
+  "created_at": "2026-12-11T08:03:18.763Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "01067d02b9d8a8247fde9068d26f7490",
+    "checked_at": "2026-12-11T08:03:18.760Z",
+    "blockers": [
+      "Unsupported claim (4,104): add a source link or put it in the facts sheet: \"It returned \"U\" from the start of a run of lines, then later \"nit 132.39 Total 4,104.09\" and the rest of each.\""
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality)"
+    ],
+    "links": [
+      {
+        "url": "/tools/photo/rotate-image/",
+        "text": "Rotate Image",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/scan-to-pdf/",
+        "text": "Scan to PDF",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/photo/resize-image/",
+        "text": "Resize Image",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/image-to-text/",
+        "text": "Image to Text",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/ocr-pdf/",
+        "text": "OCR PDF",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality",
+        "text": "editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/ocr-accuracy-scan-quality"
+      },
+      {
+        "url": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html",
+        "text": "Improving the quality of the output",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://tesseract-ocr.github.io/tessdoc/Data-Files.html",
+        "text": "Traineddata files",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.mail-archive.com/tesseract-ocr@googlegroups.com/msg17203.html",
+        "text": "Optimal image resolution (dpi/ppi) for Tesseract 4.0.0 and eng.traineddata?",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.mail-archive.com/tesseract-ocr@googlegroups.com/msg17212.html",
+        "text": "follow-up",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.digitizationguidelines.gov/guidelines/ccdo-subcat-T1.html",
+        "text": "Content categories: textual and printed matter",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.law.cornell.edu/cfr/text/36/1236.50",
+        "text": "36 CFR § 1236.50, digitizing permanent paper records",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/eddieantonio/ocreval",
+        "text": "ocreval: the ISRI Analytic Tools for OCR Evaluation, ported",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.gutenberg.org/",
+        "text": "free ebooks",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "We typeset 24 documents of known text, damaged them in controlled ways, and ran 1,889 page images through Tesseract, the open-source OCR engine our in-browser tools use.",
+        "numbers": [
+          "1,889"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Past 10 pixels, more resolution bought nothing. - A page tilted 2° lost 39% of its text. It wasn't garbled; it was missing, with no warning.",
+        "numbers": [
+          "39%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 1° the error rate was still under 1%. - A shadow across the page caused 18% word errors with Tesseract's default settings, and 0.7% with one setting changed. - JPEG compression barely mattered. A 300 dpi page saved at JPEG quality 5, which looks awful, scored almost the same as the clean one. - A small image is better enlarged than relabelled. Enlarging a 100 dpi image 2× before OCR cut its wor",
+        "numbers": [
+          "1%",
+          "18%",
+          "0.7%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Telling Tesseract the same image was 300 dpi made its character errors 15 times worse.",
+        "numbers": [
+          "15 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On clean printed pages at 150 dpi or more, Tesseract got 0.12% of characters and 0.71% of words wrong across our three prose texts, pooled over both fonts and all three sizes.",
+        "numbers": [
+          "0.12%",
+          "0.71%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "With the serif font (metrics of Times New Roman), only 0.09% of words were wrong at 300 dpi.",
+        "numbers": [
+          "0.09%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "With the sans-serif (metrics of Arial) it was 1.2%, and 91 of the 107 words missing from the output were the word \"I\".",
+        "numbers": [
+          "1.2%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Scan resolution | 8 pt text | 10 pt text | 12 pt text | |---|---|---|---| | 72 dpi | 97.5% | 49.5% | 9.5% | | 100 dpi | 19.1% | 3.2% | 1.6% | | 150 dpi | 1.3% | 0.75% | 0.65% | | 200 dpi | 0.72% | 0.65% | 0.60% | | 300 dpi | 0.65% | 0.58% | 0.70% |",
+        "numbers": [
+          "97.5%",
+          "49.5%",
+          "9.5%",
+          "19.1%",
+          "3.2%",
+          "1.6%",
+          "1.3%",
+          "0.75%",
+          "0.65%",
+          "0.72%",
+          "0.65%",
+          "0.60%",
+          "0.65%",
+          "0.58%",
+          "0.70%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| x-height | Word error rate | |---|---| | under 5 px | 84–99% | | 5–6 px | 22% | | 6–7 px | 5.9% | | 7–8 px | 1.7% | | 8–10 px | 1.3% | | 10 px and over | 0.5–0.8% |",
+        "numbers": [
+          "99%",
+          "22%",
+          "5.9%",
+          "1.7%",
+          "1.3%",
+          "0.8%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 100 dpi, a black-and-white scan had 27% word errors against 8% for greyscale; at 150 dpi, 1.6% against 0.9%.",
+        "numbers": [
+          "27%",
+          "8%",
+          "1.6%",
+          "0.9%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 300 dpi, tilting the page by 0.5° or 1° changed almost nothing (0.83% and 0.88% word errors).",
+        "numbers": [
+          "0.83%",
+          "0.88%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 2° the word error rate jumped to 39%, at 3° to 55%, and at 5° to 81%.",
+        "numbers": [
+          "39%",
+          "55%",
+          "81%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 2° only 61% of the characters came out, at 3° 47%, and at 5° a quarter.",
+        "numbers": [
+          "61%",
+          "47%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Thresholding method | Word errors, 300 dpi | Word errors, 150 dpi | |---|---|---| | Otsu (the default) | 17.6% | 28.0% | | Adaptive Otsu | 35.2% | 13.8% | | Sauvola | 0.72% | 0.82% | | No shadow, default | 0.58% | 0.75% |",
+        "numbers": [
+          "17.6%",
+          "28.0%",
+          "35.2%",
+          "13.8%",
+          "0.72%",
+          "0.82%",
+          "0.58%",
+          "0.75%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On our pages, Sauvola removed almost all of the damage and cost nothing on pages without a shadow (0.78% against 0.75% at 150 dpi).",
+        "numbers": [
+          "0.78%",
+          "0.75%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- JPEG quality. At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean.",
+        "numbers": [
+          "0.72%",
+          "0.58%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "At 150 dpi, quality 20 and up matched the clean scan (0.73–0.77% against 0.75%), quality 10 nearly doubled the word errors (1.3%) and quality 5 made them seven times worse (5.3%).",
+        "numbers": [
+          "0.77%",
+          "0.75%",
+          "1.3%",
+          "5.3%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "For OCR, any JPEG quality from 20 up is plenty. - Mild blur. A Gaussian blur with a sigma of 2 pixels on a 300 dpi page changed nothing; at sigma 3 word errors rose to 4.6%. - Light noise. Light speckle did nothing at 300 dpi.",
+        "numbers": [
+          "4.6%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Heavy noise did: 13% word errors at our middle level, and the page was unreadable at the strongest. - The language model. The small \"fast\" English model that Linux distributions ship did better than the \"best\" model on 100 dpi pages (5.8% against 8.0% word errors) and slightly worse at 300 dpi (0.84% against 0.64%).",
+        "numbers": [
+          "13%",
+          "5.8%",
+          "8.0%",
+          "0.84%",
+          "0.64%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Original | As it is | Enlarged 2× | Enlarged 3× | |---|---|---|---| | 100 dpi | 8.0% | 0.77% | 0.74% | | 72 dpi | 52% | 7.5% | 5.6% | | 50 dpi | 99% | 52% | 44% |",
+        "numbers": [
+          "8.0%",
+          "0.77%",
+          "0.74%",
+          "52%",
+          "7.5%",
+          "5.6%",
+          "99%",
+          "52%",
+          "44%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image about as readable as a 200 dpi scan (0.77% against 0.66%).",
+        "numbers": [
+          "0.77%",
+          "0.66%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Our Resize Image tool enlarges an image by percent in your browser (set 200%).",
+        "numbers": [
+          "200%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character errors from 1.7% to 26% (word errors from 8.0% to 30%), and at 72 dpi from 33% to 80%.",
+        "numbers": [
+          "1.7%",
+          "26%",
+          "8.0%",
+          "30%",
+          "33%",
+          "80%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Our Image to Text tool enlarges any image under 2,400 pixels on its long side, up to 3×, before it runs Tesseract, so a 100 dpi page is read at about 300 dpi.",
+        "numbers": [
+          "2,400"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "It returned \"U\" from the start of a run of lines, then later \"nit 132.39 Total 4,104.09\" and the rest of each.",
+        "numbers": [
+          "4,104"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That happened on 5 of the 18 ledger documents at 150 to 300 dpi, and put 11 to 19% of the ledger's words out of place at each of those resolutions.",
+        "numbers": [
+          "19%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- Texts: three 1,000-word public-domain excerpts from Project Gutenberg (Pride and Prejudice, Civil Disobedience, On the Origin of Species) and 60 generated ledger lines. - Pages: typeset with LibreOffice 26.2 in Liberation Serif and Liberation Sans at 8, 10 and 12 pt on US Letter: 24 PDFs, 43 pages.",
+        "numbers": [
+          "1,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER.",
+        "numbers": [
+          "100%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "All 1,064 runs took 146 minutes of single-threaded Tesseract time, on our server, in late 2026. - Limits: these are clean, digitally rendered pages, so a real scanner adds its own blur and noise on top.",
+        "numbers": [
+          "1,064"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (1,889): add a source link or put it in the facts sheet: \"We typeset 24 documents of known text, damaged them in controlled ways, and ran 1,889 page images through Tesseract, the\"",
+        "kind": "blocker",
+        "claim": "1",
+        "source": "ours: summary.txt last line; `docs()` in ocr.mjs"
+      },
+      {
+        "finding": "Unsupported claim (39%): add a source link or put it in the facts sheet: \"Past 10 pixels, more resolution bought nothing. - A page tilted 2° lost 39% of its text. It wasn't garbled; it was missi\"",
+        "kind": "blocker",
+        "claim": "54",
+        "source": "ours: summary.txt x-height bins; prose output length at skew2-300 (claims 3, 4)"
+      },
+      {
+        "finding": "Unsupported claim (1%, 18%, 0.7%): add a source link or put it in the facts sheet: \"At 1° the error rate was still under 1%. - A shadow across the page caused 18% word errors with Tesseract's default sett\"",
+        "kind": "blocker",
+        "claim": "55",
+        "source": "ours: summary.txt skew1-300, shadow0.5-t0-300, shadow0.5-t2-300 (claims 5, 6)"
+      },
+      {
+        "finding": "Unsupported claim (15 times): add a source link or put it in the facts sheet: \"Telling Tesseract the same image was 300 dpi made its character errors 15 times worse.\"",
+        "kind": "blocker",
+        "claim": "9",
+        "source": "ours: summary.txt \"Resolution tag\", 100 dpi"
+      },
+      {
+        "finding": "Unsupported claim (0.12%, 0.71%): add a source link or put it in the facts sheet: \"On clean printed pages at 150 dpi or more, Tesseract got 0.12% of characters and 0.71% of words wrong across our three p\"",
+        "kind": "blocker",
+        "claim": "10",
+        "source": "ours: results.csv, group dpi, dpi ≥ 150, text ≠ numbers, pooled"
+      },
+      {
+        "finding": "Unsupported claim (0.09%): add a source link or put it in the facts sheet: \"With the serif font (metrics of Times New Roman), only 0.09% of words were wrong at 300 dpi.\"",
+        "kind": "blocker",
+        "claim": "12",
+        "source": "ours: results.csv dpi 300 prose by font; https://github.com/liberationfonts/liberation-fonts"
+      },
+      {
+        "finding": "Unsupported claim (1.2%): add a source link or put it in the facts sheet: \"With the sans-serif (metrics of Arial) it was 1.2%, and 91 of the 107 words missing from the output were the word \"I\".\"",
+        "kind": "blocker",
+        "claim": "56",
+        "source": "ours: results.csv gray-300 prose sans; bag diff of ocr/gray-300/*-sans-*.txt (claims 12, 13)"
+      },
+      {
+        "finding": "Unsupported claim (97.5%, 49.5%, 9.5%, 19.1%, 3.2%, 1.6%, 1.3%, 0.75%, 0.65%, 0.72%, 0.65%, 0.60%, 0.65%, 0.58%, 0.70%): add a source link or put it in the facts sheet: \"| Scan resolution | 8 pt text | 10 pt text | 12 pt text | |---|---|---|---| | 72 dpi | 97.5% | 49.5% | 9.5% | | 100 dpi \"",
+        "kind": "blocker",
+        "claim": "57",
+        "source": "ours: summary.txt \"Resolution, grayscale, by font size\" (claim 15)"
+      },
+      {
+        "finding": "Unsupported claim (99%, 22%, 5.9%, 1.7%, 1.3%, 0.8%): add a source link or put it in the facts sheet: \"| x-height | Word error rate | |---|---| | under 5 px | 84–99% | | 5–6 px | 22% | | 6–7 px | 5.9% | | 7–8 px | 1.7% | | \"",
+        "kind": "blocker",
+        "claim": "16",
+        "source": "ours: summary.txt \"By x-height in pixels\""
+      },
+      {
+        "finding": "Unsupported claim (27%, 8%, 1.6%, 0.9%): add a source link or put it in the facts sheet: \"At 100 dpi, a black-and-white scan had 27% word errors against 8% for greyscale; at 150 dpi, 1.6% against 0.9%.\"",
+        "kind": "blocker",
+        "claim": "20",
+        "source": "ours: summary.txt \"Black-and-white\" (prose)"
+      },
+      {
+        "finding": "Unsupported claim (0.83%, 0.88%): add a source link or put it in the facts sheet: \"At 300 dpi, tilting the page by 0.5° or 1° changed almost nothing (0.83% and 0.88% word errors).\"",
+        "kind": "blocker",
+        "claim": "22",
+        "source": "ours: summary.txt skew rows, 300 dpi"
+      },
+      {
+        "finding": "Unsupported claim (39%, 55%, 81%): add a source link or put it in the facts sheet: \"At 2° the word error rate jumped to 39%, at 3° to 55%, and at 5° to 81%.\"",
+        "kind": "blocker",
+        "claim": "22",
+        "source": "ours: summary.txt skew rows, 300 dpi"
+      },
+      {
+        "finding": "Unsupported claim (61%, 47%): add a source link or put it in the facts sheet: \"At 2° only 61% of the characters came out, at 3° 47%, and at 5° a quarter.\"",
+        "kind": "blocker",
+        "claim": "23",
+        "source": "ours: prose output length vs truth, 300 dpi, 10 pt"
+      },
+      {
+        "finding": "Unsupported claim (17.6%, 28.0%, 35.2%, 13.8%, 0.72%, 0.82%, 0.58%, 0.75%): add a source link or put it in the facts sheet: \"| Thresholding method | Word errors, 300 dpi | Word errors, 150 dpi | |---|---|---| | Otsu (the default) | 17.6% | 28.0%\"",
+        "kind": "blocker",
+        "claim": "58",
+        "source": "ours: summary.txt shadow rows (claim 28)"
+      },
+      {
+        "finding": "Unsupported claim (0.78%, 0.75%): add a source link or put it in the facts sheet: \"On our pages, Sauvola removed almost all of the damage and cost nothing on pages without a shadow (0.78% against 0.75% a\"",
+        "kind": "blocker",
+        "claim": "31",
+        "source": "ours: summary.txt shadow0-t2-150 vs clean 150"
+      },
+      {
+        "finding": "Unsupported claim (0.72%, 0.58%): add a source link or put it in the facts sheet: \"- JPEG quality. At 300 dpi, quality 5 gave 0.72% word errors against 0.58% clean.\"",
+        "kind": "blocker",
+        "claim": "59",
+        "source": "ours: summary.txt jpeg5-300 (claim 7)"
+      },
+      {
+        "finding": "Unsupported claim (0.77%, 0.75%, 1.3%, 5.3%): add a source link or put it in the facts sheet: \"At 150 dpi, quality 20 and up matched the clean scan (0.73–0.77% against 0.75%), quality 10 nearly doubled the word erro\"",
+        "kind": "blocker",
+        "claim": "33",
+        "source": "ours: summary.txt jpeg rows, 150 dpi"
+      },
+      {
+        "finding": "Unsupported claim (4.6%): add a source link or put it in the facts sheet: \"For OCR, any JPEG quality from 20 up is plenty. - Mild blur. A Gaussian blur with a sigma of 2 pixels on a 300 dpi page \"",
+        "kind": "blocker",
+        "claim": "60",
+        "source": "ours: summary.txt jpeg rows 150 dpi, blur3-300 (claims 33, 34)"
+      },
+      {
+        "finding": "Unsupported claim (13%, 5.8%, 8.0%, 0.84%, 0.64%): add a source link or put it in the facts sheet: \"Heavy noise did: 13% word errors at our middle level, and the page was unreadable at the strongest. - The language model\"",
+        "kind": "blocker",
+        "claim": "61",
+        "source": "ours: summary.txt noise40-300, \"Language data\" (claims 35, 36)"
+      },
+      {
+        "finding": "Unsupported claim (8.0%, 0.77%, 0.74%, 52%, 7.5%, 5.6%, 99%, 52%, 44%): add a source link or put it in the facts sheet: \"| Original | As it is | Enlarged 2× | Enlarged 3× | |---|---|---|---| | 100 dpi | 8.0% | 0.77% | 0.74% | | 72 dpi | 52% \"",
+        "kind": "blocker",
+        "claim": "62",
+        "source": "ours: summary.txt \"Upscaling\" (claim 37)"
+      },
+      {
+        "finding": "Unsupported claim (0.77%, 0.66%): add a source link or put it in the facts sheet: \"(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image about as \"",
+        "kind": "blocker",
+        "claim": "38",
+        "source": "ours: summary.txt"
+      },
+      {
+        "finding": "Unsupported claim (200%): add a source link or put it in the facts sheet: \"Our Resize Image tool enlarges an image by percent in your browser (set 200%).\"",
+        "kind": "blocker",
+        "claim": "63",
+        "source": "ours: buffermint-tools src/photo/resize-image.html (claim 39)"
+      },
+      {
+        "finding": "Unsupported claim (1.7%, 26%, 8.0%, 30%, 33%, 80%): add a source link or put it in the facts sheet: \"Don't just change the dpi number. Telling Tesseract that a 100 dpi image is 300 dpi (--dpi 300) raised its character err\"",
+        "kind": "blocker",
+        "claim": "40",
+        "source": "ours: summary.txt \"Resolution tag\" (prose CER / WER)"
+      },
+      {
+        "finding": "Unsupported claim (2,400): add a source link or put it in the facts sheet: \"Our Image to Text tool enlarges any image under 2,400 pixels on its long side, up to 3×, before it runs Tesseract, so a \"",
+        "kind": "blocker",
+        "claim": "42",
+        "source": "ours: buffermint-tools src/pdf/ocr.html lines 124–129 (`prepImage`)"
+      },
+      {
+        "finding": "Unsupported claim (19%): add a source link or put it in the facts sheet: \"That happened on 5 of the 18 ledger documents at 150 to 300 dpi, and put 11 to 19% of the ledger's words out of place at\"",
+        "kind": "blocker",
+        "claim": "43",
+        "source": "ours: summary.txt \"Page layout\""
+      },
+      {
+        "finding": "Unsupported claim (1,000): add a source link or put it in the facts sheet: \"- Texts: three 1,000-word public-domain excerpts from Project Gutenberg (Pride and Prejudice, Civil Disobedience, On the\"",
+        "kind": "blocker",
+        "claim": "45",
+        "source": "https://www.gutenberg.org/ebooks/1342 ; ours: texts/, ../how-many-pages-is-1000-words/pages.py"
+      },
+      {
+        "finding": "Unsupported claim (100%): add a source link or put it in the facts sheet: \"The ISRI OCR evaluation tools count character accuracy the same way: their accuracy is 100% minus our CER.\"",
+        "kind": "blocker",
+        "claim": "51",
+        "source": "https://github.com/eddieantonio/ocreval (user-guide.pdf, §2.1)"
+      },
+      {
+        "finding": "Unsupported claim (1,064): add a source link or put it in the facts sheet: \"All 1,064 runs took 146 minutes of single-threaded Tesseract time, on our server, in late 2026. - Limits: these are clea\"",
+        "kind": "blocker",
+        "claim": "65",
+        "source": "ours: summary.txt last line (claim 52)"
+      }
+    ]
+  }
+}

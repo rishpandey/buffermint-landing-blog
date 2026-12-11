@@ -1,0 +1,555 @@
+{
+  "type": "content.keywords",
+  "title": "ocr accuracy: 35 ideas, 4 pieces",
+  "created_at": "2026-12-11T05:51:13.933Z",
+  "data": {
+    "seed": "ocr accuracy",
+    "topic": "ocr accuracy",
+    "keywords": [
+      {
+        "keyword": "ocr accuracy",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 7,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "what is ocr accuracy",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr accuracy rate",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 9,
+        "best_rank": 2,
+        "score": 99,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy metrics",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 3,
+        "score": 98,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy benchmark",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 4,
+        "best_rank": 5,
+        "score": 96,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to improve ocr accuracy",
+        "engines": [
+          "bing",
+          "youtube"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 90,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr definition of accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 5,
+        "best_rank": 1,
+        "score": 65,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "tesseract ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 6,
+        "best_rank": 2,
+        "score": 64,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "google ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 5,
+        "best_rank": 3,
+        "score": 63,
+        "band": "high",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "adobe ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 5,
+        "best_rank": 4,
+        "score": 62,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "invoice ocr processing accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 5,
+        "score": 61,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy providers",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 2,
+        "score": 59,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "pdf ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 7,
+        "score": 59,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "glm ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 4,
+        "best_rank": 8,
+        "score": 58,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy table",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 4,
+        "score": 57,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to evaluate ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 1,
+        "score": 55,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr accuracy full form",
+        "engines": [
+          "google"
+        ],
+        "lists": 2,
+        "best_rank": 2,
+        "score": 54,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "best ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy of chatgpt",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to improve ocr accuracy python",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 2,
+        "score": 49,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how to measure ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr accuracy meaning",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 3,
+        "score": 48,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "how to calculate ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 4,
+        "score": 47,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "how to check ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 5,
+        "score": 46,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "compare ocr software accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "how to improve tesseract ocr accuracy",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr accuracy comparison",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 6,
+        "score": 45,
+        "band": "low",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "how to improve tesseract ocr accuracy python",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "ocr accuracy percentage",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr model accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr vs ai for scanning handwriting accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 7,
+        "score": 44,
+        "band": "low",
+        "intent": "commercial",
+        "question": false
+      },
+      {
+        "keyword": "ocr text accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 8,
+        "score": 43,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy measurement",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 9,
+        "score": 42,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "ocr accuracy test",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "paddle ocr accuracy",
+        "engines": [
+          "bing"
+        ],
+        "lists": 1,
+        "best_rank": 10,
+        "score": 41,
+        "band": "low",
+        "intent": "informational",
+        "question": false
+      }
+    ],
+    "topic_interest": {
+      "keyword": "ocr accuracy",
+      "months": [],
+      "monthly": null,
+      "prev": null,
+      "trend": null,
+      "cached": 0,
+      "requests": 1,
+      "article": null,
+      "note": "best article \"Optical character recognition\" is off-topic, ignored"
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (9 from cache)",
+        "requests": 0,
+        "cached": 9
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "blocked_by_robots",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "duckduckgo.com/robots.txt disallows /ac/?…",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "2 of 3 topics matched an article",
+        "requests": 4,
+        "cached": 1
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "grade": "V",
+        "status": "off",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "off by design, no key turns it on: google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-12-11T05:51:13.881Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": null
+      },
+      {
+        "key": "tesseract",
+        "band": "high",
+        "wikipedia": {
+          "article": "Tesseract (software)",
+          "monthly": 1871,
+          "trend": -0.08
+        }
+      },
+      {
+        "key": "improve",
+        "band": "medium",
+        "wikipedia": {
+          "article": "Optical character recognition",
+          "monthly": 11384,
+          "trend": -0.04
+        }
+      },
+      {
+        "key": "more",
+        "band": "high",
+        "wikipedia": null
+      }
+    ]
+  }
+}
