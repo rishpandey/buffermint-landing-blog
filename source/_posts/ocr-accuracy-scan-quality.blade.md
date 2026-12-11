@@ -99,9 +99,9 @@ A screenshot or an image saved from the web often has text only a few pixels tal
 | 72 dpi | 52% | 7.5% | 5.6% |
 | 50 dpi | 99% | 52% | 44% |
 
-(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image as readable as a 200 dpi scan. It can't recover detail that isn't there: 72 dpi stayed well behind a real 150 dpi scan, and 50 dpi stayed unusable. Our [Resize Image](/tools/photo/resize-image/) tool enlarges an image by percent in your browser (set 200%). It uses the browser's own high-quality smoothing rather than Lanczos, so its results may differ a little from ours.
+(Word error rates on prose, enlarged with Lanczos resampling in FFmpeg.) A 2× enlargement made a 100 dpi image about as readable as a 200 dpi scan (0.77% against 0.66%). It can't recover detail that isn't there: 72 dpi stayed well behind a real 150 dpi scan, and 50 dpi stayed unusable. Our [Resize Image](/tools/photo/resize-image/) tool enlarges an image by percent in your browser (set 200%). It uses the browser's own high-quality smoothing rather than Lanczos, so its results may differ a little from ours.
 
-**Don't just change the dpi number.** Telling Tesseract that a 100 dpi image is 300 dpi (`--dpi 300`) raised its character errors from 1.7% to 26% (word errors from 8.0% to 30%), and at 72 dpi from 33% to 80%. When an image has no dpi tag, leaving it out and letting Tesseract estimate gave fewer errors on prose at every resolution we tried (72, 100 and 150 dpi). Our own OCR tools currently set 300, and we've filed that for a fix.
+**Don't just change the dpi number.** Telling Tesseract that a 100 dpi image is 300 dpi (`--dpi 300`) raised its character errors from 1.7% to 26% (word errors from 8.0% to 30%), and at 72 dpi from 33% to 80%. When an image has no dpi tag, leaving it out and letting Tesseract estimate gave fewer errors on prose at every resolution we tried (72, 100 and 150 dpi). Our [Image to Text](/tools/pdf/image-to-text/) tool enlarges any image under 2,400 pixels on its long side, up to 3×, before it runs Tesseract, so a 100 dpi page is read at about 300 dpi.
 
 ## Tables and forms: the layout step
 
