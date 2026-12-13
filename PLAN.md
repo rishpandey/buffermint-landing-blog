@@ -366,6 +366,9 @@ Recommendation: A now, B when you next touch the templates.
 **Done 2026-10-24:** option A in `deploy.sh`; README says PHP 8.2 to 8.5 (the VPS runs 8.5.4, which prints
 no deprecations with this setup).
 
+**Option B done 2026-12-13** on `lane/t-20261213-landing-jigsaw-18` (BM-41): Jigsaw 1.8.8, Illuminate 13, PHP 8.4.1+;
+build diff whitespace and sitemap order only (STATUS.md). Ships with the next landing release.
+
 ---
 
 ## 13. Vendor bundle (P3)
