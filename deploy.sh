@@ -49,10 +49,11 @@ fi
 composer install --no-dev --no-interaction -q
 yarn install --frozen-lockfile --silent
 yarn run prod >/dev/null
-# Jigsaw 1.8 prints no deprecations on PHP 8.5; any a future PHP adds stay hidden, real errors and warnings show
-# it renders a build error on stdout, so print everything when it fails and only the last line when it works
-build_out=$(php -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/jigsaw build production 2>&1) || { printf '%s\n' "$build_out"; echo "Not deploying: the Jigsaw build failed (above)."; exit 1; }
-printf '%s\n' "$build_out" | tail -1
+# Jigsaw 1.8 sets its own error handling (error_reporting(-1)): a PHP warning or notice fails the build, and a deprecation
+# is printed on stdout as a `WARN  <message>` line. It also renders build errors on stdout. So keep the output: print all of it when the
+# build fails or reports a deprecation, else only the last line (stderr is not captured and still shows)
+build_out=$(php vendor/bin/jigsaw build production) || { printf '%s\n' "$build_out"; echo "Not deploying: the Jigsaw build failed (above)."; exit 1; }
+if grep -qiE 'deprecat|^ *WARN ' <<<"$build_out"; then printf '%s\n' "$build_out"; else printf '%s\n' "$build_out" | tail -1; fi
 # SEO gate (shared with the tools site): titles, descriptions, canonicals, OG, JSON-LD, links, sitemap
 node brand/scripts/seo-check.mjs --dir build_production --site https://buffermint.com --skip /tools/,/stats/
 if [ -n "$ON_VPS" ]; then

@@ -1,5 +1,6 @@
 {
     "require": {
+        "php": ">=8.4.1",
         "tightenco/jigsaw": "^1.8",
         "samdark/sitemap": "^2.2.1"
     },

@@ -45,8 +45,9 @@ yarn install
 yarn watch            # builds into build_local/ and serves it at http://localhost:3000
 ```
 
-Jigsaw 1.8 builds with no `Deprecated:` lines on PHP 8.5. `deploy.sh` still hides only deprecations
-(`php -d error_reporting='E_ALL & ~E_DEPRECATED'`) and shows any other error.
+Jigsaw 1.8 builds with no deprecations on PHP 8.5. It handles PHP errors itself: a warning or notice fails
+the build, and a deprecation is printed as a report on stdout (never into a page). `deploy.sh` prints the whole
+build output when the build fails or reports a deprecation.
 
 ## Deploy
 
