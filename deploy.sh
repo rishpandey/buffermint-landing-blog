@@ -50,7 +50,9 @@ composer install --no-dev --no-interaction -q
 yarn install --frozen-lockfile --silent
 yarn run prod >/dev/null
 # Jigsaw 1.8 prints no deprecations on PHP 8.5; any a future PHP adds stay hidden, real errors and warnings show
-php -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/jigsaw build production | tail -1
+# it renders a build error on stdout, so print everything when it fails and only the last line when it works
+build_out=$(php -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/jigsaw build production 2>&1) || { printf '%s\n' "$build_out"; echo "Not deploying: the Jigsaw build failed (above)."; exit 1; }
+printf '%s\n' "$build_out" | tail -1
 # SEO gate (shared with the tools site): titles, descriptions, canonicals, OG, JSON-LD, links, sitemap
 node brand/scripts/seo-check.mjs --dir build_production --site https://buffermint.com --skip /tools/,/stats/
 if [ -n "$ON_VPS" ]; then

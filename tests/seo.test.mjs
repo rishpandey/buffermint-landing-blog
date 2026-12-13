@@ -95,6 +95,7 @@ for (const [name, value] of [['words', '"next week-ish"'], ['number', '20261105'
   test(`an updated: that is not a date (${name}) fails the build instead of writing a wrong date`, () => {
     const site = buildCopy({ 'zz-bad': fixture(`title: Fixture bad date\ndate: 2021-07-10\nupdated: ${value}`) });
     copies.push(site);
-    assert.throws(site.run, /zz-bad.*is not a date/s);
+    // Jigsaw 1.8 renders a build exception on stdout (Collision), 1.3 wrote it to stderr: read both
+    assert.throws(site.run, (e) => /zz-bad.*is not a date/s.test(`${e.stdout}${e.stderr}`));
   });
 }
