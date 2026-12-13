@@ -10,6 +10,9 @@ export function rowFrom(j, { v, page, i }) {
   const score = j.categories?.performance?.score;
   if (typeof score !== 'number' || !Number.isFinite(score)) return { skip: 'no performance score' };
   const a = j.audits ?? {};
+  for (const [id, name] of [['largest-contentful-paint', 'lcp'], ['first-contentful-paint', 'fcp'], ['total-blocking-time', 'tbt'], ['cumulative-layout-shift', 'cls'], ['speed-index', 'si'], ['total-byte-weight', 'total']]) {
+    if (!Number.isFinite(a[id]?.numericValue)) return { skip: `no ${name}` };
+  }
   const net = a['network-requests']?.details?.items ?? [];
   const img = net.filter((x) => x.resourceType === 'Image');
   const lcpEl = (a['largest-contentful-paint-element'] ?? a['lcp-breakdown-insight'])?.details;
@@ -27,15 +30,18 @@ export function readReport(file) {
 function main(argv) {
   const [cli, chrome, runs, out, ...rest] = argv;
   const cut = rest.indexOf('--'); if (cut < 1 || cut === rest.length - 1) { console.error('usage: … variant=port ... -- /page ...'); process.exit(2); } const vars = rest.slice(0, cut).map((x) => x.split('=')); const pages = rest.slice(cut + 1);
+  let written = 0, skipped = 0;
   for (let i = 0; i < Number(runs); i++) for (const page of pages) for (const [v, port] of vars) {
     const tmp = `${process.env.LH_TMP || '/tmp'}/cwv-lh-${process.pid}.json`; fs.rmSync(tmp, { force: true });
     const r = spawnSync('node', [cli, `http://127.0.0.1:${port}${page}`, '--quiet', '--output=json', `--output-path=${tmp}`, '--only-categories=performance', ...(process.env.LH_EXTRA ? process.env.LH_EXTRA.split(' ') : []), '--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage'], { encoding: 'utf8', timeout: 180000, env: { ...process.env, CHROME_PATH: chrome } });
-    if (r.status !== 0) { console.error(v, page, i, (r.stderr ?? '').slice(0, 500)); continue; }
+    if (r.status !== 0) { skipped++; console.error(v, page, i, (r.stderr ?? '').slice(0, 500)); continue; }
     const got = readReport(tmp);
     const row = got.skip ? got : rowFrom(got.report, { v, page, i });
-    if (row.skip) { console.error(`skip ${v} ${page} run ${i}: ${row.skip}`); continue; }
-    fs.appendFileSync(out, JSON.stringify(row) + '\n'); console.log(v, page, i, row.score, Math.round(row.lcp), row.total);
+    if (row.skip) { skipped++; console.error(`skip ${v} ${page} run ${i}: ${row.skip}`); continue; }
+    written++; fs.appendFileSync(out, JSON.stringify(row) + '\n'); console.log(v, page, i, row.score, Math.round(row.lcp), row.total);
   }
+  if (skipped) console.error(`${skipped} run(s) skipped, ${written} written`);
+  if (!written) process.exit(1);
 }
 
 const isMain = () => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };

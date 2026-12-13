@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -68,18 +68,35 @@ test('lh-run: a missing or non-JSON report file is skipped, not thrown', () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('lh-run: the CLI skips a bad run with a stderr line naming variant, page and run', () => {
+test('lh-run: a report with a score but a missing core metric is skipped', () => {
+  const r = report();
+  delete r.audits['largest-contentful-paint'];
+  assert.equal(rowFrom(r, meta).skip, 'no lcp');
+  const r2 = report();
+  r2.audits['total-blocking-time'] = { errorMessage: 'failed' };
+  assert.equal(rowFrom(r2, meta).skip, 'no tbt');
+});
+
+test('lh-run: the CLI skips a bad run with a stderr line naming variant, page and run, and fails when nothing is written', () => {
   const dir = mkdtempSync(join(tmpdir(), 'bench-'));
   try {
-    // A stub "Lighthouse CLI" that writes a report with runtimeError to --output-path and exits 0.
+    // A stub "Lighthouse CLI": a good report for /ok/, a runtimeError report for any other page, exit 0 either way.
     const cli = join(dir, 'fake-lh.mjs');
     writeFileSync(cli, `import fs from 'node:fs'; const p = process.argv.find((a) => a.startsWith('--output-path=')).slice(14);
-fs.writeFileSync(p, JSON.stringify({ runtimeError: { code: 'NO_FCP', message: 'x' }, categories: { performance: { score: null } }, audits: {} }));`);
+const good = ${JSON.stringify(report())};
+fs.writeFileSync(p, JSON.stringify(process.argv[2].endsWith('/ok/') ? good : { runtimeError: { code: 'NO_FCP', message: 'x' }, categories: { performance: { score: null } }, audits: {} }));`);
     const out = join(dir, 'out.jsonl');
-    const r = spawnSync(process.execPath, [join(bench, 'lh-run.mjs'), cli, '/bin/true', '1', out, 'b1=1', '--', '/x/'], { encoding: 'utf8', env: { ...process.env, LH_TMP: dir } });
-    assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stderr, /skip b1 \/x\/ run 0: runtimeError NO_FCP/);
+    const lh = (...pages) => spawnSync(process.execPath, [join(bench, 'lh-run.mjs'), cli, '/bin/true', '1', out, 'b1=1', '--', ...pages], { encoding: 'utf8', env: { ...process.env, LH_TMP: dir } });
+    const bad = lh('/x/');
+    assert.equal(bad.status, 1, 'no rows written is a failure');
+    assert.match(bad.stderr, /skip b1 \/x\/ run 0: runtimeError NO_FCP/);
+    assert.match(bad.stderr, /1 run\(s\) skipped, 0 written/);
     assert.equal(existsSync(out), false, 'no row was written');
+    const mixed = lh('/x/', '/ok/');
+    assert.equal(mixed.status, 0, mixed.stderr);
+    assert.match(mixed.stderr, /1 run\(s\) skipped, 1 written/);
+    const rows = readFileSync(out, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    assert.deepEqual(rows.map((r) => [r.page, r.score, r.lcpSelector === longSelector]), [['/ok/', 93, true]]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -89,6 +106,21 @@ test('analyse: importing it runs nothing and med still works', async () => {
     '/nonexistent/file.jsonl'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout.trim(), '[2,2.5]', 'only the test line is printed');
+});
+
+test('analyse: blank lines are ignored and an empty file says so', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'bench-'));
+  try {
+    const row = (v, lcp) => JSON.stringify({ ...rowFrom(report(), { v, page: '/', i: 0 }), lcp });
+    writeFileSync(join(dir, 'a.jsonl'), `${row('b1', 2000)}\n\n${row('b1', 3000)}\n`);
+    const r = spawnSync(process.execPath, [join(bench, 'analyse.mjs'), join(dir, 'a.jsonl')], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /^\/\tb1\t2\t93\t2500\t2000-3000\t/m);
+    writeFileSync(join(dir, 'empty.jsonl'), '\n');
+    const e = spawnSync(process.execPath, [join(bench, 'analyse.mjs'), join(dir, 'empty.jsonl')], { encoding: 'utf8' });
+    assert.equal(e.status, 1);
+    assert.match(e.stderr, /no rows in/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('build.sh: a failing jigsaw build fails even when an old build_production/brand exists', (t) => {

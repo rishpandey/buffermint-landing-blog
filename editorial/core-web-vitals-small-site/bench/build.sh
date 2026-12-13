@@ -1,7 +1,6 @@
 #!/bin/bash
 # Build buffermint.com at seven commits outside the repo, same tooling for each.
 # Work tree in ~/cwv/w/<name> (deleted after), output kept in ~/cwv/b/<name> (build_production only).
-set -u -o pipefail
 
 # Build production in the current folder. Fails on a non-zero Jigsaw exit even when an older build_production/brand is still there.
 jigsaw_build() {
@@ -13,6 +12,7 @@ jigsaw_build() {
 
 # Sourced (tests): define jigsaw_build only.
 if [ "${BASH_SOURCE[0]}" != "$0" ]; then return 0; fi
+set -u -o pipefail
 
 cd /srv/buffermint/buffermint-landing
 for pair in b0-start:5a0b2e3^ b1-cap1600:5a0b2e3 b2-webp:fd33e24 b3-vendor:2368247 b4-covers-webp:c2a29e1 b5-no-vue:d1da61d b6-main:${MAIN:-06f8a4e}; do

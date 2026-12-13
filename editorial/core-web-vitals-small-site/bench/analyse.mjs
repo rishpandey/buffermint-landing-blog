@@ -4,8 +4,9 @@ import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
 export const med = (a) => { const s = [...a].sort((x, y) => x - y); const n = s.length, h = n >> 1; return n % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 
 function main() {
-  const file = process.argv[2] ?? new URL('./lighthouse.jsonl', import.meta.url).pathname;
-  const rows = fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const file = process.argv[2] ?? fileURLToPath(new URL('./lighthouse.jsonl', import.meta.url));
+  const rows = fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+  if (!rows.length) { console.error(`no rows in ${file}`); process.exit(1); }
   const g = new Map();
   const label = (page) => (page.startsWith('/articles/') ? 'post' : page);
   for (const r of rows) { const k = `${label(r.page)}\t${r.v}`; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
