@@ -27,7 +27,7 @@ Change the brand in that repo, never here. To pick up a new brand version:
 
 ## Requirements
 
-PHP 8.2 to 8.5 (Jigsaw 1.3 is pinned; upgrading to 1.8 is PLAN item 12 option B), Composer, Node 20+
+PHP 8.4.1 or newer (Jigsaw 1.8 with Illuminate 13 and Symfony 8; PLAN item 12 option B), Composer, Node 20+
 (`.nvmrc`) and Yarn 1.
 
 `package.json` pins webpack to `~5.104.1` through `resolutions`: laravel-mix 6 reaches into webpack
@@ -45,8 +45,9 @@ yarn install
 yarn watch            # builds into build_local/ and serves it at http://localhost:3000
 ```
 
-PHP 8.4+ can print `Deprecated:` lines from Jigsaw 1.3; they are harmless. `deploy.sh` hides only
-those (`php -d error_reporting='E_ALL & ~E_DEPRECATED'`) and shows any other error.
+Jigsaw 1.8 builds with no deprecations on PHP 8.5. It handles PHP errors itself: a warning or notice fails
+the build, and a deprecation is printed as a report on stdout (never into a page). `deploy.sh` prints the whole
+build output when the build fails or reports a deprecation.
 
 ## Deploy
 
