@@ -1,0 +1,145 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How many time zones are there? We counted them in tzdata (1 to fix)",
+  "created_at": "2026-12-14T04:39:44.591Z",
+  "data": {
+    "ready": false,
+    "ok": true,
+    "content_md5": "2a792746fda574ca9a4b06cc11e87098",
+    "checked_at": "2026-12-14T04:39:44.590Z",
+    "blockers": [],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there)"
+    ],
+    "links": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Time_zone",
+        "text": "Wikipedia's",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://data.iana.org/time-zones/theory.html",
+        "text": "its theory notes",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/math/time-zones/",
+        "text": "time zone converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://www.law.cornell.edu/uscode/text/15/263",
+        "text": "15 U.S.C. § 263",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Time_in_France",
+        "text": "the usual 12",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Summer_time_in_Europe",
+        "text": "Europe set one end date for summer time",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://data.iana.org/time-zones/tzdb/NEWS",
+        "text": "release notes",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there",
+        "text": "editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there"
+      },
+      {
+        "url": "/tools/dev/timestamp/",
+        "text": "Unix timestamp converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/main/asia",
+        "text": "`asia`",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/main/europe",
+        "text": "`europe`",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.python.org/3/library/zoneinfo.html",
+        "text": "zoneinfo",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf",
+        "text": "Intl.supportedValuesOf()",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "In our count, 93 country codes used it in 1990, 76 in 2020 and 68 plan to in 2027.",
+        "numbers": [
+          "76 in 2020"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (76 in 2020): add a source link or put it in the facts sheet: \"In our count, 93 country codes used it in 1990, 76 in 2020 and 68 plan to in 2027.\"",
+        "kind": "blocker",
+        "claim": "46",
+        "source": "ours: results.json `rule_changes.countries_with_dst`"
+      }
+    ]
+  }
+}
