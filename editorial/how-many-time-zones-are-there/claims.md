@@ -48,7 +48,7 @@
 | 43 | 1996: Europe set one end date for summer time for everyone | https://en.wikipedia.org/wiki/Summer_time_in_Europe | 1996: fourth Sunday in October for all countries |
 | 44 | 154 of the 247 country codes changed at least once since 1971; 93 haven't | ours: results.json `rule_changes.countries_ever`, `countries_never`, `countries_in_zone_tab` | 154, 93, 247 |
 | 45 | Morocco and Western Sahara: rules changed every year, tied to Ramadan, until 2026 | ours: results.json `rule_changes.every_year_last_decade` = [EH, MA]; https://data.iana.org/time-zones/tzdb/NEWS | NEWS 2026c: Morocco moves to permanent UTC on 2026-09-20, also affects Western Sahara; earlier notes on Morocco's Ramadan transitions |
-| 46 | 92 country codes used DST in 1990, 75 in 2020 and 68 plan to in 2027 | ours: results.json `rule_changes.countries_with_dst` (a zone with a nonzero DST amount at some sample; review fix) | 1990: 92, 2020: 75, 2027: 68 |
+| 46 | 92 country codes used DST in 1990, 75 in 2020 and 68 plan to in 2027 | ours: results.json `rule_changes.countries_with_dst` (`uses_dst`: the clock changes in the year and a DST amount is in force at some sample; review fix) | 1990: 92, 2020: 75, 2027: 68 |
 | 47 | there were six releases in 2026 | ours: results.json `releases_per_year` from NEWS; https://data.iana.org/time-zones/tzdb/NEWS | 2026a–2026f |
 | 48 | Five codes changed their rules in 2026 | ours: summary.txt "2026: CA CU EH MA PS" | 5 |
 | 49 | Alberta (June), Northwest Territories (August), Manitoba (October) to permanent time | https://data.iana.org/time-zones/tzdb/NEWS | 2026c Alberta permanent −06 on 2026-06-18; 2026d NWT permanent −06 on 2026-08-21; 2026e Manitoba permanent −05 on 2026-10-31 |

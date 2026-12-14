@@ -1,6 +1,10 @@
 """Count time zones in the IANA tz database (tzdb) several ways, and count clock-rule changes per year.
 
 Usage: python3 -I tzcount.py [--zi /usr/share/zoneinfo/tzdata.zi] [--tab /usr/share/zoneinfo] [--src <tzdata source dir>]
+The committed results come from `python3 -I tzcount.py --src <tzdata2026f source dir>`; without --src the
+default-build counts, the default-build rule-change comparison and the releases per year are left out.
+Offsets, behaviours, per-country and DST counts use zoneinfo, so they follow the system's installed tz release:
+to count a newer release, install it (or run on a machine that has it) and pass --year.
 Writes results.json and summary.txt next to this script. Standard library only (zoneinfo reads the system tz files).
 
 Definitions (see research.md, ## Method):
@@ -89,7 +93,9 @@ def until_key(until, stdoff=0, next_stdoff=None):
     """Year-level key of an UNTIL: (year, 0) when it is the very start of that year, else (year, 1); None = forever.
     The start of a year is 1 January 00:00 local, on the clock before the change (`stdoff`) or after it
     (`next_stdoff`, the next line's offset). So Malaysia's `7:30 ... 1981 D 31 16u` then `8`, which is 23:30 on
-    the old clock and 00:00 on the new one, is the start of 1982; `D 31 24` is the start of the next year too."""
+    the old clock and 00:00 on the new one, is the start of 1982; `D 31 24` is the start of the next year too.
+    Limits (no 1971-2026 line in 2026f hits them): a DST amount in force at the change isn't added, `s` times are
+    read as wall time, and a weekday day (lastSun, Sun>=1) is never taken as 1 January."""
     if not until:
         return None
     year = int(until[0])
@@ -97,7 +103,7 @@ def until_key(until, stdoff=0, next_stdoff=None):
     month = month_num(rest[0]) if rest else 1
     day = rest[1] if len(rest) > 1 else '1'
     if not day.isdigit():
-        return (year, 1)  # a weekday rule (lastSun, Sun>=8) never falls on 1 January at 00:00
+        return (year, 1)  # a weekday day (lastSun, Sun>=8): not resolved, see Limits
     tok = rest[2] if len(rest) > 2 else '0'
     secs = hms(tok.rstrip('wsugz'))
     sec = lambda o: o if isinstance(o, int) else hms(o)
@@ -152,6 +158,16 @@ def change_years(zone_lines, rules, first, last):
             years.append(y)
         prev = cur
     return years
+
+
+def uses_dst(name, year):
+    """True when the zone's clock changes during `year` (sampled every 3 days) and is on daylight saving time at
+    some sample. A one-off permanent offset change (Volgograd 2020, Libya 1990) isn't DST, and neither is a year
+    spent on DST without a change (Argentina 2000)."""
+    z = ZoneInfo(name)
+    days = [dt.datetime(year, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=d) for d in range(0, 365, 3)]
+    local = [t.astimezone(z) for t in days]
+    return len({x.utcoffset() for x in local}) > 1 and any(x.dst() for x in local)
 
 
 def read_tab(path):
@@ -313,14 +329,11 @@ def main(argv=None):
     rc['every_year_last_decade'] = sorted(every)
     rc['mean_countries_per_year_2016_on_without_those'] = round(
         sum(len(set(per_year[y]) - every) for y in range(2016, year + 1)) / (year - 2015), 1)
-    # Countries with daylight saving time (any zone with a nonzero DST amount at some sample), by year. A one-off
-    # permanent offset change (Volgograd 2020, Libya 1990) varies the offset but isn't daylight saving.
+    # Countries with daylight saving time (a zone that uses_dst), by year.
     dst_years = (1980, 1990, 2000, 2010, 2020, year, year + 1)
     rc['countries_with_dst'] = {}
     for y in dst_years:
-        days = [dt.datetime(y, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=d) for d in range(0, 365, 3)]
-        rc['countries_with_dst'][y] = len({cc for cc, n in zone_tab if len(
-            [t for t in days if t.astimezone(ZoneInfo(n)).dst()]) > 0})
+        rc['countries_with_dst'][y] = len({cc for cc, n in zone_tab if uses_dst(n, y)})
     for a_, b_ in ((1971, 1980), (1981, 1990), (1991, 2000), (2001, 2010), (2011, 2020)):
         rc[f'mean_{a_}_{b_}'] = round(sum(len(per_year[y]) for y in range(a_, b_ + 1)) / 10, 1)
 

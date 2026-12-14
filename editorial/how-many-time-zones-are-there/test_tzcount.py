@@ -73,6 +73,13 @@ class TzcountTest(unittest.TestCase):
     def test_abbreviation_only_change_is_not_counted(self):
         self.assertEqual(t.change_years(self.zones['Asia/Same'], self.rules, 2000, 2010), [])
 
+    def test_uses_dst(self):
+        # Reads the system's zoneinfo; these past years don't change between releases.
+        self.assertTrue(t.uses_dst('America/Denver', 2020))
+        self.assertFalse(t.uses_dst('America/Phoenix', 2020))
+        self.assertFalse(t.uses_dst('Europe/Volgograd', 2020))  # one permanent move, +4 to +3
+        self.assertFalse(t.uses_dst('America/Argentina/Buenos_Aires', 2000))  # on DST all year, no change
+
     def test_fmt(self):
         self.assertEqual(t.fmt(-9 * 3600 - 1800), '-09:30')
         self.assertEqual(t.fmt(5 * 3600 + 2700), '+05:45')

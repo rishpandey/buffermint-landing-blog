@@ -111,7 +111,7 @@ Fewer changes still means some. Each one reaches your phone and laptop only thro
 - **Offsets:** sampled at every hour of 2026 for the 91 present-day zones, and checked against all 418 `zone.tab` zones (the same 39).
 - **Behaviours:** every zone's offset at every hour of 2027 and 2028, under the rules known in 2026f; zones with identical sequences form one group.
 - **Rule changes:** per zone and year from 1971 to 2026, as described above. Abbreviation-only edits don't count. The installed build and the release's default build give the same counts for every year. The database covers clocks since 1970, so earlier years aren't comparable.
-- **Run:** 14 December 2026, under 30 seconds on one core. The script, its tests and the full results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there); running it on a newer release, with `--year` set to that release's year, updates the counts.
+- **Run:** 14 December 2026, under 30 seconds on one core. The script, its tests and the full results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there); run on a machine with a newer release installed, with `--year` set to that release's year, it updates the counts.
 
 To check a single place or timestamp, our [Unix timestamp converter](/tools/dev/timestamp/) shows any moment in any zone.
 

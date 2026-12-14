@@ -55,7 +55,7 @@ Review lane t-20261214-blog-post-review, 2026-12-14. `content-factcheck.json` re
 | 43 | verified | Summer time in Europe: 1996 end date "the fourth Sunday in October for all countries" |
 | 44 | verified | rerun 154 ever, 93 never, 247 codes |
 | 45 | verified | rerun `every_year_last_decade` [EH, MA]; NEWS 2026c Morocco permanent UTC, "also affects Western Sahara"; africa file Ramadan notes |
-| 46 | fixed | the script counted any offset change in the year as DST, so Libya (1990) and Russia (Volgograd 2020) were in. Now a nonzero `dst()` at some sample: 1980 59, 1990 92, 2020 75, 2027 68. Post says 92, 75, 68 |
+| 46 | fixed | the script counted any offset change in the year as DST, so Libya (1990) and Russia (Volgograd 2020) were in. Now `uses_dst` (tested): the clock changes in the year and `dst()` is nonzero at some sample: 1980 59, 1990 92, 2020 75, 2027 68. Post says 92, 75, 68 |
 | 47 | verified | NEWS has six "Release 2026" headings (a–f) |
 | 48 | verified | summary.txt "2026: CA CU EH MA PS" |
 | 49 | verified | NEWS: Alberta 2026-06-18 (2026c), NWT 2026-08-21 (2026d), Manitoba 2026-10-31 (2026e) |
@@ -68,6 +68,7 @@ Review lane t-20261214-blog-post-review, 2026-12-14. `content-factcheck.json` re
 | 56 | verified | my runs 22.7 s and, after the fixes, under 30 s on one core |
 | 57 | verified | the script now runs the default-build comparison itself under `--src`: `default_build_same_countries_every_year` true in the rerun (and my separate run: identical lists, mean 20.46 both) |
 | 58 | fixed | added by review: the post said "The release notes list each one", but no 2026 release note mentions Palestine; its 2026 change is the database's own rule (asia file: 2024 Apr 20, 2025 Apr 12, 2026– Mar Sat<=30). Reworded to say so and link the asia file |
+| 59 | verified | added by review: zoneinfo offsets and abbreviations every hour of 2027–2028 are identical for Vancouver/Phoenix, Edmonton/Mexico_City, Winnipeg/Jamaica; zonenow.tab keeps them as separate rows |
 
 ## Copying
 Searched two distinctive sentences ("three calendar dates are current at once", "Any calendar or booking app that stores"): no copies. Other pages on the three-dates fact give 10:00–11:59 UTC by counting uninhabited −12; the post's one hour is right for inhabited places and says why.
@@ -78,4 +79,3 @@ Read as a reader who typed the question, then as a developer building a picker.
 - Not padded: every section carries a number of ours; the dated 2026 changes sit in one labelled section.
 - Public copy: neutral, no competitor named (the 38 was dropped for that reason), only live /tools links (time-zones and timestamp, both 200 on buffermint.com).
 - Changed after the code review: the script's 1981/1982 dating and DST count (rows 40, 46, rerun), the JavaScript row (27), Palestine (58), zonenow's last 3 rows explained (59), "at any moment" became "at a time" (one hour of 2026 had 36), France moved up so the country table is in order, and "updates every number here" became "with `--year` set to that release's year, updates the counts".
-| 59 | verified | added by review: zoneinfo offsets and abbreviations every hour of 2027–2028 are identical for Vancouver/Phoenix, Edmonton/Mexico_City, Winnipeg/Jamaica; zonenow.tab keeps them as separate rows |
