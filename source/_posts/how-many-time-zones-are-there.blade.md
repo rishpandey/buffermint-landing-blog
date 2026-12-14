@@ -52,7 +52,7 @@ Names are a separate count, and it is the one software shows you:
 |---|---|---|
 | tz database 2026f, zones + links | 598 | every name, old aliases (like `Asia/Calcutta`) included |
 | `zone.tab`, one row per region per country | 418 | the older list, one row per region per ISO country code |
-| JavaScript `Intl.supportedValuesOf('timeZone')` in Node 20 and 22 | 418 | primary names only, no aliases |
+| JavaScript `Intl.supportedValuesOf('timeZone')` in Node 20 and 22 | 418 | one primary name per place; aliases of the same place left out |
 | Python `zoneinfo.available_timezones()` on Ubuntu 26.04 | 486 | whatever is installed: 485 of the 598 names (113 old aliases weren't installed on our server), plus `localtime` |
 
 If you are building a time zone picker, none of these is the list to show people: 418 entries is too long and most of them behave identically. The 91 rows of `zonenow.tab`, which label each zone by a city and what makes it different, were made for that job. Our [time zone converter](/tools/math/time-zones/) shows any of them side by side.
@@ -102,7 +102,7 @@ Fewer changes still means some. Each one reaches your phone and laptop only thro
 
 ### What changed in 2026
 
-*Updated with each tz release; as of release 2026f, 27 October 2026.* Five codes changed their rules in 2026. British Columbia (March), Alberta (June), the Northwest Territories (August) and Manitoba (October) moved to permanent time. Morocco and Western Sahara moved to permanent UTC in September, ending the Ramadan changes. Cuba decided not to fall back on 1 November and plans to stay at −4 until November 2027. Palestine's daylight saving dates changed again. The [release notes](https://data.iana.org/time-zones/tzdb/NEWS) list each one.
+*Updated with each tz release; as of release 2026f, 27 October 2026.* Five codes changed their rules in 2026. British Columbia (March), Alberta (June), the Northwest Territories (August) and Manitoba (October) moved to permanent time. Morocco and Western Sahara moved to permanent UTC in September, ending the Ramadan changes. Cuba decided not to fall back on 1 November and plans to stay at −4 until November 2027. Palestine's summer time started in late March again, after mid-April starts in 2024 and 2025; that date is in the database's [`asia` file](https://github.com/eggert/tz/blob/main/asia), and the [release notes](https://data.iana.org/time-zones/tzdb/NEWS) list the rest.
 
 ## How we counted
 
