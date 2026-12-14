@@ -36,7 +36,7 @@ Review lane t-20261214-blog-post-review, 2026-12-14. `content-factcheck.json` re
 | 24 | verified | NEWS 2026b: "British Columbia moved to permanent -07 on 2026-03-09." |
 | 25 | verified | zoneinfo: Vancouver −8 in Jan 2025, −7 throughout 2027; Phoenix −7 |
 | 26 | verified | 598 and 418 in the rerun |
-| 27 | fixed | MDN: returns the primary identifier per place, but keeps an alias that is in a different country (Atlantic/Reykjavik). "primary names only, no aliases" became "one primary name per place; aliases of the same place left out". 418 count is the lane's measurement on Node 20/22 |
+| 27 | fixed | Node 20.20.2 and 22.23.4: 418 names, `Asia/Calcutta` and `Europe/Kiev` in, `Asia/Kolkata` and `Europe/Kyiv` out (ICU keeps the old spellings). The lane's "primary names only, no aliases" and my first rewording were both wrong; now "one name per place, often the older spelling (Asia/Calcutta, not Asia/Kolkata)" |
 | 28 | verified | reran: 486, `localtime` in, 113 names missing, 1 extra |
 | 29 | verified | zonenow.tab line 25: "intended as an aid for users, to help them select timezones" |
 | 30 | verified | rerun `countries` matches the table row by row |
@@ -49,13 +49,13 @@ Review lane t-20261214-blog-post-review, 2026-12-14. `content-factcheck.json` re
 | 37 | verified | no CP row in the release's zone.tab |
 | 38 | verified | `countries.FR.standard_with_territories_list`, 11 offsets |
 | 39 | verified | decade means in the rerun's summary.txt |
-| 40 | verified | rerun 1981: 65, 1996: 66 |
+| 40 | fixed | the script read Malaysia's and Singapore's `7:30 … 1981 D 31 16u` (00:00 on 1 Jan 1982 on the new +8 clock) as a 1981 change. Fixed `until_key` (reads the change at local midnight on the old or the new clock; test `test_utc_until_at_local_new_year_counts_next_year`), reran: 1981 is 63, not 65 (1982 24; 1994/1995 Kiribati 20/12; decade means and totals unchanged). Post says 63 |
 | 41 | verified | Summer time in Europe: since 1981 the transition is at 01:00 UTC on the last Sunday in March |
 | 42 | verified | europe file line 702: "Rule Russia 1981 1984 - Apr 1 0:00 1:00 S" |
 | 43 | verified | Summer time in Europe: 1996 end date "the fourth Sunday in October for all countries" |
 | 44 | verified | rerun 154 ever, 93 never, 247 codes |
 | 45 | verified | rerun `every_year_last_decade` [EH, MA]; NEWS 2026c Morocco permanent UTC, "also affects Western Sahara"; africa file Ramadan notes |
-| 46 | verified | rerun `countries_with_dst` 1990: 93, 2020: 76, 2027: 68 |
+| 46 | fixed | the script counted any offset change in the year as DST, so Libya (1990) and Russia (Volgograd 2020) were in. Now a nonzero `dst()` at some sample: 1980 59, 1990 92, 2020 75, 2027 68. Post says 92, 75, 68 |
 | 47 | verified | NEWS has six "Release 2026" headings (a–f) |
 | 48 | verified | summary.txt "2026: CA CU EH MA PS" |
 | 49 | verified | NEWS: Alberta 2026-06-18 (2026c), NWT 2026-08-21 (2026d), Manitoba 2026-10-31 (2026e) |
@@ -65,8 +65,8 @@ Review lane t-20261214-blog-post-review, 2026-12-14. `content-factcheck.json` re
 | 53 | verified | dpkg version; .tab files from the release equal the installed ones (rerun row counts match) |
 | 54 | verified | `python3 --version` 3.14.4 |
 | 55 | verified | theory.html: one name per region agreeing "since 1970"; backzone holds pre-1970 data |
-| 56 | verified | my run 22.7 s on one core |
-| 57 | verified | reran `change_years()` on the release's main files + backward (no backzone) and on tzdata.zi: identical country lists 1971–2026, mean 20.46 both |
+| 56 | verified | my runs 22.7 s and, after the fixes, under 30 s on one core |
+| 57 | verified | the script now runs the default-build comparison itself under `--src`: `default_build_same_countries_every_year` true in the rerun (and my separate run: identical lists, mean 20.46 both) |
 | 58 | fixed | added by review: the post said "The release notes list each one", but no 2026 release note mentions Palestine; its 2026 change is the database's own rule (asia file: 2024 Apr 20, 2025 Apr 12, 2026– Mar Sat<=30). Reworded to say so and link the asia file |
 
 ## Copying
@@ -77,4 +77,5 @@ Read as a reader who typed the question, then as a developer building a picker.
 - The new angle is real: five counts from one data set, each with its use, and a rate of clock-rule changes per year since 1971, which no ranking page has. Rerun and identical.
 - Not padded: every section carries a number of ours; the dated 2026 changes sit in one labelled section.
 - Public copy: neutral, no competitor named (the 38 was dropped for that reason), only live /tools links (time-zones and timestamp, both 200 on buffermint.com).
-- Changed: the Palestine sentence (row 58) and the JavaScript row (row 27). Nothing else.
+- Changed after the code review: the script's 1981/1982 dating and DST count (rows 40, 46, rerun), the JavaScript row (27), Palestine (58), zonenow's last 3 rows explained (59), "at any moment" became "at a time" (one hour of 2026 had 36), France moved up so the country table is in order, and "updates every number here" became "with `--year` set to that release's year, updates the counts".
+| 59 | verified | added by review: zoneinfo offsets and abbreviations every hour of 2027–2028 are identical for Vancouver/Phoenix, Edmonton/Mexico_City, Winnipeg/Jamaica; zonenow.tab keeps them as separate rows |

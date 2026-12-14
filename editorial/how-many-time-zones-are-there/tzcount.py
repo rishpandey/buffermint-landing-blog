@@ -85,22 +85,40 @@ def month_num(tok):
     return hits[0]
 
 
-def until_key(until):
-    """Year-level key of an UNTIL: (year, 0) when it is the very start of the year, else (year, 1); None = forever."""
+def until_key(until, stdoff=0, next_stdoff=None):
+    """Year-level key of an UNTIL: (year, 0) when it is the very start of that year, else (year, 1); None = forever.
+    The start of a year is 1 January 00:00 local, on the clock before the change (`stdoff`) or after it
+    (`next_stdoff`, the next line's offset). So Malaysia's `7:30 ... 1981 D 31 16u` then `8`, which is 23:30 on
+    the old clock and 00:00 on the new one, is the start of 1982; `D 31 24` is the start of the next year too."""
     if not until:
         return None
     year = int(until[0])
     rest = until[1:]
-    start = (not rest) or (month_num(rest[0]) == 1 and (len(rest) < 2 or rest[1] == '1')
-                           and (len(rest) < 3 or hms(rest[2].rstrip('wsugz')) == 0))
-    return (year, 0 if start else 1)
+    month = month_num(rest[0]) if rest else 1
+    day = rest[1] if len(rest) > 1 else '1'
+    if not day.isdigit():
+        return (year, 1)  # a weekday rule (lastSun, Sun>=8) never falls on 1 January at 00:00
+    tok = rest[2] if len(rest) > 2 else '0'
+    secs = hms(tok.rstrip('wsugz'))
+    sec = lambda o: o if isinstance(o, int) else hms(o)
+    old = sec(stdoff)
+    # Seconds from the written date's midnight to the change, on the old clock.
+    on_old = secs + old if tok[-1:] in ('u', 'g', 'z') else secs
+    shifts = [0] if next_stdoff is None else [0, sec(next_stdoff) - old]
+    for shift in shifts:
+        local = dt.datetime(year, month, int(day)) + dt.timedelta(seconds=on_old + shift)
+        if local == dt.datetime(local.year, 1, 1):
+            return (local.year, 0)
+    local = dt.datetime(year, month, int(day)) + dt.timedelta(seconds=on_old)
+    return (local.year, 1)
 
 
 def lines_in_force(zone_lines, year):
     """The zone's continuation lines in force at some moment of `year`, in order."""
     out, start = [], None
-    for stdoff, rule, until in zone_lines:
-        end = until_key(until)
+    for i, (stdoff, rule, until) in enumerate(zone_lines):
+        nxt = zone_lines[i + 1][0] if i + 1 < len(zone_lines) else None
+        end = until_key(until, stdoff, nxt)
         begins_before_next = start is None or start < (year + 1, 0)
         ends_after_start = end is None or end > (year, 0)
         if begins_before_next and ends_after_start:
@@ -186,11 +204,12 @@ def main(argv=None):
     res['version'] = re.search(r'^# version (\S+)', text, re.M).group(1)
     rules, zones, links = parse_zi(text)
     res['installed_build'] = {'zones': len(zones), 'links': len(links), 'names': len(zones) + len(links)}
+    default = None
     if a.src:
         main_files = ['africa', 'antarctica', 'asia', 'australasia', 'europe', 'northamerica', 'southamerica',
                       'etcetera', 'factory']
         src = '\n'.join(open(os.path.join(a.src, f), encoding='utf-8').read() for f in main_files)
-        _, z0, l0 = parse_zi(src + '\n' + open(os.path.join(a.src, 'backward'), encoding='utf-8').read())
+        r0, z0, l0 = default = parse_zi(src + '\n' + open(os.path.join(a.src, 'backward'), encoding='utf-8').read())
         res['default_build'] = {'zones': len(z0), 'links': len(l0), 'names': len(z0) + len(l0)}
         news = open(os.path.join(a.src, 'NEWS'), encoding='utf-8').read()
         rel = Counter(int(m) for m in re.findall(r'^Release \d{4}[a-z]* - (\d{4})-', news, re.M))
@@ -216,11 +235,11 @@ def main(argv=None):
         'not_whole_hour_during_year': sorted(fmt(o) for o in used if o % 3600),
         'min': fmt(min(used)), 'max': fmt(max(used)), 'list': [fmt(o) for o in sorted(used)],
     }
-    # Hours of each UTC day in which three calendar dates are in use somewhere at once.
     # Distinct offsets in use at one instant, for every hour of the year.
     now_zones = [ZoneInfo(n) for n in now_names]
     at_once = Counter(len({int(t.astimezone(z).utcoffset().total_seconds()) for z in now_zones}) for t in year_hours)
     res['offsets']['at_one_instant_hours'] = dict(sorted(at_once.items()))
+    # Hours of each UTC day in which three calendar dates are in use somewhere at once.
     for label, offs, d in (('jan15', jan, day(1, 15)), ('jul15', jul, day(7, 15))):
         res['offsets'][f'utc_hours_with_three_dates_{label}'] = [
             t.hour for t in d if len({(t + dt.timedelta(seconds=o)).date() for o in offs}) == 3]
@@ -269,6 +288,14 @@ def main(argv=None):
             zone_changes[y] += 1
             changes[y] |= ccs
     per_year = {y: sorted(changes[y]) for y in range(1971, year + 1)}
+    if default:
+        # The same count on the release's default build (main files + backward, no backzone).
+        r0, z0, l0 = default
+        changes0 = defaultdict(set)
+        for cc, n in zone_tab:
+            for y in change_years(z0[l0.get(n, n)], r0, 1971, year):
+                changes0[y].add(cc)
+        same = all(sorted(changes0[y]) == per_year[y] for y in range(1971, year + 1))
     res['rule_changes'] = {
         'countries_per_year': {y: len(v) for y, v in per_year.items()},
         'zones_per_year': {y: zone_changes[y] for y in range(1971, year + 1)},
@@ -278,19 +305,22 @@ def main(argv=None):
         'mean_countries_per_year_2016_on': round(sum(len(per_year[y]) for y in range(2016, year + 1)) / (year - 2015), 1),
     }
     rc = res['rule_changes']
+    if default:
+        rc['default_build_same_countries_every_year'] = same
     rc['countries_never'] = res['countries_in_zone_tab'] - rc['countries_ever']
     # Codes that changed in every one of the last ten years (rules tied to Ramadan or decided yearly).
     every = set.intersection(*(set(per_year[y]) for y in range(year - 9, year + 1)))
     rc['every_year_last_decade'] = sorted(every)
     rc['mean_countries_per_year_2016_on_without_those'] = round(
         sum(len(set(per_year[y]) - every) for y in range(2016, year + 1)) / (year - 2015), 1)
-    # Countries with daylight saving time (any zone whose offset varies within the year), by year.
+    # Countries with daylight saving time (any zone with a nonzero DST amount at some sample), by year. A one-off
+    # permanent offset change (Volgograd 2020, Libya 1990) varies the offset but isn't daylight saving.
     dst_years = (1980, 1990, 2000, 2010, 2020, year, year + 1)
     rc['countries_with_dst'] = {}
     for y in dst_years:
         days = [dt.datetime(y, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=d) for d in range(0, 365, 3)]
         rc['countries_with_dst'][y] = len({cc for cc, n in zone_tab if len(
-            {t.astimezone(ZoneInfo(n)).utcoffset() for t in days}) > 1})
+            [t for t in days if t.astimezone(ZoneInfo(n)).dst()]) > 0})
     for a_, b_ in ((1971, 1980), (1981, 1990), (1991, 2000), (2001, 2010), (2011, 2020)):
         rc[f'mean_{a_}_{b_}'] = round(sum(len(per_year[y]) for y in range(a_, b_ + 1)) / 10, 1)
 

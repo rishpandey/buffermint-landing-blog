@@ -23,6 +23,8 @@ Z Africa/Ram 1 R +01/+00 2021 Jun
 0 - +00
 Z Asia/Same 5 - +05 2005 Mar 3
 5 - X05
+Z Asia/Mal 7:30 - +0730 1981 D 31 16u
+8 - +08
 L Europe/Test Europe/Alias
 """
 
@@ -32,7 +34,7 @@ class TzcountTest(unittest.TestCase):
         self.rules, self.zones, self.links = t.parse_zi(ZI)
 
     def test_parse(self):
-        self.assertEqual(sorted(self.zones), ['Africa/Fixed', 'Africa/Ram', 'Asia/Same', 'Europe/Test'])
+        self.assertEqual(sorted(self.zones), ['Africa/Fixed', 'Africa/Ram', 'Asia/Mal', 'Asia/Same', 'Europe/Test'])
         self.assertEqual(self.links, {'Europe/Alias': 'Europe/Test'})
         self.assertEqual(len(self.zones['Africa/Fixed']), 4)
         self.assertEqual(t.hms('-4:56:2'), -(4 * 3600 + 56 * 60 + 2))
@@ -44,6 +46,17 @@ class TzcountTest(unittest.TestCase):
         self.assertEqual(t.until_key(['2010', 'Ja', '1']), (2010, 0))
         self.assertEqual(t.until_key(['1980', 'Jul']), (1980, 1))
         self.assertIsNone(t.until_key([]))
+        # 16:00 UTC on 31 Dec is 23:30 at +7:30 and 00:00 at +8: the start of 1982 when the next line is +8.
+        self.assertEqual(t.until_key(['1981', 'D', '31', '16u'], '7:30', '8'), (1982, 0))
+        self.assertEqual(t.until_key(['1981', 'D', '31', '16u'], '7:30'), (1981, 1))
+        self.assertEqual(t.until_key(['1981', 'D', '31', '16u'], '8', '8'), (1982, 0))
+        self.assertEqual(t.until_key(['1981', 'D', '31', '16u']), (1981, 1))
+        self.assertEqual(t.until_key(['1981', 'D', '31', '24']), (1982, 0))
+        self.assertEqual(t.until_key(['2011', 'Mar', 'lastSu', '2s']), (2011, 1))
+
+    def test_utc_until_at_local_new_year_counts_next_year(self):
+        # Malaysia and Singapore moved from +7:30 to +8 at local midnight on 1 January 1982, not in 1981.
+        self.assertEqual(t.change_years(self.zones['Asia/Mal'], self.rules, 1975, 1990), [1982])
 
     def test_eu_end_date_change_counts_once(self):
         # The rule set changes when 1981-1995's September end gives way to October in 1996, and not before or after.

@@ -2,7 +2,7 @@
 featured_image: assets/img/uploads/how-many-time-zones-are-there-cover-ef8d9f-1200.jpeg
 featured_thumbnail: assets/img/uploads/how-many-time-zones-are-there-cover-ef8d9f-600.jpeg
 title: "How many time zones are there? We counted them in tzdata"
-seo_description: "How many time zones are there? Counted from the tz database: 37 offsets at any moment, 39 in a year, 62 clock behaviours, and how often countries change them."
+seo_description: "How many time zones are there? Counted from the tz database: 37 offsets at a time, 39 in a year, 62 clock behaviours, and how often countries change them."
 keyword: how many time zones are there
 author: Rishabh Pandey
 show_meta: true
@@ -14,7 +14,7 @@ extends: _layouts.post
 
 How many time zones are there? We counted them in the source that phones, servers and browsers use to tell the time: the IANA time zone database, release 2026f. The answer depends on what you count. Here are all five, and what each one is good for.
 
-- **37 UTC offsets are in use at any moment.** At every hour of 2026 but one, the world's clocks showed 37 different offsets from UTC. This is the answer to the quiz question.
+- **37 UTC offsets are in use at a time.** At every hour of 2026 but one, the world's clocks showed 37 different offsets from UTC. This is the answer to the quiz question.
 - **39 offsets over a whole year.** Two offsets exist only in summer: Newfoundland's −2:30 and the Chatham Islands' +13:45.
 - **62 different clock behaviours from 2027 on.** Places that share an offset in January can split in July, because only some of them use daylight saving time. Group every zone by what its clock does at every hour of 2027 and 2028, and you get 62 groups. This is the count a calendar or scheduling app has to handle.
 - **312 regions whose clocks have agreed since 1970.** This is the database's own unit: it gives each such region one name, so past timestamps convert correctly too.
@@ -38,7 +38,7 @@ Twenty-four zones of one hour each would cover the globe if every place set its 
 
 An offset isn't a time zone. Phoenix and Denver are both at −7 in winter. In summer Denver moves to −6 and Phoenix doesn't, so for most of the year they show different times. Any calendar or booking app that stores "−7" instead of the zone name gets one of them wrong for about eight months a year.
 
-That is why we grouped zones by behaviour: two places are in the same group only if their clocks agree at every hour of a two-year span. From 2027 there are 62 such groups. The database's own list of present-day zones for users, `zonenow.tab`, has 91 rows, because it also separates places whose clocks agree but whose time has a different abbreviation (London's GMT and BST against Lisbon's WET and WEST). Grouped by offset and abbreviation together, we get 88.
+That is why we grouped zones by behaviour: two places are in the same group only if their clocks agree at every hour of a two-year span. From 2027 there are 62 such groups. The database's own list of present-day zones for users, `zonenow.tab`, has 91 rows. It also separates places whose clocks agree but whose time has a different abbreviation (London's GMT and BST against Lisbon's WET and WEST): grouped by offset and abbreviation together, we get 88. The last 3 are this year's Canadian changes: from 2027, British Columbia, Alberta and Manitoba keep the same time, with the same abbreviations, as Arizona, Saskatchewan and Jamaica, but the list still gives each its own row.
 
 The groups move. British Columbia stopped changing its clocks in March 2026 and stays at −7, so from 2027 Vancouver keeps the same time as Phoenix all year, a pair that differed every winter before.
 
@@ -52,7 +52,7 @@ Names are a separate count, and it is the one software shows you:
 |---|---|---|
 | tz database 2026f, zones + links | 598 | every name, old aliases (like `Asia/Calcutta`) included |
 | `zone.tab`, one row per region per country | 418 | the older list, one row per region per ISO country code |
-| JavaScript `Intl.supportedValuesOf('timeZone')` in Node 20 and 22 | 418 | one primary name per place; aliases of the same place left out |
+| JavaScript `Intl.supportedValuesOf('timeZone')` in Node 20 and 22 | 418 | one name per place, often the older spelling (`Asia/Calcutta`, not `Asia/Kolkata`) |
 | Python `zoneinfo.available_timezones()` on Ubuntu 26.04 | 486 | whatever is installed: 485 of the 598 names (113 old aliases weren't installed on our server), plus `localtime` |
 
 If you are building a time zone picker, none of these is the list to show people: 418 entries is too long and most of them behave identically. The 91 rows of `zonenow.tab`, which label each zone by a city and what makes it different, were made for that job. Our [time zone converter](/tools/math/time-zones/) shows any of them side by side.
@@ -65,6 +65,7 @@ Counted the same way, from the database's zones for each country, in 2026. "Stan
 |---|---|---|---|
 | India | 1 | 1 | 1 |
 | China | 2 | 2 | 2 |
+| France | 2 | 1 | 11 |
 | Indonesia | 3 | 3 | 3 |
 | Brazil | 4 | 4 | 4 |
 | Mexico | 4 | 4 | 4 |
@@ -72,7 +73,6 @@ Counted the same way, from the database's zones for each country, in 2026. "Stan
 | United States | 7 | 6 | 10 |
 | Canada | 8 | 6 | 6 |
 | Russia | 11 | 11 | 11 |
-| France | 2 | 1 | 11 |
 
 Four of these numbers need a note.
 
@@ -94,9 +94,9 @@ The count above is a snapshot. To see how fast it ages, we compared each zone's 
 | 2011–2020 | 12.4 |
 | 2016–2026 | 8.8 (6.8 without Morocco and Western Sahara) |
 
-The two biggest years were joint decisions. In 1981, 65 countries and territories changed, as European countries agreed to start summer time on the last Sunday in March and the Soviet Union began using it. In 1996, 66 did, when [Europe set one end date for summer time](https://en.wikipedia.org/wiki/Summer_time_in_Europe) for everyone. 154 of the 247 country codes in the database have changed their rules at least once since 1971; 93 haven't.
+The two biggest years were joint decisions. In 1981, 63 countries and territories changed, as European countries agreed to start summer time on the last Sunday in March and the Soviet Union began using it. In 1996, 66 did, when [Europe set one end date for summer time](https://en.wikipedia.org/wiki/Summer_time_in_Europe) for everyone. 154 of the 247 country codes in the database have changed their rules at least once since 1971; 93 haven't.
 
-Morocco and Western Sahara are a special case: until 2026 they put their clocks back for Ramadan, which falls on different dates each year, so their rules changed every year. Leave them out and the recent rate is under 7 a year. One reason for the fall: fewer places use daylight saving time, and a country without it has fewer rules to change. In our count, 93 country codes used it in 1990, 76 in 2020 and 68 plan to in 2027.
+Morocco and Western Sahara are a special case: until 2026 they put their clocks back for Ramadan, which falls on different dates each year, so their rules changed every year. Leave them out and the recent rate is under 7 a year. One reason for the fall: fewer places use daylight saving time, and a country without it has fewer rules to change. In our count, 92 country codes used it in 1990, 75 in 2020 and 68 plan to in 2027.
 
 Fewer changes still means some. Each one reaches your phone and laptop only through a new release of the database, and there were six releases in 2026.
 
@@ -111,7 +111,7 @@ Fewer changes still means some. Each one reaches your phone and laptop only thro
 - **Offsets:** sampled at every hour of 2026 for the 91 present-day zones, and checked against all 418 `zone.tab` zones (the same 39).
 - **Behaviours:** every zone's offset at every hour of 2027 and 2028, under the rules known in 2026f; zones with identical sequences form one group.
 - **Rule changes:** per zone and year from 1971 to 2026, as described above. Abbreviation-only edits don't count. The installed build and the release's default build give the same counts for every year. The database covers clocks since 1970, so earlier years aren't comparable.
-- **Run:** 14 December 2026, under 30 seconds on one core. The script, its tests and the full results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there); running it on a newer release updates every number here.
+- **Run:** 14 December 2026, under 30 seconds on one core. The script, its tests and the full results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there); running it on a newer release, with `--year` set to that release's year, updates the counts.
 
 To check a single place or timestamp, our [Unix timestamp converter](/tools/dev/timestamp/) shows any moment in any zone.
 
