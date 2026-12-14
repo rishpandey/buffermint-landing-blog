@@ -683,7 +683,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://www.iana.org/time-zones (the database and its NEWS file, to open), https://docs.python.org/3/library/zoneinfo.html (to open), https://github.com/eggert/tz (zdump and sources, to open), https://en.wikipedia.org/wiki/Time_zone (to open).
 - **Internal links:** /tools/math/time-zones/, /tools/dev/timestamp/.
 - **Bar:** cares ✓ (widest cluster) · evergreen ✓ (the question is permanent; the counts change slowly and go in one table dated by tzdata version; a yearly rerun updates it) · own research ✓ (our own count from the database) · new ✓ ("24" is the common answer; ranking pages don't split the definitions or count rule changes per year). Risk (test 4): if the post stops at "39 offsets", which reference pages list, it fails; the new parts must be the definition split and the rate of rule changes. The country forms invite a list post: keep them to one table from the same script.
-- **Status:** todo
+- **Status:** writing (lane t-20261214-blog-post)
 
 ### 62. Does opening a CSV lose leading zeros? We tested 500 files · `later`
 - **Keyword:** `does csv remove leading zeros` (Content studio band high, score 100, Google and Bing; 44 ideas, 13 high, nearly all the same problem: "does csv remove leading zeros" 100, "how to keep leading zeros in csv" 100, "csv drops leading zeros"). Also "why csv removes leading zeros". Evidence: `company/research/blog-topics-2026-12b.md`, candidate K.

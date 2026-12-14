@@ -284,6 +284,13 @@ def main(argv=None):
     rc['every_year_last_decade'] = sorted(every)
     rc['mean_countries_per_year_2016_on_without_those'] = round(
         sum(len(set(per_year[y]) - every) for y in range(2016, year + 1)) / (year - 2015), 1)
+    # Countries with daylight saving time (any zone whose offset varies within the year), by year.
+    dst_years = (1980, 1990, 2000, 2010, 2020, year, year + 1)
+    rc['countries_with_dst'] = {}
+    for y in dst_years:
+        days = [dt.datetime(y, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=d) for d in range(0, 365, 3)]
+        rc['countries_with_dst'][y] = len({cc for cc, n in zone_tab if len(
+            {t.astimezone(ZoneInfo(n)).utcoffset() for t in days}) > 1})
     for a_, b_ in ((1971, 1980), (1981, 1990), (1991, 2000), (2001, 2010), (2011, 2020)):
         rc[f'mean_{a_}_{b_}'] = round(sum(len(per_year[y]) for y in range(a_, b_ + 1)) / 10, 1)
 

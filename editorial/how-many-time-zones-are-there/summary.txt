@@ -31,6 +31,7 @@ mean_countries_per_year_2016_on: 8.8
 countries_never: 93
 every_year_last_decade: ['EH', 'MA']
 mean_countries_per_year_2016_on_without_those: 6.8
+countries_with_dst: {1980: 60, 1990: 93, 2000: 85, 2010: 83, 2020: 76, 2026: 70, 2027: 68}
 mean_1971_1980: 29.4
 mean_1981_1990: 27.7
 mean_1991_2000: 25.8
