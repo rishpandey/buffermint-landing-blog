@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: how many time zones are there",
-  "created_at": "2026-12-14T04:32:47.993Z",
+  "created_at": "2026-12-14T04:39:40.511Z",
   "data": {
     "score": 97,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 1656 words."
+        "detail": "3 times in 1650 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1656 words."
+        "detail": "1650 words."
       },
       {
         "id": "links.internal",
@@ -101,14 +101,14 @@
         "group": "links",
         "label": "Sources linked",
         "status": "pass",
-        "detail": "19 outside links; check each one still works."
+        "detail": "17 outside links; check each one still works."
       },
       {
         "id": "readability.ease",
         "group": "readability",
         "label": "Reading ease",
         "status": "pass",
-        "detail": "Flesch 82 (60+ is plain English; shorter sentences and words raise it)."
+        "detail": "Flesch 81 (60+ is plain English; shorter sentences and words raise it)."
       },
       {
         "id": "readability.sentences",
@@ -126,16 +126,16 @@
       }
     ],
     "stats": {
-      "words": 1656,
+      "words": 1650,
       "sentences": 99,
-      "reading_ease": 82,
+      "reading_ease": 81,
       "reading_minutes": 7,
       "h1": 1,
       "h2": 7,
       "h3": 1,
-      "links": 21,
+      "links": 19,
       "internal_links": 2,
-      "external_links": 19,
+      "external_links": 17,
       "images": 0,
       "images_without_alt": 0
     }

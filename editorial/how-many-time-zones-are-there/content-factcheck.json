@@ -1,25 +1,17 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: How many time zones are there? We counted them in tzdata (1 to fix)",
-  "created_at": "2026-12-14T04:32:52.073Z",
+  "created_at": "2026-12-14T04:39:44.591Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "2de1a6f2a8eb316cacdd56127dc7d0a1",
-    "checked_at": "2026-12-14T04:32:52.073Z",
+    "content_md5": "2a792746fda574ca9a4b06cc11e87098",
+    "checked_at": "2026-12-14T04:39:44.590Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there)"
     ],
     "links": [
-      {
-        "url": "https://www.timeanddate.com/time/current-number-time-zones.html",
-        "text": "38 local times",
-        "external": true,
-        "verdict": "ok",
-        "status": 200,
-        "detail": "200"
-      },
       {
         "url": "https://en.wikipedia.org/wiki/Time_zone",
         "text": "Wikipedia's",

@@ -20,9 +20,9 @@ How many time zones are there? We counted them in the source that phones, server
 - **312 regions whose clocks have agreed since 1970.** This is the database's own unit: it gives each such region one name, so past timestamps convert correctly too.
 - **598 time zone names**, counting old names kept as aliases. This is how many values a time zone field in software may have to accept.
 
-The answer "24" is the theory, one zone per 15° of longitude. No count of real clocks comes close to it. The figure most often quoted online, [38 local times](https://www.timeanddate.com/time/current-number-time-zones.html), is one more than we found at any hour of 2026; that page doesn't list its 38, so we can't say where the difference lies.
+The answer "24" is the theory, one zone per 15° of longitude. No count of real clocks comes close to it.
 
-We also counted how often the answer changes. Since 1971, an average of 20.5 countries and territories a year have changed their clock rules. That rate has fallen every decade, from 29 a year in the 1970s to 12 a year in the 2010s, and to about 7 a year since 2016.
+We also counted how often the answer changes. Since 1971, an average of 20.5 countries and territories a year have changed their clock rules. That rate has fallen every decade, from 29 a year in 1971–1980 to 12 a year in 2011–2020, and to about 9 a year since 2016 (under 7 without Morocco and Western Sahara, whose Ramadan rules changed every year).
 
 ## Why it isn't 24
 
@@ -38,9 +38,9 @@ Twenty-four zones of one hour each would cover the globe if every place set its 
 
 An offset isn't a time zone. Phoenix and Denver are both at −7 in winter. In summer Denver moves to −6 and Phoenix doesn't, so for most of the year they show different times. Any calendar or booking app that stores "−7" instead of the zone name gets one of them wrong for about eight months a year.
 
-That is why we grouped zones by behaviour: two places are in the same group only if their clocks agree at every hour of a two-year span. From 2027 there are 62 such groups. The database's own list of present-day zones for users, `zonenow.tab`, has 91 rows, because it also separates places whose clocks agree but go by different names (London and Lisbon, for example). Grouped by offset and name together, we get 88.
+That is why we grouped zones by behaviour: two places are in the same group only if their clocks agree at every hour of a two-year span. From 2027 there are 62 such groups. The database's own list of present-day zones for users, `zonenow.tab`, has 91 rows, because it also separates places whose clocks agree but whose time has a different abbreviation (London's GMT and BST against Lisbon's WET and WEST). Grouped by offset and abbreviation together, we get 88.
 
-The groups move. British Columbia stopped changing its clocks in March 2026 and stays at −7, so from 2027 Vancouver keeps the same time as Phoenix all year, a pair that differed every summer before.
+The groups move. British Columbia stopped changing its clocks in March 2026 and stays at −7, so from 2027 Vancouver keeps the same time as Phoenix all year, a pair that differed every winter before.
 
 ## The database's own count
 
@@ -53,7 +53,7 @@ Names are a separate count, and it is the one software shows you:
 | tz database 2026f, zones + links | 598 | every name, old aliases (like `Asia/Calcutta`) included |
 | `zone.tab`, one row per region per country | 418 | the older list, one row per region per ISO country code |
 | JavaScript `Intl.supportedValuesOf('timeZone')` in Node 20 and 22 | 418 | primary names only, no aliases |
-| Python `zoneinfo.available_timezones()` on Ubuntu 26.04 | 486 | whatever is installed; 113 old aliases weren't installed on our server |
+| Python `zoneinfo.available_timezones()` on Ubuntu 26.04 | 486 | whatever is installed: 485 of the 598 names (113 old aliases weren't installed on our server), plus `localtime` |
 
 If you are building a time zone picker, none of these is the list to show people: 418 entries is too long and most of them behave identically. The 91 rows of `zonenow.tab`, which label each zone by a city and what makes it different, were made for that job. Our [time zone converter](/tools/math/time-zones/) shows any of them side by side.
 
@@ -110,7 +110,7 @@ Fewer changes still means some. Each one reaches your phone and laptop only thro
 - **Tools:** Python 3.14.4 and its standard `zoneinfo` module, plus a short parser for the database's rule lines. Node 20 and 22 for the JavaScript count.
 - **Offsets:** sampled at every hour of 2026 for the 91 present-day zones, and checked against all 418 `zone.tab` zones (the same 39).
 - **Behaviours:** every zone's offset at every hour of 2027 and 2028, under the rules known in 2026f; zones with identical sequences form one group.
-- **Rule changes:** per zone and year from 1971 to 2026, as described above. Abbreviation-only edits don't count. The database covers clocks since 1970, so earlier years aren't comparable.
+- **Rule changes:** per zone and year from 1971 to 2026, as described above. Abbreviation-only edits don't count. The installed build and the release's default build give the same counts for every year. The database covers clocks since 1970, so earlier years aren't comparable.
 - **Run:** 14 December 2026, under 30 seconds on one core. The script, its tests and the full results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-many-time-zones-are-there); running it on a newer release updates every number here.
 
 To check a single place or timestamp, our [Unix timestamp converter](/tools/dev/timestamp/) shows any moment in any zone.
@@ -119,7 +119,6 @@ To check a single place or timestamp, our [Unix timestamp converter](/tools/dev/
 
 - IANA: [Theory and pragmatics of the tz code and data](https://data.iana.org/time-zones/theory.html), and [the tz release notes (NEWS)](https://data.iana.org/time-zones/tzdb/NEWS), release 2026f
 - The tz database's data files: [`asia`](https://github.com/eggert/tz/blob/main/asia) (notes on Xinjiang time) and [`europe`](https://github.com/eggert/tz/blob/main/europe) (the Soviet Union's 1981 summer time rules)
-- timeanddate.com: [Number of time zones](https://www.timeanddate.com/time/current-number-time-zones.html)
 - Wikipedia: [Time zone](https://en.wikipedia.org/wiki/Time_zone), [Summer time in Europe](https://en.wikipedia.org/wiki/Summer_time_in_Europe), [Time in France](https://en.wikipedia.org/wiki/Time_in_France)
 - Cornell Law School LII: [15 U.S. Code § 263, the US standard time zones](https://www.law.cornell.edu/uscode/text/15/263)
 - Python documentation: [zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
