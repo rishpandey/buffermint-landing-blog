@@ -141,5 +141,34 @@ class Pilot(unittest.TestCase):
                 self.assertNotIn(c, changed, (s, c))
 
 
+
+@unittest.skipUnless(shutil.which('soffice'), 'needs LibreOffice')
+class Fixes(unittest.TestCase):
+    """The ways to keep the zeros that the post gives, and the one that doesn't work alone (quotes)."""
+
+    def run_opts(self, opts):
+        tmp = tempfile.mkdtemp()
+        try:
+            src = os.path.join(tmp, 'f.csv')
+            with open(src, 'w') as f:
+                f.write('zip,quoted,phone\n02134,"02134",+4420\n')
+            x = csvdiff.convert(src, tmp, opts, os.path.join(tmp, 'profile'))
+            return dict(list(csvdiff.read_xlsx(x))[1][1])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_quotes_alone_dont_keep_zeros(self):
+        row = self.run_opts(csvdiff.SETTINGS['A'].format(sep=44, cs=76))
+        self.assertEqual([row[c][1] for c in range(3)], ['2134', '2134', '4420'])
+
+    def test_quoted_field_as_text(self):
+        row = self.run_opts('44,34,76,1,,1033,true,false,false,false,false,0,false,false,true')
+        self.assertEqual([row[c][1] for c in range(3)], ['2134', '02134', '4420'])
+
+    def test_text_column_type(self):
+        row = self.run_opts('44,34,76,1,1/2/3/2,1033,false,false,false,false,false,0,false,false,true')
+        self.assertEqual([row[c][1] for c in range(3)], ['02134', '2134', '+4420'])
+
+
 if __name__ == '__main__':
     unittest.main()
