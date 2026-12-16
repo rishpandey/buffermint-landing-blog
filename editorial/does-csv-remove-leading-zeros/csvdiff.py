@@ -35,7 +35,7 @@ LANG = {'ca': 4105, 'uk': 2057, 'au': 3081, 'pilot': 2057}
 SLASH_DATE = re.compile(r'\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})(\s.*)?')
 EPOCH = datetime.date(1899, 12, 30)
 # What each class means for the data. "lost": the original text can't be got back from the cell.
-LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'formula', 'overflow', 'date_swapped')
+LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'trailing_sign', 'formula', 'overflow', 'date_swapped')
 PLAIN_NUMBER = re.compile(r'-?(0|[1-9]\d*)(\.\d*[1-9])?')
 DBL_MAX = Decimal('1.7976931348623157E+308')
 DATE_CODES = re.compile(r'(?<![\\"])[ymdhs]', re.I)
@@ -97,6 +97,8 @@ def classify(orig, cell):
         return 'currency'
     if re.fullmatch(r'[+-]?0\d+(\.\d*)?', s.replace(',', '')):
         return 'leading_zero'
+    if re.fullmatch(r'\d[\d,]*(\.\d+)?[+-]', s):
+        return 'trailing_sign'  # "65+" (an age group) read as 65, "5-" as -5
     d0, d1 = to_decimal(s.strip('()')), to_decimal(val)
     if d0 is None:
         return 'number_other'

@@ -27,6 +27,8 @@ class Classify(unittest.TestCase):
         self.assertEqual(csvdiff.classify('9999999999999999', self.n('10000000000000000')), 'rounded_integer')
         self.assertEqual(csvdiff.classify('45.48664778981412', self.n('45.4866477898141')), 'rounded_decimal')
         self.assertEqual(csvdiff.classify('+44', self.n('44')), 'plus_sign')
+        self.assertEqual(csvdiff.classify('65+', self.n('65')), 'trailing_sign')
+        self.assertEqual(csvdiff.classify('5-', self.n('-5')), 'trailing_sign')
         self.assertEqual(csvdiff.classify('=1+1', ('n', '2', 'General', '1+1')), 'formula')
         self.assertEqual(csvdiff.classify('1E400', self.n('1.7976931348623157E+308', '@')), 'overflow')
 
