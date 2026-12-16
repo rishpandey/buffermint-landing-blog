@@ -4,6 +4,7 @@ import json, os, shutil, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import csvdiff  # noqa: E402
 import summarize  # noqa: E402
+import ourrule  # noqa: E402
 
 PILOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pilot.csv')
 
@@ -54,6 +55,18 @@ class Classify(unittest.TestCase):
     def test_detect(self):
         self.assertEqual(csvdiff.detect(b'\xef\xbb\xbfa;b\n1;2\n')[1:], ('utf-8', ';'))
         self.assertEqual(csvdiff.detect('caf\xe9,b\n'.encode('cp1252'))[1:], ('cp1252', ','))
+
+
+class OurRule(unittest.TestCase):
+    def test_rule(self):
+        n = ourrule.as_number
+        for v in ('5', '-7', '0.5', '3.50', '123456789012345', '-007'):
+            self.assertTrue(n(v), v)
+        for v in ('007', '02134', '1234567890123456', '+44', '1E5', '1,234', '2024-03-05', '65+', ' 5', '.5'):
+            self.assertFalse(n(v), v)
+        self.assertEqual(ourrule.js_number('3.50'), '3.5')
+        self.assertEqual(ourrule.js_number('-007'), '-7')
+        self.assertEqual(ourrule.js_number('42'), '42')
 
 
 class Kinds(unittest.TestCase):
