@@ -3,6 +3,7 @@ import json, os, shutil, subprocess, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import csvdiff  # noqa: E402
+import summarize  # noqa: E402
 
 PILOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pilot.csv')
 
@@ -51,6 +52,21 @@ class Classify(unittest.TestCase):
     def test_detect(self):
         self.assertEqual(csvdiff.detect(b'\xef\xbb\xbfa;b\n1;2\n')[1:], ('utf-8', ';'))
         self.assertEqual(csvdiff.detect('caf\xe9,b\n'.encode('cp1252'))[1:], ('cp1252', ','))
+
+
+class Kinds(unittest.TestCase):
+    def test_headers(self):
+        k = summarize.kind
+        self.assertEqual(k('BD_PER_ADD_PCODE'), 'postcode')
+        self.assertEqual(k('Postal Code'), 'postcode')
+        self.assertEqual(k('ZipCode'), 'postcode')
+        self.assertEqual(k('Telephone'), 'phone')
+        self.assertEqual(k('Month'), 'date or time part')
+        self.assertEqual(k('REF_DATE'), 'date or time part')
+        self.assertEqual(k('Account Code'), 'code or ID')
+        self.assertEqual(k('LGA_CODE_2021'), 'code or ID')
+        self.assertEqual(k('ObjectId'), 'code or ID')
+        self.assertEqual(k('Amount'), 'other')
 
 
 @unittest.skipUnless(shutil.which('soffice'), 'needs LibreOffice')
