@@ -175,9 +175,19 @@ def convert(src, outdir, opts, profile):
     return out if os.path.exists(out) else None
 
 
+def header_row(rows):
+    """The column names: of the first 10 rows, the first with the most filled cells (some files put
+    a title line or a blank line above the header)."""
+    top = rows[:10]
+    if not top:
+        return []
+    most = max(sum(1 for v in r if v.strip()) for r in top)
+    return next(r for r in top if sum(1 for v in r if v.strip()) == most)
+
+
 def diff_file(text, sep, xlsx):
     rows = list(csv.reader(io.StringIO(text, newline=''), delimiter=sep))
-    header = rows[0] if rows else []
+    header = header_row(rows)
     counts, cols, examples, n_cells = {}, {}, {}, 0
     seen = set()
     order = {}  # column -> {'dmy': n, 'mdy': n} day-first-only / month-first-only values (left as text or not)
@@ -245,6 +255,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--settings', default='A,B,C')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--redo', default='', help='comma-separated file names to compute again')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.data, 'manifest.json')))
     files = man['files'][:a.limit or None]
@@ -257,7 +268,7 @@ def main():
     try:
         for i, f in enumerate(files):
             key = f['file']
-            if key in res['files'] and all(s in res['files'][key].get('settings', {}) for s in a.settings.split(',')):
+            if key not in a.redo.split(',') and key in res['files'] and all(s in res['files'][key].get('settings', {}) for s in a.settings.split(',')):
                 continue
             raw = open(os.path.join(a.data, key), 'rb').read()
             text, enc, sep = detect(raw)

@@ -52,6 +52,12 @@ class Classify(unittest.TestCase):
         self.assertFalse(csvdiff.is_date_format('0.00E+00'))
         self.assertFalse(csvdiff.is_date_format('"Day"0'))
 
+    def test_header_row(self):
+        self.assertEqual(csvdiff.header_row([['Title', '', ''], ['a', 'b', 'c'], ['1', '2', '3']]), ['a', 'b', 'c'])
+        self.assertEqual(csvdiff.header_row([['', '', ''], ['a', 'b', ''], ['1', '2', '3']]), ['1', '2', '3'])
+        self.assertEqual(csvdiff.header_row([['a', 'b'], ['1', '2']]), ['a', 'b'])
+        self.assertEqual(csvdiff.header_row([]), [])
+
     def test_detect(self):
         self.assertEqual(csvdiff.detect(b'\xef\xbb\xbfa;b\n1;2\n')[1:], ('utf-8', ';'))
         self.assertEqual(csvdiff.detect('caf\xe9,b\n'.encode('cp1252'))[1:], ('cp1252', ','))
