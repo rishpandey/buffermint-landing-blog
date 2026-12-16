@@ -1,0 +1,244 @@
+"""Open CSV files in LibreOffice Calc (headless) and diff every cell against the original text.
+
+python3 -I csvdiff.py --data DATA_DIR --out results.json [--settings A,B] [--limit N]
+
+For each file in DATA_DIR/manifest.json:
+  1. detect the encoding (UTF-8, else Windows-1252) and the separator (the most common of , ; tab |
+     in the first line) and parse the file with Python's csv module: that is the original text of
+     every cell;
+  2. convert it to .xlsx with `soffice --headless --infilter=...` under each setting:
+       A  the documented defaults of every import option (quoted field as text off, detect special
+          numbers off, trim spaces off, evaluate formulas off, scientific notation on), language en-US
+       B  the same with "Detect special numbers" on
+  3. read the cells back from the .xlsx (zipfile + the sheet XML: type, value, number format) and
+     classify every cell whose content differs from the CSV text (see classify()).
+The .xlsx files are deleted after reading; results.json holds the per-file counts, examples and the
+column headers of changed cells.
+"""
+import argparse, csv, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
+from decimal import Decimal, InvalidOperation
+import xml.etree.ElementTree as ET
+
+csv.field_size_limit(1 << 30)
+M = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+CHARSET = {'utf-8': '76', 'cp1252': '1'}
+SETTINGS = {
+    # tokens: sep, quote, charset, first line, column formats, language, quoted-as-text,
+    # detect special numbers, (export), (export), trim spaces, (export), evaluate formulas, (BOM), sci notation
+    'A': '{sep},34,{cs},1,,1033,false,false,false,false,false,0,false,false,true',
+    'B': '{sep},34,{cs},1,,1033,false,true,false,false,false,0,false,false,true',
+}
+# What each class means for the data. "lost": the original text can't be got back from the cell.
+LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'formula', 'overflow')
+PLAIN_NUMBER = re.compile(r'-?(0|[1-9]\d*)(\.\d*[1-9])?')
+DBL_MAX = Decimal('1.7976931348623157E+308')
+DATE_CODES = re.compile(r'(?<![\\"])[ymdhs]', re.I)
+
+
+def detect(raw):
+    if raw.startswith(b'\xef\xbb\xbf'):
+        raw = raw[3:]
+    try:
+        text, enc = raw.decode('utf-8'), 'utf-8'
+    except UnicodeDecodeError:
+        text, enc = raw.decode('cp1252', errors='replace'), 'cp1252'
+    first = text.split('\n', 1)[0]
+    sep = max([',', ';', '\t', '|'], key=first.count)
+    return text, enc, sep
+
+
+def is_date_format(code):
+    if not code or code in ('General', '@'):
+        return False
+    stripped = re.sub(r'"[^"]*"|\[[^\]]*\]', '', code)
+    return bool(DATE_CODES.search(stripped)) and 'E+' not in stripped.upper()
+
+
+def to_decimal(s):
+    try:
+        d = Decimal(s.replace(',', ''))
+        return d if d.is_finite() else None
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def classify(orig, cell):
+    """orig: the CSV text of a cell. cell: (type, value, number format, formula) or None.
+    Returns None when the cell holds the same content, else a class name."""
+    o = orig.replace('\r\n', '\n').replace('\r', '\n')
+    if cell is None:
+        return None if o == '' else 'missing'
+    t, val, fmt, formula = cell
+    if formula is not None:
+        return 'formula'
+    if t in ('s', 'str', 'inlineStr'):
+        return None if val == o else 'text_changed'
+    if t == 'b':
+        return 'boolean'
+    if t == 'e':
+        return 'error'
+    # a number
+    s = o.strip()
+    if is_date_format(fmt):
+        return 'date'
+    if fmt and '%' in fmt:
+        return 'percent'
+    if fmt and '[$' in fmt:
+        return 'currency'
+    if re.fullmatch(r'[+-]?0\d+(\.\d*)?', s.replace(',', '')):
+        return 'leading_zero'
+    d0, d1 = to_decimal(s.strip('()')), to_decimal(val)
+    if d0 is None:
+        return 'number_other'
+    if s.startswith('(') and s.endswith(')'):
+        d0 = -d0
+    if abs(d0) > DBL_MAX:
+        return 'overflow'
+    if d1 is None or d0 != d1:  # Calc keeps 15 significant digits
+        return 'rounded_integer' if re.fullmatch(r'[+-]?\d+', s) else 'rounded_decimal'
+    if s.startswith('+'):
+        return 'plus_sign'
+    if 'e' in s.lower():
+        return 'scientific'
+    if ',' in s:
+        return 'thousands'
+    if s.startswith('('):
+        return 'paren_negative'
+    if s != o:
+        return 'spaces_trimmed'
+    if PLAIN_NUMBER.fullmatch(s) and s != '-0':
+        return None
+    return 'number_format'  # same value, other text: 3.50 -> 3.5, .5 -> 0.5, 1. -> 1, -0 -> 0
+
+
+def col_index(ref):
+    n = 0
+    for ch in ref:
+        if ch.isdigit():
+            break
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def read_xlsx(path):
+    """Yield (row index, {col: (type, value, format, formula)}) for every row in the first sheet."""
+    z = zipfile.ZipFile(path)
+    ss = []
+    if 'xl/sharedStrings.xml' in z.namelist():
+        for _, si in ET.iterparse(z.open('xl/sharedStrings.xml')):
+            if si.tag == M + 'si':
+                ss.append(''.join(t.text or '' for t in si.iter(M + 't')))
+                si.clear()
+    st = ET.fromstring(z.read('xl/styles.xml'))
+    fmts = {int(n.get('numFmtId')): n.get('formatCode') for n in st.iter(M + 'numFmt')}
+    builtin = {0: 'General', 49: '@', 14: 'm/d/yyyy', 9: '0%', 10: '0.00%', 11: '0.00E+00'}
+    xf = st.find(M + 'cellXfs')
+    xfs = [int(x.get('numFmtId', 0)) for x in xf.findall(M + 'xf')] if xf is not None else []
+    for _, row in ET.iterparse(z.open('xl/worksheets/sheet1.xml')):
+        if row.tag != M + 'row':
+            continue
+        cells = {}
+        for c in row.findall(M + 'c'):
+            t, s = c.get('t', 'n'), int(c.get('s', 0))
+            v, f, isel = c.find(M + 'v'), c.find(M + 'f'), c.find(M + 'is')
+            if v is not None:
+                val = v.text or ''
+            elif isel is not None:
+                val = ''.join(x.text or '' for x in isel.iter(M + 't'))
+            else:
+                continue
+            if t == 's':
+                val = ss[int(val)]
+            fid = xfs[s] if s < len(xfs) else 0
+            cells[col_index(c.get('r'))] = (t, val, fmts.get(fid, builtin.get(fid)), None if f is None else (f.text or ''))
+        yield int(row.get('r')) - 1, cells
+        row.clear()
+
+
+def convert(src, outdir, opts, profile):
+    cmd = ['soffice', f'-env:UserInstallation=file://{profile}', '--headless', '--norestore',
+           f'--infilter=Text - txt - csv (StarCalc):{opts}', '--convert-to', 'xlsx', '--outdir', outdir, src]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600, check=False)
+    out = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + '.xlsx')
+    return out if os.path.exists(out) else None
+
+
+def diff_file(text, sep, xlsx):
+    rows = list(csv.reader(io.StringIO(text, newline=''), delimiter=sep))
+    header = rows[0] if rows else []
+    counts, cols, examples, n_cells = {}, {}, {}, 0
+    seen = set()
+    for r, cells in read_xlsx(xlsx):
+        seen.add(r)
+        ref = rows[r] if r < len(rows) else []
+        for c in set(range(len(ref))) | set(cells):
+            o = ref[c] if c < len(ref) else ''
+            k = classify(o, cells.get(c))
+            if o != '':
+                n_cells += 1
+            if k:
+                counts[k] = counts.get(k, 0) + 1
+                name = header[c].strip() if c < len(header) else f'col{c + 1}'
+                cols.setdefault(k, {}).setdefault(name, 0)
+                cols[k][name] += 1
+                ex = examples.setdefault(k, [])
+                if len(ex) < 3:
+                    shown = cells.get(c)
+                    ex.append({'row': r + 1, 'col': name, 'csv': o[:60], 'cell': None if shown is None else shown[1][:60]})
+    for r, ref in enumerate(rows):  # rows the sheet left out
+        if r not in seen:
+            for c, o in enumerate(ref):
+                if o != '':
+                    n_cells += 1
+                    counts['missing'] = counts.get('missing', 0) + 1
+    return {'rows': len(rows), 'cells': n_cells, 'counts': counts, 'columns': cols, 'examples': examples}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--settings', default='A,B')
+    ap.add_argument('--limit', type=int, default=0)
+    a = ap.parse_args()
+    man = json.load(open(os.path.join(a.data, 'manifest.json')))
+    files = man['files'][:a.limit or None]
+    res = json.load(open(a.out)) if os.path.exists(a.out) else {'files': {}}
+    res['libreoffice'] = subprocess.run(['soffice', '--version'], capture_output=True, text=True).stdout.strip()
+    res['settings'] = SETTINGS
+    profile = tempfile.mkdtemp(prefix='csvdiff-lo-')
+    work = tempfile.mkdtemp(prefix='csvdiff-out-')
+    try:
+        for i, f in enumerate(files):
+            key = f['file']
+            if key in res['files'] and all(s in res['files'][key].get('settings', {}) for s in a.settings.split(',')):
+                continue
+            raw = open(os.path.join(a.data, key), 'rb').read()
+            text, enc, sep = detect(raw)
+            entry = {'catalogue': f['catalogue'], 'encoding': enc, 'sep': sep, 'bytes': f['bytes'],
+                     'truncated': f['truncated'], 'settings': {}}
+            src = os.path.join(work, key)
+            with open(src, 'wb') as fh:  # LibreOffice reads the file with the charset we name
+                fh.write(raw)
+            for name in a.settings.split(','):
+                opts = SETTINGS[name].format(sep=ord(sep), cs=CHARSET[enc])
+                t0 = time.time()
+                x = convert(src, work, opts, profile)
+                if not x:
+                    entry['settings'][name] = {'error': 'conversion failed'}
+                    continue
+                d = diff_file(text, sep, x)
+                d['seconds'] = round(time.time() - t0, 1)
+                entry['settings'][name] = d
+                os.remove(x)
+            os.remove(src)
+            res['files'][key] = entry
+            json.dump(res, open(a.out, 'w'), indent=None, separators=(',', ':'))
+            print(i + 1, key, enc, repr(sep), {k: v.get('counts') for k, v in entry['settings'].items()}, flush=True)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
+        shutil.rmtree(work, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    main()

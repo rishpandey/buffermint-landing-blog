@@ -1,0 +1,105 @@
+"""Tests for csvdiff.py. python3 -I -m unittest test_csvdiff  (the LibreOffice tests need soffice)."""
+import json, os, shutil, subprocess, sys, tempfile, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csvdiff  # noqa: E402
+
+PILOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pilot.csv')
+
+
+class Classify(unittest.TestCase):
+    def n(self, val, fmt='General'):
+        return ('n', val, fmt, None)
+
+    def test_unchanged(self):
+        for o, v in [('5', '5'), ('-7', '-7'), ('0.5', '0.5'), ('1234567890123456', '1234567890123456'), ('0', '0')]:
+            self.assertIsNone(csvdiff.classify(o, self.n(v)), o)
+        self.assertIsNone(csvdiff.classify('abc', ('s', 'abc', 'General', None)))
+        self.assertIsNone(csvdiff.classify('a\r\nb', ('s', 'a\nb', 'General', None)))
+        self.assertIsNone(csvdiff.classify('', None))
+
+    def test_lost(self):
+        self.assertEqual(csvdiff.classify('007', self.n('7')), 'leading_zero')
+        self.assertEqual(csvdiff.classify('00', self.n('0')), 'leading_zero')
+        self.assertEqual(csvdiff.classify('-007', self.n('-7')), 'leading_zero')
+        self.assertEqual(csvdiff.classify('12345678901234567', self.n('12345678901234600')), 'rounded_integer')
+        self.assertEqual(csvdiff.classify('9999999999999999', self.n('10000000000000000')), 'rounded_integer')
+        self.assertEqual(csvdiff.classify('45.48664778981412', self.n('45.4866477898141')), 'rounded_decimal')
+        self.assertEqual(csvdiff.classify('+44', self.n('44')), 'plus_sign')
+        self.assertEqual(csvdiff.classify('=1+1', ('n', '2', 'General', '1+1')), 'formula')
+        self.assertEqual(csvdiff.classify('1E400', self.n('1.7976931348623157E+308', '@')), 'overflow')
+
+    def test_same_value_other_text(self):
+        self.assertEqual(csvdiff.classify('3.50', self.n('3.5')), 'number_format')
+        self.assertEqual(csvdiff.classify('.5', self.n('0.5')), 'number_format')
+        self.assertEqual(csvdiff.classify('-0', self.n('0')), 'number_format')
+        self.assertEqual(csvdiff.classify('1,234', self.n('1234')), 'thousands')
+        self.assertEqual(csvdiff.classify('1E5', self.n('100000')), 'scientific')
+        self.assertEqual(csvdiff.classify(' 5 ', self.n('5')), 'spaces_trimmed')
+        self.assertEqual(csvdiff.classify('(12)', self.n('-12')), 'paren_negative')
+
+    def test_types(self):
+        self.assertEqual(csvdiff.classify('2024-03-05', self.n('45356', 'yyyy\\-mm\\-dd')), 'date')
+        self.assertEqual(csvdiff.classify('12:30', self.n('0.52', 'hh:mm:ss\\ AM/PM')), 'date')
+        self.assertEqual(csvdiff.classify('5%', self.n('0.05', '0.00%')), 'percent')
+        self.assertEqual(csvdiff.classify('$5', self.n('5', '[$$-409]#,##0.00')), 'currency')
+        self.assertEqual(csvdiff.classify('TRUE', ('b', '1', 'x', None)), 'boolean')
+        self.assertEqual(csvdiff.classify('x', None), 'missing')
+        self.assertFalse(csvdiff.is_date_format('0.00E+00'))
+        self.assertFalse(csvdiff.is_date_format('"Day"0'))
+
+    def test_detect(self):
+        self.assertEqual(csvdiff.detect(b'\xef\xbb\xbfa;b\n1;2\n')[1:], ('utf-8', ';'))
+        self.assertEqual(csvdiff.detect('caf\xe9,b\n'.encode('cp1252'))[1:], ('cp1252', ','))
+
+
+@unittest.skipUnless(shutil.which('soffice'), 'needs LibreOffice')
+class Pilot(unittest.TestCase):
+    """The pilot file holds one example of each change; this is what decided which classes to report."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        shutil.copy(PILOT, os.path.join(cls.tmp, 'pilot.csv'))
+        json.dump({'files': [{'file': 'pilot.csv', 'catalogue': 'pilot', 'bytes': 1, 'truncated': False}]},
+                  open(os.path.join(cls.tmp, 'manifest.json'), 'w'))
+        out = os.path.join(cls.tmp, 'r.json')
+        subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(PILOT), 'csvdiff.py'),
+                        '--data', cls.tmp, '--out', out], check=True, capture_output=True)
+        cls.r = json.load(open(out))['files']['pilot.csv']['settings']
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def cols(self, s, k):
+        return set(self.r[s]['columns'].get(k, {}))
+
+    def test_defaults(self):
+        self.assertEqual(self.cols('A', 'leading_zero'), {'id', 'zip', 'phone', 'neg_zero'})
+        self.assertEqual(self.cols('A', 'rounded_integer'), {'longnum', 'over_2_53'})
+        self.assertEqual(self.cols('A', 'rounded_decimal'), {'decimals'})
+        self.assertEqual(self.cols('A', 'plus_sign'), {'plus'})
+        self.assertEqual(self.cols('A', 'date'), {'iso_date'})
+        self.assertEqual(self.cols('A', 'scientific'), {'sci', 'sci2'})
+        self.assertEqual(self.cols('A', 'thousands'), {'thousands'})
+        self.assertEqual(self.cols('A', 'number_format'), {'dec', 'ver'})
+        self.assertEqual(self.cols('A', 'spaces_trimmed'), {'num_spaces'})
+        self.assertNotIn('formula', self.r['A']['counts'])  # evaluate formulas off
+        self.assertNotIn('text_changed', self.r['A']['counts'])  # text, padded text and line breaks kept
+
+    def test_special_numbers(self):
+        self.assertEqual(self.cols('B', 'date'), {'iso_date', 'us_date', 'month_year', 'fraction', 'time'})
+        self.assertEqual(self.cols('B', 'percent'), {'pct'})
+        self.assertEqual(self.cols('B', 'boolean'), {'bool'})
+        self.assertEqual(self.cols('B', 'currency'), {'dollar'})
+        self.assertEqual(self.cols('B', 'overflow'), {'huge'})
+        # what stays text in both: day-first dates, 5-Mar, gene names, ranges, hex, dotted dates
+        for s in 'AB':
+            changed = set().union(*[set(v) for v in self.r[s]['columns'].values()])
+            for c in ('dmy', 'short_date', 'range', 'gene', 'hex', 'dot_date', 'card', 'padded'):
+                self.assertNotIn(c, changed, (s, c))
+
+
+if __name__ == '__main__':
+    unittest.main()
