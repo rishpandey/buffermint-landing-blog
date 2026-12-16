@@ -88,6 +88,15 @@ class Pilot(unittest.TestCase):
         self.assertNotIn('formula', self.r['A']['counts'])  # evaluate formulas off
         self.assertNotIn('text_changed', self.r['A']['counts'])  # text, padded text and line breaks kept
 
+    def test_dates_by_language(self):
+        # day_first holds 13/05/2019 and 03/05/2019: in US English Calc reads the second as 5 March
+        self.assertEqual(self.r['B']['columns'].get('date_swapped'), {'day_first': 1})
+        self.assertEqual(self.r['B']['columns']['date'].get('day_first'), None)
+        # in British English (setting C for the pilot) it reads 3 May, so nothing is swapped
+        self.assertNotIn('date_swapped', self.r['C']['counts'])
+        self.assertEqual(self.r['C']['columns']['date'].get('day_first'), 2)
+        self.assertEqual(self.r['A']['columns'].get('date', {}).get('day_first'), None)
+
     def test_special_numbers(self):
         self.assertEqual(self.cols('B', 'date'), {'iso_date', 'us_date', 'month_year', 'fraction', 'time'})
         self.assertEqual(self.cols('B', 'percent'), {'pct'})

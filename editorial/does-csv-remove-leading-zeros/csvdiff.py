@@ -10,12 +10,13 @@ For each file in DATA_DIR/manifest.json:
        A  the documented defaults of every import option (quoted field as text off, detect special
           numbers off, trim spaces off, evaluate formulas off, scientific notation on), language en-US
        B  the same with "Detect special numbers" on
+     C  B in the English of the catalogue's country (en-CA, en-GB, en-AU)
   3. read the cells back from the .xlsx (zipfile + the sheet XML: type, value, number format) and
      classify every cell whose content differs from the CSV text (see classify()).
 The .xlsx files are deleted after reading; results.json holds the per-file counts, examples and the
 column headers of changed cells.
 """
-import argparse, csv, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
+import argparse, csv, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 from decimal import Decimal, InvalidOperation
 import xml.etree.ElementTree as ET
 
@@ -27,9 +28,14 @@ SETTINGS = {
     # detect special numbers, (export), (export), trim spaces, (export), evaluate formulas, (BOM), sci notation
     'A': '{sep},34,{cs},1,,1033,false,false,false,false,false,0,false,false,true',
     'B': '{sep},34,{cs},1,,1033,false,true,false,false,false,0,false,false,true',
+    'C': '{sep},34,{cs},1,,{lang},false,true,false,false,false,0,false,false,true',
 }
+# C: B in the English of the catalogue's own country (Microsoft language ids, as the import filter takes)
+LANG = {'ca': 4105, 'uk': 2057, 'au': 3081, 'pilot': 2057}
+SLASH_DATE = re.compile(r'\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})(\s.*)?')
+EPOCH = datetime.date(1899, 12, 30)
 # What each class means for the data. "lost": the original text can't be got back from the cell.
-LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'formula', 'overflow')
+LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'formula', 'overflow', 'date_swapped')
 PLAIN_NUMBER = re.compile(r'-?(0|[1-9]\d*)(\.\d*[1-9])?')
 DBL_MAX = Decimal('1.7976931348623157E+308')
 DATE_CODES = re.compile(r'(?<![\\"])[ymdhs]', re.I)
@@ -72,7 +78,11 @@ def classify(orig, cell):
     if formula is not None:
         return 'formula'
     if t in ('s', 'str', 'inlineStr'):
-        return None if val == o else 'text_changed'
+        if val == o:
+            return None
+        if ' '.join(val.split()) == ' '.join(o.split()):
+            return 'text_whitespace'  # e.g. a line break at the end of a cell dropped
+        return 'text_changed'  # the two parsers read a malformed line differently
     if t == 'b':
         return 'boolean'
     if t == 'e':
@@ -168,12 +178,29 @@ def diff_file(text, sep, xlsx):
     header = rows[0] if rows else []
     counts, cols, examples, n_cells = {}, {}, {}, 0
     seen = set()
+    order = {}  # column -> {'dmy': n, 'mdy': n} day-first-only / month-first-only values (left as text or not)
+    read_as = {}  # column -> {'mdy': n, 'dmy': n} slash dates Calc turned into a date, by how it read them
     for r, cells in read_xlsx(xlsx):
         seen.add(r)
         ref = rows[r] if r < len(rows) else []
         for c in set(range(len(ref))) | set(cells):
             o = ref[c] if c < len(ref) else ''
             k = classify(o, cells.get(c))
+            m = SLASH_DATE.fullmatch(o)
+            if m:
+                a_, b_ = int(m.group(1)), int(m.group(2))
+                if a_ > 12 >= b_:
+                    order.setdefault(c, {}).setdefault('dmy', 0); order[c]['dmy'] += 1
+                elif b_ > 12 >= a_:
+                    order.setdefault(c, {}).setdefault('mdy', 0); order[c]['mdy'] += 1
+                if k == 'date' and a_ <= 12 and b_ <= 12 and a_ != b_:
+                    try:
+                        d = EPOCH + datetime.timedelta(days=int(float(cells[c][1])))
+                        how = 'mdy' if (d.month, d.day) == (a_, b_) else 'dmy' if (d.month, d.day) == (b_, a_) else None
+                    except (ValueError, OverflowError):
+                        how = None
+                    if how:
+                        read_as.setdefault(c, {}).setdefault(how, 0); read_as[c][how] += 1
             if o != '':
                 n_cells += 1
             if k:
@@ -191,6 +218,22 @@ def diff_file(text, sep, xlsx):
                 if o != '':
                     n_cells += 1
                     counts['missing'] = counts.get('missing', 0) + 1
+    # A slash date Calc read month-first in a column that also holds a day-first-only date (13/05/2019)
+    # was swapped, and the other way round: 03/05/2019 became 5 March in a column of 3 May dates.
+    for c, how in read_as.items():
+        ev = order.get(c, {})
+        wrong = (how.get('mdy', 0) if ev.get('dmy') and not ev.get('mdy') else 0) + \
+                (how.get('dmy', 0) if ev.get('mdy') and not ev.get('dmy') else 0)
+        if wrong:
+            name = header[c].strip() if c < len(header) else f'col{c + 1}'
+            counts['date'] -= wrong
+            cols['date'][name] -= wrong
+            if not counts['date']:
+                del counts['date']
+            if not cols['date'][name]:
+                del cols['date'][name]
+            counts['date_swapped'] = counts.get('date_swapped', 0) + wrong
+            cols.setdefault('date_swapped', {})[name] = wrong
     return {'rows': len(rows), 'cells': n_cells, 'counts': counts, 'columns': cols, 'examples': examples}
 
 
@@ -198,7 +241,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', required=True)
     ap.add_argument('--out', required=True)
-    ap.add_argument('--settings', default='A,B')
+    ap.add_argument('--settings', default='A,B,C')
     ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.data, 'manifest.json')))
@@ -206,6 +249,7 @@ def main():
     res = json.load(open(a.out)) if os.path.exists(a.out) else {'files': {}}
     res['libreoffice'] = subprocess.run(['soffice', '--version'], capture_output=True, text=True).stdout.strip()
     res['settings'] = SETTINGS
+    res['languages'] = LANG
     profile = tempfile.mkdtemp(prefix='csvdiff-lo-')
     work = tempfile.mkdtemp(prefix='csvdiff-out-')
     try:
@@ -221,7 +265,7 @@ def main():
             with open(src, 'wb') as fh:  # LibreOffice reads the file with the charset we name
                 fh.write(raw)
             for name in a.settings.split(','):
-                opts = SETTINGS[name].format(sep=ord(sep), cs=CHARSET[enc])
+                opts = SETTINGS[name].format(sep=ord(sep), cs=CHARSET[enc], lang=LANG.get(f['catalogue'], 1033))
                 t0 = time.time()
                 x = convert(src, work, opts, profile)
                 if not x:
