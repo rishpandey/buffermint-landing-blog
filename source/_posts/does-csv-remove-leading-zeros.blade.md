@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/does-csv-remove-leading-zeros-cover-8a5800-1200.jpeg
+featured_thumbnail: assets/img/uploads/does-csv-remove-leading-zeros-cover-8a5800-600.jpeg
 title: "Does CSV remove leading zeros? We opened 501 files to see"
 seo_description: "Does CSV remove leading zeros? We opened 501 government CSV files and compared 69 million cells: zeros went from 1 file in 25, dates did worse."
 keyword: does csv remove leading zeros

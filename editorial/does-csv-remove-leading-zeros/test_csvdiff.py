@@ -176,5 +176,30 @@ class Fixes(unittest.TestCase):
         self.assertEqual([row[c][1] for c in range(3)], ['02134', '2134', '+4420'])
 
 
+class SavedResults(unittest.TestCase):
+    """The post's numbers come from these files: they must still agree with each other."""
+    HERE = os.path.dirname(os.path.abspath(__file__))
+
+    def load(self, name):
+        return json.load(open(os.path.join(self.HERE, name)))
+
+    def test_summary_comes_from_results(self):
+        out = subprocess.run([sys.executable, '-I', 'summarize.py', 'results.json', 'manifest.json'], cwd=self.HERE,
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), self.load('summary.json'))
+
+    def test_setting_q_is_a_with_quoted_as_text(self):
+        a, q = csvdiff.SETTINGS['A'].split(','), csvdiff.SETTINGS['Q'].split(',')
+        self.assertEqual(q[6], 'true')
+        self.assertEqual(a[:6] + a[7:], q[:6] + q[7:])
+
+    def test_quoted_run_covers_every_zero_losing_file(self):
+        q, s = self.load('quoted.json'), self.load('summary.json')['settings']['A']['classes']['leading_zero']
+        self.assertEqual(len(q['files']), s['files'])
+        self.assertEqual(q['cells_A'], s['cells'])
+        self.assertEqual(q['files_saved'], sum(1 for v in q['files'].values() if v['Q'] == 0))
+        self.assertTrue(all(v['Q'] <= v['A'] for v in q['files'].values()))
+
+
 if __name__ == '__main__':
     unittest.main()
