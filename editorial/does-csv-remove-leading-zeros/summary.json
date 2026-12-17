@@ -1,0 +1,2623 @@
+{
+ "libreoffice": "LibreOffice 26.2.6.3 620(Build:3)",
+ "files": 501,
+ "by_catalogue": {
+  "ca": 167,
+  "uk": 167,
+  "au": 167
+ },
+ "rejected": 941,
+ "rejected_why": {
+  "download": 639,
+  "licence not open": 302
+ },
+ "truncated": 26,
+ "bytes": 820528240,
+ "cells": 69047507,
+ "encodings": {
+  "utf-8": 419,
+  "cp1252": 82
+ },
+ "separators": {
+  ",": 491,
+  "|": 1,
+  "\t": 1,
+  ";": 8
+ },
+ "settings": {
+  "A": {
+   "files": 501,
+   "failed": 0,
+   "files_with_lost_information": 21,
+   "files_with_any_change": 198,
+   "lost_by_catalogue": {
+    "ca": 9,
+    "uk": 6,
+    "au": 6
+   },
+   "classes": {
+    "date": {
+     "files": 94,
+     "cells": 2278873,
+     "columns": 171
+    },
+    "leading_zero": {
+     "files": 20,
+     "cells": 305305,
+     "columns": 29
+    },
+    "number_format": {
+     "files": 51,
+     "cells": 853877,
+     "columns": 139
+    },
+    "plus_sign": {
+     "files": 2,
+     "cells": 2,
+     "columns": 2
+    },
+    "rounded_decimal": {
+     "files": 15,
+     "cells": 296126,
+     "columns": 25
+    },
+    "scientific": {
+     "files": 9,
+     "cells": 6713,
+     "columns": 16
+    },
+    "spaces_trimmed": {
+     "files": 9,
+     "cells": 108577,
+     "columns": 33
+    },
+    "text_changed": {
+     "files": 10,
+     "cells": 358,
+     "columns": 10
+    },
+    "text_whitespace": {
+     "files": 11,
+     "cells": 49,
+     "columns": 14
+    },
+    "thousands": {
+     "files": 35,
+     "cells": 29188,
+     "columns": 61
+    }
+   },
+   "leading_zero_columns_by_kind": {
+    "code or ID": 14,
+    "other": 10,
+    "phone": 3,
+    "date or time part": 1,
+    "postcode": 1
+   },
+   "leading_zero_columns": [
+    "au-0018.csv: BD_PER_ADD_PCODE (36)",
+    "au-0031.csv: Model (714)",
+    "au-0066.csv: industry_anzsic4_code (4)",
+    "au-0068.csv: evcnumber (42)",
+    "au-0070.csv: phone_number (1)",
+    "au-0097.csv: public_telephone_no (2)",
+    "ca-0004.csv: HS10-SH10 (6869)",
+    "ca-0009.csv: DISTRICT_NUMBER (71766)",
+    "ca-0009.csv: SCHOOL_NUMBER (59441)",
+    "ca-0018.csv: Section/Section (81)",
+    "ca-0018.csv: Statistical Area/Zone statistique (81)",
+    "ca-0050.csv: Protected Date (42)",
+    "ca-0064.csv: Code_geographique (909)",
+    "ca-0065.csv: cod_niv_2 (50860)",
+    "ca-0065.csv: cod_sous_t (55597)",
+    "ca-0065.csv: cod_type_d (55308)",
+    "ca-0065.csv: num_refrn_ (2802)",
+    "ca-0091.csv: BOULDER_ID (63)",
+    "ca-0101.csv: GEOLG_AFLR (11)",
+    "ca-0101.csv: VALR_PROP2 (1)",
+    "ca-0124.csv: Min-code (230)",
+    "uk-0006.csv: Reporting Senior Post (283)",
+    "uk-0029.csv: releases/0/buyer/contactPoint/telephone (11)",
+    "uk-0029.csv: releases/0/tender/items/0/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/1/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/2/classification/id (1)",
+    "uk-0032.csv: Reference (5)",
+    "uk-0040.csv: Transaction Number (82)",
+    "uk-0049.csv: Transaction Number (61)"
+   ],
+   "date_swapped_columns": [],
+   "examples": {
+    "date": [
+     {
+      "row": 2,
+      "col": "DATE SIGNATURE",
+      "csv": "2014-02-11",
+      "cell": "41681",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "DATE SIGNATURE",
+      "csv": "2012-01-23",
+      "cell": "40931",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 4,
+      "col": "DATE SIGNATURE",
+      "csv": "2012-01-10",
+      "cell": "40918",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 2,
+      "col": "Week ending",
+      "csv": "2020-12-19",
+      "cell": "44184",
+      "file": "ca-0019.csv"
+     },
+     {
+      "row": 3,
+      "col": "Week ending",
+      "csv": "2020-12-26",
+      "cell": "44191",
+      "file": "ca-0019.csv"
+     },
+     {
+      "row": 4,
+      "col": "Week ending",
+      "csv": "2021-01-02",
+      "cell": "44198",
+      "file": "ca-0019.csv"
+     },
+     {
+      "row": 2,
+      "col": "Legislation Date",
+      "csv": "1982-03-16",
+      "cell": "30026",
+      "file": "ca-0050.csv"
+     },
+     {
+      "row": 3,
+      "col": "Legislation Date",
+      "csv": "1971-07-19",
+      "cell": "26133",
+      "file": "ca-0050.csv"
+     }
+    ],
+    "leading_zero": [
+     {
+      "row": 2,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 3,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 4,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 214,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 215,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 216,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 2,
+      "col": "Statistical Area/Zone statistique",
+      "csv": "00",
+      "cell": "0",
+      "file": "ca-0018.csv"
+     },
+     {
+      "row": 2,
+      "col": "Section/Section",
+      "csv": "006",
+      "cell": "6",
+      "file": "ca-0018.csv"
+     }
+    ],
+    "number_format": [
+     {
+      "row": 2,
+      "col": "Both sexes",
+      "csv": "398.0",
+      "cell": "398",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Male",
+      "csv": "229.0",
+      "cell": "229",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Female",
+      "csv": "169.0",
+      "cell": "169",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 4,
+      "col": "Credit_moyen",
+      "csv": "1436.60",
+      "cell": "1436.6",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 6,
+      "col": "Credit_moyen",
+      "csv": "1500.00",
+      "cell": "1500",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 30,
+      "col": "Credit_moyen",
+      "csv": "1341.10",
+      "cell": "1341.1",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 2,
+      "col": "MONTANT",
+      "csv": "315000.00",
+      "cell": "315000",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "MONTANT",
+      "csv": "50000.00",
+      "cell": "50000",
+      "file": "ca-0013.csv"
+     }
+    ],
+    "plus_sign": [
+     {
+      "row": 2,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+441442228263",
+      "cell": "441442228263",
+      "file": "uk-0029.csv"
+     },
+     {
+      "row": 4,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+443701924000",
+      "cell": "443701924000",
+      "file": "uk-0035.csv"
+     }
+    ],
+    "rounded_decimal": [
+     {
+      "row": 2,
+      "col": "SUPERFICIE",
+      "csv": "82959592.27149466",
+      "cell": "82959592.2714947",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "SUPERFICIE",
+      "csv": "18646134.97848638",
+      "cell": "18646134.9784864",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 4,
+      "col": "SUPERFICIE",
+      "csv": "36271589.25600784",
+      "cell": "36271589.2560078",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "Shape__Length",
+      "csv": "31443.218517677207",
+      "cell": "31443.2185176772",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 4,
+      "col": "Shape__Length",
+      "csv": "18753.12058386935",
+      "cell": "18753.1205838694",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 5,
+      "col": "Shape__Length",
+      "csv": "66772.59328445909",
+      "cell": "66772.5932844591",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 2,
+      "col": "XNAD83MTM6",
+      "csv": "230407.6052000001",
+      "cell": "230407.6052",
+      "file": "ca-0084.csv"
+     },
+     {
+      "row": 3,
+      "col": "XNAD83MTM6",
+      "csv": "230663.15720000025",
+      "cell": "230663.1572",
+      "file": "ca-0084.csv"
+     }
+    ],
+    "scientific": [
+     {
+      "row": 16877,
+      "col": "MONTANT",
+      "csv": "1.083310581E7",
+      "cell": "10833105.81",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 17080,
+      "col": "MONTANT",
+      "csv": "3.00219331E7",
+      "cell": "30021933.1",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 2757,
+      "col": "S Vertical habitat",
+      "csv": "1.80021959307004e-05",
+      "cell": "1.80021959307004E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2758,
+      "col": "S Vertical habitat",
+      "csv": "9.80578479160553e-05",
+      "cell": "9.80578479160553E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2777,
+      "col": "S Vertical habitat",
+      "csv": "8.18309563773762e-05",
+      "cell": "8.18309563773762E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     }
+    ],
+    "spaces_trimmed": [
+     {
+      "row": 67,
+      "col": "AMOUNT",
+      "csv": " 72 ",
+      "cell": "72",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 99,
+      "col": "AMOUNT",
+      "csv": " 50 ",
+      "cell": "50",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 174,
+      "col": "AMOUNT",
+      "csv": " 600 ",
+      "cell": "600",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 111,
+      "col": "Latitude",
+      "csv": "43.203826\n",
+      "cell": "43.203826",
+      "file": "ca-0059.csv"
+     },
+     {
+      "row": 7028,
+      "col": "Montant d'incitatif admissible (en dollars)",
+      "csv": " 625",
+      "cell": "625",
+      "file": "ca-0078.csv"
+     },
+     {
+      "row": 5305,
+      "col": "BOULDER_ID",
+      "csv": " 5670",
+      "cell": "5670",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 5705,
+      "col": "BOULDER_ID",
+      "csv": " 5666",
+      "cell": "5666",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 137,
+      "col": "PUISARDID",
+      "csv": "18663 ",
+      "cell": "18663",
+      "file": "ca-0097.csv"
+     }
+    ],
+    "text_changed": [
+     {
+      "row": 56,
+      "col": "WKT",
+      "csv": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "cell": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 98,
+      "col": "WKT",
+      "csv": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "cell": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 147,
+      "col": "WKT",
+      "csv": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "cell": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 42504,
+      "col": "ENTREPRENEUR",
+      "csv": "PIERRE LAFLEUR RENO V ART\"",
+      "cell": "PIERRE LAFLEUR \"RENO V ART",
+      "file": "ca-0071.csv"
+     },
+     {
+      "row": 1278,
+      "col": "Road Number (Signed) (Numéro de la route (nombre algébrique))",
+      "csv": "663\u001f",
+      "cell": "663_x001f_",
+      "file": "ca-0156.csv"
+     },
+     {
+      "row": 67,
+      "col": "Summary",
+      "csv": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "cell": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "file": "uk-0099.csv"
+     },
+     {
+      "row": 823,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "education and learning > en > 14to19/optionsat16/  it\u0019s your",
+      "cell": "education and learning > en > 14to19/optionsat16/  it_x0019_",
+      "file": "uk-0145.csv"
+     },
+     {
+      "row": 6172,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "home and community > cy >   y cartref a\u0019r gymuned : directgo",
+      "cell": "home and community > cy >   y cartref a_x0019_r gymuned : di",
+      "file": "uk-0145.csv"
+     }
+    ],
+    "text_whitespace": [
+     {
+      "row": 1,
+      "col": "Province/Canada",
+      "csv": "Province/Canada\n",
+      "cell": "Province/Canada",
+      "file": "ca-0030.csv"
+     },
+     {
+      "row": 4,
+      "col": "Name_Nom",
+      "csv": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est\n",
+      "cell": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 5,
+      "col": "Etiquette_f",
+      "csv": "Troisième Lac Vermilion \n",
+      "cell": "Troisième Lac Vermilion ",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 6,
+      "col": "Etiquette_f",
+      "csv": "Lac Minnewanka\n",
+      "cell": "Lac Minnewanka",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 23,
+      "col": "Alberta (open.alberta.ca)",
+      "csv": "Mots-clés (O)\n",
+      "cell": "Mots-clés (O)",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 25,
+      "col": "Description de l’élément",
+      "csv": "La description du public ou du groupe de personnes visés par",
+      "cell": "La description du public ou du groupe de personnes visés par",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 2,
+      "col": "description",
+      "csv": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "cell": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "file": "ca-0120.csv"
+     },
+     {
+      "row": 2,
+      "col": "instruction",
+      "csv": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "cell": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "file": "ca-0120.csv"
+     }
+    ],
+    "thousands": [
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,060",
+      "cell": "7060",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,794",
+      "cell": "7794",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "",
+      "csv": "9,671",
+      "cell": "9671",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "AMOUNT",
+      "csv": " 109,500 ",
+      "cell": "109500",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 7,
+      "col": "AMOUNT",
+      "csv": " 68,990 ",
+      "cell": "68990",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 8,
+      "col": "AMOUNT",
+      "csv": " 67,375 ",
+      "cell": "67375",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 3,
+      "col": "Value",
+      "csv": "32,948",
+      "cell": "32948",
+      "file": "ca-0066.csv"
+     },
+     {
+      "row": 4,
+      "col": "Value",
+      "csv": "1,836",
+      "cell": "1836",
+      "file": "ca-0066.csv"
+     }
+    ]
+   }
+  },
+  "B": {
+   "files": 501,
+   "failed": 0,
+   "files_with_lost_information": 58,
+   "files_with_any_change": 280,
+   "lost_by_catalogue": {
+    "ca": 14,
+    "uk": 16,
+    "au": 28
+   },
+   "classes": {
+    "boolean": {
+     "files": 15,
+     "cells": 38526,
+     "columns": 28
+    },
+    "currency": {
+     "files": 18,
+     "cells": 7897,
+     "columns": 24
+    },
+    "date": {
+     "files": 166,
+     "cells": 3065223,
+     "columns": 279
+    },
+    "date_swapped": {
+     "files": 37,
+     "cells": 153691,
+     "columns": 45
+    },
+    "leading_zero": {
+     "files": 20,
+     "cells": 305305,
+     "columns": 29
+    },
+    "number_format": {
+     "files": 51,
+     "cells": 853877,
+     "columns": 139
+    },
+    "overflow": {
+     "files": 2,
+     "cells": 56,
+     "columns": 3
+    },
+    "percent": {
+     "files": 33,
+     "cells": 10664,
+     "columns": 115
+    },
+    "plus_sign": {
+     "files": 2,
+     "cells": 2,
+     "columns": 2
+    },
+    "rounded_decimal": {
+     "files": 15,
+     "cells": 296126,
+     "columns": 25
+    },
+    "scientific": {
+     "files": 9,
+     "cells": 6713,
+     "columns": 16
+    },
+    "spaces_trimmed": {
+     "files": 9,
+     "cells": 108577,
+     "columns": 33
+    },
+    "text_changed": {
+     "files": 10,
+     "cells": 358,
+     "columns": 10
+    },
+    "text_whitespace": {
+     "files": 11,
+     "cells": 49,
+     "columns": 14
+    },
+    "thousands": {
+     "files": 35,
+     "cells": 29188,
+     "columns": 61
+    },
+    "trailing_sign": {
+     "files": 5,
+     "cells": 2477,
+     "columns": 5
+    }
+   },
+   "leading_zero_columns_by_kind": {
+    "code or ID": 14,
+    "other": 10,
+    "phone": 3,
+    "date or time part": 1,
+    "postcode": 1
+   },
+   "leading_zero_columns": [
+    "au-0018.csv: BD_PER_ADD_PCODE (36)",
+    "au-0031.csv: Model (714)",
+    "au-0066.csv: industry_anzsic4_code (4)",
+    "au-0068.csv: evcnumber (42)",
+    "au-0070.csv: phone_number (1)",
+    "au-0097.csv: public_telephone_no (2)",
+    "ca-0004.csv: HS10-SH10 (6869)",
+    "ca-0009.csv: DISTRICT_NUMBER (71766)",
+    "ca-0009.csv: SCHOOL_NUMBER (59441)",
+    "ca-0018.csv: Section/Section (81)",
+    "ca-0018.csv: Statistical Area/Zone statistique (81)",
+    "ca-0050.csv: Protected Date (42)",
+    "ca-0064.csv: Code_geographique (909)",
+    "ca-0065.csv: cod_niv_2 (50860)",
+    "ca-0065.csv: cod_sous_t (55597)",
+    "ca-0065.csv: cod_type_d (55308)",
+    "ca-0065.csv: num_refrn_ (2802)",
+    "ca-0091.csv: BOULDER_ID (63)",
+    "ca-0101.csv: GEOLG_AFLR (11)",
+    "ca-0101.csv: VALR_PROP2 (1)",
+    "ca-0124.csv: Min-code (230)",
+    "uk-0006.csv: Reporting Senior Post (283)",
+    "uk-0029.csv: releases/0/buyer/contactPoint/telephone (11)",
+    "uk-0029.csv: releases/0/tender/items/0/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/1/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/2/classification/id (1)",
+    "uk-0032.csv: Reference (5)",
+    "uk-0040.csv: Transaction Number (82)",
+    "uk-0049.csv: Transaction Number (61)"
+   ],
+   "date_swapped_columns": [
+    "au-0000.csv: Award contract date (9)",
+    "au-0001.csv: Award contract date (47)",
+    "au-0007.csv: Date (18)",
+    "au-0018.csv: BD_PER_END_DT (2059)",
+    "au-0018.csv: BD_PER_START_DT (2621)",
+    "au-0021.csv: Award contract date (1)",
+    "au-0021.csv: Commence date (1)",
+    "au-0022.csv: Award contract date (2141)",
+    "au-0025.csv: Date gift given (37)",
+    "au-0026.csv: Award contract date (19)",
+    "au-0031.csv: Decommission Date (523)",
+    "au-0031.csv: Installation Date (1682)",
+    "au-0039.csv: Tidal Station Number                       = (509)",
+    "au-0057.csv: Tidal Station Number                       = (19008)",
+    "au-0068.csv: collect_da (765)",
+    "au-0083.csv: Date Given or Received (16)",
+    "au-0093.csv: Award contract date (1111)",
+    "au-0103.csv: defect_closed_date (1119)",
+    "au-0103.csv: inspection_date (1543)",
+    "au-0109.csv: Award contract date (90)",
+    "au-0114.csv: Date (325)",
+    "au-0144.csv: Tidal Station Number                       = (19007)",
+    "au-0150.csv: Award contract date (33)",
+    "au-0151.csv: Actual start date (3)",
+    "au-0155.csv: Award contract date (33)",
+    "au-0166.csv: Funding agreement end (9)",
+    "au-0166.csv: Funding agreement start (11)",
+    "ca-0015.csv: Date and Time (99622)",
+    "ca-0162.csv: Date (362)",
+    "uk-0003.csv: LAST_INSPECTED_DATE (38)",
+    "uk-0003.csv: START_DATE (38)",
+    "uk-0031.csv: Audit Date (152)",
+    "uk-0031.csv: Next Audit Date (166)",
+    "uk-0032.csv: Date (1)",
+    "uk-0040.csv: Date (37)",
+    "uk-0046.csv: POSTING DATE (12)",
+    "uk-0048.csv: Date (31)",
+    "uk-0049.csv: Paid Date (29)",
+    "uk-0060.csv: Transaction Date (18)",
+    "uk-0068.csv: GL Date (376)",
+    "uk-0069.csv: Transaction value date (50)",
+    "uk-0139.csv: Date Paid / Cleared (5)",
+    "uk-0139.csv: Invoice Date (4)",
+    "uk-0147.csv: Date RCA Received (9)",
+    "uk-0151.csv: POSTING DATE (1)"
+   ],
+   "examples": {
+    "boolean": [
+     {
+      "row": 3246,
+      "col": "Partie_specifique",
+      "csv": "False",
+      "cell": "0",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 2,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 2,
+      "col": "IsDead",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 3,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 2,
+      "col": "END_DATED",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "MAINTENANCE_POLICY_EXCEPTION",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 3,
+      "col": "END_DATED",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0004.csv"
+     }
+    ],
+    "currency": [
+     {
+      "row": 2,
+      "col": "Cout total",
+      "csv": " $1,416,900.50 ",
+      "cell": "1416900.5",
+      "file": "ca-0037.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cost O&M - Cout non-salaire",
+      "csv": "$4,099",
+      "cell": "4099",
+      "file": "ca-0038.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cost Salaries - Cout salaire",
+      "csv": "$19,395.67",
+      "cell": "19395.67",
+      "file": "ca-0038.csv"
+     },
+     {
+      "row": 2,
+      "col": "Coût de l'approvisionnement par $100 de contrats attribués",
+      "csv": "$0.97",
+      "cell": "0.97",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cible",
+      "csv": "$1.75",
+      "cell": "1.75",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 3,
+      "col": "Coût de l'approvisionnement par $100 de contrats attribués",
+      "csv": "$0.85",
+      "cell": "0.85",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 2,
+      "col": "Contract value",
+      "csv": "$10,736.00",
+      "cell": "10736",
+      "file": "au-0000.csv"
+     },
+     {
+      "row": 3,
+      "col": "Contract value",
+      "csv": "$29,962.50",
+      "cell": "29962.5",
+      "file": "au-0000.csv"
+     }
+    ],
+    "date": [
+     {
+      "row": 10,
+      "col": "col2",
+      "csv": "April 2024",
+      "cell": "45383",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 10,
+      "col": "col3",
+      "csv": "May 2024",
+      "cell": "45413",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 10,
+      "col": "col4",
+      "csv": "June 2024",
+      "cell": "45444",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 3,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 4,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 5,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 2,
+      "col": "DATE SIGNATURE",
+      "csv": "2014-02-11",
+      "cell": "41681",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "DATE SIGNATURE",
+      "csv": "2012-01-23",
+      "cell": "40931",
+      "file": "ca-0013.csv"
+     }
+    ],
+    "date_swapped": [],
+    "leading_zero": [
+     {
+      "row": 2,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 3,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 4,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 214,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 215,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 216,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 2,
+      "col": "Statistical Area/Zone statistique",
+      "csv": "00",
+      "cell": "0",
+      "file": "ca-0018.csv"
+     },
+     {
+      "row": 2,
+      "col": "Section/Section",
+      "csv": "006",
+      "cell": "6",
+      "file": "ca-0018.csv"
+     }
+    ],
+    "number_format": [
+     {
+      "row": 2,
+      "col": "Both sexes",
+      "csv": "398.0",
+      "cell": "398",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Male",
+      "csv": "229.0",
+      "cell": "229",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Female",
+      "csv": "169.0",
+      "cell": "169",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 4,
+      "col": "Credit_moyen",
+      "csv": "1436.60",
+      "cell": "1436.6",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 6,
+      "col": "Credit_moyen",
+      "csv": "1500.00",
+      "cell": "1500",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 30,
+      "col": "Credit_moyen",
+      "csv": "1341.10",
+      "cell": "1341.1",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 2,
+      "col": "MONTANT",
+      "csv": "315000.00",
+      "cell": "315000",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "MONTANT",
+      "csv": "50000.00",
+      "cell": "50000",
+      "file": "ca-0013.csv"
+     }
+    ],
+    "overflow": [
+     {
+      "row": 5583,
+      "col": "num_refrn_",
+      "csv": "3e5750",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 5764,
+      "col": "num_refrn_",
+      "csv": "3e5730",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 5895,
+      "col": "num_refrn_",
+      "csv": "3e5500",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 3,
+      "col": "RGB HEX",
+      "csv": "9E1052",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 12,
+      "col": "RGB HEX",
+      "csv": "6E9971",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 34,
+      "col": "RGB HEX",
+      "csv": "9E1052",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     }
+    ],
+    "percent": [
+     {
+      "row": 5,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-10.2%",
+      "cell": "-0.102",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 6,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-5.1%",
+      "cell": "-0.051",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 7,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-2.8%",
+      "cell": "-0.028",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 3089,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "5.1%",
+      "cell": "0.051",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 3134,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "12.6%",
+      "cell": "0.126",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 3155,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "23.2%",
+      "cell": "0.232",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 2,
+      "col": "Estimated_Turnout",
+      "csv": "52.89%",
+      "cell": "0.5289",
+      "file": "ca-0095.csv"
+     },
+     {
+      "row": 3,
+      "col": "Estimated_Turnout",
+      "csv": "52.31%",
+      "cell": "0.5231",
+      "file": "ca-0095.csv"
+     }
+    ],
+    "plus_sign": [
+     {
+      "row": 2,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+441442228263",
+      "cell": "441442228263",
+      "file": "uk-0029.csv"
+     },
+     {
+      "row": 4,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+443701924000",
+      "cell": "443701924000",
+      "file": "uk-0035.csv"
+     }
+    ],
+    "rounded_decimal": [
+     {
+      "row": 2,
+      "col": "SUPERFICIE",
+      "csv": "82959592.27149466",
+      "cell": "82959592.2714947",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "SUPERFICIE",
+      "csv": "18646134.97848638",
+      "cell": "18646134.9784864",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 4,
+      "col": "SUPERFICIE",
+      "csv": "36271589.25600784",
+      "cell": "36271589.2560078",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "Shape__Length",
+      "csv": "31443.218517677207",
+      "cell": "31443.2185176772",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 4,
+      "col": "Shape__Length",
+      "csv": "18753.12058386935",
+      "cell": "18753.1205838694",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 5,
+      "col": "Shape__Length",
+      "csv": "66772.59328445909",
+      "cell": "66772.5932844591",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 2,
+      "col": "XNAD83MTM6",
+      "csv": "230407.6052000001",
+      "cell": "230407.6052",
+      "file": "ca-0084.csv"
+     },
+     {
+      "row": 3,
+      "col": "XNAD83MTM6",
+      "csv": "230663.15720000025",
+      "cell": "230663.1572",
+      "file": "ca-0084.csv"
+     }
+    ],
+    "scientific": [
+     {
+      "row": 16877,
+      "col": "MONTANT",
+      "csv": "1.083310581E7",
+      "cell": "10833105.81",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 17080,
+      "col": "MONTANT",
+      "csv": "3.00219331E7",
+      "cell": "30021933.1",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 2757,
+      "col": "S Vertical habitat",
+      "csv": "1.80021959307004e-05",
+      "cell": "1.80021959307004E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2758,
+      "col": "S Vertical habitat",
+      "csv": "9.80578479160553e-05",
+      "cell": "9.80578479160553E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2777,
+      "col": "S Vertical habitat",
+      "csv": "8.18309563773762e-05",
+      "cell": "8.18309563773762E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     }
+    ],
+    "spaces_trimmed": [
+     {
+      "row": 67,
+      "col": "AMOUNT",
+      "csv": " 72 ",
+      "cell": "72",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 99,
+      "col": "AMOUNT",
+      "csv": " 50 ",
+      "cell": "50",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 174,
+      "col": "AMOUNT",
+      "csv": " 600 ",
+      "cell": "600",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 111,
+      "col": "Latitude",
+      "csv": "43.203826\n",
+      "cell": "43.203826",
+      "file": "ca-0059.csv"
+     },
+     {
+      "row": 7028,
+      "col": "Montant d'incitatif admissible (en dollars)",
+      "csv": " 625",
+      "cell": "625",
+      "file": "ca-0078.csv"
+     },
+     {
+      "row": 5305,
+      "col": "BOULDER_ID",
+      "csv": " 5670",
+      "cell": "5670",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 5705,
+      "col": "BOULDER_ID",
+      "csv": " 5666",
+      "cell": "5666",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 137,
+      "col": "PUISARDID",
+      "csv": "18663 ",
+      "cell": "18663",
+      "file": "ca-0097.csv"
+     }
+    ],
+    "text_changed": [
+     {
+      "row": 56,
+      "col": "WKT",
+      "csv": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "cell": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 98,
+      "col": "WKT",
+      "csv": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "cell": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 147,
+      "col": "WKT",
+      "csv": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "cell": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 42504,
+      "col": "ENTREPRENEUR",
+      "csv": "PIERRE LAFLEUR RENO V ART\"",
+      "cell": "PIERRE LAFLEUR \"RENO V ART",
+      "file": "ca-0071.csv"
+     },
+     {
+      "row": 1278,
+      "col": "Road Number (Signed) (Numéro de la route (nombre algébrique))",
+      "csv": "663\u001f",
+      "cell": "663_x001f_",
+      "file": "ca-0156.csv"
+     },
+     {
+      "row": 67,
+      "col": "Summary",
+      "csv": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "cell": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "file": "uk-0099.csv"
+     },
+     {
+      "row": 823,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "education and learning > en > 14to19/optionsat16/  it\u0019s your",
+      "cell": "education and learning > en > 14to19/optionsat16/  it_x0019_",
+      "file": "uk-0145.csv"
+     },
+     {
+      "row": 6172,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "home and community > cy >   y cartref a\u0019r gymuned : directgo",
+      "cell": "home and community > cy >   y cartref a_x0019_r gymuned : di",
+      "file": "uk-0145.csv"
+     }
+    ],
+    "text_whitespace": [
+     {
+      "row": 1,
+      "col": "Province/Canada",
+      "csv": "Province/Canada\n",
+      "cell": "Province/Canada",
+      "file": "ca-0030.csv"
+     },
+     {
+      "row": 4,
+      "col": "Name_Nom",
+      "csv": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est\n",
+      "cell": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 5,
+      "col": "Etiquette_f",
+      "csv": "Troisième Lac Vermilion \n",
+      "cell": "Troisième Lac Vermilion ",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 6,
+      "col": "Etiquette_f",
+      "csv": "Lac Minnewanka\n",
+      "cell": "Lac Minnewanka",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 23,
+      "col": "Alberta (open.alberta.ca)",
+      "csv": "Mots-clés (O)\n",
+      "cell": "Mots-clés (O)",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 25,
+      "col": "Description de l’élément",
+      "csv": "La description du public ou du groupe de personnes visés par",
+      "cell": "La description du public ou du groupe de personnes visés par",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 2,
+      "col": "description",
+      "csv": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "cell": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "file": "ca-0120.csv"
+     },
+     {
+      "row": 2,
+      "col": "instruction",
+      "csv": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "cell": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "file": "ca-0120.csv"
+     }
+    ],
+    "thousands": [
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,060",
+      "cell": "7060",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,794",
+      "cell": "7794",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "",
+      "csv": "9,671",
+      "cell": "9671",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "AMOUNT",
+      "csv": " 109,500 ",
+      "cell": "109500",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 7,
+      "col": "AMOUNT",
+      "csv": " 68,990 ",
+      "cell": "68990",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 8,
+      "col": "AMOUNT",
+      "csv": " 67,375 ",
+      "cell": "67375",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 3,
+      "col": "Value",
+      "csv": "32,948",
+      "cell": "32948",
+      "file": "ca-0066.csv"
+     },
+     {
+      "row": 4,
+      "col": "Value",
+      "csv": "1,836",
+      "cell": "1836",
+      "file": "ca-0066.csv"
+     }
+    ],
+    "trailing_sign": [
+     {
+      "row": 93,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 185,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 277,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 7,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 16,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 21,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 132,
+      "col": "Age Group",
+      "csv": "65+",
+      "cell": "65",
+      "file": "au-0045.csv"
+     },
+     {
+      "row": 133,
+      "col": "Age Group",
+      "csv": "65+",
+      "cell": "65",
+      "file": "au-0045.csv"
+     }
+    ]
+   }
+  },
+  "C": {
+   "files": 501,
+   "failed": 0,
+   "files_with_lost_information": 34,
+   "files_with_any_change": 282,
+   "lost_by_catalogue": {
+    "ca": 14,
+    "uk": 9,
+    "au": 11
+   },
+   "classes": {
+    "boolean": {
+     "files": 15,
+     "cells": 38526,
+     "columns": 28
+    },
+    "currency": {
+     "files": 28,
+     "cells": 9226,
+     "columns": 46
+    },
+    "date": {
+     "files": 179,
+     "cells": 3001317,
+     "columns": 300
+    },
+    "date_swapped": {
+     "files": 7,
+     "cells": 179906,
+     "columns": 7
+    },
+    "leading_zero": {
+     "files": 20,
+     "cells": 305305,
+     "columns": 29
+    },
+    "number_format": {
+     "files": 51,
+     "cells": 853877,
+     "columns": 139
+    },
+    "overflow": {
+     "files": 2,
+     "cells": 56,
+     "columns": 3
+    },
+    "percent": {
+     "files": 33,
+     "cells": 10664,
+     "columns": 115
+    },
+    "plus_sign": {
+     "files": 2,
+     "cells": 2,
+     "columns": 2
+    },
+    "rounded_decimal": {
+     "files": 15,
+     "cells": 296126,
+     "columns": 25
+    },
+    "scientific": {
+     "files": 9,
+     "cells": 6713,
+     "columns": 16
+    },
+    "spaces_trimmed": {
+     "files": 9,
+     "cells": 108577,
+     "columns": 33
+    },
+    "text_changed": {
+     "files": 10,
+     "cells": 358,
+     "columns": 10
+    },
+    "text_whitespace": {
+     "files": 11,
+     "cells": 49,
+     "columns": 14
+    },
+    "thousands": {
+     "files": 35,
+     "cells": 29188,
+     "columns": 61
+    },
+    "trailing_sign": {
+     "files": 5,
+     "cells": 2477,
+     "columns": 5
+    }
+   },
+   "leading_zero_columns_by_kind": {
+    "code or ID": 14,
+    "other": 10,
+    "phone": 3,
+    "date or time part": 1,
+    "postcode": 1
+   },
+   "leading_zero_columns": [
+    "au-0018.csv: BD_PER_ADD_PCODE (36)",
+    "au-0031.csv: Model (714)",
+    "au-0066.csv: industry_anzsic4_code (4)",
+    "au-0068.csv: evcnumber (42)",
+    "au-0070.csv: phone_number (1)",
+    "au-0097.csv: public_telephone_no (2)",
+    "ca-0004.csv: HS10-SH10 (6869)",
+    "ca-0009.csv: DISTRICT_NUMBER (71766)",
+    "ca-0009.csv: SCHOOL_NUMBER (59441)",
+    "ca-0018.csv: Section/Section (81)",
+    "ca-0018.csv: Statistical Area/Zone statistique (81)",
+    "ca-0050.csv: Protected Date (42)",
+    "ca-0064.csv: Code_geographique (909)",
+    "ca-0065.csv: cod_niv_2 (50860)",
+    "ca-0065.csv: cod_sous_t (55597)",
+    "ca-0065.csv: cod_type_d (55308)",
+    "ca-0065.csv: num_refrn_ (2802)",
+    "ca-0091.csv: BOULDER_ID (63)",
+    "ca-0101.csv: GEOLG_AFLR (11)",
+    "ca-0101.csv: VALR_PROP2 (1)",
+    "ca-0124.csv: Min-code (230)",
+    "uk-0006.csv: Reporting Senior Post (283)",
+    "uk-0029.csv: releases/0/buyer/contactPoint/telephone (11)",
+    "uk-0029.csv: releases/0/tender/items/0/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/1/classification/id (1)",
+    "uk-0029.csv: releases/0/tender/items/2/classification/id (1)",
+    "uk-0032.csv: Reference (5)",
+    "uk-0040.csv: Transaction Number (82)",
+    "uk-0049.csv: Transaction Number (61)"
+   ],
+   "date_swapped_columns": [
+    "au-0064.csv: recorddate (78922)",
+    "au-0067.csv: ObservationTimestamp (916)",
+    "ca-0015.csv: Date and Time (99622)",
+    "ca-0162.csv: Date (362)",
+    "uk-0012.csv: beginLife (34)",
+    "uk-0021.csv: Begin Life (25)",
+    "uk-0101.csv: Begin Life (25)"
+   ],
+   "examples": {
+    "boolean": [
+     {
+      "row": 3246,
+      "col": "Partie_specifique",
+      "csv": "False",
+      "cell": "0",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 2,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 2,
+      "col": "IsDead",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 3,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0002.csv"
+     },
+     {
+      "row": 2,
+      "col": "END_DATED",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "MAINTENANCE_POLICY_EXCEPTION",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 3,
+      "col": "END_DATED",
+      "csv": "False",
+      "cell": "0",
+      "file": "uk-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Uncertain",
+      "csv": "FALSE",
+      "cell": "0",
+      "file": "uk-0004.csv"
+     }
+    ],
+    "currency": [
+     {
+      "row": 2,
+      "col": "Cout total",
+      "csv": " $1,416,900.50 ",
+      "cell": "1416900.5",
+      "file": "ca-0037.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cost O&M - Cout non-salaire",
+      "csv": "$4,099",
+      "cell": "4099",
+      "file": "ca-0038.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cost Salaries - Cout salaire",
+      "csv": "$19,395.67",
+      "cell": "19395.67",
+      "file": "ca-0038.csv"
+     },
+     {
+      "row": 2,
+      "col": "Coût de l'approvisionnement par $100 de contrats attribués",
+      "csv": "$0.97",
+      "cell": "0.97",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 2,
+      "col": "Cible",
+      "csv": "$1.75",
+      "cell": "1.75",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 3,
+      "col": "Coût de l'approvisionnement par $100 de contrats attribués",
+      "csv": "$0.85",
+      "cell": "0.85",
+      "file": "ca-0114.csv"
+     },
+     {
+      "row": 4,
+      "col": "Amount",
+      "csv": "£1,000.00",
+      "cell": "1000",
+      "file": "uk-0048.csv"
+     },
+     {
+      "row": 5,
+      "col": "Amount",
+      "csv": "£500.00",
+      "cell": "500",
+      "file": "uk-0048.csv"
+     }
+    ],
+    "date": [
+     {
+      "row": 10,
+      "col": "col2",
+      "csv": "April 2024",
+      "cell": "45383",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 10,
+      "col": "col3",
+      "csv": "May 2024",
+      "cell": "45413",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 10,
+      "col": "col4",
+      "csv": "June 2024",
+      "cell": "45444",
+      "file": "ca-0001.csv"
+     },
+     {
+      "row": 3,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 4,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 5,
+      "col": "",
+      "csv": "1/28/2016",
+      "cell": "42397",
+      "file": "ca-0010.csv"
+     },
+     {
+      "row": 2,
+      "col": "DATE SIGNATURE",
+      "csv": "2014-02-11",
+      "cell": "41681",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "DATE SIGNATURE",
+      "csv": "2012-01-23",
+      "cell": "40931",
+      "file": "ca-0013.csv"
+     }
+    ],
+    "date_swapped": [],
+    "leading_zero": [
+     {
+      "row": 2,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 3,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 4,
+      "col": "HS10-SH10",
+      "csv": "0101210000",
+      "cell": "101210000",
+      "file": "ca-0004.csv"
+     },
+     {
+      "row": 214,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 215,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 216,
+      "col": "DISTRICT_NUMBER",
+      "csv": "005",
+      "cell": "5",
+      "file": "ca-0009.csv"
+     },
+     {
+      "row": 2,
+      "col": "Statistical Area/Zone statistique",
+      "csv": "00",
+      "cell": "0",
+      "file": "ca-0018.csv"
+     },
+     {
+      "row": 2,
+      "col": "Section/Section",
+      "csv": "006",
+      "cell": "6",
+      "file": "ca-0018.csv"
+     }
+    ],
+    "number_format": [
+     {
+      "row": 2,
+      "col": "Both sexes",
+      "csv": "398.0",
+      "cell": "398",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Male",
+      "csv": "229.0",
+      "cell": "229",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 2,
+      "col": "Female",
+      "csv": "169.0",
+      "cell": "169",
+      "file": "ca-0003.csv"
+     },
+     {
+      "row": 4,
+      "col": "Credit_moyen",
+      "csv": "1436.60",
+      "cell": "1436.6",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 6,
+      "col": "Credit_moyen",
+      "csv": "1500.00",
+      "cell": "1500",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 30,
+      "col": "Credit_moyen",
+      "csv": "1341.10",
+      "cell": "1341.1",
+      "file": "ca-0005.csv"
+     },
+     {
+      "row": 2,
+      "col": "MONTANT",
+      "csv": "315000.00",
+      "cell": "315000",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 3,
+      "col": "MONTANT",
+      "csv": "50000.00",
+      "cell": "50000",
+      "file": "ca-0013.csv"
+     }
+    ],
+    "overflow": [
+     {
+      "row": 5583,
+      "col": "num_refrn_",
+      "csv": "3e5750",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 5764,
+      "col": "num_refrn_",
+      "csv": "3e5730",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 5895,
+      "col": "num_refrn_",
+      "csv": "3e5500",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 3,
+      "col": "RGB HEX",
+      "csv": "9E1052",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 12,
+      "col": "RGB HEX",
+      "csv": "6E9971",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 34,
+      "col": "RGB HEX",
+      "csv": "9E1052",
+      "cell": "1.7976931348623157E+308",
+      "file": "ca-0143.csv"
+     }
+    ],
+    "percent": [
+     {
+      "row": 5,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-10.2%",
+      "cell": "-0.102",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 6,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-5.1%",
+      "cell": "-0.051",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 7,
+      "col": "Surplus/Deficit as a % of Revenue",
+      "csv": "-2.8%",
+      "cell": "-0.028",
+      "file": "ca-0026.csv"
+     },
+     {
+      "row": 3089,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "5.1%",
+      "cell": "0.051",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 3134,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "12.6%",
+      "cell": "0.126",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 3155,
+      "col": "U308_ASSAY_RESULTS",
+      "csv": "23.2%",
+      "cell": "0.232",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 2,
+      "col": "Estimated_Turnout",
+      "csv": "52.89%",
+      "cell": "0.5289",
+      "file": "ca-0095.csv"
+     },
+     {
+      "row": 3,
+      "col": "Estimated_Turnout",
+      "csv": "52.31%",
+      "cell": "0.5231",
+      "file": "ca-0095.csv"
+     }
+    ],
+    "plus_sign": [
+     {
+      "row": 2,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+441442228263",
+      "cell": "441442228263",
+      "file": "uk-0029.csv"
+     },
+     {
+      "row": 4,
+      "col": "releases/0/buyer/contactPoint/telephone",
+      "csv": "+443701924000",
+      "cell": "443701924000",
+      "file": "uk-0035.csv"
+     }
+    ],
+    "rounded_decimal": [
+     {
+      "row": 2,
+      "col": "SUPERFICIE",
+      "csv": "82959592.27149466",
+      "cell": "82959592.2714947",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "SUPERFICIE",
+      "csv": "18646134.97848638",
+      "cell": "18646134.9784864",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 4,
+      "col": "SUPERFICIE",
+      "csv": "36271589.25600784",
+      "cell": "36271589.2560078",
+      "file": "ca-0016.csv"
+     },
+     {
+      "row": 3,
+      "col": "Shape__Length",
+      "csv": "31443.218517677207",
+      "cell": "31443.2185176772",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 4,
+      "col": "Shape__Length",
+      "csv": "18753.12058386935",
+      "cell": "18753.1205838694",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 5,
+      "col": "Shape__Length",
+      "csv": "66772.59328445909",
+      "cell": "66772.5932844591",
+      "file": "ca-0025.csv"
+     },
+     {
+      "row": 2,
+      "col": "XNAD83MTM6",
+      "csv": "230407.6052000001",
+      "cell": "230407.6052",
+      "file": "ca-0084.csv"
+     },
+     {
+      "row": 3,
+      "col": "XNAD83MTM6",
+      "csv": "230663.15720000025",
+      "cell": "230663.1572",
+      "file": "ca-0084.csv"
+     }
+    ],
+    "scientific": [
+     {
+      "row": 16877,
+      "col": "MONTANT",
+      "csv": "1.083310581E7",
+      "cell": "10833105.81",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 17080,
+      "col": "MONTANT",
+      "csv": "3.00219331E7",
+      "cell": "30021933.1",
+      "file": "ca-0013.csv"
+     },
+     {
+      "row": 2757,
+      "col": "S Vertical habitat",
+      "csv": "1.80021959307004e-05",
+      "cell": "1.80021959307004E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2758,
+      "col": "S Vertical habitat",
+      "csv": "9.80578479160553e-05",
+      "cell": "9.80578479160553E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 2777,
+      "col": "S Vertical habitat",
+      "csv": "8.18309563773762e-05",
+      "cell": "8.18309563773762E-005",
+      "file": "ca-0014.csv"
+     },
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     }
+    ],
+    "spaces_trimmed": [
+     {
+      "row": 67,
+      "col": "AMOUNT",
+      "csv": " 72 ",
+      "cell": "72",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 99,
+      "col": "AMOUNT",
+      "csv": " 50 ",
+      "cell": "50",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 174,
+      "col": "AMOUNT",
+      "csv": " 600 ",
+      "cell": "600",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 111,
+      "col": "Latitude",
+      "csv": "43.203826\n",
+      "cell": "43.203826",
+      "file": "ca-0059.csv"
+     },
+     {
+      "row": 7028,
+      "col": "Montant d'incitatif admissible (en dollars)",
+      "csv": " 625",
+      "cell": "625",
+      "file": "ca-0078.csv"
+     },
+     {
+      "row": 5305,
+      "col": "BOULDER_ID",
+      "csv": " 5670",
+      "cell": "5670",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 5705,
+      "col": "BOULDER_ID",
+      "csv": " 5666",
+      "cell": "5666",
+      "file": "ca-0091.csv"
+     },
+     {
+      "row": 137,
+      "col": "PUISARDID",
+      "csv": "18663 ",
+      "cell": "18663",
+      "file": "ca-0097.csv"
+     }
+    ],
+    "text_changed": [
+     {
+      "row": 56,
+      "col": "WKT",
+      "csv": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "cell": "POLYGON  (( 280234.28710000 5044940.82940000, 280231.9929000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 98,
+      "col": "WKT",
+      "csv": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "cell": "MULTIPOLYGON  ((( 283662.39830000 5042402.85330000, 283662.3",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 147,
+      "col": "WKT",
+      "csv": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "cell": "POLYGON  (( 284135.32820000 5055217.93580000, 284135.2431000",
+      "file": "ca-0056.csv"
+     },
+     {
+      "row": 42504,
+      "col": "ENTREPRENEUR",
+      "csv": "PIERRE LAFLEUR RENO V ART\"",
+      "cell": "PIERRE LAFLEUR \"RENO V ART",
+      "file": "ca-0071.csv"
+     },
+     {
+      "row": 1278,
+      "col": "Road Number (Signed) (Numéro de la route (nombre algébrique))",
+      "csv": "663\u001f",
+      "cell": "663_x001f_",
+      "file": "ca-0156.csv"
+     },
+     {
+      "row": 67,
+      "col": "Summary",
+      "csv": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "cell": "Supporting Weekly Collections: Prospectus and bidding form f",
+      "file": "uk-0099.csv"
+     },
+     {
+      "row": 823,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "education and learning > en > 14to19/optionsat16/  it\u0019s your",
+      "cell": "education and learning > en > 14to19/optionsat16/  it_x0019_",
+      "file": "uk-0145.csv"
+     },
+     {
+      "row": 6172,
+      "col": "other directgov subsite > en > directgov home page >  website of the uk government : directgov",
+      "csv": "home and community > cy >   y cartref a\u0019r gymuned : directgo",
+      "cell": "home and community > cy >   y cartref a_x0019_r gymuned : di",
+      "file": "uk-0145.csv"
+     }
+    ],
+    "text_whitespace": [
+     {
+      "row": 1,
+      "col": "Province/Canada",
+      "csv": "Province/Canada\n",
+      "cell": "Province/Canada",
+      "file": "ca-0030.csv"
+     },
+     {
+      "row": 4,
+      "col": "Name_Nom",
+      "csv": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est\n",
+      "cell": "Third Vermilion Lake - East//Troisième Lac Vermilion - Est",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 5,
+      "col": "Etiquette_f",
+      "csv": "Troisième Lac Vermilion \n",
+      "cell": "Troisième Lac Vermilion ",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 6,
+      "col": "Etiquette_f",
+      "csv": "Lac Minnewanka\n",
+      "cell": "Lac Minnewanka",
+      "file": "ca-0047.csv"
+     },
+     {
+      "row": 23,
+      "col": "Alberta (open.alberta.ca)",
+      "csv": "Mots-clés (O)\n",
+      "cell": "Mots-clés (O)",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 25,
+      "col": "Description de l’élément",
+      "csv": "La description du public ou du groupe de personnes visés par",
+      "cell": "La description du public ou du groupe de personnes visés par",
+      "file": "ca-0110.csv"
+     },
+     {
+      "row": 2,
+      "col": "description",
+      "csv": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "cell": "\nQuoi : plusieurs heures de pluie verglaçante\n\nQuand : cet a",
+      "file": "ca-0120.csv"
+     },
+     {
+      "row": 2,
+      "col": "instruction",
+      "csv": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "cell": "\nSoyez très prudents si vous vous déplacez à pied ou en voit",
+      "file": "ca-0120.csv"
+     }
+    ],
+    "thousands": [
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,060",
+      "cell": "7060",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 5,
+      "col": "",
+      "csv": "7,794",
+      "cell": "7794",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "",
+      "csv": "9,671",
+      "cell": "9671",
+      "file": "ca-0007.csv"
+     },
+     {
+      "row": 6,
+      "col": "AMOUNT",
+      "csv": " 109,500 ",
+      "cell": "109500",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 7,
+      "col": "AMOUNT",
+      "csv": " 68,990 ",
+      "cell": "68990",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 8,
+      "col": "AMOUNT",
+      "csv": " 67,375 ",
+      "cell": "67375",
+      "file": "ca-0027.csv"
+     },
+     {
+      "row": 3,
+      "col": "Value",
+      "csv": "32,948",
+      "cell": "32948",
+      "file": "ca-0066.csv"
+     },
+     {
+      "row": 4,
+      "col": "Value",
+      "csv": "1,836",
+      "cell": "1836",
+      "file": "ca-0066.csv"
+     }
+    ],
+    "trailing_sign": [
+     {
+      "row": 93,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 185,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 277,
+      "col": "Age",
+      "csv": "90+",
+      "cell": "90",
+      "file": "ca-0108.csv"
+     },
+     {
+      "row": 7,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 16,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 21,
+      "col": "AGEGRP",
+      "csv": "70+",
+      "cell": "70",
+      "file": "ca-0164.csv"
+     },
+     {
+      "row": 132,
+      "col": "Age Group",
+      "csv": "65+",
+      "cell": "65",
+      "file": "au-0045.csv"
+     },
+     {
+      "row": 133,
+      "col": "Age Group",
+      "csv": "65+",
+      "cell": "65",
+      "file": "au-0045.csv"
+     }
+    ]
+   }
+  }
+ }
+}

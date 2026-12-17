@@ -1,0 +1,38 @@
+{
+ "files": 501,
+ "classes": {
+  "number_format": {
+   "files": 50,
+   "cells": 853050
+  }
+ },
+ "examples": {
+  "number_format": [
+   {
+    "file": "ca-0003.csv",
+    "csv": "398.0",
+    "number": "398"
+   },
+   {
+    "file": "ca-0005.csv",
+    "csv": "1436.60",
+    "number": "1436.6"
+   },
+   {
+    "file": "ca-0013.csv",
+    "csv": "315000.00",
+    "number": "315000"
+   },
+   {
+    "file": "ca-0039.csv",
+    "csv": "0.00",
+    "number": "0"
+   },
+   {
+    "file": "ca-0042.csv",
+    "csv": "46.0170",
+    "number": "46.017"
+   }
+  ]
+ }
+}
