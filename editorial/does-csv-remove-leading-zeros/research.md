@@ -43,7 +43,16 @@
 - GOV.UK says "some spreadsheet tools" remove leading zeros, without saying which or how often; the 2016 gene-name study measured one program's date conversions in published papers. Neither measures a sample of ordinary data files, which is what we did.
 
 ## New angle
-(filled in after the run)
+In 501 random government CSV files opened in LibreOffice Calc, leading zeros went from 1 file in 25 (20 files) whatever the import settings, mostly from codes and ID numbers rather than postcodes; the larger risk was dates, where turning on full number detection swapped day and month in 37 files under US English and the country's own English fixed those but swapped 7 others, so no language setting was right for every file, while a rule that keeps anything starting with 0 as text lost nothing in the same files.
+
+Numbers (summary.json, ourrule.json, run 2026-12-17): 69,047,507 filled cells. Setting A: 21 files lost information (20 leading zeros, 2 a dropped "+"; one file has both), 198 had some cell change. B: 58 lost information, 37 with swapped dates. C: 34, 7 with swapped dates; 42 files swapped under B or C, 2 under both. Leading zeros: 29 columns, 305,305 cells, identical under A, B and C. 15 files had decimals past 15 significant digits shortened (not counted as lost). Our tool's rule: 0 files lost information; 50 had trailing decimal zeros dropped (3.50 -> 3.5).
 
 ## Outline
-(filled in after the run)
+1. Lead: the counts (1 in 25 lose zeros; settings don't matter for zeros; dates are the bigger risk; the safe rule).
+2. Which columns lose zeros: 29 columns by what they hold, with real examples (NT postcode 0800, school and district numbers, tariff codes, +44 phone numbers).
+3. What else changed under the defaults (dates in ISO form, trailing zeros, thousands separators, 15-digit limit) and which of it loses information.
+4. Dates: B vs C, why no single language is right (mixed day-first and month-first files in the same country).
+5. Why: CSV has no types (RFC 4180); the spreadsheet guesses per cell; quotes don't help.
+6. How to open a CSV without losing zeros: column type Text, quoted-as-text only if the file quotes, our tool's rule; publishers: CSVW metadata.
+7. How we measured (dated method, limits, scripts).
+8. Sources.

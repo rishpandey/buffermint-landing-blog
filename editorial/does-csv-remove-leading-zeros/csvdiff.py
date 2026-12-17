@@ -29,6 +29,8 @@ SETTINGS = {
     'A': '{sep},34,{cs},1,,1033,false,false,false,false,false,0,false,false,true',
     'B': '{sep},34,{cs},1,,1033,false,true,false,false,false,0,false,false,true',
     'C': '{sep},34,{cs},1,,{lang},false,true,false,false,false,0,false,false,true',
+    # Q: A with "Format quoted field as text" on (quoted.py runs it on the files that lost zeros under A)
+    'Q': '{sep},34,{cs},1,,1033,true,false,false,false,false,0,false,false,true',
 }
 # C: B in the English of the catalogue's own country (Microsoft language ids, as the import filter takes)
 LANG = {'ca': 4105, 'uk': 2057, 'au': 3081, 'pilot': 2057}
