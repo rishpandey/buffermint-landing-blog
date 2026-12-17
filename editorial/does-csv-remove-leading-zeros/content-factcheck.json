@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: Does CSV remove leading zeros? We opened 501 files to see (9 to fix)",
-  "created_at": "2026-12-17T07:16:01.354Z",
+  "created_at": "2026-12-17T07:23:09.771Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "da5c5edcfb9f62422570ef58f6e1cd3b",
-    "checked_at": "2026-12-17T07:16:01.353Z",
+    "content_md5": "b60e07c0f1b1f920c38b2628006d1c8e",
+    "checked_at": "2026-12-17T07:23:09.770Z",
     "blockers": [
       "Dead link: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7 (Too many redirects.)"
     ],
@@ -141,7 +141,7 @@
       },
       {
         "kind": "number",
-        "text": "| What the column held | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number 005 became 5; tariff code 0101210000 became 101210000 | | Phone numbers | 3 | mobile number 0470615192 became 470615192 | | Postcodes | 1 | Darwin's 0800 became 800 | | Other | 2 | a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 |",
+        "text": "| Kind of column | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number 005 became 5; tariff code 0101210000 became 101210000 | | Phone numbers | 3 | mobile number 0470615192 became 470615192 | | Postcodes | 1 | Darwin's 0800 became 800 | | Other | 2 | a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 |",
         "numbers": [
           "0,732"
         ],
@@ -236,7 +236,7 @@
         "source": "ours: summary.json settings.A.classes.leading_zero.files"
       },
       {
-        "finding": "Unsupported claim (0,732): add a source link or put it in the facts sheet: \"| What the column held | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number \"",
+        "finding": "Unsupported claim (0,732): add a source link or put it in the facts sheet: \"| Kind of column | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number 005 be\"",
         "kind": "blocker",
         "claim": "15",
         "source": "ours: results.json ca-0050, ca-0101 examples"

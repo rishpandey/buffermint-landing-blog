@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: does csv remove leading zeros",
-  "created_at": "2026-12-17T07:15:59.316Z",
+  "created_at": "2026-12-17T07:23:07.723Z",
   "data": {
     "score": 91,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "2 times in 1503 words."
+        "detail": "2 times in 1514 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1503 words."
+        "detail": "1514 words."
       },
       {
         "id": "links.internal",
@@ -126,7 +126,7 @@
       }
     ],
     "stats": {
-      "words": 1503,
+      "words": 1514,
       "sentences": 71,
       "reading_ease": 75,
       "reading_minutes": 7,

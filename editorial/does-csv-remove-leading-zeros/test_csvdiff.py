@@ -26,6 +26,7 @@ class Classify(unittest.TestCase):
         self.assertEqual(csvdiff.classify('-007', self.n('-7')), 'leading_zero')
         self.assertEqual(csvdiff.classify('12345678901234567', self.n('12345678901234600')), 'rounded_integer')
         self.assertEqual(csvdiff.classify('9999999999999999', self.n('10000000000000000')), 'rounded_integer')
+        self.assertEqual(csvdiff.classify('12,345,678,901,234,567', self.n('12345678901234600')), 'rounded_integer')
         self.assertEqual(csvdiff.classify('45.48664778981412', self.n('45.4866477898141')), 'rounded_decimal')
         self.assertEqual(csvdiff.classify('+44', self.n('44')), 'plus_sign')
         self.assertEqual(csvdiff.classify('65+', self.n('65')), 'trailing_sign')
@@ -174,6 +175,52 @@ class Fixes(unittest.TestCase):
     def test_text_column_type(self):
         row = self.run_opts('44,34,76,1,1/2/3/2,1033,false,false,false,false,false,0,false,false,true')
         self.assertEqual([row[c][1] for c in range(3)], ['02134', '2134', '+4420'])
+
+
+def tiny_xlsx(path, rows, fmt_id):
+    """A minimal .xlsx: rows of (type, value, style) cells; style 1 uses the built-in number format fmt_id."""
+    import zipfile
+    ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+    cell = lambda r, c, x: (f'<c r="{chr(65 + c)}{r}" t="inlineStr"><is><t>{x[1]}</t></is></c>' if x[0] == 's'
+                            else f'<c r="{chr(65 + c)}{r}" s="{x[2]}"><v>{x[1]}</v></c>')
+    sheet = ''.join(f'<row r="{r + 1}">' + ''.join(cell(r + 1, c, x) for c, x in enumerate(row)) + '</row>' for r, row in enumerate(rows))
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('xl/styles.xml', f'<styleSheet xmlns="{ns}"><cellXfs><xf numFmtId="0"/><xf numFmtId="{fmt_id}"/></cellXfs></styleSheet>')
+        z.writestr('xl/worksheets/sheet1.xml', f'<worksheet xmlns="{ns}"><sheetData>{sheet}</sheetData></worksheet>')
+
+
+class ReadAndDiff(unittest.TestCase):
+    def test_builtin_datetime_format_is_a_date_and_shared_headers_add_up(self):
+        import datetime
+        march5 = (datetime.date(2019, 3, 5) - csvdiff.EPOCH).days  # 03/05/2019 read month-first
+        text = 'd,d\n13/05/2019,13/05/2019\n03/05/2019,03/05/2019\n'
+        tmp = tempfile.mkdtemp()
+        try:
+            x = os.path.join(tmp, 't.xlsx')
+            tiny_xlsx(x, [[('s', 'd'), ('s', 'd')], [('s', '13/05/2019'), ('s', '13/05/2019')],
+                          [('n', march5, 1), ('n', march5, 1)]], 22)
+            self.assertEqual(dict(list(csvdiff.read_xlsx(x))[2][1])[0][2], 'm/d/yyyy h:mm')
+            d = csvdiff.diff_file(text, ',', x)
+        finally:
+            shutil.rmtree(tmp)
+        self.assertEqual(d['counts']['date_swapped'], 2)
+        self.assertEqual(d['columns']['date_swapped'], {'d': 2})
+
+    def test_main_keeps_settings_it_was_not_asked_for(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copy(PILOT, os.path.join(tmp, 'p.csv'))
+            size = os.path.getsize(PILOT)
+            json.dump({'files': [{'file': 'p.csv', 'catalogue': 'pilot', 'bytes': size, 'truncated': False}]},
+                      open(os.path.join(tmp, 'manifest.json'), 'w'))
+            out = os.path.join(tmp, 'r.json')
+            here = os.path.dirname(os.path.abspath(__file__))
+            for s in ('A', 'Q'):
+                subprocess.run([sys.executable, '-I', os.path.join(here, 'csvdiff.py'), '--data', tmp, '--out', out,
+                                '--settings', s], check=True, capture_output=True, timeout=300)
+            self.assertEqual(sorted(json.load(open(out))['files']['p.csv']['settings']), ['A', 'Q'])
+        finally:
+            shutil.rmtree(tmp)
 
 
 class SavedResults(unittest.TestCase):

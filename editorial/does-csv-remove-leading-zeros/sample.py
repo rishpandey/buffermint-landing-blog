@@ -102,6 +102,9 @@ def main():
         have = sum(1 for f in man['files'] if f['catalogue'] == cat)
         seen = set()
         while have < a.per:
+            if len(seen) >= total:  # every dataset drawn: the catalogue can't give --per usable files
+                print(cat, f'only {have} usable files in {total} datasets', file=sys.stderr)
+                break
             off = rng.randrange(total)
             if off in seen:
                 continue

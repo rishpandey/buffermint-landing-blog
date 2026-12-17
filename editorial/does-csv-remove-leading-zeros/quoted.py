@@ -21,15 +21,19 @@ def main():
             src = os.path.join(work, key)
             open(src, 'wb').write(raw)
             x = convert(src, work, SETTINGS['Q'].format(sep=ord(sep), cs=CHARSET[enc]), profile)
+            os.remove(src)
+            if not x:
+                out['files'][key] = {'A': results[key]['settings']['A']['counts'].get('leading_zero', 0), 'error': 'conversion failed'}
+                continue
             d = diff_file(text, sep, x)
             out['files'][key] = {'A': results[key]['settings']['A']['counts'].get('leading_zero', 0),
                                  'Q': d['counts'].get('leading_zero', 0)}
             os.remove(x)
-            os.remove(src)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
         shutil.rmtree(work, ignore_errors=True)
-    f = out['files'].values()
+    f = [v for v in out['files'].values() if 'error' not in v]
+    out['failed'] = len(out['files']) - len(f)
     out['files_saved'] = sum(1 for v in f if v['Q'] == 0)
     out['cells_A'], out['cells_Q'] = sum(v['A'] for v in f), sum(v['Q'] for v in f)
     json.dump(out, sys.stdout, indent=1)

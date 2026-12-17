@@ -11,14 +11,14 @@
 | 5 | The same 20 files lost the same zeros under all three settings | ours: results.json, per-file leading_zero counts A = B = C | identical lists (checked 2026-12-17) |
 | 6 | Only one of the 29 columns was a postcode; 23 codes and IDs, 3 phone numbers, 2 other | ours: summary.json settings.A.leading_zero_columns, sorted by hand | postcode: au-0018 BD_PER_ADD_PCODE; phone: au-0070, au-0097, uk-0029 telephone; other: ca-0050 Protected Date, ca-0101 VALR_PROP2; the remaining 23 are codes/IDs |
 | 7 | With special numbers on, 37 files had day and month swapped (US English) | ours: summary.json settings.B.classes.date_swapped.files | 37 |
-| 8 | The country's own English swapped the dates in 7 files | ours: summary.json settings.C.classes.date_swapped.files | 7 |
+| 8 | Switching the language to the country's own English fixed 35 of them, but swapped the dates in 5 others (7 under that setting in all) | ours: summary.json settings.C.classes.date_swapped.files; results.json B and C sets | C 7; in B and C 2, so 35 fixed and 5 new |
 | 9 | The country's own English fixed 35 of the 37 and broke 5 it had read correctly | ours: results.json, sets of files with date_swapped under B and C | B 37, C 7, both 2 |
 | 10 | 42 of the 501 files had dates swapped under one setting or the other | ours: results.json, union of B and C | 42 |
-| 11 | A stricter rule (plain digits not starting with 0, under 16 characters) kept every value in every file | ours: ourrule.json | only class: number_format (50 files); no lost class |
+| 11 | A stricter rule (a plain number that doesn't begin with a 0 followed by another digit, under 16 characters) kept every value in every file | ours: ourrule.json | only class: number_format (50 files); no lost class |
 | 12 | district number 005 became 5; tariff code 0101210000 became 101210000 | ours: summary.json settings.A.examples.leading_zero | ca-0009 DISTRICT_NUMBER 005 -> 5; ca-0004 HS10-SH10 0101210000 -> 101210000 |
 | 13 | mobile number 0470615192 became 470615192 | ours: results.json au-0070 examples | phone_number 0470615192 -> 470615192 |
 | 14 | Darwin's 0800 became 800 | ours: results.json au-0018 examples; https://en.wikipedia.org/wiki/Postcodes_in_Australia | BD_PER_ADD_PCODE 0800 -> 800; Wikipedia lists Darwin NT 0800 |
-| 15 | Other (2 columns): a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 (the table row under Codes and ID numbers, 23) | ours: results.json ca-0050, ca-0101 examples | Protected Date 0000 -> 0; VALR_PROP2 0,732 -> 732 |
+| 15 | Other (2 columns): a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 (the table row under Codes and ID numbers, 23: district number 005 became 5) | ours: results.json ca-0050, ca-0101 examples | Protected Date 0000 -> 0; VALR_PROP2 0,732 -> 732 |
 | 16 | Every NT postcode starts with 0: 0800 to 0899, 0900 to 0999 for PO boxes | https://en.wikipedia.org/wiki/Postcodes_in_Australia | NT 0800—0899, 0900—0999 (LVRs and PO Boxes only) |
 | 17 | One Quebec file lost zeros from about 160,000 cells across four code columns, a British Columbia school file from about 130,000 | ours: quoted.json ca-0065 and ca-0009 A; manifest.json URLs (ws.mapserver.transports.gouv.qc.ca, catalogue.data.gov.bc.ca) | 164,567 cells (cod_niv_2, cod_sous_t, cod_type_d, num_refrn_); 131,207 cells (DISTRICT_NUMBER, SCHOOL_NUMBER) |
 | 18 | a British Columbia school file from about 130,000 school and district numbers | ours: quoted.json ca-0009 A; manifest.json URL (catalogue.data.gov.bc.ca) | 131,207 cells; DISTRICT_NUMBER, SCHOOL_NUMBER |
@@ -43,7 +43,7 @@
 | 37 | Column type Text kept both 02134 and +4420 | ours: test_csvdiff.py test_text_column_type | 02134, +4420 kept |
 | 38 | Quoted field as text saved 5 of the 20 files, 99% of the lost cells (all but 2,342 of 305,305); 1 cell across the other 15 | ours: quoted.json | files_saved 5; cells_A 305,305; cells_Q 2,342; ca-0101 12 -> 11, others unchanged |
 | 39 | Our CSV to Excel converter's rule: plain digits, not 0 followed by a digit, under 16 characters | ours: buffermint-tools src/files/excel-viewer.html line 67 (main 3b2ee2d) | `/^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v) && v.length < 16 ? +v : v` |
-| 40 | Applied to the 501 files it lost nothing; only trailing decimal zeros dropped (1436.60 to 1436.6) in 50 files | ours: ourrule.json | number_format 50 files; example ca-0005 1436.60 -> 1436.6 |
+| 40 | Applied to every cell of the same 501 files, that rule lost no values; only trailing decimal zeros dropped (1436.60 to 1436.6) in 50 files | ours: ourrule.json | number_format 50 files; example ca-0005 1436.60 -> 1436.6 |
 | 41 | The converter runs in the browser; the file isn't uploaded | ours: buffermint-tools src/files/_tools.json (excel-to-csv about, same engine excel-viewer) | "Your workbook is read in your browser and never uploaded." |
 | 42 | CSV to JSON leaves a leading-zero or `+` value as text; every value as text with "Detect numbers & booleans" off | ours: buffermint-tools src/dev/json-csv.html line 50 | `typed()` returns the string unless `/^-?(0|[1-9]\d*)…$/` matches; unchecked returns s |
 | 43 | The W3C Metadata Vocabulary lets a publisher declare a column's datatype in a JSON file | https://www.w3.org/TR/tabular-metadata/ | column descriptions with a `datatype` property, e.g. "string" |

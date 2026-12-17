@@ -109,7 +109,7 @@ def classify(orig, cell):
     if abs(d0) > DBL_MAX:
         return 'overflow'
     if d1 is None or d0 != d1:  # Calc keeps 15 significant digits
-        return 'rounded_integer' if re.fullmatch(r'[+-]?\d+', s) else 'rounded_decimal'
+        return 'rounded_integer' if re.fullmatch(r'[+-]?\d+', s.replace(',', '')) else 'rounded_decimal'
     if s.startswith('+'):
         return 'plus_sign'
     if 'e' in s.lower():
@@ -145,7 +145,9 @@ def read_xlsx(path):
                 si.clear()
     st = ET.fromstring(z.read('xl/styles.xml'))
     fmts = {int(n.get('numFmtId')): n.get('formatCode') for n in st.iter(M + 'numFmt')}
-    builtin = {0: 'General', 49: '@', 14: 'm/d/yyyy', 9: '0%', 10: '0.00%', 11: '0.00E+00'}
+    builtin = {0: 'General', 49: '@', 14: 'm/d/yyyy', 15: 'd-mmm-yy', 16: 'd-mmm', 17: 'mmm-yy', 18: 'h:mm AM/PM',
+               19: 'h:mm:ss AM/PM', 20: 'h:mm', 21: 'h:mm:ss', 22: 'm/d/yyyy h:mm', 45: 'mm:ss', 46: '[h]:mm:ss', 47: 'mm:ss.0',
+               9: '0%', 10: '0.00%', 11: '0.00E+00'}  # ECMA-376 built-in ids (LibreOffice writes custom ids >= 164)
     xf = st.find(M + 'cellXfs')
     xfs = [int(x.get('numFmtId', 0)) for x in xf.findall(M + 'xf')] if xf is not None else []
     for _, row in ET.iterparse(z.open('xl/worksheets/sheet1.xml')):
@@ -247,7 +249,8 @@ def diff_file(text, sep, xlsx):
             if not cols['date'][name]:
                 del cols['date'][name]
             counts['date_swapped'] = counts.get('date_swapped', 0) + wrong
-            cols.setdefault('date_swapped', {})[name] = wrong
+            sw = cols.setdefault('date_swapped', {})
+            sw[name] = sw.get(name, 0) + wrong  # two columns may share a header
     return {'rows': len(rows), 'cells': n_cells, 'counts': counts, 'columns': cols, 'examples': examples}
 
 
@@ -274,8 +277,9 @@ def main():
                 continue
             raw = open(os.path.join(a.data, key), 'rb').read()
             text, enc, sep = detect(raw)
+            old = res['files'].get(key, {}).get('settings', {})  # a run with other --settings keeps the ones it didn't ask for
             entry = {'catalogue': f['catalogue'], 'encoding': enc, 'sep': sep, 'bytes': f['bytes'],
-                     'truncated': f['truncated'], 'settings': {}}
+                     'truncated': f['truncated'], 'settings': dict(old)}
             src = os.path.join(work, key)
             with open(src, 'wb') as fh:  # LibreOffice reads the file with the charset we name
                 fh.write(raw)
