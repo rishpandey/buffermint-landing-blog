@@ -31,7 +31,11 @@ def main():
     data = sys.argv[1]
     man = json.load(open(os.path.join(data, 'manifest.json')))
     out = {'files': 0, 'classes': {}, 'examples': {}}
+    shas = set()
     for f in man['files']:
+        if f['sha256'] in shas:  # the same file under two catalogue entries counts once (as in summarize.py)
+            continue
+        shas.add(f['sha256'])
         text, _enc, sep = detect(open(os.path.join(data, f['file']), 'rb').read())
         seen = set()
         for row in csv.reader(io.StringIO(text, newline=''), delimiter=sep):

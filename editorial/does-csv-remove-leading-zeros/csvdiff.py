@@ -37,7 +37,11 @@ LANG = {'ca': 4105, 'uk': 2057, 'au': 3081, 'pilot': 2057}
 SLASH_DATE = re.compile(r'\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})(\s.*)?')
 EPOCH = datetime.date(1899, 12, 30)
 # What each class means for the data. "lost": the original text can't be got back from the cell.
-LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'trailing_sign', 'formula', 'overflow', 'date_swapped')
+LOST = ('leading_zero', 'rounded_integer', 'plus_sign', 'trailing_sign', 'formula', 'overflow', 'date_swapped',
+        'code_as_number')
+# E-notation with no decimal point and no exponent sign (12E10, 072E47, 000550307131E0): in the sample every
+# one was a code (map sheets, hex colours, road IDs), while every real number in E-form had a dot or a sign.
+CODE_E = re.compile(r'\d+[eE]\d+')
 PLAIN_NUMBER = re.compile(r'-?(0|[1-9]\d*)(\.\d*[1-9])?')
 DBL_MAX = Decimal('1.7976931348623157E+308')
 DATE_CODES = re.compile(r'(?<![\\"])[ymdhs]', re.I)
@@ -112,6 +116,8 @@ def classify(orig, cell):
         return 'rounded_integer' if re.fullmatch(r'[+-]?\d+', s.replace(',', '')) else 'rounded_decimal'
     if s.startswith('+'):
         return 'plus_sign'
+    if CODE_E.fullmatch(s):
+        return 'code_as_number'  # 426E40 (a colour) -> 4.26E+42, 32E03 (a map sheet) -> 32000
     if 'e' in s.lower():
         return 'scientific'
     if ',' in s:

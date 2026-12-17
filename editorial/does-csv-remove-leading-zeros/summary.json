@@ -1,41 +1,52 @@
 {
  "libreoffice": "LibreOffice 26.2.6.3 620(Build:3)",
- "files": 501,
+ "draws": 501,
+ "duplicates": {
+  "uk-0101.csv": "uk-0021.csv",
+  "uk-0156.csv": "uk-0072.csv",
+  "au-0125.csv": "au-0100.csv"
+ },
+ "files": 498,
  "by_catalogue": {
   "ca": 167,
-  "uk": 167,
-  "au": 167
+  "uk": 165,
+  "au": 166
  },
  "rejected": 941,
  "rejected_why": {
   "download": 639,
   "licence not open": 302
  },
- "truncated": 26,
- "bytes": 820528240,
- "cells": 69047507,
+ "truncated": 25,
+ "bytes": 799548409,
+ "cells": 67008130,
  "encodings": {
-  "utf-8": 419,
+  "utf-8": 416,
   "cp1252": 82
  },
  "separators": {
-  ",": 491,
+  ",": 488,
   "|": 1,
   "\t": 1,
   ";": 8
  },
  "settings": {
   "A": {
-   "files": 501,
+   "files": 498,
    "failed": 0,
-   "files_with_lost_information": 21,
+   "files_with_lost_information": 22,
    "files_with_any_change": 198,
    "lost_by_catalogue": {
-    "ca": 9,
+    "ca": 10,
     "uk": 6,
     "au": 6
    },
    "classes": {
+    "code_as_number": {
+     "files": 3,
+     "cells": 1156,
+     "columns": 5
+    },
     "date": {
      "files": 94,
      "cells": 2278873,
@@ -62,9 +73,9 @@
      "columns": 25
     },
     "scientific": {
-     "files": 9,
-     "cells": 6713,
-     "columns": 16
+     "files": 6,
+     "cells": 5557,
+     "columns": 11
     },
     "spaces_trimmed": {
      "files": 9,
@@ -127,6 +138,64 @@
    ],
    "date_swapped_columns": [],
    "examples": {
+    "code_as_number": [
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_de",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_fi",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1404,
+      "col": "num_rts_fi",
+      "csv": "000200420031E0",
+      "cell": "200420031",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 4,
+      "col": "RGB HEX",
+      "csv": "426E40",
+      "cell": "4.26E+042",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 8,
+      "col": "RGB HEX",
+      "csv": "072E47",
+      "cell": "7.2E+048",
+      "file": "ca-0143.csv"
+     }
+    ],
     "date": [
      {
       "row": 2,
@@ -412,25 +481,25 @@
       "file": "ca-0014.csv"
      },
      {
-      "row": 8,
-      "col": "Feuillet_cartographique",
-      "csv": "12E10",
-      "cell": "120000000000",
-      "file": "ca-0064.csv"
+      "row": 17967,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "1.93E+06",
+      "cell": "1930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 49,
-      "col": "Feuillet_cartographique",
-      "csv": "32E03",
-      "cell": "32000",
-      "file": "ca-0064.csv"
+      "row": 22755,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "2.93E+06",
+      "cell": "2930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 84,
-      "col": "Feuillet_cartographique",
-      "csv": "25E01",
-      "cell": "250",
-      "file": "ca-0064.csv"
+      "row": 22772,
+      "col": "Upper Middle Interest coverage ratio\n3e quart Ratio de couverture des intérêts",
+      "csv": "2.36E+06",
+      "cell": "2360000",
+      "file": "ca-0140.csv"
      }
     ],
     "spaces_trimmed": [
@@ -668,10 +737,10 @@
    }
   },
   "B": {
-   "files": 501,
+   "files": 498,
    "failed": 0,
    "files_with_lost_information": 58,
-   "files_with_any_change": 280,
+   "files_with_any_change": 279,
    "lost_by_catalogue": {
     "ca": 14,
     "uk": 16,
@@ -683,15 +752,20 @@
      "cells": 38526,
      "columns": 28
     },
+    "code_as_number": {
+     "files": 3,
+     "cells": 1156,
+     "columns": 5
+    },
     "currency": {
      "files": 18,
      "cells": 7897,
      "columns": 24
     },
     "date": {
-     "files": 166,
-     "cells": 3065223,
-     "columns": 279
+     "files": 165,
+     "cells": 3065157,
+     "columns": 277
     },
     "date_swapped": {
      "files": 37,
@@ -729,9 +803,9 @@
      "columns": 25
     },
     "scientific": {
-     "files": 9,
-     "cells": 6713,
-     "columns": 16
+     "files": 6,
+     "cells": 5557,
+     "columns": 11
     },
     "spaces_trimmed": {
      "files": 9,
@@ -901,6 +975,64 @@
       "csv": "FALSE",
       "cell": "0",
       "file": "uk-0004.csv"
+     }
+    ],
+    "code_as_number": [
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_de",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_fi",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1404,
+      "col": "num_rts_fi",
+      "csv": "000200420031E0",
+      "cell": "200420031",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 4,
+      "col": "RGB HEX",
+      "csv": "426E40",
+      "cell": "4.26E+042",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 8,
+      "col": "RGB HEX",
+      "csv": "072E47",
+      "cell": "7.2E+048",
+      "file": "ca-0143.csv"
      }
     ],
     "currency": [
@@ -1349,25 +1481,25 @@
       "file": "ca-0014.csv"
      },
      {
-      "row": 8,
-      "col": "Feuillet_cartographique",
-      "csv": "12E10",
-      "cell": "120000000000",
-      "file": "ca-0064.csv"
+      "row": 17967,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "1.93E+06",
+      "cell": "1930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 49,
-      "col": "Feuillet_cartographique",
-      "csv": "32E03",
-      "cell": "32000",
-      "file": "ca-0064.csv"
+      "row": 22755,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "2.93E+06",
+      "cell": "2930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 84,
-      "col": "Feuillet_cartographique",
-      "csv": "25E01",
-      "cell": "250",
-      "file": "ca-0064.csv"
+      "row": 22772,
+      "col": "Upper Middle Interest coverage ratio\n3e quart Ratio de couverture des intérêts",
+      "csv": "2.36E+06",
+      "cell": "2360000",
+      "file": "ca-0140.csv"
      }
     ],
     "spaces_trimmed": [
@@ -1663,13 +1795,13 @@
    }
   },
   "C": {
-   "files": 501,
+   "files": 498,
    "failed": 0,
-   "files_with_lost_information": 34,
-   "files_with_any_change": 282,
+   "files_with_lost_information": 33,
+   "files_with_any_change": 281,
    "lost_by_catalogue": {
     "ca": 14,
-    "uk": 9,
+    "uk": 8,
     "au": 11
    },
    "classes": {
@@ -1678,20 +1810,25 @@
      "cells": 38526,
      "columns": 28
     },
+    "code_as_number": {
+     "files": 3,
+     "cells": 1156,
+     "columns": 5
+    },
     "currency": {
      "files": 28,
      "cells": 9226,
      "columns": 46
     },
     "date": {
-     "files": 179,
-     "cells": 3001317,
-     "columns": 300
+     "files": 178,
+     "cells": 3001284,
+     "columns": 299
     },
     "date_swapped": {
-     "files": 7,
-     "cells": 179906,
-     "columns": 7
+     "files": 6,
+     "cells": 179881,
+     "columns": 6
     },
     "leading_zero": {
      "files": 20,
@@ -1724,9 +1861,9 @@
      "columns": 25
     },
     "scientific": {
-     "files": 9,
-     "cells": 6713,
-     "columns": 16
+     "files": 6,
+     "cells": 5557,
+     "columns": 11
     },
     "spaces_trimmed": {
      "files": 9,
@@ -1798,8 +1935,7 @@
     "ca-0015.csv: Date and Time (99622)",
     "ca-0162.csv: Date (362)",
     "uk-0012.csv: beginLife (34)",
-    "uk-0021.csv: Begin Life (25)",
-    "uk-0101.csv: Begin Life (25)"
+    "uk-0021.csv: Begin Life (25)"
    ],
    "examples": {
     "boolean": [
@@ -1858,6 +1994,64 @@
       "csv": "FALSE",
       "cell": "0",
       "file": "uk-0004.csv"
+     }
+    ],
+    "code_as_number": [
+     {
+      "row": 8,
+      "col": "Feuillet_cartographique",
+      "csv": "12E10",
+      "cell": "120000000000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 49,
+      "col": "Feuillet_cartographique",
+      "csv": "32E03",
+      "cell": "32000",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 84,
+      "col": "Feuillet_cartographique",
+      "csv": "25E01",
+      "cell": "250",
+      "file": "ca-0064.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_de",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1360,
+      "col": "num_rts_fi",
+      "csv": "000550307131E0",
+      "cell": "550307131",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 1404,
+      "col": "num_rts_fi",
+      "csv": "000200420031E0",
+      "cell": "200420031",
+      "file": "ca-0065.csv"
+     },
+     {
+      "row": 4,
+      "col": "RGB HEX",
+      "csv": "426E40",
+      "cell": "4.26E+042",
+      "file": "ca-0143.csv"
+     },
+     {
+      "row": 8,
+      "col": "RGB HEX",
+      "csv": "072E47",
+      "cell": "7.2E+048",
+      "file": "ca-0143.csv"
      }
     ],
     "currency": [
@@ -2306,25 +2500,25 @@
       "file": "ca-0014.csv"
      },
      {
-      "row": 8,
-      "col": "Feuillet_cartographique",
-      "csv": "12E10",
-      "cell": "120000000000",
-      "file": "ca-0064.csv"
+      "row": 17967,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "1.93E+06",
+      "cell": "1930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 49,
-      "col": "Feuillet_cartographique",
-      "csv": "32E03",
-      "cell": "32000",
-      "file": "ca-0064.csv"
+      "row": 22755,
+      "col": "Top Quartile Interest coverage ratio\nQuart supérieur",
+      "csv": "2.93E+06",
+      "cell": "2930000",
+      "file": "ca-0140.csv"
      },
      {
-      "row": 84,
-      "col": "Feuillet_cartographique",
-      "csv": "25E01",
-      "cell": "250",
-      "file": "ca-0064.csv"
+      "row": 22772,
+      "col": "Upper Middle Interest coverage ratio\n3e quart Ratio de couverture des intérêts",
+      "csv": "2.36E+06",
+      "cell": "2360000",
+      "file": "ca-0140.csv"
      }
     ],
     "spaces_trimmed": [

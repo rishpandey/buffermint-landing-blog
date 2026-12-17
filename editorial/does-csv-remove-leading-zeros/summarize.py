@@ -1,6 +1,6 @@
 """Summarise results.json: python3 -I summarize.py results.json manifest.json > summary.json
 
-Per setting: how many files had at least one cell of each change class (and how many cells),
+Each distinct file counts once (dedupe). Per setting: how many files had at least one cell of each change class (and how many cells),
 files with at least one change that loses information (csvdiff.LOST), split by catalogue, and the
 columns where leading zeros were lost, grouped by what their header names.
 """
@@ -31,12 +31,27 @@ def kind(header):
     return 'other'
 
 
+def dedupe(files, man):
+    """Count each distinct file once: two catalogue entries can list the very same file (same SHA-256).
+    Keeps the first draw in manifest order; returns the kept files and {dropped: kept}."""
+    first, dups = {}, {}
+    for f in man['files']:
+        if f['file'] not in files:
+            continue
+        if f['sha256'] in first:
+            dups[f['file']] = first[f['sha256']]
+        else:
+            first[f['sha256']] = f['file']
+    return {k: v for k, v in files.items() if k not in dups}, dups
+
+
 def main():
     res = json.load(open(sys.argv[1]))
     man = json.load(open(sys.argv[2]))
-    files = res['files']
+    files, dups = dedupe(res['files'], man)
     cats = Counter(f['catalogue'] for f in files.values())
-    out = {'libreoffice': res.get('libreoffice'), 'files': len(files), 'by_catalogue': dict(cats),
+    out = {'libreoffice': res.get('libreoffice'), 'draws': len(res['files']), 'duplicates': dups,
+           'files': len(files), 'by_catalogue': dict(cats),
            'rejected': len(man['rejected']), 'rejected_why': dict(Counter(r['why'].split(':')[0] if r['why'].startswith('download') else r['why'] for r in man['rejected'])),
            'truncated': sum(1 for f in files.values() if f['truncated']),
            'bytes': sum(f['bytes'] for f in files.values()),

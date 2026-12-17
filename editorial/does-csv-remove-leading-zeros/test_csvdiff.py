@@ -33,13 +33,20 @@ class Classify(unittest.TestCase):
         self.assertEqual(csvdiff.classify('5-', self.n('-5')), 'trailing_sign')
         self.assertEqual(csvdiff.classify('=1+1', ('n', '2', 'General', '1+1')), 'formula')
         self.assertEqual(csvdiff.classify('1E400', self.n('1.7976931348623157E+308', '@')), 'overflow')
+        # codes that look like E-notation: the text can't be got back from the number
+        self.assertEqual(csvdiff.classify('426E40', self.n('4.26E+042')), 'code_as_number')
+        self.assertEqual(csvdiff.classify('072E47', self.n('7.2E+048')), 'code_as_number')
+        self.assertEqual(csvdiff.classify('32E03', self.n('32000')), 'code_as_number')
+        self.assertEqual(csvdiff.classify('000550307131E0', self.n('550307131')), 'code_as_number')
+        self.assertIn('code_as_number', csvdiff.LOST)
 
     def test_same_value_other_text(self):
         self.assertEqual(csvdiff.classify('3.50', self.n('3.5')), 'number_format')
         self.assertEqual(csvdiff.classify('.5', self.n('0.5')), 'number_format')
         self.assertEqual(csvdiff.classify('-0', self.n('0')), 'number_format')
         self.assertEqual(csvdiff.classify('1,234', self.n('1234')), 'thousands')
-        self.assertEqual(csvdiff.classify('1E5', self.n('100000')), 'scientific')
+        self.assertEqual(csvdiff.classify('1.5E+05', self.n('150000')), 'scientific')
+        self.assertEqual(csvdiff.classify('2e-3', self.n('0.002')), 'scientific')
         self.assertEqual(csvdiff.classify(' 5 ', self.n('5')), 'spaces_trimmed')
         self.assertEqual(csvdiff.classify('(12)', self.n('-12')), 'paren_negative')
 
@@ -74,6 +81,16 @@ class OurRule(unittest.TestCase):
         self.assertEqual(ourrule.js_number('3.50'), '3.5')
         self.assertEqual(ourrule.js_number('-007'), '-7')
         self.assertEqual(ourrule.js_number('42'), '42')
+
+
+class Dedupe(unittest.TestCase):
+    def test_same_file_twice_counts_once(self):
+        files = {'a.csv': 1, 'b.csv': 2, 'c.csv': 3}
+        man = {'files': [{'file': 'a.csv', 'sha256': 'x'}, {'file': 'b.csv', 'sha256': 'y'},
+                         {'file': 'c.csv', 'sha256': 'x'}, {'file': 'gone.csv', 'sha256': 'y'}]}
+        kept, dups = summarize.dedupe(files, man)
+        self.assertEqual(kept, {'a.csv': 1, 'b.csv': 2})
+        self.assertEqual(dups, {'c.csv': 'a.csv'})
 
 
 class Kinds(unittest.TestCase):
@@ -119,7 +136,8 @@ class Pilot(unittest.TestCase):
         self.assertEqual(self.cols('A', 'rounded_decimal'), {'decimals'})
         self.assertEqual(self.cols('A', 'plus_sign'), {'plus'})
         self.assertEqual(self.cols('A', 'date'), {'iso_date'})
-        self.assertEqual(self.cols('A', 'scientific'), {'sci', 'sci2'})
+        self.assertEqual(self.cols('A', 'scientific'), {'sci2'})
+        self.assertEqual(self.cols('A', 'code_as_number'), {'sci'})  # 1E5
         self.assertEqual(self.cols('A', 'thousands'), {'thousands'})
         self.assertEqual(self.cols('A', 'number_format'), {'dec', 'ver'})
         self.assertEqual(self.cols('A', 'spaces_trimmed'), {'num_spaces'})
