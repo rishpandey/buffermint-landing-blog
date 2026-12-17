@@ -23,7 +23,7 @@ Does CSV remove leading zeros? The file doesn't: a CSV is plain text, and "02134
 
 Here is what the 29 columns held, sorted by hand from their headers and values:
 
-| What the column held | Columns | Example from the files |
+| Kind of column | Columns | Example from the files |
 |---|---|---|
 | Codes and ID numbers | 23 | district number 005 became 5; tariff code 0101210000 became 101210000 |
 | Phone numbers | 3 | mobile number 0470615192 became 470615192 |
