@@ -1,6 +1,6 @@
 ---
-title: "Does CSV remove leading zeros? We opened 501 real files to see"
-seo_description: "We opened 501 government CSV files in a spreadsheet and compared 69 million cells. Leading zeros went from 1 file in 25. Dates did more damage."
+title: "Does CSV remove leading zeros? We opened 501 files to see"
+seo_description: "Does CSV remove leading zeros? We opened 501 government CSV files and compared 69 million cells: zeros went from 1 file in 25, dates did worse."
 keyword: does csv remove leading zeros
 author: Rishabh Pandey
 show_meta: true
@@ -15,7 +15,7 @@ Does CSV remove leading zeros? The file doesn't: a CSV is plain text, and "02134
 - **Leading zeros went from 20 files, 1 in 25.** That was 305,305 cells in 29 columns. The import settings made no difference: the same 20 files lost the same zeros under all three settings we tried.
 - **Most were codes and ID numbers, not postcodes.** Only one of the 29 columns was a postcode. School and district numbers, tariff and industry codes, geographic codes and transaction numbers made up most of the rest.
 - **Dates did more damage.** With the import option that also recognises dates switched on, 37 files had day and month swapped. Switching the language to the country's own English fixed those, but swapped the dates in 7 other files. No single setting read every file right.
-- **One simple rule lost nothing.** If a cell that starts with 0 (or has 16 or more characters) always stays text, no file in the sample lost information.
+- **A stricter rule lost nothing.** Turning a cell into a number only when it is plain digits that don't start with 0, under 16 characters, kept every value in every file.
 
 ## Which columns lost their zeros
 
@@ -23,12 +23,12 @@ Here is what the 29 columns held, sorted by hand from their headers and values:
 
 | What the column held | Columns | Example from the files |
 |---|---|---|
-| Codes and ID numbers | 23 | school number 005 became 5; tariff code 0101210000 became 101210000 |
-| Phone numbers | 3 | a 0 or a + at the front dropped |
+| Codes and ID numbers | 23 | district number 005 became 5; tariff code 0101210000 became 101210000 |
+| Phone numbers | 3 | mobile number 0470615192 became 470615192 |
 | Postcodes | 1 | Darwin's 0800 became 800 |
-| Other | 2 | a year column filled with 0000; one decimal written with a comma, 0,732, became 732 |
+| Other | 2 | a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 |
 
-The postcode case is the one people expect. Every postcode in Australia's Northern Territory starts with 0 ([0800 to 0899, and 0900 to 0999 for PO boxes](https://en.wikipedia.org/wiki/Postcodes_in_Australia)), so a list of addresses loses them all. But codes were far more common in the sample. One Quebec file lost zeros from about 160,000 cells across four code columns, a British Columbia school file from about 130,000 school and district numbers.
+The postcode case is the one people expect. Every postcode in Australia's Northern Territory starts with 0 ([0800 to 0899, and 0900 to 0999 for PO boxes](https://en.wikipedia.org/wiki/Postcodes_in_Australia)), so an address list from there loses every one. But codes were far more common in the sample. One Quebec file lost zeros from about 160,000 cells across four code columns, a British Columbia school file from about 130,000 school and district numbers.
 
 Two files lost something else: a `+` at the front of a phone number. "+441442228263" became the number 441442228263, which no longer says it is an international number.
 
@@ -53,26 +53,27 @@ The import dialog has an option, "Detect special numbers", that also turns dates
 | Special numbers on, US English | 58 | 37 |
 | Special numbers on, the country's own English | 34 | 7 |
 
-In US English, a date written 1/07/2019 (1 July, in an Australian contract list) is read as 7 January. We could only catch a swap when the same column also held a date that can't be month-first, such as 21/04/2010, so these counts are a floor: a column whose days never pass 12 shows no sign of the error.
+In US English, a date written 1/07/2019 (1 July, in an Australian contract list) is read as 7 January. We could only catch a swap when the same column also held a date that can't be month-first, such as 21/04/2010, so these counts are a floor. A column whose days never pass 12 shows no sign of the error.
 
 The country's own English fixed 35 of the 37, and broke 5 files it had read correctly before. Those files came from map-data portals and a sensor feed that write dates month-first ("10/27/2006 12:00:00 AM") even for UK and Australian data. In total, 42 of the 501 files had dates swapped under one setting or the other. Which language is "right" depends on the program that wrote the file, not on the country that published it.
 
-Swapped dates are worse than lost zeros because they look fine: 7 January is a valid date. A lost zero at least leaves a number that is one digit short.
+Swapped dates are worse than lost zeros because they look right: 7 January is a valid date, and nothing in the cell shows it was 1 July.
 
-## Why it happens
+## Why a CSV seems to remove leading zeros
 
-CSV has no column types. [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), the closest thing to a standard, defines records, fields, commas and double quotes, and nothing about numbers or dates. So every program that opens a CSV has to guess what each cell is, and a spreadsheet guesses one cell at a time.
+CSV has no column types. [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), the closest thing to a standard, defines records, fields, commas and double quotes, and nothing about numbers or dates. So every program that opens a CSV has to guess what each cell is, and LibreOffice guesses one cell at a time.
 
-Quotes don't help by default. `"02134"` in quotes and `02134` without them are the same field to the format, and our test file lost the zero in both. The UK government's own guidance tells publishers to check that ["some spreadsheet tools remove leading zeros for values such as '0008'"](https://www.gov.uk/guidance/using-csv-file-format) before releasing a file. The problem isn't new either: a [2016 study in Genome Biology](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7) found that about a fifth of genomics papers with gene lists in spreadsheets had gene names turned into dates.
+Quotes don't help by default. `"02134"` in quotes and `02134` without them are the same field to the format, and our test file lost the zero in both. The UK government's own guidance tells publishers to check that ["some spreadsheet tools remove leading zeros for values such as '0008'"](https://www.gov.uk/guidance/using-csv-file-format) before releasing a file. The problem isn't new either: a [2016 study in Genome Biology](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7) found that about a fifth of genomics papers with gene lists in spreadsheets had gene names turned into dates or numbers.
 
 ## How to open a CSV without losing leading zeros
 
-We tested each of these on the same test file:
+What we tested, and what each one did:
 
 - **Set the column type to Text when you import.** In LibreOffice's Text Import dialog, click the column and choose Text. That kept both 02134 and +4420. It is the one fix that works whether or not the file uses quotes.
 - **"Format quoted field as text"** keeps the zeros only in cells the file put in quotes. We reopened the 20 files with it on: it saved 5 of them, but those 5 held 99% of the lost cells (all but 2,342 of 305,305), because those files put their codes in quotes. The other 15 don't, and it saved 1 cell across all of them.
 - **Leave "Detect special numbers" off** unless you need dates read, and if you do, check one date with a day above 12 in each date column.
-- **Use a converter that keeps anything starting with 0 as text.** Our [CSV to Excel converter](/tools/files/csv-to-excel/) turns a cell into a number only if it is plain digits, doesn't start with a 0 followed by another digit, and is under 16 characters. Applied to the same 501 files, it lost nothing; the only change was dropping trailing decimal zeros (3.50 to 3.5) in 50 files. It runs in your browser, so the file isn't uploaded. If you need the data as JSON, [CSV to JSON](/tools/dev/csv-to-json/) leaves a value with a leading zero or a `+` as text, and keeps every value as text with "Detect numbers & booleans" off.
+- **Use a converter that keeps anything starting with 0 as text.** Our [CSV to Excel converter](/tools/files/csv-to-excel/) turns a cell into a number only if it is plain digits, doesn't start with a 0 followed by another digit, and is under 16 characters. Applied to the same 501 files, it lost nothing; the only change was dropping trailing decimal zeros (1436.60 to 1436.6) in 50 files. It runs in your browser, so the file isn't uploaded.
+- **For JSON,** our [CSV to JSON](/tools/dev/csv-to-json/) converter leaves a value with a leading zero or a `+` as text, and keeps every value as text with "Detect numbers & booleans" off.
 
 If you publish CSV files, the W3C's [Metadata Vocabulary for Tabular Data](https://www.w3.org/TR/tabular-metadata/) lets you ship a small JSON file that declares a column as a string, so tools that read it don't have to guess.
 
@@ -80,7 +81,9 @@ If you publish CSV files, the W3C's [Metadata Vocabulary for Tabular Data](https
 
 On 17 December 2026 we drew datasets at random from the CKAN catalogues of open.canada.ca, data.gov.uk and data.gov.au, using the [CKAN search API](https://docs.ckan.org/en/latest/api/), one CSV file per dataset, 167 from each. We kept only files under an open licence and skipped zipped files and anything that wasn't a CSV. Files over 20 MB (26 of them) were tested on their first 20 MB.
 
-Each file was opened with LibreOffice 26.2.6.3 headless, converted to `.xlsx` under the three settings above, and every cell of the result was compared with the text Python's `csv` module read from the file. Information lost means a dropped leading zero, `+` or trailing sign ("90+" in an age column became 90, in 5 files with special numbers on), swapped day and month, a value too large for a number ("9E1052", a colour code, became the largest number a spreadsheet holds, in 2 files), a 16th digit lost from an integer (none in the sample) or a formula evaluated (none).
+Each file was opened with LibreOffice 26.2.6.3 headless, converted to `.xlsx` under the three settings above, and every cell of the result was compared with the text Python's `csv` module read from the file.
+
+Information lost means a dropped leading zero, `+` or trailing sign ("90+" in an age column became 90, in 5 files with special numbers on), swapped day and month, a value too large for a number ("9E1052", a colour code, became the largest number LibreOffice can store, in 2 files), a 16th digit lost from an integer (none in the sample) or a formula evaluated (none).
 
 The limits: one spreadsheet program in one version, government data from three English-speaking countries, and column kinds sorted by hand. Other programs make their own guesses, and we didn't test them. The scripts, the list of files with their licences and the results are in our [editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/does-csv-remove-leading-zeros).
 

@@ -1,0 +1,276 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: Does CSV remove leading zeros? We opened 501 files to see (9 to fix)",
+  "created_at": "2026-12-17T07:16:01.354Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "da5c5edcfb9f62422570ef58f6e1cd3b",
+    "checked_at": "2026-12-17T07:16:01.353Z",
+    "blockers": [
+      "Dead link: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7 (Too many redirects.)"
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/does-csv-remove-leading-zeros (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/does-csv-remove-leading-zeros)"
+    ],
+    "links": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Postcodes_in_Australia",
+        "text": "0800 to 0899, and 0900 to 0999 for PO boxes",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html",
+        "text": "\"the rest will be imported as text\"",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Double-precision_floating-point_format",
+        "text": "64-bit float, which keeps 15 to 17 significant digits",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180",
+        "text": "RFC 4180",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.gov.uk/guidance/using-csv-file-format",
+        "text": "\"some spreadsheet tools remove leading zeros for values such as '0008'\"",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7",
+        "text": "2016 study in Genome Biology",
+        "external": true,
+        "verdict": "dead",
+        "status": null,
+        "detail": "Too many redirects."
+      },
+      {
+        "url": "/tools/files/csv-to-excel/",
+        "text": "CSV to Excel converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/dev/csv-to-json/",
+        "text": "CSV to JSON",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://www.w3.org/TR/tabular-metadata/",
+        "text": "Metadata Vocabulary for Tabular Data",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.ckan.org/en/latest/api/",
+        "text": "CKAN search API",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/does-csv-remove-leading-zeros",
+        "text": "editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/does-csv-remove-leading-zeros"
+      },
+      {
+        "url": "https://help.libreoffice.org/latest/en-US/text/shared/guide/csv_params.html",
+        "text": "CSV filter options",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "To see how often that happens to real data, we downloaded 501 CSV files at random from the open-data catalogues of Canada, the UK and Australia, opened each one in LibreOffice Calc, and compared all 69 million filled cells with the text in the file.",
+        "numbers": [
+          "69 million"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- Leading zeros went from 20 files, 1 in 25. That was 305,305 cells in 29 columns.",
+        "numbers": [
+          "1 in 25",
+          "305,305"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| What the column held | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number 005 became 5; tariff code 0101210000 became 101210000 | | Phone numbers | 3 | mobile number 0470615192 became 470615192 | | Postcodes | 1 | Darwin's 0800 became 800 | | Other | 2 | a date column holding 0000 became 0; one decimal written with a comma, 0,732, became 732 |",
+        "numbers": [
+          "0,732"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "One Quebec file lost zeros from about 160,000 cells across four code columns, a British Columbia school file from about 130,000 school and district numbers.",
+        "numbers": [
+          "160,000",
+          "130,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "With LibreOffice's defaults, 198 of the 501 files (40%) had at least one cell change in some way.",
+        "numbers": [
+          "40%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The day and month stay right, but the cell is no longer the text the file held. - Trailing decimal zeros went from 51 files: 1436.60 became 1436.6, 398.0 became 398. - Thousands separators were read in 35 files: \"7,060\" became 7060. - Long decimals were cut to 15 significant digits in 15 files, mostly map coordinates and shape lengths (31443.218517677207 became 31443.2185176772).",
+        "numbers": [
+          "7,060"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Counting only changes that lose information (zeros, a dropped +, swapped dates and the others in \"How we measured\"), the defaults damaged 21 files, 4.2%.",
+        "numbers": [
+          "4.2%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We reopened the 20 files with it on: it saved 5 of them, but those 5 held 99% of the lost cells (all but 2,342 of 305,305), because those files put their codes in quotes.",
+        "numbers": [
+          "99%",
+          "2,342",
+          "305,305"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (69 million): add a source link or put it in the facts sheet: \"To see how often that happens to real data, we downloaded 501 CSV files at random from the open-data catalogues of Canad\"",
+        "kind": "blocker",
+        "claim": "2",
+        "source": "ours: summary.json `cells`"
+      },
+      {
+        "finding": "Unsupported claim (1 in 25, 305,305): add a source link or put it in the facts sheet: \"- Leading zeros went from 20 files, 1 in 25. That was 305,305 cells in 29 columns.\"",
+        "kind": "blocker",
+        "claim": "3",
+        "source": "ours: summary.json settings.A.classes.leading_zero.files"
+      },
+      {
+        "finding": "Unsupported claim (0,732): add a source link or put it in the facts sheet: \"| What the column held | Columns | Example from the files | |---|---|---| | Codes and ID numbers | 23 | district number \"",
+        "kind": "blocker",
+        "claim": "15",
+        "source": "ours: results.json ca-0050, ca-0101 examples"
+      },
+      {
+        "finding": "Unsupported claim (160,000, 130,000): add a source link or put it in the facts sheet: \"One Quebec file lost zeros from about 160,000 cells across four code columns, a British Columbia school file from about \"",
+        "kind": "blocker",
+        "claim": "17",
+        "source": "ours: quoted.json ca-0065 and ca-0009 A; manifest.json URLs (ws.mapserver.transports.gouv.qc.ca, catalogue.data.gov.bc.ca)"
+      },
+      {
+        "finding": "Unsupported claim (40%): add a source link or put it in the facts sheet: \"With LibreOffice's defaults, 198 of the 501 files (40%) had at least one cell change in some way.\"",
+        "kind": "blocker",
+        "claim": "20",
+        "source": "ours: summary.json settings.A.files_with_any_change"
+      },
+      {
+        "finding": "Unsupported claim (7,060): add a source link or put it in the facts sheet: \"The day and month stay right, but the cell is no longer the text the file held. - Trailing decimal zeros went from 51 fi\"",
+        "kind": "blocker",
+        "claim": "24",
+        "source": "ours: summary.json settings.A.classes.thousands, examples"
+      },
+      {
+        "finding": "Unsupported claim (4.2%): add a source link or put it in the facts sheet: \"Counting only changes that lose information (zeros, a dropped +, swapped dates and the others in \"How we measured\"), the\"",
+        "kind": "blocker",
+        "claim": "27",
+        "source": "ours: summary.json settings.A.files_with_lost_information"
+      },
+      {
+        "finding": "Unsupported claim (99%, 2,342, 305,305): add a source link or put it in the facts sheet: \"We reopened the 20 files with it on: it saved 5 of them, but those 5 held 99% of the lost cells (all but 2,342 of 305,30\"",
+        "kind": "blocker",
+        "claim": "38",
+        "source": "ours: quoted.json"
+      }
+    ]
+  }
+}
