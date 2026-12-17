@@ -53,10 +53,10 @@ Review lane t-20261216-blog-post-review, 2026-12-17. `content-factcheck.json` re
 | 36 | verified | PubMed 27552985 abstract: Excel with default settings converts gene names to dates and floating-point numbers; "approximately one-fifth of papers with supplementary Excel gene lists" affected (the BMC page itself loops on cookies for curl) |
 | 37 | verified | test_csvdiff.py test_text_column_type passes |
 | 38 | verified | quoted.json: files_saved 5 (au-0018, ca-0004, ca-0009, ca-0065, uk-0006 go to 0); A 305,305, Q 2,342; ca-0101 12 -> 11 |
-| 39 | verified | buffermint-tools origin/main src/files/excel-viewer.html line 67: `/^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v) && v.length < 16` |
+| 39 | fixed | buffermint-tools origin/main src/files/excel-viewer.html line 67: `/^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v) && v.length < 16` ; code review: "plain digits" was loose and the rule passes -007 (becomes -7, the lane\'s own test says so); the post now states the rule exactly and names that gap, none of which was in the sample (ourrule.json has no leading_zero) |
 | 40 | fixed | ourrule.json rerun over the 498 files: number_format 50 files, nothing lost; post says 498 |
 | 41 | verified | _tools.json csv-to-excel (engine files/excel-viewer): "Conversion happens on your device."; /tools/files/csv-to-excel/ answers 200 |
-| 42 | verified | json-csv.html line 50: `typed()` returns the string unless `/^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/` matches and it is under 16 characters; unchecked returns s; /tools/dev/csv-to-json/ answers 200 |
+| 42 | fixed | json-csv.html line 50: `typed()` returns the string unless `/^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/` matches and it is under 16 characters; unchecked returns s; /tools/dev/csv-to-json/ answers 200 ; code review: the same regex takes 32E03 as 32000, so the post now says to turn the option off for code columns |
 | 43 | verified | W3C tabular-metadata: column descriptions with a `datatype`, "string" among the examples (opened 2026-12-17) |
 | 44 | verified | summary.json rejected 941 (639 download/format, 302 licence); CKAN API docs list package_search |
 | 45 | fixed | 25 distinct files truncated (26 draws); post says 25 |
@@ -72,6 +72,7 @@ Copying: the quoted sentences (GOV.UK, LibreOffice Help) are under 25 words, att
 ## Editor
 Read as someone whose postcodes just turned into 800, then as a data publisher.
 - The new angle is real and reproducible: frequencies from a random sample, rerun in part here with identical counts. Nothing generic; each section carries our numbers, and the how-to section gives each fix's measured effect.
+- Changed after the code review: the lead bullet names "Detect special numbers" (ISO dates change even with it off), the CSV to Excel rule is stated exactly with its -007 gap, and the CSV to JSON bullet says to switch number detection off for code columns.
 - Changed: the E-form code paragraph (a finding the lane's classifier hid), the defaults' loss count (22, 4.4%), the counts over 498 distinct files (67 million cells, 4 files broken by local English, 41 swapped in all, 25 truncated) and a sentence saying why it is 498.
 - Public copy: neutral; links only to live /tools pages (both 200) and the public editorial folder; no competitor or unreleased product named. The 2016 study's own abstract names a spreadsheet program; the post keeps to "spreadsheets", which is fine.
 - Dates: the run date and LibreOffice version sit in "How we measured"; nothing else dates.

@@ -16,7 +16,7 @@ Does CSV remove leading zeros? The file doesn't: a CSV is plain text, and "02134
 
 - **Leading zeros went from 20 files, 1 in 25.** That was 305,305 cells in 29 columns. The import settings made no difference: the same 20 files lost the same zeros under all three settings we tried.
 - **Most were codes and ID numbers, not postcodes.** Only one of the 29 columns was a postcode. School and district numbers, tariff and industry codes, geographic codes and transaction numbers made up most of the rest.
-- **Dates did more damage.** With the import option that also recognises dates switched on, 37 files had day and month swapped. Switching the language to the country's own English fixed 35 of them, but swapped the dates in 4 others. No single setting read every file right.
+- **Dates did more damage.** With "Detect special numbers" switched on, the import option that reads day/month dates, 37 files had day and month swapped. Switching the language to the country's own English fixed 35 of them, but swapped the dates in 4 others. No single setting read every file right.
 - **A stricter rule lost nothing.** Turning a cell into a number only when it is a plain number that doesn't begin with a 0 followed by another digit, and is under 16 characters, kept every value in every file.
 
 ## Which columns lost their zeros
@@ -76,8 +76,8 @@ What we tested, and what each one did:
 - **Set the column type to Text when you import.** In LibreOffice's Text Import dialog, click the column and choose Text. That kept both 02134 and +4420. It is the one fix that works whether or not the file uses quotes.
 - **"Format quoted field as text"** keeps the zeros only in cells the file put in quotes. We reopened the 20 files with it on: it saved 5 of them, but those 5 held 99% of the lost cells (all but 2,342 of 305,305), because those files put their codes in quotes. The other 15 don't, and it saved 1 cell across all of them.
 - **Leave "Detect special numbers" off** unless you need dates read, and if you do, check one date with a day above 12 in each date column.
-- **Use a converter that leaves leading zeros alone.** Our [CSV to Excel converter](/tools/files/csv-to-excel/) turns a cell into a number only if it is plain digits, doesn't start with a 0 followed by another digit, and is under 16 characters. Applied to every cell of the same 498 files, that rule lost no values; the only change was dropping trailing decimal zeros (1436.60 to 1436.6) in 50 files. It runs in your browser, so the file isn't uploaded.
-- **For JSON,** our [CSV to JSON](/tools/dev/csv-to-json/) converter leaves a value with a leading zero or a `+` as text, and keeps every value as text with "Detect numbers & booleans" off.
+- **Use a converter that leaves leading zeros alone.** Our [CSV to Excel converter](/tools/files/csv-to-excel/) turns a cell into a number only if it is a plain number (digits, with an optional minus and decimal part) that doesn't start with a 0 followed by another digit, and is under 16 characters. One gap: a negative with a zero after the minus, such as -007, still becomes -7; there was none in the sample. Applied to every cell of the same 498 files, that rule lost no values; the only change was dropping trailing decimal zeros (1436.60 to 1436.6) in 50 files. It runs in your browser, so the file isn't uploaded.
+- **For JSON,** our [CSV to JSON](/tools/dev/csv-to-json/) converter leaves a value with a leading zero or a `+` as text, and keeps every value as text with "Detect numbers & booleans" off. Turn that option off for code columns: with it on, codes like 32E03 become numbers.
 
 If you publish CSV files, the W3C's [Metadata Vocabulary for Tabular Data](https://www.w3.org/TR/tabular-metadata/) lets you ship a small JSON file that declares a column as a string, so tools that read it don't have to guess.
 
