@@ -1,0 +1,143 @@
+{
+  "type": "content.keywords",
+  "title": "does csv remove leading zeros: 3 ideas, 1 pieces",
+  "created_at": "2026-12-16T19:23:41.721Z",
+  "data": {
+    "seed": "does csv remove leading zeros",
+    "topic": "does csv remove leading zeros",
+    "keywords": [
+      {
+        "keyword": "does csv remove leading zeros",
+        "engines": [
+          "bing",
+          "google"
+        ],
+        "lists": 12,
+        "best_rank": 1,
+        "score": 100,
+        "band": "high",
+        "intent": "informational",
+        "question": true
+      },
+      {
+        "keyword": "csv removes leading zeros",
+        "engines": [
+          "bing"
+        ],
+        "lists": 3,
+        "best_rank": 2,
+        "score": 59,
+        "band": "medium",
+        "intent": "informational",
+        "question": false
+      },
+      {
+        "keyword": "why does csv remove leading zeros",
+        "engines": [
+          "google"
+        ],
+        "lists": 1,
+        "best_rank": 1,
+        "score": 50,
+        "band": "medium",
+        "intent": "informational",
+        "question": true
+      }
+    ],
+    "topic_interest": {
+      "keyword": "does csv remove leading zeros",
+      "months": [],
+      "monthly": null,
+      "prev": null,
+      "trend": null,
+      "cached": 0,
+      "requests": 1,
+      "article": null,
+      "note": "best article \"Climate change\" is off-topic, ignored"
+    },
+    "sources": [
+      {
+        "id": "suggest-google",
+        "label": "Google autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-bing",
+        "label": "Bing autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-youtube",
+        "label": "YouTube autosuggest",
+        "status": "ok",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "9 queries (0 from cache)",
+        "requests": 9,
+        "cached": 0
+      },
+      {
+        "id": "suggest-duckduckgo",
+        "label": "DuckDuckGo autosuggest",
+        "status": "blocked_by_robots",
+        "grade": "E",
+        "what": "phrases people type (proxy: shows a phrase is searched, never how often)",
+        "detail": "duckduckgo.com/robots.txt disallows /ac/?…",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "wikipedia",
+        "label": "Wikipedia pageviews",
+        "status": "ok",
+        "grade": "V",
+        "what": "monthly views of the matching article (measured topic interest, not searches)",
+        "detail": "0 of 1 topics matched an article",
+        "requests": 1,
+        "cached": 0
+      },
+      {
+        "id": "pagespeed",
+        "label": "PageSpeed Insights",
+        "grade": "V",
+        "status": "off",
+        "what": "Lighthouse lab scores",
+        "detail": "needs a site URL as the seed",
+        "requests": 0,
+        "cached": 0
+      },
+      {
+        "id": "serp",
+        "label": "Search result pages",
+        "status": "off",
+        "grade": null,
+        "what": "who ranks (not used: robots.txt and the engines' terms)",
+        "detail": "off by design, no key turns it on: google: www.google.com/robots.txt disallows /search?…; bing: www.bing.com/robots.txt disallows /search?…; duckduckgo: html.duckduckgo.com/robots.txt allows /html/, but the engine's terms bar automated queries: not fetched",
+        "requests": 0,
+        "cached": 0
+      }
+    ],
+    "notes": [
+      "Interest bands come from autosuggest (which engines suggest a phrase, how often and how high), ranked within this run. They show that people type a phrase, not how many: a proxy, not search volume.",
+      "Intent and page types are rules on the words of each phrase (estimate). Wikipedia views measure interest in a topic, not searches."
+    ],
+    "fetched_at": "2026-12-16T19:23:41.674Z",
+    "clusters": [
+      {
+        "key": "head",
+        "band": "high",
+        "wikipedia": null
+      }
+    ]
+  }
+}
