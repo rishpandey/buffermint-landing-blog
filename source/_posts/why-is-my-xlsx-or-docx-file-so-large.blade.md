@@ -13,7 +13,7 @@ extends: _layouts.post
 Why is my .xlsx or .docx file so large? Usually not for the reason the advice pages give first. An .xlsx or .docx file is a ZIP archive of XML files and pictures, so you can open it and weigh every part. We did that for 303 real files, 201 spreadsheets and 102 documents drawn at random from the open-data catalogues of Canada, the UK and Australia, and then applied each common fix to a copy to see what it saved.
 
 - **The most common waste is the ZIP compression itself.** 186 of the 201 spreadsheets, and all 102 documents, record in their ZIP headers that they were packed with the "super fast" option. Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all.
-- **Leftover formatting is rare, but it is the worst case.** It took a quarter or more of the file in 6 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took the file from 4.3 MB to 0.25 MB.
+- **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 6 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took the file from 4.3 MB to 0.25 MB.
 - **In documents, the bytes are pictures.** Pictures were the largest part in 10 of the 13 documents of 500 KB or more. Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG.
 - **Several of the usual suspects barely showed up.** Pivot table caches were 0.2% of all spreadsheet bytes, and thumbnails, printer settings and the calculation chain together 0.5%.
 
@@ -21,7 +21,7 @@ Why is my .xlsx or .docx file so large? Usually not for the reason the advice pa
 
 Both formats are Office Open XML, standardised as ECMA-376 in 2006 and as ISO/IEC 29500 in 2008. The file is a ZIP package. In a spreadsheet, each sheet is an XML part (`xl/worksheets/sheet1.xml`), text that repeats across cells sits once in `xl/sharedStrings.xml`, the formats are in `xl/styles.xml`, and pictures sit in `xl/media/`. A document keeps its text in `word/document.xml` and its pictures in `word/media/`.
 
-You can see this in your own file. Rename a copy from `.xlsx` to `.zip`, or drop it into our [Unzip tool](https://buffermint.com/tools/files/unzip/), and sort the parts by size. The biggest part is your answer far more often than any checklist.
+You can see this in your own file. Rename a copy from `.xlsx` to `.zip`, or drop it into our [Unzip tool](https://buffermint.com/tools/files/unzip/), and sort the parts by size. The biggest part points to the cause.
 
 ## Where a spreadsheet's bytes go
 
@@ -39,13 +39,13 @@ The 201 spreadsheets came to 81 MB. Most were small, with a median of 53 KB, and
 
 In 20 of the 22 spreadsheets of 500 KB or more, the cells were the biggest part. That sounds like "the file is big because the data is big", and often it is. The question is how much of those cell bytes the file really needs.
 
-## Fast compression adds 16% to most spreadsheets
+## Fast ZIP compression wastes about 16% of a typical spreadsheet
 
 A ZIP header records the deflate option each part was packed with, and the ZIP specification lists four: normal, maximum, fast and super fast. 183 of our spreadsheets used super fast for every compressed part, 3 more for some parts, and 15 used normal. All 102 documents used super fast.
 
 To see what that costs, we repacked every file with Python's `zipfile` at deflate level 9 (zlib's "best compression"), leaving every part exactly as it was. The table shows what that saved:
 
-| Files | Files | Bytes saved by rezipping | Files at least 10% smaller |
+| Group | Files | Bytes saved by rezipping | Files at least 10% smaller |
 |---|---|---|---|
 | Spreadsheets marked super fast | 186 | 19.3% | 172 |
 | Spreadsheets marked normal | 15 | 2.7% | 1 |
@@ -59,30 +59,34 @@ Level 9 isn't always the smallest on very repetitive XML: in 11 of the 303 files
 
 ## The rare files where formatting is the problem
 
-Advice pages put "excess formatting" first. In our sample it was the cause that matters in a few files, and in those it was enormous. We removed every cell and row that held nothing but a format, which is close to what clearing the formats below and to the right of your data does, and measured the file again on top of the rezip.
+Advice pages put "excess formatting" first. In our sample it mattered in few files, but in those it was enormous. We removed every cell and row that held nothing but a format, which is close to what clearing the formats below and to the right of your data does, and measured the file again on top of the rezip.
 
 That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 6. 62 of the 795 sheets declared a used range (the `dimension` the format records for each sheet) at least 10 times larger than the cells that held data.
 
-The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575, and the 1,048,272 rows below the data were empty except for a row height. Unzipped, the sheet was 78 MB of XML. Without those rows the file was 246 KB, 94% smaller.
+The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else. Unzipped, the sheet was 78 MB of XML. Without those rows and cells, and rezipped, the file was 246 KB, 94% smaller.
 
-Formatting can also pile up as styles rather than cells. A cell points to its format by number, and the format list sits in the styles part. Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file. In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file and the sheets used 227 cell formats.
+Formatting can also pile up as styles rather than cells. A cell points to its format by number, and the format list sits in the styles part. Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file. In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file, while its sheets used only 227 cell formats.
 
-Cached links were the other big case. A workbook that links to other workbooks keeps a copy of the linked values. In 5 spreadsheets those copies were a quarter or more of the file, and in three of them, 76% to 79%. If the links don't need to update any more, replace them with values.
+Links to other workbooks were the other big case. A linked workbook keeps a cache of the linked sheets' values (the format calls it "Cached Worksheet Data"). In 5 spreadsheets those copies were a quarter or more of the file, and in three of them, 76% to 79%. If the links don't need to update any more, replace them with values.
 
 ## Why a document is large: pictures, and how they were saved
 
-The 102 documents were smaller, with a median size of 35 KB and a median of 4,794 characters of text. The big ones were big because of pictures: pictures were the largest part in 10 of the 13 documents of 500 KB or more.
+The 102 documents were smaller, with a median size of 35 KB and a median of 4,794 characters of text. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.
 
-The size of a picture depends on two things: its pixel count and the format it was saved in. On pixel count, 18 of the 170 placed pictures we could measure were stored at more than 300 pixels per inch at the size they appear on the page, up to 3,270 for an icon shown an eighth of an inch wide. When we downscaled every picture to 220 pixels per inch at its printed size and re-saved it in its own format, 14 of the 102 documents got at least 10% smaller.
+The size of a picture depends on two things: its pixel count and the format it was saved in. On pixel count, 18 of the 170 placed pictures we could measure were stored at more than 300 pixels per inch at the size they appear on the page, up to 3,270 for an icon shown an eighth of an inch wide. When we downscaled each picture to 220 pixels per inch at its printed size and re-saved it in its own format, 14 of the 102 documents got at least 10% smaller.
 
 The format mattered more. PNG is lossless, which is right for screenshots and diagrams and wasteful for photographs. We found 39 opaque PNG pictures of 100 KB or more in 8 documents. Together they were 52.1 MB; saved as JPEG at quality 85 they were 16.0 MB. Most of that was one 49 MB marine survey report, 30 of whose pictures, seabed photos and shaded survey maps among them, were PNG: 45.6 MB as PNG, 12.3 MB as JPEG. Our [PNG vs JPG measurements](/articles/png-vs-jpg-file-size) show the same gap on photos.
 
 The odd one out was fonts. One 1.9 MB fact sheet embedded two font files, 1.5 MB of its 1.9.
 
+## Re-saving in another program shrinks files by changing them
+
+We also opened and re-saved every file in LibreOffice 26.2. That made 177 of 200 spreadsheets (one more took over three minutes and was stopped) and 95 of 102 documents at least 10% smaller, with medians of 19% and 38%; 14 spreadsheets grew. Part of that saving is the file losing things. The re-saved fact sheet no longer embedded its fonts, and in a re-saved local government profile the linked workbook's cache was empty. Compare the result before you send it.
+
 ## How to find the cause in your own file
 
 1. **Look inside.** Open a copy in our [Unzip tool](https://buffermint.com/tools/files/unzip/) or rename it to .zip, and sort the parts by size.
-2. **A sheet part is huge, but the sheet looks small:** select the empty rows and columns below and to the right of your data, delete them (don't just clear them), and save.
+2. **A sheet part is huge, but the sheet looks small:** select the empty rows and columns below and to the right of your data, clear their formats or delete them, and save.
 3. **`styles.xml` is large:** the file has collected thousands of named styles. Delete the unused ones, or copy the data into a fresh workbook.
 4. **`externalLinks` is large:** replace the links with values if they no longer need to update.
 5. **`media` is large:** downsize photos to the size they appear at, and save photographs as JPEG, not PNG. Our [image resizer](https://buffermint.com/tools/photo/resize-image/) and [PNG to JPG converter](https://buffermint.com/tools/photo/png-to-jpg/) do both in your browser.
@@ -95,7 +99,7 @@ If what you share is the data and not the formatting, a CSV of the sheet is smal
 
 On 18 December 2026 we drew datasets at random from the CKAN catalogue APIs of open.canada.ca, data.gov.uk and data.gov.au, one file per dataset, open licences only (Open Government Licence, CC BY, CC0 and similar). We kept 67 spreadsheets from each country, and 34 documents from Canada, 61 from Australia and 7 from the UK, the only usable ones there: every UK dataset with a .docx was drawn, and most weren't openly licensed. Each file had to be a real package and at most 50 MB (one was larger). That gave 303 distinct files and 164.8 MB.
 
-Our script read each file's ZIP directory and put every part's compressed size in a category, counted the cells and the format-only cells in each sheet, and read each picture's pixel size and the size it is shown at. Then it applied one fix at a time to a copy, rezip, format-only cells removed, pictures downscaled and re-saved, metadata dropped, and recorded the new size; the last three were measured on top of the rezip. We used Python 3.14.4, Pillow 13.0.0 and LibreOffice 26.2.6.3. The scripts, the list of files with their licences and the results are in [the editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large).
+Our script read each file's ZIP directory and put every part's compressed size in a category, counted the cells and the format-only cells in each sheet, and read each picture's pixel size and the size it is shown at. Then it applied one fix at a time to a copy and recorded the new size: the rezip, then (each on top of the rezip) removing format-only cells and rows, downscaling and re-saving pictures, and dropping the thumbnail, printer settings and calculation chain. The re-saves ran LibreOffice headless, one file at a time, with a three-minute limit. We used Python 3.14.4, Pillow 13.0.0 and LibreOffice 26.2.6.3. The scripts, the list of files with their licences and the results are in [the editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large).
 
 Limits: these are published files, often cleaned up before upload, so working files on someone's desk may carry more pivot caches and leftover formatting than ours did. The "super fast" flag is what the writer recorded; the savings are what we measured.
 
@@ -103,7 +107,7 @@ Limits: these are published files, often cleaned up before upload, so working fi
 
 - [ECMA-376, Office Open XML file formats](https://ecma-international.org/publications-and-standards/standards/ecma-376/), Ecma International
 - [Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML), Wikipedia
-- ECMA-376 element reference: [dimension](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/dimension_1.html), [c (cell)](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/c_1.html) and [cellStyles](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/cellStyles.html), docx4java
+- ECMA-376 element reference: [dimension](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/dimension_1.html), [c (cell)](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/c_1.html), [cellStyles](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/cellStyles.html) and [externalBook](https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/externalBook.html), docx4java
 - [ZIP File Format Specification (APPNOTE 6.3.11)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT), PKWARE
 - [zlib manual](https://www.zlib.net/manual.html), zlib
 - [zipfile: work with ZIP archives](https://docs.python.org/3/library/zipfile.html), Python documentation

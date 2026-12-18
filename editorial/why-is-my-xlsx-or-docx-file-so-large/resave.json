@@ -1,0 +1,1701 @@
+[
+ {
+  "file": "ca-docx-000.docx",
+  "bytes": 26173,
+  "resaved": 16382
+ },
+ {
+  "file": "ca-docx-001.docx",
+  "bytes": 6389046,
+  "resaved": 3089488
+ },
+ {
+  "file": "ca-docx-002.docx",
+  "bytes": 280279,
+  "resaved": 185437
+ },
+ {
+  "file": "ca-docx-003.docx",
+  "bytes": 445736,
+  "resaved": 399547
+ },
+ {
+  "file": "ca-docx-004.docx",
+  "bytes": 185290,
+  "resaved": 147530
+ },
+ {
+  "file": "ca-docx-005.docx",
+  "bytes": 294358,
+  "resaved": 222251
+ },
+ {
+  "file": "ca-docx-006.docx",
+  "bytes": 24129,
+  "resaved": 14583
+ },
+ {
+  "file": "ca-docx-007.docx",
+  "bytes": 333285,
+  "resaved": 305660
+ },
+ {
+  "file": "ca-docx-008.docx",
+  "bytes": 29985,
+  "resaved": 15233
+ },
+ {
+  "file": "ca-docx-009.docx",
+  "bytes": 350366,
+  "resaved": 243682
+ },
+ {
+  "file": "ca-docx-010.docx",
+  "bytes": 242698,
+  "resaved": 97778
+ },
+ {
+  "file": "ca-docx-011.docx",
+  "bytes": 370923,
+  "resaved": 322520
+ },
+ {
+  "file": "ca-docx-012.docx",
+  "bytes": 21132,
+  "resaved": 12377
+ },
+ {
+  "file": "ca-docx-013.docx",
+  "bytes": 23823,
+  "resaved": 14823
+ },
+ {
+  "file": "ca-docx-014.docx",
+  "bytes": 216668,
+  "resaved": 34418
+ },
+ {
+  "file": "ca-docx-015.docx",
+  "bytes": 31985,
+  "resaved": 17885
+ },
+ {
+  "file": "ca-docx-016.docx",
+  "bytes": 7401116,
+  "resaved": 6901443
+ },
+ {
+  "file": "ca-docx-017.docx",
+  "bytes": 31861,
+  "resaved": 21139
+ },
+ {
+  "file": "ca-docx-018.docx",
+  "bytes": 49440,
+  "resaved": 31856
+ },
+ {
+  "file": "ca-docx-019.docx",
+  "bytes": 20770,
+  "resaved": 12305
+ },
+ {
+  "file": "ca-docx-020.docx",
+  "bytes": 47585,
+  "resaved": 33331
+ },
+ {
+  "file": "ca-docx-021.docx",
+  "bytes": 44981,
+  "resaved": 38443
+ },
+ {
+  "file": "ca-docx-022.docx",
+  "bytes": 83479,
+  "resaved": 55965
+ },
+ {
+  "file": "ca-docx-023.docx",
+  "bytes": 44626,
+  "resaved": 23879
+ },
+ {
+  "file": "ca-docx-024.docx",
+  "bytes": 47058,
+  "resaved": 36836
+ },
+ {
+  "file": "ca-docx-025.docx",
+  "bytes": 39789,
+  "resaved": 24145
+ },
+ {
+  "file": "ca-docx-026.docx",
+  "bytes": 23696,
+  "resaved": 13501
+ },
+ {
+  "file": "ca-docx-027.docx",
+  "bytes": 44093,
+  "resaved": 36954
+ },
+ {
+  "file": "ca-docx-028.docx",
+  "bytes": 1229118,
+  "resaved": 871119
+ },
+ {
+  "file": "ca-docx-029.docx",
+  "bytes": 28340,
+  "resaved": 14405
+ },
+ {
+  "file": "ca-docx-030.docx",
+  "bytes": 25448,
+  "resaved": 15357
+ },
+ {
+  "file": "ca-docx-031.docx",
+  "bytes": 32193,
+  "resaved": 16483
+ },
+ {
+  "file": "ca-docx-032.docx",
+  "bytes": 30082,
+  "resaved": 17914
+ },
+ {
+  "file": "ca-docx-033.docx",
+  "bytes": 19171,
+  "resaved": 10685
+ },
+ {
+  "file": "ca-xlsx-000.xlsx",
+  "bytes": 27795,
+  "resaved": 24050
+ },
+ {
+  "file": "ca-xlsx-001.xlsx",
+  "bytes": 35491,
+  "resaved": 39686
+ },
+ {
+  "file": "ca-xlsx-002.xlsx",
+  "bytes": 36816,
+  "resaved": 29392
+ },
+ {
+  "file": "ca-xlsx-003.xlsx",
+  "bytes": 244475,
+  "resaved": 23368
+ },
+ {
+  "file": "ca-xlsx-004.xlsx",
+  "bytes": 149327,
+  "resaved": 116018
+ },
+ {
+  "file": "ca-xlsx-005.xlsx",
+  "bytes": 58640,
+  "resaved": 44107
+ },
+ {
+  "file": "ca-xlsx-006.xlsx",
+  "bytes": 32002,
+  "resaved": 24235
+ },
+ {
+  "file": "ca-xlsx-007.xlsx",
+  "bytes": 18183,
+  "resaved": 12733
+ },
+ {
+  "file": "ca-xlsx-008.xlsx",
+  "bytes": 2450754,
+  "resaved": 2018279
+ },
+ {
+  "file": "ca-xlsx-009.xlsx",
+  "bytes": 23102,
+  "resaved": 17387
+ },
+ {
+  "file": "ca-xlsx-010.xlsx",
+  "bytes": 37199,
+  "resaved": 32939
+ },
+ {
+  "file": "ca-xlsx-011.xlsx",
+  "bytes": 19288,
+  "resaved": 15467
+ },
+ {
+  "file": "ca-xlsx-012.xlsx",
+  "bytes": 40604,
+  "resaved": 37961
+ },
+ {
+  "file": "ca-xlsx-013.xlsx",
+  "bytes": 39391,
+  "resaved": 27581
+ },
+ {
+  "file": "ca-xlsx-014.xlsx",
+  "bytes": 26297,
+  "resaved": 19465
+ },
+ {
+  "file": "ca-xlsx-015.xlsx",
+  "bytes": 167608,
+  "resaved": 137601
+ },
+ {
+  "file": "ca-xlsx-016.xlsx",
+  "bytes": 27781,
+  "resaved": 18692
+ },
+ {
+  "file": "ca-xlsx-017.xlsx",
+  "bytes": 19387,
+  "resaved": 13563
+ },
+ {
+  "file": "ca-xlsx-018.xlsx",
+  "bytes": 1961141,
+  "resaved": 1722979
+ },
+ {
+  "file": "ca-xlsx-019.xlsx",
+  "bytes": 23515,
+  "resaved": 16607
+ },
+ {
+  "file": "ca-xlsx-020.xlsx",
+  "bytes": 18905,
+  "resaved": 3477546
+ },
+ {
+  "file": "ca-xlsx-021.xlsx",
+  "bytes": 28532,
+  "resaved": 20603
+ },
+ {
+  "file": "ca-xlsx-022.xlsx",
+  "bytes": 11984,
+  "resaved": 9286
+ },
+ {
+  "file": "ca-xlsx-023.xlsx",
+  "bytes": 475288,
+  "resaved": 559284
+ },
+ {
+  "file": "ca-xlsx-024.xlsx",
+  "bytes": 1836467,
+  "resaved": 1806343
+ },
+ {
+  "file": "ca-xlsx-025.xlsx",
+  "bytes": 747455,
+  "resaved": 483086
+ },
+ {
+  "file": "ca-xlsx-026.xlsx",
+  "bytes": 22420,
+  "resaved": 19407
+ },
+ {
+  "file": "ca-xlsx-027.xlsx",
+  "bytes": 18882,
+  "resaved": 13597
+ },
+ {
+  "file": "ca-xlsx-028.xlsx",
+  "bytes": 16418,
+  "resaved": 10775
+ },
+ {
+  "file": "ca-xlsx-029.xlsx",
+  "bytes": 100416,
+  "resaved": 82810
+ },
+ {
+  "file": "ca-xlsx-030.xlsx",
+  "bytes": 13394,
+  "resaved": 12050
+ },
+ {
+  "file": "ca-xlsx-031.xlsx",
+  "bytes": 57845,
+  "resaved": 61020
+ },
+ {
+  "file": "ca-xlsx-032.xlsx",
+  "bytes": 250469,
+  "resaved": 203900
+ },
+ {
+  "file": "ca-xlsx-033.xlsx",
+  "bytes": 1427455,
+  "resaved": 680697
+ },
+ {
+  "file": "ca-xlsx-034.xlsx",
+  "bytes": 26930,
+  "resaved": 19624
+ },
+ {
+  "file": "ca-xlsx-035.xlsx",
+  "bytes": 52603,
+  "resaved": 40143
+ },
+ {
+  "file": "ca-xlsx-036.xlsx",
+  "bytes": 80566,
+  "resaved": 54631
+ },
+ {
+  "file": "ca-xlsx-037.xlsx",
+  "bytes": 2779622,
+  "resaved": 253261
+ },
+ {
+  "file": "ca-xlsx-038.xlsx",
+  "bytes": 54848,
+  "resaved": 43887
+ },
+ {
+  "file": "ca-xlsx-039.xlsx",
+  "bytes": 14132,
+  "resaved": 12443
+ },
+ {
+  "file": "ca-xlsx-040.xlsx",
+  "bytes": 14027,
+  "resaved": 9652
+ },
+ {
+  "file": "ca-xlsx-041.xlsx",
+  "bytes": 150516,
+  "resaved": 123611
+ },
+ {
+  "file": "ca-xlsx-042.xlsx",
+  "bytes": 19126,
+  "resaved": 12944
+ },
+ {
+  "file": "ca-xlsx-043.xlsx",
+  "bytes": 16870,
+  "resaved": 12303
+ },
+ {
+  "file": "ca-xlsx-044.xlsx",
+  "bytes": 363499,
+  "resaved": 319399
+ },
+ {
+  "file": "ca-xlsx-045.xlsx",
+  "bytes": 129664,
+  "resaved": 117972
+ },
+ {
+  "file": "ca-xlsx-046.xlsx",
+  "bytes": 14343,
+  "resaved": 11645
+ },
+ {
+  "file": "ca-xlsx-047.xlsx",
+  "bytes": 27218,
+  "resaved": 23322
+ },
+ {
+  "file": "ca-xlsx-048.xlsx",
+  "bytes": 1005329,
+  "resaved": 796979
+ },
+ {
+  "file": "ca-xlsx-049.xlsx",
+  "bytes": 16894,
+  "resaved": 11481
+ },
+ {
+  "file": "ca-xlsx-050.xlsx",
+  "bytes": 19830,
+  "resaved": 13611
+ },
+ {
+  "file": "ca-xlsx-051.xlsx",
+  "bytes": 73930,
+  "resaved": 67235
+ },
+ {
+  "file": "ca-xlsx-052.xlsx",
+  "bytes": 494547,
+  "resaved": 424208
+ },
+ {
+  "file": "ca-xlsx-053.xlsx",
+  "bytes": 159357,
+  "resaved": 144657
+ },
+ {
+  "file": "ca-xlsx-054.xlsx",
+  "bytes": 29268,
+  "resaved": 24782
+ },
+ {
+  "file": "ca-xlsx-055.xlsx",
+  "bytes": 4052385,
+  "resaved": 3355505
+ },
+ {
+  "file": "ca-xlsx-056.xlsx",
+  "bytes": 22675,
+  "resaved": 15933
+ },
+ {
+  "file": "ca-xlsx-057.xlsx",
+  "bytes": 14443,
+  "resaved": 12271
+ },
+ {
+  "file": "ca-xlsx-058.xlsx",
+  "bytes": 25475,
+  "resaved": 18628
+ },
+ {
+  "file": "ca-xlsx-059.xlsx",
+  "bytes": 23296,
+  "resaved": 16037
+ },
+ {
+  "file": "ca-xlsx-060.xlsx",
+  "bytes": 9747368,
+  "resaved": 7982275
+ },
+ {
+  "file": "ca-xlsx-061.xlsx",
+  "bytes": 79778,
+  "resaved": 63781
+ },
+ {
+  "file": "ca-xlsx-062.xlsx",
+  "bytes": 11640,
+  "resaved": 8324
+ },
+ {
+  "file": "ca-xlsx-063.xlsx",
+  "bytes": 20170,
+  "resaved": 14112
+ },
+ {
+  "file": "ca-xlsx-064.xlsx",
+  "bytes": 38032,
+  "resaved": 20475
+ },
+ {
+  "file": "ca-xlsx-065.xlsx",
+  "bytes": 13045,
+  "resaved": 8613
+ },
+ {
+  "file": "ca-xlsx-066.xlsx",
+  "bytes": 21732,
+  "resaved": 16742
+ },
+ {
+  "file": "uk-docx-000.docx",
+  "bytes": 23001,
+  "resaved": 11108
+ },
+ {
+  "file": "uk-docx-001.docx",
+  "bytes": 49388426,
+  "resaved": 48472107
+ },
+ {
+  "file": "uk-docx-002.docx",
+  "bytes": 22452,
+  "resaved": 14998
+ },
+ {
+  "file": "uk-docx-003.docx",
+  "bytes": 16249,
+  "resaved": 9293
+ },
+ {
+  "file": "uk-docx-004.docx",
+  "bytes": 12840,
+  "resaved": 9433
+ },
+ {
+  "file": "uk-docx-005.docx",
+  "bytes": 22817,
+  "resaved": 14859
+ },
+ {
+  "file": "uk-docx-006.docx",
+  "bytes": 23791,
+  "resaved": 15286
+ },
+ {
+  "file": "uk-xlsx-000.xlsx",
+  "bytes": 18860,
+  "resaved": 16327
+ },
+ {
+  "file": "uk-xlsx-001.xlsx",
+  "bytes": 239183,
+  "resaved": 201380
+ },
+ {
+  "file": "uk-xlsx-002.xlsx",
+  "bytes": 22896,
+  "resaved": 18340
+ },
+ {
+  "file": "uk-xlsx-003.xlsx",
+  "bytes": 19013,
+  "resaved": 13570
+ },
+ {
+  "file": "uk-xlsx-004.xlsx",
+  "bytes": 130345,
+  "resaved": 98266
+ },
+ {
+  "file": "uk-xlsx-005.xlsx",
+  "bytes": 20155,
+  "resaved": 14613
+ },
+ {
+  "file": "uk-xlsx-006.xlsx",
+  "bytes": 19064,
+  "resaved": 13480
+ },
+ {
+  "file": "uk-xlsx-007.xlsx",
+  "bytes": 72611,
+  "resaved": 61141
+ },
+ {
+  "file": "uk-xlsx-008.xlsx",
+  "bytes": 255631,
+  "resaved": 214290
+ },
+ {
+  "file": "uk-xlsx-009.xlsx",
+  "bytes": 46922,
+  "resaved": 59756
+ },
+ {
+  "file": "uk-xlsx-010.xlsx",
+  "bytes": 10131256,
+  "error": "over 180 s"
+ },
+ {
+  "file": "uk-xlsx-011.xlsx",
+  "bytes": 18068,
+  "resaved": 12574,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-012.xlsx",
+  "bytes": 13890,
+  "resaved": 10739,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-013.xlsx",
+  "bytes": 56509,
+  "resaved": 80470,
+  "seconds": 0.7
+ },
+ {
+  "file": "uk-xlsx-014.xlsx",
+  "bytes": 66570,
+  "resaved": 43431,
+  "seconds": 0.9
+ },
+ {
+  "file": "uk-xlsx-015.xlsx",
+  "bytes": 34092,
+  "resaved": 67386,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-016.xlsx",
+  "bytes": 40511,
+  "resaved": 31803,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-017.xlsx",
+  "bytes": 162259,
+  "resaved": 134415,
+  "seconds": 0.9
+ },
+ {
+  "file": "uk-xlsx-018.xlsx",
+  "bytes": 91250,
+  "resaved": 71005,
+  "seconds": 1.1
+ },
+ {
+  "file": "uk-xlsx-019.xlsx",
+  "bytes": 564350,
+  "resaved": 459262,
+  "seconds": 1.3
+ },
+ {
+  "file": "uk-xlsx-020.xlsx",
+  "bytes": 122067,
+  "resaved": 94157,
+  "seconds": 0.9
+ },
+ {
+  "file": "uk-xlsx-021.xlsx",
+  "bytes": 15230,
+  "resaved": 12528,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-022.xlsx",
+  "bytes": 53090,
+  "resaved": 71202,
+  "seconds": 0.8
+ },
+ {
+  "file": "uk-xlsx-023.xlsx",
+  "bytes": 10446,
+  "resaved": 6945,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-024.xlsx",
+  "bytes": 137867,
+  "resaved": 116790,
+  "seconds": 1.7
+ },
+ {
+  "file": "uk-xlsx-025.xlsx",
+  "bytes": 892521,
+  "resaved": 729275,
+  "seconds": 1.8
+ },
+ {
+  "file": "uk-xlsx-026.xlsx",
+  "bytes": 18157,
+  "resaved": 12614,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-027.xlsx",
+  "bytes": 45229,
+  "resaved": 37710,
+  "seconds": 0.7
+ },
+ {
+  "file": "uk-xlsx-028.xlsx",
+  "bytes": 433008,
+  "resaved": 376413,
+  "seconds": 1.0
+ },
+ {
+  "file": "uk-xlsx-029.xlsx",
+  "bytes": 1289741,
+  "resaved": 1047613,
+  "seconds": 1.5
+ },
+ {
+  "file": "uk-xlsx-030.xlsx",
+  "bytes": 28888,
+  "resaved": 18066,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-031.xlsx",
+  "bytes": 27275,
+  "resaved": 22739,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-032.xlsx",
+  "bytes": 143056,
+  "resaved": 80790,
+  "seconds": 1.4
+ },
+ {
+  "file": "uk-xlsx-033.xlsx",
+  "bytes": 275332,
+  "resaved": 520566,
+  "seconds": 3.7
+ },
+ {
+  "file": "uk-xlsx-034.xlsx",
+  "bytes": 20020,
+  "resaved": 18262,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-035.xlsx",
+  "bytes": 12232,
+  "resaved": 9587,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-036.xlsx",
+  "bytes": 17146,
+  "resaved": 16878,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-037.xlsx",
+  "bytes": 1920695,
+  "resaved": 1657107,
+  "seconds": 3.9
+ },
+ {
+  "file": "uk-xlsx-038.xlsx",
+  "bytes": 17812,
+  "resaved": 12319,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-039.xlsx",
+  "bytes": 65032,
+  "resaved": 54388,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-040.xlsx",
+  "bytes": 15528,
+  "resaved": 12825,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-041.xlsx",
+  "bytes": 207908,
+  "resaved": 185610,
+  "seconds": 1.2
+ },
+ {
+  "file": "uk-xlsx-042.xlsx",
+  "bytes": 4468974,
+  "resaved": 3178143,
+  "seconds": 7.6
+ },
+ {
+  "file": "uk-xlsx-043.xlsx",
+  "bytes": 53448,
+  "resaved": 44684,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-044.xlsx",
+  "bytes": 12542,
+  "resaved": 9893,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-045.xlsx",
+  "bytes": 68729,
+  "resaved": 55746,
+  "seconds": 0.8
+ },
+ {
+  "file": "uk-xlsx-046.xlsx",
+  "bytes": 144126,
+  "resaved": 123851,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-047.xlsx",
+  "bytes": 11563,
+  "resaved": 8967,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-048.xlsx",
+  "bytes": 19183,
+  "resaved": 13456,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-049.xlsx",
+  "bytes": 95000,
+  "resaved": 77313,
+  "seconds": 1.0
+ },
+ {
+  "file": "uk-xlsx-050.xlsx",
+  "bytes": 29623,
+  "resaved": 24611,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-051.xlsx",
+  "bytes": 14522,
+  "resaved": 11385,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-052.xlsx",
+  "bytes": 360721,
+  "resaved": 2451453,
+  "seconds": 3.0
+ },
+ {
+  "file": "uk-xlsx-053.xlsx",
+  "bytes": 190501,
+  "resaved": 160342,
+  "seconds": 1.0
+ },
+ {
+  "file": "uk-xlsx-054.xlsx",
+  "bytes": 40337,
+  "resaved": 45829,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-055.xlsx",
+  "bytes": 550721,
+  "resaved": 476414,
+  "seconds": 1.4
+ },
+ {
+  "file": "uk-xlsx-056.xlsx",
+  "bytes": 19845,
+  "resaved": 14921,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-057.xlsx",
+  "bytes": 58380,
+  "resaved": 48326,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-058.xlsx",
+  "bytes": 3185079,
+  "resaved": 2635611,
+  "seconds": 6.0
+ },
+ {
+  "file": "uk-xlsx-059.xlsx",
+  "bytes": 47559,
+  "resaved": 32901,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-060.xlsx",
+  "bytes": 52845,
+  "resaved": 45120,
+  "seconds": 0.7
+ },
+ {
+  "file": "uk-xlsx-061.xlsx",
+  "bytes": 85782,
+  "resaved": 70799,
+  "seconds": 0.9
+ },
+ {
+  "file": "uk-xlsx-062.xlsx",
+  "bytes": 81046,
+  "resaved": 72113,
+  "seconds": 0.6
+ },
+ {
+  "file": "uk-xlsx-063.xlsx",
+  "bytes": 305413,
+  "resaved": 279095,
+  "seconds": 0.7
+ },
+ {
+  "file": "uk-xlsx-064.xlsx",
+  "bytes": 13683,
+  "resaved": 8944,
+  "seconds": 0.4
+ },
+ {
+  "file": "uk-xlsx-065.xlsx",
+  "bytes": 59518,
+  "resaved": 44706,
+  "seconds": 0.5
+ },
+ {
+  "file": "uk-xlsx-066.xlsx",
+  "bytes": 37281,
+  "resaved": 43254,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-000.docx",
+  "bytes": 12921,
+  "resaved": 8674,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-001.docx",
+  "bytes": 152588,
+  "resaved": 130539,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-002.docx",
+  "bytes": 17732,
+  "resaved": 9573,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-003.docx",
+  "bytes": 14643,
+  "resaved": 9829,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-docx-004.docx",
+  "bytes": 30234,
+  "resaved": 15011,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-005.docx",
+  "bytes": 50679,
+  "resaved": 22045,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-006.docx",
+  "bytes": 22491,
+  "resaved": 12065,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-docx-007.docx",
+  "bytes": 867729,
+  "resaved": 707814,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-008.docx",
+  "bytes": 29929,
+  "resaved": 15058,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-009.docx",
+  "bytes": 195332,
+  "resaved": 69275,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-010.docx",
+  "bytes": 39891,
+  "resaved": 21911,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-011.docx",
+  "bytes": 14412,
+  "resaved": 7667,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-docx-012.docx",
+  "bytes": 23406,
+  "resaved": 14947,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-013.docx",
+  "bytes": 76494,
+  "resaved": 47706,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-014.docx",
+  "bytes": 22626,
+  "resaved": 12481,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-015.docx",
+  "bytes": 72402,
+  "resaved": 53509,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-016.docx",
+  "bytes": 20241,
+  "resaved": 15652,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-017.docx",
+  "bytes": 15450,
+  "resaved": 11182,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-docx-018.docx",
+  "bytes": 176668,
+  "resaved": 169672,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-019.docx",
+  "bytes": 81387,
+  "resaved": 45207,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-020.docx",
+  "bytes": 842292,
+  "resaved": 685106,
+  "seconds": 1.0
+ },
+ {
+  "file": "au-docx-021.docx",
+  "bytes": 74410,
+  "resaved": 56029,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-022.docx",
+  "bytes": 33692,
+  "resaved": 20330,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-023.docx",
+  "bytes": 17539,
+  "resaved": 12685,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-docx-024.docx",
+  "bytes": 21727,
+  "resaved": 12934,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-025.docx",
+  "bytes": 867541,
+  "resaved": 707725,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-026.docx",
+  "bytes": 15055,
+  "resaved": 10342,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-027.docx",
+  "bytes": 910013,
+  "resaved": 849484,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-028.docx",
+  "bytes": 866582,
+  "resaved": 707074,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-029.docx",
+  "bytes": 2816578,
+  "resaved": 2801685,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-030.docx",
+  "bytes": 710606,
+  "resaved": 443661,
+  "seconds": 6.9
+ },
+ {
+  "file": "au-docx-031.docx",
+  "bytes": 1936082,
+  "resaved": 367080,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-032.docx",
+  "bytes": 20840,
+  "resaved": 10997,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-033.docx",
+  "bytes": 86664,
+  "resaved": 38813,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-034.docx",
+  "bytes": 21423,
+  "resaved": 10191,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-035.docx",
+  "bytes": 16686,
+  "resaved": 12215,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-036.docx",
+  "bytes": 36110,
+  "resaved": 16874,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-037.docx",
+  "bytes": 70306,
+  "resaved": 48920,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-038.docx",
+  "bytes": 20912,
+  "resaved": 11184,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-039.docx",
+  "bytes": 28714,
+  "resaved": 19696,
+  "seconds": 0.8
+ },
+ {
+  "file": "au-docx-040.docx",
+  "bytes": 22116,
+  "resaved": 17532,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-041.docx",
+  "bytes": 33576,
+  "resaved": 22415,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-042.docx",
+  "bytes": 256148,
+  "resaved": 99167,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-043.docx",
+  "bytes": 235890,
+  "resaved": 225735,
+  "seconds": 4.2
+ },
+ {
+  "file": "au-docx-044.docx",
+  "bytes": 17475,
+  "resaved": 9157,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-045.docx",
+  "bytes": 308334,
+  "resaved": 95678,
+  "seconds": 1.8
+ },
+ {
+  "file": "au-docx-046.docx",
+  "bytes": 152452,
+  "resaved": 130513,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-047.docx",
+  "bytes": 57108,
+  "resaved": 28635,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-048.docx",
+  "bytes": 74658,
+  "resaved": 33064,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-docx-049.docx",
+  "bytes": 15334,
+  "resaved": 8137,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-050.docx",
+  "bytes": 31847,
+  "resaved": 16282,
+  "seconds": 0.8
+ },
+ {
+  "file": "au-docx-051.docx",
+  "bytes": 17412,
+  "resaved": 9264,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-052.docx",
+  "bytes": 73956,
+  "resaved": 45553,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-053.docx",
+  "bytes": 17902,
+  "resaved": 9709,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-054.docx",
+  "bytes": 62893,
+  "resaved": 31884,
+  "seconds": 1.0
+ },
+ {
+  "file": "au-docx-055.docx",
+  "bytes": 18507,
+  "resaved": 10762,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-056.docx",
+  "bytes": 71497,
+  "resaved": 49405,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-docx-057.docx",
+  "bytes": 13837,
+  "resaved": 9660,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-058.docx",
+  "bytes": 2759672,
+  "resaved": 2441815,
+  "seconds": 0.9
+ },
+ {
+  "file": "au-docx-059.docx",
+  "bytes": 20263,
+  "resaved": 15292,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-docx-060.docx",
+  "bytes": 12157,
+  "resaved": 8987,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-000.xlsx",
+  "bytes": 12183,
+  "resaved": 9438,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-001.xlsx",
+  "bytes": 12939,
+  "resaved": 9491,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-002.xlsx",
+  "bytes": 89249,
+  "resaved": 75400,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-003.xlsx",
+  "bytes": 266249,
+  "resaved": 226427,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-xlsx-004.xlsx",
+  "bytes": 89182,
+  "resaved": 75327,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-005.xlsx",
+  "bytes": 4252269,
+  "resaved": 1220529,
+  "seconds": 5.6
+ },
+ {
+  "file": "au-xlsx-006.xlsx",
+  "bytes": 88722,
+  "resaved": 75048,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-007.xlsx",
+  "bytes": 88791,
+  "resaved": 75037,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-008.xlsx",
+  "bytes": 136490,
+  "resaved": 71238,
+  "seconds": 1.3
+ },
+ {
+  "file": "au-xlsx-009.xlsx",
+  "bytes": 35568,
+  "resaved": 27551,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-010.xlsx",
+  "bytes": 1101163,
+  "resaved": 930402,
+  "seconds": 1.5
+ },
+ {
+  "file": "au-xlsx-011.xlsx",
+  "bytes": 12232,
+  "resaved": 9460,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-012.xlsx",
+  "bytes": 41844,
+  "resaved": 32315,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-xlsx-013.xlsx",
+  "bytes": 88404,
+  "resaved": 74773,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-014.xlsx",
+  "bytes": 89230,
+  "resaved": 75393,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-015.xlsx",
+  "bytes": 176305,
+  "resaved": 138797,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-016.xlsx",
+  "bytes": 11740,
+  "resaved": 8992,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-017.xlsx",
+  "bytes": 167011,
+  "resaved": 148429,
+  "seconds": 1.1
+ },
+ {
+  "file": "au-xlsx-018.xlsx",
+  "bytes": 8358623,
+  "resaved": 6591375,
+  "seconds": 7.8
+ },
+ {
+  "file": "au-xlsx-019.xlsx",
+  "bytes": 206300,
+  "resaved": 173153,
+  "seconds": 0.9
+ },
+ {
+  "file": "au-xlsx-020.xlsx",
+  "bytes": 88526,
+  "resaved": 74884,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-021.xlsx",
+  "bytes": 88516,
+  "resaved": 74871,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-022.xlsx",
+  "bytes": 17409,
+  "resaved": 12646,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-023.xlsx",
+  "bytes": 2202332,
+  "resaved": 2295396,
+  "seconds": 3.4
+ },
+ {
+  "file": "au-xlsx-024.xlsx",
+  "bytes": 89243,
+  "resaved": 75391,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-025.xlsx",
+  "bytes": 89235,
+  "resaved": 75364,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-026.xlsx",
+  "bytes": 69882,
+  "resaved": 56964,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-027.xlsx",
+  "bytes": 11491,
+  "resaved": 7375,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-028.xlsx",
+  "bytes": 267991,
+  "resaved": 44587,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-029.xlsx",
+  "bytes": 48209,
+  "resaved": 43849,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-030.xlsx",
+  "bytes": 153049,
+  "resaved": 43019,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-031.xlsx",
+  "bytes": 18071,
+  "resaved": 13248,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-032.xlsx",
+  "bytes": 32363,
+  "resaved": 23898,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-033.xlsx",
+  "bytes": 89138,
+  "resaved": 75301,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-034.xlsx",
+  "bytes": 89355,
+  "resaved": 75462,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-035.xlsx",
+  "bytes": 88584,
+  "resaved": 74926,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-036.xlsx",
+  "bytes": 88603,
+  "resaved": 74898,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-037.xlsx",
+  "bytes": 88849,
+  "resaved": 75083,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-038.xlsx",
+  "bytes": 18618,
+  "resaved": 13209,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-039.xlsx",
+  "bytes": 89020,
+  "resaved": 75261,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-040.xlsx",
+  "bytes": 3665,
+  "resaved": 6950,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-041.xlsx",
+  "bytes": 41243,
+  "resaved": 36447,
+  "seconds": 0.9
+ },
+ {
+  "file": "au-xlsx-042.xlsx",
+  "bytes": 89058,
+  "resaved": 75290,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-043.xlsx",
+  "bytes": 13368,
+  "resaved": 7999,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-044.xlsx",
+  "bytes": 88203,
+  "resaved": 74586,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-045.xlsx",
+  "bytes": 11938,
+  "resaved": 6642,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-046.xlsx",
+  "bytes": 44331,
+  "resaved": 35491,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-047.xlsx",
+  "bytes": 89107,
+  "resaved": 75268,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-048.xlsx",
+  "bytes": 12132,
+  "resaved": 6665,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-049.xlsx",
+  "bytes": 2595207,
+  "resaved": 2088606,
+  "seconds": 2.3
+ },
+ {
+  "file": "au-xlsx-050.xlsx",
+  "bytes": 22925,
+  "resaved": 14379,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-051.xlsx",
+  "bytes": 30988,
+  "resaved": 23046,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-052.xlsx",
+  "bytes": 89176,
+  "resaved": 75319,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-053.xlsx",
+  "bytes": 42130,
+  "resaved": 32422,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-054.xlsx",
+  "bytes": 88421,
+  "resaved": 74789,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-055.xlsx",
+  "bytes": 275435,
+  "resaved": 50001,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-xlsx-056.xlsx",
+  "bytes": 33247,
+  "resaved": 26637,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-057.xlsx",
+  "bytes": 17955,
+  "resaved": 13198,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-058.xlsx",
+  "bytes": 89076,
+  "resaved": 75232,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-059.xlsx",
+  "bytes": 82234,
+  "resaved": 57141,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-xlsx-060.xlsx",
+  "bytes": 89174,
+  "resaved": 75321,
+  "seconds": 0.6
+ },
+ {
+  "file": "au-xlsx-061.xlsx",
+  "bytes": 173698,
+  "resaved": 153746,
+  "seconds": 0.9
+ },
+ {
+  "file": "au-xlsx-062.xlsx",
+  "bytes": 17008,
+  "resaved": 12429,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-063.xlsx",
+  "bytes": 31293,
+  "resaved": 20793,
+  "seconds": 0.7
+ },
+ {
+  "file": "au-xlsx-064.xlsx",
+  "bytes": 89040,
+  "resaved": 75198,
+  "seconds": 0.5
+ },
+ {
+  "file": "au-xlsx-065.xlsx",
+  "bytes": 12200,
+  "resaved": 7848,
+  "seconds": 0.4
+ },
+ {
+  "file": "au-xlsx-066.xlsx",
+  "bytes": 49674,
+  "resaved": 35681,
+  "seconds": 0.8
+ }
+]
