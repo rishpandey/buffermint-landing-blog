@@ -21,7 +21,7 @@ Then it applies one fix at a time to a copy and records the new size of the whol
 and, measured but not applied: each opaque PNG/BMP/TIFF of 100 KB or more as a quality-85 JPEG (as_jpeg85).
 LibreOffice re-saves are measured by resave.py, not here.
 """
-import io, json, os, re, sys, zipfile, zlib
+import io, json, os, posixpath, re, sys, urllib.parse, zipfile, zlib
 from collections import Counter
 
 try:
@@ -136,7 +136,6 @@ def scan_sheet(zf, name):
     trimmed += len(comp.flush())
     original += len(orig.flush())
     st['empty_saving'] = original - trimmed  # level-9 deflate both ways
-    st['level9_compressed'] = original
     st['data_cells'] = st['cells'] - st['empty_cells']
     st['trimmed_compressed'] = trimmed
     return st
@@ -183,11 +182,11 @@ def docx_details(zf, names):
         src = 'word/' + part.split('/')[-1][:-5]
         for rel in re.findall(rb'<(?:\w+:)?Relationship\b[^>]*>', zf.read(part)):
             rid, tgt = re.search(rb'\bId="([^"]+)"', rel), re.search(rb'\bTarget="([^"]+)"', rel)
-            if not rid or not tgt or b'TargetMode="External"' in rel:
+            if not rid or not tgt or re.search(rb'TargetMode\s*=\s*["\']External', rel):
                 continue  # a linked (not embedded) picture has no part in the package
-            t = tgt[1].decode()
+            t = urllib.parse.unquote(tgt[1].decode())  # part names are percent-encoded in rels ("my%20pic.png")
             # an absolute target is from the package root; a relative one from word/
-            rels[(src, rid[1].decode())] = (t.lstrip('/') if t.startswith('/') else os.path.normpath('word/' + t)).replace('\\', '/')
+            rels[(src, rid[1].decode())] = posixpath.normpath(t.lstrip('/') if t.startswith('/') else 'word/' + t)
     shown = {}
     for src in [n for n in names if re.match(r'word/(document|header\d*|footer\d*)\.xml$', n)]:
         x = doc if src == 'word/document.xml' else zf.read(src)

@@ -17,7 +17,7 @@ Why is my .xlsx or .docx file so large? Usually not for the reason the advice pa
 We did that for 303 real files, 201 spreadsheets and 102 documents drawn at random from the open-data catalogues of Canada, the UK and Australia, and then applied each common fix to a copy to see what it saved.
 
 - **The most common waste is the ZIP compression itself.** 186 of the 201 spreadsheets, and all 102 documents, record in their ZIP headers that they were packed with the "super fast" option. Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all.
-- **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 7 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 67 KB.
+- **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 7 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 68 KB.
 - **In documents, the bytes are pictures.** Pictures were the largest part in 10 of the 13 documents of 500 KB or more. Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG.
 - **Several of the usual suspects barely showed up.** Pivot table caches were 0.2% of all spreadsheet bytes, and thumbnails, printer settings and the calculation chain together 0.5%.
 
@@ -69,7 +69,7 @@ Advice pages put "excess formatting" first. In our sample it mattered in few fil
 
 That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used range (the `dimension` the format records for each sheet) at least 10 times larger than the cells that held data.
 
-The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else. Unzipped, the sheet was 78 MB of XML. Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.
+The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else. Unzipped, the sheet was 78 MB of XML. Without those rows and cells, and rezipped, the file was 68 KB, 98% smaller.
 
 Formatting can also pile up as styles rather than cells. A cell points to its format by number, and the format list sits in the styles part. Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file. In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file, while its sheets used only 227 cell formats.
 

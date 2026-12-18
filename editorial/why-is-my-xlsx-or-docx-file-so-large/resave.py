@@ -4,7 +4,9 @@
     python3 -I -c "import json,sys; print(json.dumps([json.loads(l) for l in open(sys.argv[1])], indent=1))" DONE.jsonl > resave.json
 
 One file at a time, LibreOffice 26.2 (`soffice --headless --convert-to xlsx|docx`), each file in a fresh
-profile (the last one is deleted first), 180 s per file. LibreOffice runs in its own process group, killed whole on a timeout: soffice hands work
+profile (the last one is deleted first), 180 s per file. (The published resave.json comes from two runs
+of the earlier version, which shared one profile for the run and, in its first run, didn't kill soffice.bin
+on a timeout: the first 118 results stand, the other 185 are from the second run; see research.md.) LibreOffice runs in its own process group, killed whole on a timeout: soffice hands work
 to a soffice.bin child, and a child left running holds the profile so every later file would time out. A re-save rewrites every part (it drops unused styles and empty formatted cells, and may
 change other things), so its size is a "what a re-save in another program gives" number, not a safe fix.
 """

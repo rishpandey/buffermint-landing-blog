@@ -189,15 +189,36 @@ class Docx2(unittest.TestCase):
         o.docx_details(zf, zf.namelist())  # must not raise on the external target
         self.assertEqual(o.docx_details(zf, zf.namelist())['shown'], {'word/media/a.png': (914400, 914400)})
 
-    @needs_pil
     def test_a_picture_that_cannot_be_resized_is_left_alone(self):
-        b = io.BytesIO(); Image.effect_noise((3000, 100), 60).convert('RGB').save(b, 'PNG')
-        orig = Image.Image.resize
-        Image.Image.resize = lambda *a, **k: (_ for _ in ()).throw(ValueError('image has wrong mode'))
+        # a stub Image module (no Pillow needed, so the landing check runs it): resize raises as on mode PA
+        class Im:
+            format, size, mode, info = 'PNG', (3000, 100), 'PA', {}
+            def load(self): pass
+            def resize(self, *a, **k): raise ValueError('image has wrong mode')
+        class Stub:
+            LANCZOS = 1
+            @staticmethod
+            def open(_): return Im()
+        orig = o.Image
+        o.Image = Stub
         try:
-            self.assertIsNone(o.shrink_image('word/media/x.png', b.getvalue(), None))
+            self.assertIsNone(o.shrink_image('word/media/x.png', b'\x89PNG fake', None))
         finally:
-            Image.Image.resize = orig
+            o.Image = orig
+
+    def test_percent_encoded_and_dotted_targets(self):
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, 'c.docx')
+        doc = (b'<w:document><w:body><w:p><w:r><w:drawing><wp:inline><wp:extent cx="914400" cy="457200"/>'
+               b'<a:blip r:embed="rId1"/></wp:inline></w:drawing></w:r></w:p><w:p><w:r><w:drawing><wp:inline>'
+               b'<wp:extent cx="914400" cy="914400"/><a:blip r:embed="rId2"/></wp:inline></w:drawing></w:r></w:p></w:body></w:document>')
+        rels = (b'<Relationships><Relationship Id="rId1" Target="media/my%20pic.png"/>'
+                b'<Relationship Id="rId2" Target="/word/media/../media/b.png"/></Relationships>')
+        write_zip(p, {'[Content_Types].xml': CT, 'word/document.xml': doc, 'word/_rels/document.xml.rels': rels,
+                      'word/media/my pic.png': b'x', 'word/media/b.png': b'y'})
+        zf = zipfile.ZipFile(p)
+        self.assertEqual(o.docx_details(zf, zf.namelist())['shown'],
+                         {'word/media/my pic.png': (914400, 457200), 'word/media/b.png': (914400, 914400)})
 
 
 class Summary(unittest.TestCase):

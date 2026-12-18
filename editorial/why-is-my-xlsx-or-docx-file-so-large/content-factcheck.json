@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: Why is my .xlsx or .docx file so large? We unzipped 303 (25 to fix)",
-  "created_at": "2026-12-18T05:22:11.752Z",
+  "created_at": "2026-12-18T05:32:06.370Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "069bfe8646a920231062f7eae8d4a2fd",
-    "checked_at": "2026-12-18T05:22:11.752Z",
+    "content_md5": "d1bae7edb77524cd7becd186f00d4d9f",
+    "checked_at": "2026-12-18T05:32:06.370Z",
     "blockers": [
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py (answered 404)"
     ],
@@ -176,7 +176,7 @@
       },
       {
         "kind": "number",
-        "text": "In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 67 KB. - In documents, the bytes are pictures. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.",
+        "text": "In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 68 KB. - In documents, the bytes are pictures. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.",
         "numbers": [
           "2,074"
         ],
@@ -373,7 +373,7 @@
       },
       {
         "kind": "number",
-        "text": "Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.",
+        "text": "Without those rows and cells, and rezipped, the file was 68 KB, 98% smaller.",
         "numbers": [
           "98%"
         ],
@@ -589,7 +589,7 @@
         "source": "ours: results.json au-xlsx-005 (last_row_any 1,048,575; last_row_data 303, so 1,048,272 rows; empty_cells 430,802); sheet XML read: `<row r=\"451605\" ht=\"12.3\" …/>`"
       },
       {
-        "finding": "Unsupported claim (98%): add a source link or put it in the facts sheet: \"Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.\"",
+        "finding": "Unsupported claim (98%): add a source link or put it in the facts sheet: \"Without those rows and cells, and rezipped, the file was 68 KB, 98% smaller.\"",
         "kind": "blocker",
         "claim": "9",
         "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 68,156)"
