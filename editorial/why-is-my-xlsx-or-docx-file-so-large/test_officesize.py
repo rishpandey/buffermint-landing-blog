@@ -82,15 +82,29 @@ class Xlsx(unittest.TestCase):
         f = self.r['fixes']
         self.assertGreater(self.r['stored_bytes'], 0)
         self.assertLess(f['empty'], f['rezip'])
+        self.assertIn('rezip6', f)
         self.assertEqual(f['images_changed'], 1)  # 3000 px wide -> 2000 px
         self.assertLess(f['images'], f['rezip'])
         self.assertLess(f['drop_meta'], f['rezip'])
         self.assertEqual(self.r['images'][0]['px'], [3000, 1500])
+        self.assertLess(self.r['images'][0]['as_jpeg85'], self.r['images'][0]['bytes'])  # opaque noise PNG, 13 MB
+
+    def test_as_jpeg85_skips_transparent_and_small(self):
+        b = io.BytesIO(); Image.effect_noise((600, 600), 60).convert('RGBA').save(b, 'PNG')
+        self.assertIsNone(o.as_jpeg85(b.getvalue(), {'format': 'PNG'}))
+        b = io.BytesIO(); Image.new('RGB', (50, 50)).save(b, 'PNG')
+        self.assertIsNone(o.as_jpeg85(b.getvalue(), {'format': 'PNG'}))
+        self.assertIsNone(o.as_jpeg85(b'x' * 200_000, {'format': 'JPEG'}))
 
     def test_long_sheet_streams_in_chunks(self):
         p = os.path.join(self.dir, 'b.xlsx')
         write_zip(p, {'[Content_Types].xml': CT, 'xl/workbook.xml': b'<workbook/>', 'xl/worksheets/sheet1.xml': sheet(20000, 200000)})
-        s = o.analyse(p)['sheets'][0]  # about 9 MB of XML: several 4 MB chunks, cut at row ends
+        r = o.analyse(p)
+        # zlib levels aren't monotonic on very repetitive XML (level 6 can lose to 1), so only sanity bounds
+        for k in ('rezip', 'rezip6'):
+            self.assertLess(r['fixes'][k], 2 * r['bytes'])
+            self.assertGreater(r['fixes'][k], r['bytes'] // 4)
+        s = r['sheets'][0]  # about 9 MB of XML: several 4 MB chunks, cut at row ends
         self.assertEqual(s['data_cells'], 100000)
         self.assertEqual(s['empty_cells'], 1000000)
         self.assertEqual(s['last_row_data'], 20000)

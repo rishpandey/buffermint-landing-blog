@@ -11,12 +11,14 @@ the ZIP directory and puts every part's compressed bytes (what it costs on disk)
   .docx  text characters, revision ids (rsid) in settings, tracked changes, embedded fonts, and for each
          picture its pixel size against the size it is shown at (pixels per inch).
 Then it applies one fix at a time to a copy and records the new size of the whole file:
-  rezip      every part recompressed with deflate level 9 (what the writer's compression left)
+  rezip      every part recompressed with deflate level 9 (what the writer's compression left);
+             rezip6 the same at zlib's default level 6, to tell a fast writer from level 9's extra squeeze
   images     each PNG/JPEG/GIF/BMP/TIFF re-encoded in its own format by Pillow (JPEG quality 85; PNG optimise),
              after downscaling to 220 pixels per inch at the size shown (.docx) or to 2,000 px on the long
              side where the size shown isn't known; a part is kept only when it got smaller
   empty      (.xlsx) every cell that holds only a format removed, and rows left with no cells
   drop_meta  thumbnail, printer settings and calcChain removed (each is rebuilt or optional)
+and, measured but not applied: each opaque PNG/BMP/TIFF of 100 KB or more as a quality-85 JPEG (as_jpeg85).
 LibreOffice re-saves are measured by resave.py, not here.
 """
 import io, json, os, re, sys, zipfile, zlib
@@ -205,6 +207,22 @@ def image_info(data):
         return None
 
 
+def as_jpeg85(data, info):
+    """JPEG quality-85 size of an opaque PNG/BMP/TIFF of 100 KB or more at the same pixel size, else None.
+    (A photo saved as PNG; text and line art would blur, so this is a measure, not a fix applied.)"""
+    if Image is None or not info or info.get('format') not in ('PNG', 'BMP', 'TIFF') or len(data) < 100_000:
+        return None
+    try:
+        im = Image.open(io.BytesIO(data)); im.load()
+    except Exception:  # noqa: BLE001
+        return None
+    if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:
+        return None
+    b = io.BytesIO()
+    im.convert('L' if im.mode in ('1', 'L', 'I;16', 'I') else 'RGB').save(b, 'JPEG', quality=85, optimize=True)
+    return len(b.getvalue())
+
+
 def shrink_image(name, data, shown):
     """Re-encoded bytes, or None if Pillow can't make it smaller."""
     if Image is None or not name.lower().endswith(IMAGE_EXT):
@@ -253,7 +271,7 @@ class Sink:
         pass
 
 
-def zip_size(zf, keep=lambda n: True, replace=None):
+def zip_size(zf, keep=lambda n: True, replace=None, level=9):
     """Size of a ZIP of zf's parts (those keep() allows; replace maps name -> new bytes), deflate level 9.
     Parts are streamed in 4 MB chunks, so a sheet of hundreds of MB never sits in memory."""
     replace = replace or {}
@@ -264,7 +282,7 @@ def zip_size(zf, keep=lambda n: True, replace=None):
                 continue
             zi = zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.compress_level = 9
+            zi.compress_level = level
             with z.open(zi, 'w', force_zip64=True) as w:
                 if i.filename in replace:
                     w.write(replace[i.filename])
@@ -299,6 +317,9 @@ def analyse(path):
             data = zf.read(i.filename) if i.file_size < 200_000_000 else b''
             info = image_info(data) or {'format': os.path.splitext(i.filename)[1].lstrip('.').upper() or '?'}
             info.update(part=i.filename, bytes=i.compress_size)
+            j = as_jpeg85(data, info)
+            if j is not None:
+                info['as_jpeg85'] = j
             s = shown.get(i.filename)
             if s and info.get('px'):
                 info['shown_in'] = [round(s[0] / EMU_PER_INCH, 2), round(s[1] / EMU_PER_INCH, 2)]
@@ -307,7 +328,7 @@ def analyse(path):
     r['images'] = images
     # fixes, one at a time, each measured as the whole file's new size
     base = zip_size(zf)
-    fixes = {'rezip': base}
+    fixes = {'rezip': base, 'rezip6': zip_size(zf, level=6)}
     replace = {}
     for i in infos:
         if category(i.filename) == 'media' and i.file_size < 200_000_000:

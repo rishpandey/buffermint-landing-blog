@@ -1,0 +1,922 @@
+{
+ "tally": {
+  "docx super fast": 102,
+  "xlsx normal": 15,
+  "xlsx normal+super fast": 3,
+  "xlsx super fast": 183
+ },
+ "files": {
+  "ca-docx-000.docx": [
+   "super fast"
+  ],
+  "ca-docx-001.docx": [
+   "super fast"
+  ],
+  "ca-docx-002.docx": [
+   "super fast"
+  ],
+  "ca-docx-003.docx": [
+   "super fast"
+  ],
+  "ca-docx-004.docx": [
+   "super fast"
+  ],
+  "ca-docx-005.docx": [
+   "super fast"
+  ],
+  "ca-docx-006.docx": [
+   "super fast"
+  ],
+  "ca-docx-007.docx": [
+   "super fast"
+  ],
+  "ca-docx-008.docx": [
+   "super fast"
+  ],
+  "ca-docx-009.docx": [
+   "super fast"
+  ],
+  "ca-docx-010.docx": [
+   "super fast"
+  ],
+  "ca-docx-011.docx": [
+   "super fast"
+  ],
+  "ca-docx-012.docx": [
+   "super fast"
+  ],
+  "ca-docx-013.docx": [
+   "super fast"
+  ],
+  "ca-docx-014.docx": [
+   "super fast"
+  ],
+  "ca-docx-015.docx": [
+   "super fast"
+  ],
+  "ca-docx-016.docx": [
+   "super fast"
+  ],
+  "ca-docx-017.docx": [
+   "super fast"
+  ],
+  "ca-docx-018.docx": [
+   "super fast"
+  ],
+  "ca-docx-019.docx": [
+   "super fast"
+  ],
+  "ca-docx-020.docx": [
+   "super fast"
+  ],
+  "ca-docx-021.docx": [
+   "super fast"
+  ],
+  "ca-docx-022.docx": [
+   "super fast"
+  ],
+  "ca-docx-023.docx": [
+   "super fast"
+  ],
+  "ca-docx-024.docx": [
+   "super fast"
+  ],
+  "ca-docx-025.docx": [
+   "super fast"
+  ],
+  "ca-docx-026.docx": [
+   "super fast"
+  ],
+  "ca-docx-027.docx": [
+   "super fast"
+  ],
+  "ca-docx-028.docx": [
+   "super fast"
+  ],
+  "ca-docx-029.docx": [
+   "super fast"
+  ],
+  "ca-docx-030.docx": [
+   "super fast"
+  ],
+  "ca-docx-031.docx": [
+   "super fast"
+  ],
+  "ca-docx-032.docx": [
+   "super fast"
+  ],
+  "ca-docx-033.docx": [
+   "super fast"
+  ],
+  "ca-xlsx-000.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-001.xlsx": [
+   "normal"
+  ],
+  "ca-xlsx-002.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-003.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-004.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-005.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-006.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-007.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-008.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-009.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-010.xlsx": [
+   "normal",
+   "super fast"
+  ],
+  "ca-xlsx-011.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-012.xlsx": [
+   "normal"
+  ],
+  "ca-xlsx-013.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-014.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-015.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-016.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-017.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-018.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-019.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-020.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-021.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-022.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-023.xlsx": [
+   "normal",
+   "super fast"
+  ],
+  "ca-xlsx-024.xlsx": [
+   "normal"
+  ],
+  "ca-xlsx-025.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-026.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-027.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-028.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-029.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-030.xlsx": [
+   "normal"
+  ],
+  "ca-xlsx-031.xlsx": [
+   "normal"
+  ],
+  "ca-xlsx-032.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-033.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-034.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-035.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-036.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-037.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-038.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-039.xlsx": [
+   "normal",
+   "super fast"
+  ],
+  "ca-xlsx-040.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-041.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-042.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-043.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-044.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-045.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-046.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-047.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-048.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-049.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-050.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-051.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-052.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-053.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-054.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-055.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-056.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-057.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-058.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-059.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-060.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-061.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-062.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-063.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-064.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-065.xlsx": [
+   "super fast"
+  ],
+  "ca-xlsx-066.xlsx": [
+   "super fast"
+  ],
+  "uk-docx-000.docx": [
+   "super fast"
+  ],
+  "uk-docx-001.docx": [
+   "super fast"
+  ],
+  "uk-docx-002.docx": [
+   "super fast"
+  ],
+  "uk-docx-003.docx": [
+   "super fast"
+  ],
+  "uk-docx-004.docx": [
+   "super fast"
+  ],
+  "uk-docx-005.docx": [
+   "super fast"
+  ],
+  "uk-docx-006.docx": [
+   "super fast"
+  ],
+  "uk-xlsx-000.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-001.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-002.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-003.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-004.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-005.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-006.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-007.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-008.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-009.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-010.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-011.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-012.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-013.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-014.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-015.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-016.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-017.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-018.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-019.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-020.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-021.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-022.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-023.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-024.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-025.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-026.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-027.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-028.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-029.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-030.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-031.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-032.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-033.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-034.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-035.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-036.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-037.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-038.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-039.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-040.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-041.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-042.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-043.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-044.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-045.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-046.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-047.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-048.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-049.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-050.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-051.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-052.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-053.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-054.xlsx": [
+   "normal"
+  ],
+  "uk-xlsx-055.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-056.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-057.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-058.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-059.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-060.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-061.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-062.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-063.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-064.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-065.xlsx": [
+   "super fast"
+  ],
+  "uk-xlsx-066.xlsx": [
+   "normal"
+  ],
+  "au-docx-000.docx": [
+   "super fast"
+  ],
+  "au-docx-001.docx": [
+   "super fast"
+  ],
+  "au-docx-002.docx": [
+   "super fast"
+  ],
+  "au-docx-003.docx": [
+   "super fast"
+  ],
+  "au-docx-004.docx": [
+   "super fast"
+  ],
+  "au-docx-005.docx": [
+   "super fast"
+  ],
+  "au-docx-006.docx": [
+   "super fast"
+  ],
+  "au-docx-007.docx": [
+   "super fast"
+  ],
+  "au-docx-008.docx": [
+   "super fast"
+  ],
+  "au-docx-009.docx": [
+   "super fast"
+  ],
+  "au-docx-010.docx": [
+   "super fast"
+  ],
+  "au-docx-011.docx": [
+   "super fast"
+  ],
+  "au-docx-012.docx": [
+   "super fast"
+  ],
+  "au-docx-013.docx": [
+   "super fast"
+  ],
+  "au-docx-014.docx": [
+   "super fast"
+  ],
+  "au-docx-015.docx": [
+   "super fast"
+  ],
+  "au-docx-016.docx": [
+   "super fast"
+  ],
+  "au-docx-017.docx": [
+   "super fast"
+  ],
+  "au-docx-018.docx": [
+   "super fast"
+  ],
+  "au-docx-019.docx": [
+   "super fast"
+  ],
+  "au-docx-020.docx": [
+   "super fast"
+  ],
+  "au-docx-021.docx": [
+   "super fast"
+  ],
+  "au-docx-022.docx": [
+   "super fast"
+  ],
+  "au-docx-023.docx": [
+   "super fast"
+  ],
+  "au-docx-024.docx": [
+   "super fast"
+  ],
+  "au-docx-025.docx": [
+   "super fast"
+  ],
+  "au-docx-026.docx": [
+   "super fast"
+  ],
+  "au-docx-027.docx": [
+   "super fast"
+  ],
+  "au-docx-028.docx": [
+   "super fast"
+  ],
+  "au-docx-029.docx": [
+   "super fast"
+  ],
+  "au-docx-030.docx": [
+   "super fast"
+  ],
+  "au-docx-031.docx": [
+   "super fast"
+  ],
+  "au-docx-032.docx": [
+   "super fast"
+  ],
+  "au-docx-033.docx": [
+   "super fast"
+  ],
+  "au-docx-034.docx": [
+   "super fast"
+  ],
+  "au-docx-035.docx": [
+   "super fast"
+  ],
+  "au-docx-036.docx": [
+   "super fast"
+  ],
+  "au-docx-037.docx": [
+   "super fast"
+  ],
+  "au-docx-038.docx": [
+   "super fast"
+  ],
+  "au-docx-039.docx": [
+   "super fast"
+  ],
+  "au-docx-040.docx": [
+   "super fast"
+  ],
+  "au-docx-041.docx": [
+   "super fast"
+  ],
+  "au-docx-042.docx": [
+   "super fast"
+  ],
+  "au-docx-043.docx": [
+   "super fast"
+  ],
+  "au-docx-044.docx": [
+   "super fast"
+  ],
+  "au-docx-045.docx": [
+   "super fast"
+  ],
+  "au-docx-046.docx": [
+   "super fast"
+  ],
+  "au-docx-047.docx": [
+   "super fast"
+  ],
+  "au-docx-048.docx": [
+   "super fast"
+  ],
+  "au-docx-049.docx": [
+   "super fast"
+  ],
+  "au-docx-050.docx": [
+   "super fast"
+  ],
+  "au-docx-051.docx": [
+   "super fast"
+  ],
+  "au-docx-052.docx": [
+   "super fast"
+  ],
+  "au-docx-053.docx": [
+   "super fast"
+  ],
+  "au-docx-054.docx": [
+   "super fast"
+  ],
+  "au-docx-055.docx": [
+   "super fast"
+  ],
+  "au-docx-056.docx": [
+   "super fast"
+  ],
+  "au-docx-057.docx": [
+   "super fast"
+  ],
+  "au-docx-058.docx": [
+   "super fast"
+  ],
+  "au-docx-059.docx": [
+   "super fast"
+  ],
+  "au-docx-060.docx": [
+   "super fast"
+  ],
+  "au-xlsx-000.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-001.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-002.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-003.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-004.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-005.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-006.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-007.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-008.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-009.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-010.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-011.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-012.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-013.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-014.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-015.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-016.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-017.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-018.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-019.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-020.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-021.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-022.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-023.xlsx": [
+   "normal"
+  ],
+  "au-xlsx-024.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-025.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-026.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-027.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-028.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-029.xlsx": [
+   "normal"
+  ],
+  "au-xlsx-030.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-031.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-032.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-033.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-034.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-035.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-036.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-037.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-038.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-039.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-040.xlsx": [
+   "normal"
+  ],
+  "au-xlsx-041.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-042.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-043.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-044.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-045.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-046.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-047.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-048.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-049.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-050.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-051.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-052.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-053.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-054.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-055.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-056.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-057.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-058.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-059.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-060.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-061.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-062.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-063.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-064.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-065.xlsx": [
+   "super fast"
+  ],
+  "au-xlsx-066.xlsx": [
+   "super fast"
+  ]
+ }
+}
