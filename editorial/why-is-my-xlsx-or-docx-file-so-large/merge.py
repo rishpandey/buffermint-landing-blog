@@ -11,6 +11,7 @@ for p in sys.argv[1:]:
     out['files'] += m['files']
     out['rejected'] += m['rejected']
     out['counts'].update(m['counts'])
-why = Counter(r['why'].split(':')[0] if r['why'].startswith('download') else r['why'] for r in out['rejected'])
+# a download failure keeps its exception and the start of its message ("download: ValueError: over 50 MB")
+why = Counter(': '.join(r['why'].split(': ')[:3])[:60] if r['why'].startswith('download') else r['why'] for r in out['rejected'])
 out['rejected_why'] = dict(why.most_common())
 json.dump(out, sys.stdout, indent=1)

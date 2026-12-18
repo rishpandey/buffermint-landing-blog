@@ -17932,9 +17932,21 @@
  },
  "rejected_why": {
   "licence not open": 1422,
-  "download": 118,
+  "download: TimeoutError: The read operation timed out": 29,
+  "download: ValueError: unknown url type": 22,
   "not a ZIP": 22,
   "duplicate of a file already sampled": 22,
-  "no word/document.xml (another format)": 3
+  "download: HTTPError: HTTP Error 404": 19,
+  "download: HTTPError: HTTP Error 403": 18,
+  "download: HTTPError: HTTP Error 500": 8,
+  "download: RemoteDisconnected: Remote end closed connection w": 8,
+  "download: InvalidURL: URL can't contain control characters. ": 6,
+  "no word/document.xml (another format)": 3,
+  "download: UnicodeEncodeError: 'ascii' codec can't encode cha": 2,
+  "download: URLError: <urlopen error [Errno -2] Name or servic": 2,
+  "download: ValueError: over 50 MB (53526167 bytes)": 1,
+  "download: URLError: <urlopen error [Errno -5] No address ass": 1,
+  "download: URLError: <urlopen error ftp error": 1,
+  "download: URLError: <urlopen error [SSL": 1
  }
 }

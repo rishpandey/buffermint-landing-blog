@@ -27,6 +27,8 @@ def main():
         if 'error' in r:
             continue
         h = sha.get(r['file'])
+        if h is None:
+            sys.exit(f"{r['file']} is in no manifest given: pass every catalogue's manifest.json")
         if h in seen:
             continue
         seen.add(h)

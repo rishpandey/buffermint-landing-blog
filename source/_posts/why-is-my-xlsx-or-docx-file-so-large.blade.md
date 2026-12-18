@@ -17,7 +17,7 @@ Why is my .xlsx or .docx file so large? Usually not for the reason the advice pa
 We did that for 303 real files, 201 spreadsheets and 102 documents drawn at random from the open-data catalogues of Canada, the UK and Australia, and then applied each common fix to a copy to see what it saved.
 
 - **The most common waste is the ZIP compression itself.** 186 of the 201 spreadsheets, and all 102 documents, record in their ZIP headers that they were packed with the "super fast" option. Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all.
-- **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 6 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took the file from 4.3 MB to 0.25 MB.
+- **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 7 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 67 KB.
 - **In documents, the bytes are pictures.** Pictures were the largest part in 10 of the 13 documents of 500 KB or more. Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG.
 - **Several of the usual suspects barely showed up.** Pivot table caches were 0.2% of all spreadsheet bytes, and thumbnails, printer settings and the calculation chain together 0.5%.
 
@@ -25,7 +25,7 @@ We did that for 303 real files, 201 spreadsheets and 102 documents drawn at rand
 
 Both formats are Office Open XML, standardised as ECMA-376 in 2006 and as ISO/IEC 29500 in 2008. The file is a ZIP package. In a spreadsheet, each sheet is an XML part (`xl/worksheets/sheet1.xml`), text that repeats across cells sits once in `xl/sharedStrings.xml`, the formats are in `xl/styles.xml`, and pictures sit in `xl/media/`. A document keeps its text in `word/document.xml` and its pictures in `word/media/`.
 
-You can see this in your own file. Rename a copy from `.xlsx` to `.zip`, or drop it into our [Unzip tool](https://buffermint.com/tools/files/unzip/), and sort the parts by size. The biggest part points to the cause.
+You can see this in your own file. Rename a copy from `.xlsx` to `.zip`, or drop it into our [Unzip tool](/tools/files/unzip/), and sort the parts by size. The biggest part points to the cause.
 
 ## Where a spreadsheet's bytes go
 
@@ -67,9 +67,9 @@ Level 9 isn't always the smallest on very repetitive XML: in 11 of the 303 files
 
 Advice pages put "excess formatting" first. In our sample it mattered in few files, but in those it was enormous. We removed every cell and row that held nothing but a format, which is close to what clearing the formats below and to the right of your data does, and measured the file again on top of the rezip.
 
-That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 6. 62 of the 795 sheets declared a used range (the `dimension` the format records for each sheet) at least 10 times larger than the cells that held data.
+That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used range (the `dimension` the format records for each sheet) at least 10 times larger than the cells that held data.
 
-The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else. Unzipped, the sheet was 78 MB of XML. Without those rows and cells, and rezipped, the file was 246 KB, 94% smaller.
+The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows. Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else. Unzipped, the sheet was 78 MB of XML. Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.
 
 Formatting can also pile up as styles rather than cells. A cell points to its format by number, and the format list sits in the styles part. Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file. In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file, while its sheets used only 227 cell formats.
 
@@ -91,15 +91,15 @@ We also opened and re-saved every file in LibreOffice 26.2. That made 177 of 200
 
 ## How to find the cause in your own file, and fix it
 
-1. **Look inside.** Open a copy in our [Unzip tool](https://buffermint.com/tools/files/unzip/) or rename it to .zip, and sort the parts by size.
+1. **Look inside.** Open a copy in our [Unzip tool](/tools/files/unzip/) or rename it to .zip, and sort the parts by size.
 2. **A sheet part is huge, but the sheet looks small:** select the empty rows and columns below and to the right of your data, clear their formats or delete them, and save.
 3. **`styles.xml` is large:** the file has collected thousands of named styles. Delete the unused ones, or copy the data into a fresh workbook.
 4. **`externalLinks` is large:** replace the links with values if they no longer need to update.
-5. **`media` is large:** downsize photos to the size they appear at, and save photographs as JPEG, not PNG. Our [image resizer](https://buffermint.com/tools/photo/resize-image/) and [PNG to JPG converter](https://buffermint.com/tools/photo/png-to-jpg/) do both in your browser.
+5. **`media` is large:** downsize photos to the size they appear at, and save photographs as JPEG, not PNG. Our [image resizer](/tools/photo/resize-image/) and [PNG to JPG converter](/tools/photo/png-to-jpg/) do both in your browser.
 6. **`fonts` is large:** turn off font embedding unless the reader needs those exact fonts.
-7. **Then rezip** at full compression, as the last step. On a typical spreadsheet in our sample this alone saved about 15%.
+7. **Then rezip** at full compression, as the last step. On a typical spreadsheet in our sample this alone saved about 16%.
 
-If what you share is the data and not the formatting, a CSV of the sheet is smaller still; our [Excel to CSV converter](https://buffermint.com/tools/files/excel-to-csv/) does that without uploading the file.
+If what you share is the data and not the formatting, a CSV of the sheet is smaller still; our [Excel to CSV converter](/tools/files/excel-to-csv/) does that without uploading the file.
 
 ## How we measured
 

@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: Why is my .xlsx or .docx file so large? We unzipped 303 (25 to fix)",
-  "created_at": "2026-12-18T05:06:58.860Z",
+  "created_at": "2026-12-18T05:22:11.752Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "7c4dd44f37b2a2ccb520239503a422e8",
-    "checked_at": "2026-12-18T05:06:58.859Z",
+    "content_md5": "069bfe8646a920231062f7eae8d4a2fd",
+    "checked_at": "2026-12-18T05:22:11.752Z",
     "blockers": [
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py (answered 404)"
     ],
@@ -15,12 +15,12 @@
     ],
     "links": [
       {
-        "url": "https://buffermint.com/tools/files/unzip/",
+        "url": "/tools/files/unzip/",
         "text": "Unzip tool",
-        "external": true,
-        "verdict": "ok",
-        "status": 200,
-        "detail": "200"
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
       },
       {
         "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py",
@@ -39,28 +39,28 @@
         "detail": "internal link: not fetched"
       },
       {
-        "url": "https://buffermint.com/tools/photo/resize-image/",
+        "url": "/tools/photo/resize-image/",
         "text": "image resizer",
-        "external": true,
-        "verdict": "ok",
-        "status": 200,
-        "detail": "200"
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
       },
       {
-        "url": "https://buffermint.com/tools/photo/png-to-jpg/",
+        "url": "/tools/photo/png-to-jpg/",
         "text": "PNG to JPG converter",
-        "external": true,
-        "verdict": "ok",
-        "status": 200,
-        "detail": "200"
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
       },
       {
-        "url": "https://buffermint.com/tools/files/excel-to-csv/",
+        "url": "/tools/files/excel-to-csv/",
         "text": "Excel to CSV converter",
-        "external": true,
-        "verdict": "ok",
-        "status": 200,
-        "detail": "200"
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
       },
       {
         "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large",
@@ -162,7 +162,7 @@
     "claims": [
       {
         "kind": "number",
-        "text": "Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all. - Leftover formatting is rare, but it does the most damage. It took a quarter or more of the file in 6 of the 201 spreadsheets.",
+        "text": "Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all. - Leftover formatting is rare, but it does the most damage. It took a quarter or more of the file in 7 of the 201 spreadsheets.",
         "numbers": [
           "10%",
           "19%"
@@ -176,7 +176,7 @@
       },
       {
         "kind": "number",
-        "text": "In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took the file from 4.3 MB to 0.25 MB. - In documents, the bytes are pictures. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.",
+        "text": "In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 67 KB. - In documents, the bytes are pictures. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.",
         "numbers": [
           "2,074"
         ],
@@ -331,7 +331,7 @@
       },
       {
         "kind": "number",
-        "text": "That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 6. 62 of the 795 sheets declared a used range (the dimension the format records for each sheet) at least 10 times larger than the cells that held data.",
+        "text": "That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used range (the dimension the format records for each sheet) at least 10 times larger than the cells that held data.",
         "numbers": [
           "10%",
           "10 times"
@@ -373,9 +373,9 @@
       },
       {
         "kind": "number",
-        "text": "Without those rows and cells, and rezipped, the file was 246 KB, 94% smaller.",
+        "text": "Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.",
         "numbers": [
-          "94%"
+          "98%"
         ],
         "cues": [],
         "links": [],
@@ -484,9 +484,9 @@
       },
       {
         "kind": "number",
-        "text": "On a typical spreadsheet in our sample this alone saved about 15%.",
+        "text": "On a typical spreadsheet in our sample this alone saved about 16%.",
         "numbers": [
-          "15%"
+          "16%"
         ],
         "cues": [],
         "links": [],
@@ -505,10 +505,10 @@
         "source": "ours: summary.json xlsx.rezip_super_fast"
       },
       {
-        "finding": "Unsupported claim (2,074): add a source link or put it in the facts sheet: \"In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took th\"",
+        "finding": "Unsupported claim (2,074): add a source link or put it in the facts sheet: \"In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rez\"",
         "kind": "blocker",
         "claim": "9",
-        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 246,413)"
+        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 68,156)"
       },
       {
         "finding": "Unsupported claim (0.2%, 0.5%): add a source link or put it in the facts sheet: \"Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG. - Several \"",
@@ -571,10 +571,10 @@
         "source": "ours: results.json fixes.rezip6 < fixes.rezip in 11 files; worst ca-xlsx-041 124,700 vs 141,871 (12.1%); totals 147,477,260 vs 149,609,644"
       },
       {
-        "finding": "Unsupported claim (10%, 10 times): add a source link or put it in the facts sheet: \"That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 6. 62 of the 795 sheets declared a used\"",
+        "finding": "Unsupported claim (10%, 10 times): add a source link or put it in the facts sheet: \"That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used\"",
         "kind": "blocker",
         "claim": "50",
-        "source": "ours: summary.json xlsx.fixes.empty files_10pct 22; empty_formatted_25pct (6); sheets 795; sheets_range_10x_data 62"
+        "source": "ours: summary.json xlsx.fixes.empty files_10pct 22; empty_formatted_25pct (7); sheets 795; sheets_range_10x_data 62"
       },
       {
         "finding": "Unsupported claim (2,074): add a source link or put it in the facts sheet: \"The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows.\"",
@@ -589,10 +589,10 @@
         "source": "ours: results.json au-xlsx-005 (last_row_any 1,048,575; last_row_data 303, so 1,048,272 rows; empty_cells 430,802); sheet XML read: `<row r=\"451605\" ht=\"12.3\" …/>`"
       },
       {
-        "finding": "Unsupported claim (94%): add a source link or put it in the facts sheet: \"Without those rows and cells, and rezipped, the file was 246 KB, 94% smaller.\"",
+        "finding": "Unsupported claim (98%): add a source link or put it in the facts sheet: \"Without those rows and cells, and rezipped, the file was 67 KB, 98% smaller.\"",
         "kind": "blocker",
         "claim": "9",
-        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 246,413)"
+        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 68,156)"
       },
       {
         "finding": "Unsupported claim (1,334, 14,908, 29%, 78%): add a source link or put it in the facts sheet: \"Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file.\"",
@@ -637,7 +637,7 @@
         "source": "ours: summary.json xlsx.fixes.libreoffice_resave (files_measured 200, files_10pct 177, median_pct 18.8, grew 14; resave_failed uk-xlsx-010 \"over 180 s\"); docx (102, 95, 37.5, grew 0)"
       },
       {
-        "finding": "Unsupported claim (15%): add a source link or put it in the facts sheet: \"On a typical spreadsheet in our sample this alone saved about 15%.\"",
+        "finding": "Unsupported claim (16%): add a source link or put it in the facts sheet: \"On a typical spreadsheet in our sample this alone saved about 16%.\"",
         "kind": "blocker",
         "claim": "42",
         "source": "ours: summary.json xlsx.fixes.rezip median_pct 15.8"

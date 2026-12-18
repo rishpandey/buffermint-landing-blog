@@ -112,6 +112,14 @@ class Xlsx(unittest.TestCase):
         self.assertIsNone(o.as_jpeg85(b.getvalue(), {'format': 'PNG'}))
         self.assertIsNone(o.as_jpeg85(b'x' * 200_000, {'format': 'JPEG'}))
 
+    def test_empty_fix_equals_rezip_with_the_trimmed_sheet(self):
+        # the trim's saving and the rezip must be measured at the same level (a review found level 6 against 9)
+        import zipfile as zf_
+        z = zf_.ZipFile(self.path)
+        x = z.read('xl/worksheets/sheet1.xml')
+        trimmed = o.EMPTY_ROW.sub(b'', o.EMPTY_CELL.sub(b'', x))
+        self.assertEqual(self.r['fixes']['empty'], o.zip_size(z, replace={'xl/worksheets/sheet1.xml': trimmed}))
+
     def test_long_sheet_streams_in_chunks(self):
         p = os.path.join(self.dir, 'b.xlsx')
         write_zip(p, {'[Content_Types].xml': CT, 'xl/workbook.xml': b'<workbook/>', 'xl/worksheets/sheet1.xml': sheet(20000, 200000)})
@@ -120,6 +128,9 @@ class Xlsx(unittest.TestCase):
         for k in ('rezip', 'rezip6'):
             self.assertLess(r['fixes'][k], 2 * r['bytes'])
             self.assertGreater(r['fixes'][k], r['bytes'] // 4)
+        z = zipfile.ZipFile(p)
+        trimmed = o.EMPTY_ROW.sub(b'', o.EMPTY_CELL.sub(b'', z.read('xl/worksheets/sheet1.xml')))
+        self.assertEqual(r['fixes']['empty'], o.zip_size(z, replace={'xl/worksheets/sheet1.xml': trimmed}))  # across chunks too
         s = r['sheets'][0]  # about 9 MB of XML: several 4 MB chunks, cut at row ends
         self.assertEqual(s['data_cells'], 100000)
         self.assertEqual(s['empty_cells'], 1000000)
@@ -161,6 +172,46 @@ class Docx(unittest.TestCase):
         self.assertEqual(r['fixes']['images_changed'], 1)
         self.assertLess(r['fixes']['images'], r['fixes']['rezip'] / 3)  # to 440 px wide
         self.assertIn('embedded fonts', r['by_category'])
+
+
+class Docx2(unittest.TestCase):
+    def test_absolute_and_external_targets(self):
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, 'b.docx')
+        doc = (b'<w:document><w:body><w:p><w:r><w:drawing><wp:inline><wp:extent cx="914400" cy="914400"/>'
+               b'<a:blip r:embed="rId1"/></wp:inline></w:drawing></w:r></w:p><w:p><w:r><w:drawing><wp:inline>'
+               b'<wp:extent cx="914400" cy="914400"/><a:blip r:embed="rId2"/></wp:inline></w:drawing></w:r></w:p></w:body></w:document>')
+        rels = (b'<Relationships><Relationship Target="/word/media/a.png" Type="image" Id="rId1"/>'
+                b'<Relationship Id="rId2" Type="image" Target="http://example.com/b.png" TargetMode="External"/></Relationships>')
+        write_zip(p, {'[Content_Types].xml': CT, 'word/document.xml': doc, 'word/_rels/document.xml.rels': rels,
+                      'word/media/a.png': b'x' * 10})
+        zf = zipfile.ZipFile(p)
+        o.docx_details(zf, zf.namelist())  # must not raise on the external target
+        self.assertEqual(o.docx_details(zf, zf.namelist())['shown'], {'word/media/a.png': (914400, 914400)})
+
+    @needs_pil
+    def test_a_picture_that_cannot_be_resized_is_left_alone(self):
+        b = io.BytesIO(); Image.effect_noise((3000, 100), 60).convert('RGB').save(b, 'PNG')
+        orig = Image.Image.resize
+        Image.Image.resize = lambda *a, **k: (_ for _ in ()).throw(ValueError('image has wrong mode'))
+        try:
+            self.assertIsNone(o.shrink_image('word/media/x.png', b.getvalue(), None))
+        finally:
+            Image.Image.resize = orig
+
+
+class Summary(unittest.TestCase):
+    def test_a_file_missing_from_the_manifests_stops_the_summary(self):
+        import json, subprocess
+        d = tempfile.mkdtemp()
+        res = [{'file': f'au-xlsx-00{i}.xlsx', 'format': 'xlsx', 'bytes': 10, 'by_category': {'sheet data': 9}, 'fixes': {},
+                'sheets': [], 'images': [], 'stored_bytes': 0} for i in range(2)]
+        for n, v in (('r.json', res), ('rs.json', []), ('f.json', {'files': {}}), ('m.json', {'files': []})):
+            json.dump(v, open(os.path.join(d, n), 'w'))
+        run = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'summarize.py')]
+                             + [os.path.join(d, n) for n in ('r.json', 'rs.json', 'f.json', 'm.json')], capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('in no manifest', run.stderr)
 
 
 class Units(unittest.TestCase):

@@ -10,7 +10,7 @@ A separate pass over the whole draft as an editor, 2026-12-18, in the order of `
 1. Heading "Fast compression adds 16% to most spreadsheets" → "Fast ZIP compression wastes about 16% of a typical spreadsheet": "adds 16%" was the wrong base (rezipping saves 16% of the bytes; the median file shrank 15.8%).
 2. Rezip table's first column header was "Files" twice → "Group".
 3. Level-6 caution rewritten with the real count: the draft said one file, 4.5%; the data has 11 files where level 6 beat level 9, by up to 12.1% (ca-xlsx-041), and level 9 1.4% smaller over the sample.
-4. The 4.3 MB example now says the trim removed 430,802 format-only cells as well as the 1,048,272 rows, and that the 246 KB is after the rezip too (the fix was measured on top of it).
+4. The 4.3 MB example now says the trim removed 430,802 format-only cells as well as the 1,048,272 rows, and that the result is after the rezip too (the fix was measured on top of it); the size itself was corrected after the code review (item 14).
 5. Styles paragraph: removed the unsourced "why" sentence; the 227 cell formats now read as the contrast they are ("while its sheets used only 227").
 6. Linked workbooks: the cache claim now quotes the format's own name for it ("Cached Worksheet Data", ECMA-376 externalBook) and the source is listed.
 7. Pixel-density example: "up to 2,000 or more for small logos" → the measured maximum, 3,270 ppi for an icon an eighth of an inch wide (we didn't check the pictures were logos).
@@ -20,6 +20,8 @@ A separate pass over the whole draft as an editor, 2026-12-18, in the order of `
 11. Added "Re-saving in another program shrinks files by changing them" once the LibreOffice run finished: it is the fix many readers will try, and the run showed it drops embedded fonts and link caches.
 12. Method paragraph: the list of fixes is now a sentence with a colon, and says which were measured on top of the rezip; the re-save's three-minute limit is stated.
 13. `rezip.py` "10 lines" → "a few lines" (it is 6 lines of code).
+
+14. After the code review (2026-12-18): the format-only trim had been measured at deflate level 6 and taken off a level-9 rezip, so its numbers mixed two levels. Now both are level 9 (a test checks the trim against a real rezip of the trimmed sheet). Rerun: the worst file goes to 67 KB, 98% smaller (was 246 KB, 94%), and 7 spreadsheets, not 6, lose a quarter or more; the 22 files at 10% or more and every other number are unchanged. Lead bullet now says "removing them and rezipping". Step 7: "about 15%" → "about 16%" to match the heading. Tool links made relative (/tools/…) like the other posts.
 
 ## Not changed, and why
 - Date: `date: 2026-11-26`. The post tests want new posts 2+ days apart and none in the future; the last post is dated 2026-12-17, so 2026-12-18 and 12-19 fail today. 11-26 is the nearest free date (as post 52 did with 11-19). The method section keeps the true sample date (18 December 2026). The review can move it to 2026-12-19 or later if it merges on or after that day.

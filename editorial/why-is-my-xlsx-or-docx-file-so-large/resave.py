@@ -3,8 +3,8 @@
     python3 -I resave.py DONE.jsonl DATA_DIR...      (appends one JSON line per file; files already in it are skipped)
     python3 -I -c "import json,sys; print(json.dumps([json.loads(l) for l in open(sys.argv[1])], indent=1))" DONE.jsonl > resave.json
 
-One file at a time, LibreOffice 26.2 (`soffice --headless --convert-to xlsx|docx`) in its own fresh profile,
-180 s per file. LibreOffice runs in its own process group, killed whole on a timeout: soffice hands work
+One file at a time, LibreOffice 26.2 (`soffice --headless --convert-to xlsx|docx`), each file in a fresh
+profile (the last one is deleted first), 180 s per file. LibreOffice runs in its own process group, killed whole on a timeout: soffice hands work
 to a soffice.bin child, and a child left running holds the profile so every later file would time out. A re-save rewrites every part (it drops unused styles and empty formatted cells, and may
 change other things), so its size is a "what a re-save in another program gives" number, not a safe fix.
 """
@@ -15,6 +15,7 @@ def resave(path, work):
     ext = os.path.splitext(path)[1].lstrip('.').lower()
     out = os.path.join(work, 'out')
     os.makedirs(out, exist_ok=True)
+    shutil.rmtree(os.path.join(work, 'profile'), ignore_errors=True)  # every file starts with a fresh profile
     profile = 'file://' + os.path.join(work, 'profile')
     t = time.time()
     p = subprocess.Popen(['soffice', f'-env:UserInstallation={profile}', '--headless', '--norestore',

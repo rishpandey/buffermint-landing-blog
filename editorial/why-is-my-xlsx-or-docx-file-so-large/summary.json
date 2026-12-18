@@ -68,10 +68,10 @@
     "files_measured": 201
    },
    "empty": {
-    "saved_bytes": 6777706,
+    "saved_bytes": 7176756,
     "files_10pct": 22,
     "median_pct": 1.0,
-    "pct_of_all_bytes": 8.4,
+    "pct_of_all_bytes": 8.8,
     "files_measured": 201
    },
    "drop_meta": {
@@ -125,8 +125,8 @@
    {
     "file": "au-xlsx-005.xlsx",
     "bytes": 4252269,
-    "after": 246413,
-    "trim_saved": 3646861,
+    "after": 68156,
+    "trim_saved": 3825118,
     "empty_rows": 1048272,
     "empty_cells": 430802,
     "data_cells": 2074,
@@ -137,8 +137,8 @@
    {
     "file": "uk-xlsx-029.xlsx",
     "bytes": 1289741,
-    "after": 652714,
-    "trim_saved": 494826,
+    "after": 594260,
+    "trim_saved": 553280,
     "empty_rows": 11,
     "empty_cells": 25758,
     "data_cells": 9007,
@@ -149,8 +149,8 @@
    {
     "file": "au-xlsx-010.xlsx",
     "bytes": 1101163,
-    "after": 603087,
-    "trim_saved": 334580,
+    "after": 567741,
+    "trim_saved": 369926,
     "empty_rows": 0,
     "empty_cells": 48101,
     "data_cells": 4410,
@@ -161,8 +161,8 @@
    {
     "file": "ca-xlsx-003.xlsx",
     "bytes": 244475,
-    "after": 27860,
-    "trim_saved": 215326,
+    "after": 27894,
+    "trim_saved": 215292,
     "empty_rows": 32,
     "empty_cells": 81949,
     "data_cells": 341,
@@ -173,8 +173,8 @@
    {
     "file": "ca-xlsx-041.xlsx",
     "bytes": 150516,
-    "after": 37136,
-    "trim_saved": 104735,
+    "after": 19817,
+    "trim_saved": 122054,
     "empty_rows": 182,
     "empty_cells": 48865,
     "data_cells": 327,
@@ -183,10 +183,22 @@
     "last_row_data": 54
    },
    {
+    "file": "ca-xlsx-061.xlsx",
+    "bytes": 79778,
+    "after": 48181,
+    "trim_saved": 20062,
+    "empty_rows": 1,
+    "empty_cells": 7058,
+    "data_cells": 6034,
+    "used_range": "A1:CX432",
+    "last_row_any": 432,
+    "last_row_data": 431
+   },
+   {
     "file": "uk-xlsx-065.xlsx",
     "bytes": 59518,
-    "after": 18384,
-    "trim_saved": 28254,
+    "after": 17210,
+    "trim_saved": 29428,
     "empty_rows": 374,
     "empty_cells": 10740,
     "data_cells": 274,

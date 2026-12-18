@@ -96,8 +96,10 @@ def range_cells(ref):
 def scan_sheet(zf, name):
     """Stream one sheet: counts, last data row, and its XML with empty cells and rows removed (compressed size)."""
     st = {'cells': 0, 'empty_cells': 0, 'last_row_any': 0, 'last_row_data': 0, 'styles_used': set(), 'dimension': None}
-    comp = zlib.compressobj(6, zlib.DEFLATED, -15)
-    orig = zlib.compressobj(6, zlib.DEFLATED, -15)
+    # level 9 on both sides, the level zip_size uses for the rezip the trim is counted against (deflate output
+    # doesn't depend on how the input is chunked, so this equals the part's size in the rezipped file)
+    comp = zlib.compressobj(9, zlib.DEFLATED, -15)
+    orig = zlib.compressobj(9, zlib.DEFLATED, -15)
     trimmed = original = 0
     buf = b''
 
@@ -133,7 +135,8 @@ def scan_sheet(zf, name):
     segment(buf, True)
     trimmed += len(comp.flush())
     original += len(orig.flush())
-    st['empty_saving'] = original - trimmed  # level-6 deflate both ways
+    st['empty_saving'] = original - trimmed  # level-9 deflate both ways
+    st['level9_compressed'] = original
     st['data_cells'] = st['cells'] - st['empty_cells']
     st['trimmed_compressed'] = trimmed
     return st
@@ -178,9 +181,13 @@ def docx_details(zf, names):
     rels = {}
     for part in [n for n in names if re.match(r'word/_rels/[^/]+\.xml\.rels$', n)]:
         src = 'word/' + part.split('/')[-1][:-5]
-        for rid, tgt in re.findall(rb'Id="([^"]+)"[^>]*Target="([^"]+)"', zf.read(part)) + \
-                [(b, a) for a, b in re.findall(rb'Target="([^"]+)"[^>]*Id="([^"]+)"', zf.read(part))]:
-            rels[(src, rid.decode())] = os.path.normpath('word/' + tgt.decode()).replace('\\', '/')
+        for rel in re.findall(rb'<(?:\w+:)?Relationship\b[^>]*>', zf.read(part)):
+            rid, tgt = re.search(rb'\bId="([^"]+)"', rel), re.search(rb'\bTarget="([^"]+)"', rel)
+            if not rid or not tgt or b'TargetMode="External"' in rel:
+                continue  # a linked (not embedded) picture has no part in the package
+            t = tgt[1].decode()
+            # an absolute target is from the package root; a relative one from word/
+            rels[(src, rid[1].decode())] = (t.lstrip('/') if t.startswith('/') else os.path.normpath('word/' + t)).replace('\\', '/')
     shown = {}
     for src in [n for n in names if re.match(r'word/(document|header\d*|footer\d*)\.xml$', n)]:
         x = doc if src == 'word/document.xml' else zf.read(src)
@@ -238,10 +245,10 @@ def shrink_image(name, data, shown):
         scale = min(1.0, max(tw / w, th / h))
     else:
         scale = min(1.0, LONG_SIDE / max(w, h))
-    if scale < 1.0:
-        im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
     b = io.BytesIO()
     try:
+        if scale < 1.0:  # inside the try: some modes (PA, some I;16) can't be resampled; then the picture is left as is
+            im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
         if fmt == 'JPEG':
             im.convert('RGB' if im.mode not in ('L', 'RGB', 'CMYK') else im.mode).save(b, 'JPEG', quality=85, optimize=True)
         elif fmt == 'PNG':
@@ -338,7 +345,7 @@ def analyse(path):
     fixes['images'] = zip_size(zf, replace=replace) if replace else base
     fixes['images_changed'] = len(replace)
     if fmt == 'xlsx':
-        # each sheet's saving from the stream (deflate level 6 before and after), taken off the rezipped size
+        # each sheet's saving from the stream (deflate level 9 before and after, as in the rezip), taken off it
         fixes['empty'] = base - sum(s['empty_saving'] for s in r['sheets'])
     fixes['drop_meta'] = zip_size(zf, keep=lambda n: not META.search(n.lower()))
     r['fixes'] = fixes
