@@ -47,6 +47,9 @@ def main():
             'files_1mb_plus': len(big), 'bytes_in_1mb_plus': sum(r['bytes'] for r in big),
             'share_of_bytes': {k: pct(v, total) for k, v in cat.most_common()},
             'main_cause_all': dict(main_all.most_common()), 'main_cause_1mb_plus': dict(main_big.most_common()),
+            'files_500k_plus': sum(1 for r in g if r['bytes'] >= 500_000),
+            'main_cause_500k_plus': dict(Counter(max(r['by_category'], key=r['by_category'].get) for r in g if r['bytes'] >= 500_000).most_common()),
+            'largest_file_pct_of_bytes': pct(max((r['bytes'] for r in g), default=0), total),
         }
         fixes = defaultdict(lambda: {'saved_bytes': 0, 'files_10pct': 0, 'median_pct': None})
         per = defaultdict(list)
