@@ -1,7 +1,9 @@
 ---
-title: "Why is my .xlsx or .docx file so large? We unzipped 303 to see"
+featured_image: assets/img/uploads/why-is-my-xlsx-or-docx-file-so-large-cover-870e0d-1200.jpeg
+featured_thumbnail: assets/img/uploads/why-is-my-xlsx-or-docx-file-so-large-cover-870e0d-600.jpeg
+title: "Why is my .xlsx or .docx file so large? We unzipped 303"
 seo_description: "Why is my .xlsx or .docx file so large? We took apart 303 real files: most spreadsheets were saved with fast ZIP compression and shrank 16% just by rezipping."
-keyword: why is my xlsx or docx file so large
+keyword: why is my .xlsx or .docx file so large
 author: Rishabh Pandey
 show_meta: true
 section: postContent
@@ -10,14 +12,16 @@ date: 2026-11-26
 extends: _layouts.post
 ---
 
-Why is my .xlsx or .docx file so large? Usually not for the reason the advice pages give first. An .xlsx or .docx file is a ZIP archive of XML files and pictures, so you can open it and weigh every part. We did that for 303 real files, 201 spreadsheets and 102 documents drawn at random from the open-data catalogues of Canada, the UK and Australia, and then applied each common fix to a copy to see what it saved.
+Why is my .xlsx or .docx file so large? Usually not for the reason the advice pages give first. An .xlsx or .docx file is a ZIP archive of XML files and pictures, so you can open it and weigh every part.
+
+We did that for 303 real files, 201 spreadsheets and 102 documents drawn at random from the open-data catalogues of Canada, the UK and Australia, and then applied each common fix to a copy to see what it saved.
 
 - **The most common waste is the ZIP compression itself.** 186 of the 201 spreadsheets, and all 102 documents, record in their ZIP headers that they were packed with the "super fast" option. Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all.
 - **Leftover formatting is rare, but it does the most damage.** It took a quarter or more of the file in 6 of the 201 spreadsheets. In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them took the file from 4.3 MB to 0.25 MB.
 - **In documents, the bytes are pictures.** Pictures were the largest part in 10 of the 13 documents of 500 KB or more. Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG.
 - **Several of the usual suspects barely showed up.** Pivot table caches were 0.2% of all spreadsheet bytes, and thumbnails, printer settings and the calculation chain together 0.5%.
 
-## What's inside an .xlsx or .docx file
+## Why is my .xlsx or .docx file so large? Look inside it
 
 Both formats are Office Open XML, standardised as ECMA-376 in 2006 and as ISO/IEC 29500 in 2008. The file is a ZIP package. In a spreadsheet, each sheet is an XML part (`xl/worksheets/sheet1.xml`), text that repeats across cells sits once in `xl/sharedStrings.xml`, the formats are in `xl/styles.xml`, and pictures sit in `xl/media/`. A document keeps its text in `word/document.xml` and its pictures in `word/media/`.
 
@@ -53,7 +57,9 @@ To see what that costs, we repacked every file with Python's `zipfile` at deflat
 
 For the whole spreadsheet sample, that is 16.2% of all bytes, and the median file shrank 15.8%. Documents gained less in total because most of their bytes are pictures, which are already compressed; the median document still shrank 12.4%. Even zlib's default level 6 recovered most of it (13.9% of spreadsheet bytes), so the gap comes from the speed setting the files were written with, not from some exotic compressor.
 
-Rezipping changes nothing in the document. We checked two files from the sample: every part came out byte-identical, and LibreOffice's export of the original and of the rezipped copy matched exactly. Our script is [`rezip.py`](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py), a few lines of Python: `python3 rezip.py report.xlsx report-smaller.xlsx`. Any ZIP program at its highest deflate setting does the same if you keep the part names; rename the result back to `.xlsx` or `.docx`. Do it last, because saving the file again in an office program packs it again.
+Rezipping changes nothing in the document. We checked two files from the sample: every part came out byte-identical, and LibreOffice's export of the original and of the rezipped copy matched exactly.
+
+Our script is [`rezip.py`](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py), a few lines of Python: `python3 rezip.py report.xlsx report-smaller.xlsx`. Any ZIP program at its highest deflate setting does the same if you keep the part names; rename the result back to `.xlsx` or `.docx`. Do it last, because saving the file again in an office program packs it again.
 
 Level 9 isn't always the smallest on very repetitive XML: in 11 of the 303 files level 6 came out smaller, by up to 12%. Across the whole sample level 9 was 1.4% smaller than level 6, so it is the sensible default.
 
@@ -83,7 +89,7 @@ The odd one out was fonts. One 1.9 MB fact sheet embedded two font files, 1.5 MB
 
 We also opened and re-saved every file in LibreOffice 26.2. That made 177 of 200 spreadsheets (one more took over three minutes and was stopped) and 95 of 102 documents at least 10% smaller, with medians of 19% and 38%; 14 spreadsheets grew. Part of that saving is the file losing things. The re-saved fact sheet no longer embedded its fonts, and in a re-saved local government profile the linked workbook's cache was empty. Compare the result before you send it.
 
-## How to find the cause in your own file
+## How to find the cause in your own file, and fix it
 
 1. **Look inside.** Open a copy in our [Unzip tool](https://buffermint.com/tools/files/unzip/) or rename it to .zip, and sort the parts by size.
 2. **A sheet part is huge, but the sheet looks small:** select the empty rows and columns below and to the right of your data, clear their formats or delete them, and save.
@@ -97,9 +103,13 @@ If what you share is the data and not the formatting, a CSV of the sheet is smal
 
 ## How we measured
 
-On 18 December 2026 we drew datasets at random from the CKAN catalogue APIs of open.canada.ca, data.gov.uk and data.gov.au, one file per dataset, open licences only (Open Government Licence, CC BY, CC0 and similar). We kept 67 spreadsheets from each country, and 34 documents from Canada, 61 from Australia and 7 from the UK, the only usable ones there: every UK dataset with a .docx was drawn, and most weren't openly licensed. Each file had to be a real package and at most 50 MB (one was larger). That gave 303 distinct files and 164.8 MB.
+On 18 December 2026 we drew datasets at random from the CKAN catalogue APIs of open.canada.ca, data.gov.uk and data.gov.au, one file per dataset, open licences only (Open Government Licence, CC BY, CC0 and similar). We kept 67 spreadsheets from each country, and 34 documents from Canada, 61 from Australia and 7 from the UK, the only usable ones there: every UK dataset with a .docx was drawn, and most weren't openly licensed.
 
-Our script read each file's ZIP directory and put every part's compressed size in a category, counted the cells and the format-only cells in each sheet, and read each picture's pixel size and the size it is shown at. Then it applied one fix at a time to a copy and recorded the new size: the rezip, then (each on top of the rezip) removing format-only cells and rows, downscaling and re-saving pictures, and dropping the thumbnail, printer settings and calculation chain. The re-saves ran LibreOffice headless, one file at a time, with a three-minute limit. We used Python 3.14.4, Pillow 13.0.0 and LibreOffice 26.2.6.3. The scripts, the list of files with their licences and the results are in [the editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large).
+Each file had to be a real package and at most 50 MB (one was larger). That gave 303 distinct files and 164.8 MB.
+
+Our script read each file's ZIP directory and put every part's compressed size in a category, counted the cells and the format-only cells in each sheet, and read each picture's pixel size and its size on the page.
+
+Then it applied one fix at a time to a copy and recorded the new size: the rezip, then (each on top of the rezip) removing format-only cells and rows, downscaling and re-saving pictures, and dropping the thumbnail, printer settings and calculation chain. The re-saves ran LibreOffice headless, one file at a time, with a three-minute limit. We used Python 3.14.4, Pillow 13.0.0 and LibreOffice 26.2.6.3. The scripts, the list of files with their licences and the results are in [the editorial folder for this post](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large).
 
 Limits: these are published files, often cleaned up before upload, so working files on someone's desk may carry more pivot caches and leftover formatting than ours did. The "super fast" flag is what the writer recorded; the savings are what we measured.
 

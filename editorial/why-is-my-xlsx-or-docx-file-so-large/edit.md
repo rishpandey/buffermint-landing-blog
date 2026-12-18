@@ -26,5 +26,7 @@ A separate pass over the whole draft as an editor, 2026-12-18, in the order of `
 - Program names: the post says ".xlsx", ".docx", "spreadsheet" and "document", per BLOG-PLAN topic 63 and the competitor rule; the keyword evidence that names programs stays in `research.md`. LibreOffice is named because it is what we tested. Our tool "Excel to CSV converter" is named as the tool is titled on /tools.
 - Length: about 1,800 words. Every section carries a measured number; nothing was padded to reach the floor.
 
-## Content studio
-See the end of this file after `node ../bin/content-studio check`.
+## Content studio (`node ../bin/content-studio check`, 2026-12-18, last run committed)
+- First run: SEO score 88, 0 failed; fact-check 7 blockers. Fixed: title cut to 55 characters ("… We unzipped 303"); keyword set to the post's own form, `why is my .xlsx or .docx file so large`, and used in the first ## heading; three long paragraphs split (intro, rezip, method); five "unsupported claim" findings were claims.md rows worded apart from the post, so rows 48–53 restate them in the post's words; "the size it is shown at" → "its size on the page".
+- Last run: SEO score 97, 0 failed; one warning stays: "2 paragraphs are over 120 words", which are the lead bullet list and the numbered checklist (the checker counts a list as one paragraph; split, they would read worse).
+- Fact-check: 1 blocker, 1 warning, 24 sourced in claims.md. The blocker stays: "Dead link … /blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py (answered 404)": the file is on this lane's branch and is on `main` once the review merges, which is before publishing (earlier posts link their editorial folders the same way). The warning is the folder link GitHub's robots.txt keeps the checker from opening.
