@@ -9,7 +9,8 @@ Places:
   comment  the text of annotations (comments, notes)
   link     link targets (/URI actions in any object of the file; link_on_page: those a page still lists)
   anywhere the raw bytes: every literal and hex string (unescaped, UTF-16 decoded) in the file and in every Flate stream;
-           it can't read page text drawn in subset fonts (pdftotext covers that) or ASCII85/LZW streams
+           it can't read page text drawn in subset fonts (pdftotext covers that) or ASCII85/LZW streams; its counts are
+           hits, used as found / not found (one string can be read more than one way)
 Also: characters of other text kept (the rest of the letter), pages that hold text, file size.
 """
 import json
@@ -50,11 +51,12 @@ def revisions(path, tmp):
     b = Path(path).read_bytes()
     ends = [m for m in re.finditer(rb"%%EOF[\r\n]*", b)]
     linearized = b"/Linearized" in b[:2048]
-    out = []
+    out, real = [], 0
     for i, m in enumerate(ends[:-1]):
         if not re.search(rb"startxref\s+\d+\s*$", b[max(0, m.start() - 64):m.start()]):
             continue  # "%%EOF" inside a stream or a string
-        if linearized and i == 0:
+        real += 1
+        if linearized and real == 1:
             continue
         p = Path(tmp) / f"rev{i}.pdf"
         p.write_bytes(b[:m.end()])
@@ -62,6 +64,7 @@ def revisions(path, tmp):
     return out
 
 
+MAX_STRING = 4096  # longer than any title, bookmark, comment or URI
 ESC = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f", b"(": b"(", b")": b")", b"\\": b"\\"}
 
 
@@ -74,6 +77,8 @@ def literal_strings(c):
             return out
         depth, j, buf = 1, i + 1, bytearray()
         while j < n and depth:
+            if j - i > MAX_STRING:  # a "(" in binary data (an image, a font) opens no real string: give it up
+                break
             ch = c[j:j + 1]
             if ch == b"\\" and j + 1 < n:
                 nx = c[j + 1:j + 2]
@@ -96,6 +101,9 @@ def literal_strings(c):
                     break
             buf += ch
             j += 1
+        if depth:
+            i += 1
+            continue
         out.append(bytes(buf))
         i = j + 1
 
@@ -109,16 +117,20 @@ def decoded(sb):
 
 def raw_hits(path, tok):
     b = Path(path).read_bytes()
-    chunks = [b]
-    for m in re.finditer(rb"stream\r?\n", b):
+    chunks, syntax, last = [b], [], 0
+    for m in re.finditer(rb"(?<!end)stream\r?\n", b):  # not the "stream" in "endstream"
         s = m.end()
         e = b.find(b"endstream", s)
         if e < 0:
             continue
+        syntax.append(b[last:s])  # the file's own syntax, stream bodies left out
+        last = e
         try:
             chunks.append(zlib.decompressobj().decompress(b[s:e]))
         except zlib.error:
-            pass
+            chunks.append(b[s:e])  # not Flate: an uncompressed stream (XMP metadata often is) is read as it is
+    syntax.append(b[last:])
+    chunks[0] = b"\n".join(syntax)
     texts = []
     for c in chunks:
         texts.append(c.decode("latin-1"))
@@ -127,8 +139,10 @@ def raw_hits(path, tok):
                 hb = bytes.fromhex(re.sub(rb"\s", b"", h).decode())
             except ValueError:
                 continue
-            texts.append(decoded(hb))
-        texts += [decoded(x) for x in literal_strings(c)]
+            # UTF-16 with a byte-order mark, or else both readings (bytes, and UTF-16 without the mark)
+            texts += [decoded(hb)] if hb[:2] == b"\xfe\xff" else [hb.decode("latin-1"), hb.decode("utf-16-be", "ignore")]
+        # a literal string adds a hit only when unescaping changed it (the chunk's own text already holds the plain ones)
+        texts += [d for x in literal_strings(c) if (d := decoded(x)) != x.decode("latin-1")]
     t = norm("\n".join(texts))
     return {k: t.count(v) for k, v in tok.items()}
 
@@ -155,8 +169,13 @@ def measure(path, tok, other_words, tmp):
     res["comment"] = count_copies(" ".join(notes), tok)
     # link targets: every object in the file that holds a /URI action, whether or not a page still lists it (a link a
     # redaction took off the page can stay in the file, kept alive by the tagged PDF's structure tree)
-    uris = [doc.xref_object(x, compressed=True) for x in range(1, doc.xref_length())]
-    res["link"] = count_copies(" ".join(o for o in uris if "/URI" in o), tok)
+    uris = []
+    for x in range(1, doc.xref_length()):
+        for key in ("A/URI", "URI"):  # a link annotation's action, or a URI action object on its own
+            kind, val = doc.xref_get_key(x, key)
+            if kind == "string":
+                uris.append(val)
+    res["link"] = count_copies(" ".join(uris), tok)
     res["link_on_page"] = count_copies(" ".join(links), tok)
     res["anywhere"] = raw_hits(path, tok)
     words = set(re.findall(r"[a-z]{4,}", text.lower()))
@@ -175,7 +194,9 @@ def main(corpus, out):
     tmp = out / "tmp"
     tmp.mkdir(exist_ok=True)
     rows = [measure(p, tok, other, tmp) for p in sorted(out.glob("[0-9][0-9]-*.pdf"))]
-    visible = sum(measure(corpus / "original.pdf", tok, other, tmp)["copy"].values())
+    visible = next(sum(r["copy"].values()) for r in rows if r["file"].startswith("00-"))
+    if not visible:
+        sys.exit("measure.py: no secret found in the original: check secrets.json and the tokens")
     (out / "results.json").write_text(json.dumps(rows, indent=1))
     cols = ["copy", "earlier", "title", "bookmark", "comment", "link", "anywhere"]
     print("| file | " + " | ".join(cols) + " | other words kept | KB |")

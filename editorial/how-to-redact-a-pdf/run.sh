@@ -8,6 +8,10 @@ work=${WORK:-$here/work}   # outside git: the redacted PDFs and the venv
 python=${PYTHON:-$work/venv/bin/python}
 export TMPDIR=/tmp   # Ghostscript can't write its temp file under the lane's TMPDIR
 mkdir -p "$work" && cd "$work"
+if [ ! -x "$python" ]; then
+  python3 -m venv "$work/venv" && "$work/venv/bin/pip" install -q "pymupdf==2.3.*" "python-docx==1.2.0"
+  python=$work/venv/bin/python
+fi
 "$python" "$here/gen.py" corpus
 "$python" "$here/methods.py" corpus out
 # our workspace runs browser jobs one at a time through bin/one-chrome; elsewhere run node directly

@@ -45,6 +45,9 @@ class Helpers(unittest.TestCase):
             self.assertEqual(measure.revisions(f, t), [])
             f.write_bytes(b"%PDF-1.7\n1 0 obj <</Linearized 1>> endobj\nstartxref\n0\n%%EOF\nrest\nstartxref\n9\n%%EOF\n")
             self.assertEqual(measure.revisions(f, t), [])
+            f.write_bytes(b"%PDF-1.7\n1 0 obj <</Linearized 1>> endobj\nstream\n%%EOF\nendstream\nstartxref\n0\n%%EOF\n"
+                          b"rest\nstartxref\n9\n%%EOF\n")
+            self.assertEqual(measure.revisions(f, t), [])
 
     def test_literal_strings_are_unescaped(self):
         title = "\ufeffOkonkwo".encode("utf-16-be")
@@ -59,6 +62,34 @@ class Helpers(unittest.TestCase):
             title = "\ufeff4417-2290-6631 Okonkwo".encode("utf-16-be")
             f.write_bytes(b"1 0 obj <</Title (" + b"".join(b"\\%03o" % x for x in title) + b")>> endobj\n")
             self.assertEqual(measure.raw_hits(f, TOK), {"name": 1, "account": 1})
+
+    def test_a_binary_stream_before_the_title_does_not_swallow_it(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "d.pdf"
+            title = "\ufeffOkonkwo".encode("utf-16-be")
+            f.write_bytes(b"1 0 obj <</Length 9>>stream\n\x00(\x9c\x01 binary\nendstream endobj\n"
+                          + b"2 0 obj <</Title (" + b"".join(b"\\%03o" % x for x in title) + b")>> endobj\n")
+            self.assertEqual(measure.raw_hits(f, TOK)["name"], 1)
+            self.assertEqual(measure.literal_strings(b"(" + b"x" * 5000), [])
+
+    def test_objects_between_two_streams_are_scanned(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "g.pdf"
+            body = b"1 0 obj <</Length 3>>stream\nabc\nendstream\nendobj\n2 0 obj <</Title (Okonkwo)>> endobj\n"
+            f.write_bytes(body + b"3 0 obj <</Length 3>>stream\nxyz\nendstream\nendobj\n")
+            self.assertEqual(measure.raw_hits(f, TOK)["name"], 1)
+
+    def test_an_uncompressed_stream_is_read(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "h.pdf"
+            f.write_bytes(b"1 0 obj <</Type/Metadata/Length 30>>stream\n<dc:title>Okonkwo</dc:title>\nendstream\nendobj\n")
+            self.assertEqual(measure.raw_hits(f, TOK)["name"], 1)
+
+    def test_utf16_hex_without_a_byte_order_mark_is_read(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "e.pdf"
+            f.write_bytes(b"<</Title <" + "Okonkwo".encode("utf-16-be").hex().encode() + b">>>")
+            self.assertEqual(measure.raw_hits(f, TOK)["name"], 1)
 
     def test_tokens_come_from_the_secrets(self):
         self.assertEqual(measure.tokens({"name": "Jo Smith-Ng", "account": "12-34"}), {"name": "smithng", "account": "1234"})
