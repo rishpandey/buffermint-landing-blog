@@ -1,0 +1,647 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: Why is my .xlsx or .docx file so large? We unzipped 303 (25 to fix)",
+  "created_at": "2026-12-18T05:32:06.370Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "d1bae7edb77524cd7becd186f00d4d9f",
+    "checked_at": "2026-12-18T05:32:06.370Z",
+    "blockers": [
+      "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py (answered 404)"
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large)"
+    ],
+    "links": [
+      {
+        "url": "/tools/files/unzip/",
+        "text": "Unzip tool",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/why-is-my-xlsx-or-docx-file-so-large/rezip.py",
+        "text": "`rezip.py`",
+        "external": true,
+        "verdict": "dead",
+        "status": 404,
+        "detail": "answered 404"
+      },
+      {
+        "url": "/articles/png-vs-jpg-file-size",
+        "text": "PNG vs JPG measurements",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/photo/resize-image/",
+        "text": "image resizer",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/photo/png-to-jpg/",
+        "text": "PNG to JPG converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/files/excel-to-csv/",
+        "text": "Excel to CSV converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large",
+        "text": "the editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/why-is-my-xlsx-or-docx-file-so-large"
+      },
+      {
+        "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+        "text": "ECMA-376, Office Open XML file formats",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Office_Open_XML",
+        "text": "Office Open XML",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/dimension_1.html",
+        "text": "dimension",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/c_1.html",
+        "text": "c (cell)",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/cellStyles.html",
+        "text": "cellStyles",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://webapp.docx4java.org/OnlineDemo/ecma376/SpreadsheetML/externalBook.html",
+        "text": "externalBook",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+        "text": "ZIP File Format Specification (APPNOTE 6.3.11)",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.zlib.net/manual.html",
+        "text": "zlib manual",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.python.org/3/library/zipfile.html",
+        "text": "zipfile: work with ZIP archives",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html",
+        "text": "Image file formats",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://docs.ckan.org/en/latest/api/",
+        "text": "CKAN API guide",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at least 10% smaller, 19% of their bytes in all. - Leftover formatting is rare, but it does the most damage. It took a quarter or more of the file in 7 of the 201 spreadsheets.",
+        "numbers": [
+          "10%",
+          "19%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rezipping took the file from 4.3 MB to 68 KB. - In documents, the bytes are pictures. Pictures were the largest part in 10 of the 13 documents of 500 KB or more.",
+        "numbers": [
+          "2,074"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG. - Several of the usual suspects barely showed up. Pivot table caches were 0.2% of all spreadsheet bytes, and thumbnails, printer settings and the calculation chain together 0.5%.",
+        "numbers": [
+          "0.2%",
+          "0.5%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Both formats are Office Open XML, standardised as ECMA-376 in 2006 and as ISO/IEC 29500 in 2008.",
+        "numbers": [
+          "376 in 2006",
+          "29500 in 2008"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Most were small, with a median of 53 KB, and the 18 files of 1 MB or more held 80% of the bytes.",
+        "numbers": [
+          "80%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Part of the file | Share of all spreadsheet bytes | |---|---| | Sheet data (the cells) | 85.6% | | Other small XML parts (relationships, properties, sheet settings) | 3.6% | | Shared strings (repeated text) | 2.8% | | Pictures | 2.4% | | Cached copies of linked workbooks | 0.7% | | Styles | 0.7% | | Everything else | 4.2% |",
+        "numbers": [
+          "85.6%",
+          "3.6%",
+          "2.8%",
+          "2.4%",
+          "0.7%",
+          "0.7%",
+          "4.2%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Group | Files | Bytes saved by rezipping | Files at least 10% smaller | |---|---|---|---| | Spreadsheets marked super fast | 186 | 19.3% | 172 | | Spreadsheets marked normal | 15 | 2.7% | 1 | | Documents (all super fast) | 102 | 4.9% | 76 |",
+        "numbers": [
+          "10%",
+          "19.3%",
+          "2.7%",
+          "4.9%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "For the whole spreadsheet sample, that is 16.2% of all bytes, and the median file shrank 15.8%.",
+        "numbers": [
+          "16.2%",
+          "15.8%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Documents gained less in total because most of their bytes are pictures, which are already compressed; the median document still shrank 12.4%.",
+        "numbers": [
+          "12.4%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Even zlib's default level 6 recovered most of it (13.9% of spreadsheet bytes), so the gap comes from the speed setting the files were written with, not from some exotic compressor.",
+        "numbers": [
+          "13.9%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Level 9 isn't always the smallest on very repetitive XML: in 11 of the 303 files level 6 came out smaller, by up to 12%.",
+        "numbers": [
+          "12%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Across the whole sample level 9 was 1.4% smaller than level 6, so it is the sensible default.",
+        "numbers": [
+          "1.4%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used range (the dimension the format records for each sheet) at least 10 times larger than the cells that held data.",
+        "numbers": [
+          "10%",
+          "10 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows.",
+        "numbers": [
+          "2,074"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more cells held a format and nothing else.",
+        "numbers": [
+          "1,048,575",
+          "1,048,272",
+          "430,802"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Without those rows and cells, and rezipped, the file was 68 KB, 98% smaller.",
+        "numbers": [
+          "98%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file.",
+        "numbers": [
+          "1,334",
+          "14,908",
+          "29%",
+          "78%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file, while its sheets used only 227 cell formats.",
+        "numbers": [
+          "14,908",
+          "78%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In 5 spreadsheets those copies were a quarter or more of the file, and in three of them, 76% to 79%.",
+        "numbers": [
+          "76%",
+          "79%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The 102 documents were smaller, with a median size of 35 KB and a median of 4,794 characters of text.",
+        "numbers": [
+          "4,794"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On pixel count, 18 of the 170 placed pictures we could measure were stored at more than 300 pixels per inch at the size they appear on the page, up to 3,270 for an icon shown an eighth of an inch wide.",
+        "numbers": [
+          "3,270"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "When we downscaled each picture to 220 pixels per inch at its printed size and re-saved it in its own format, 14 of the 102 documents got at least 10% smaller.",
+        "numbers": [
+          "10%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That made 177 of 200 spreadsheets (one more took over three minutes and was stopped) and 95 of 102 documents at least 10% smaller, with medians of 19% and 38%; 14 spreadsheets grew.",
+        "numbers": [
+          "10%",
+          "19%",
+          "38%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "On a typical spreadsheet in our sample this alone saved about 16%.",
+        "numbers": [
+          "16%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (10%, 19%): add a source link or put it in the facts sheet: \"Rezipping those spreadsheets at full compression, with every part left byte for byte the same, made 172 of the 186 at le\"",
+        "kind": "blocker",
+        "claim": "5",
+        "source": "ours: summary.json xlsx.rezip_super_fast"
+      },
+      {
+        "finding": "Unsupported claim (2,074): add a source link or put it in the facts sheet: \"In the worst, a sheet of 2,074 values carried a million empty rows that only had a row height, and removing them and rez\"",
+        "kind": "blocker",
+        "claim": "9",
+        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 68,156)"
+      },
+      {
+        "finding": "Unsupported claim (0.2%, 0.5%): add a source link or put it in the facts sheet: \"Photos and maps saved as PNG did most of the damage: 39 such pictures held 52 MB that would be 16 MB as JPEG. - Several \"",
+        "kind": "blocker",
+        "claim": "53",
+        "source": "ours: summary.json docx.images (opaque_png_100k 39, 52,114,124 → 15,998,250 bytes); xlsx.share_of_bytes \"pivot cache\" 0.2; xlsx.fixes.drop_meta pct_of_all_bytes 0.5"
+      },
+      {
+        "finding": "Unsupported claim (376 in 2006, 29500 in 2008): add a source link or put it in the facts sheet: \"Both formats are Office Open XML, standardised as ECMA-376 in 2006 and as ISO/IEC 29500 in 2008.\"",
+        "kind": "blocker",
+        "claim": "16",
+        "source": "https://en.wikipedia.org/wiki/Office_Open_XML ; https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+      },
+      {
+        "finding": "Unsupported claim (80%): add a source link or put it in the facts sheet: \"Most were small, with a median of 53 KB, and the 18 files of 1 MB or more held 80% of the bytes.\"",
+        "kind": "blocker",
+        "claim": "18",
+        "source": "ours: summary.json xlsx bytes 81,150,924, median_bytes 53,090, files_1mb_plus 18, bytes_in_1mb_plus 64,765,860 (79.8%)"
+      },
+      {
+        "finding": "Unsupported claim (85.6%, 3.6%, 2.8%, 2.4%, 0.7%, 0.7%, 4.2%): add a source link or put it in the facts sheet: \"| Part of the file | Share of all spreadsheet bytes | |---|---| | Sheet data (the cells) | 85.6% | | Other small XML par\"",
+        "kind": "blocker",
+        "claim": "19",
+        "source": "ours: summary.json xlsx.share_of_bytes"
+      },
+      {
+        "finding": "Unsupported claim (10%, 19.3%, 2.7%, 4.9%): add a source link or put it in the facts sheet: \"| Group | Files | Bytes saved by rezipping | Files at least 10% smaller | |---|---|---|---| | Spreadsheets marked super \"",
+        "kind": "blocker",
+        "claim": "49",
+        "source": "ours: summary.json xlsx.rezip_super_fast, xlsx.rezip_not_super_fast, docx.rezip_super_fast"
+      },
+      {
+        "finding": "Unsupported claim (16.2%, 15.8%): add a source link or put it in the facts sheet: \"For the whole spreadsheet sample, that is 16.2% of all bytes, and the median file shrank 15.8%.\"",
+        "kind": "blocker",
+        "claim": "23",
+        "source": "ours: summary.json xlsx.fixes.rezip pct_of_all_bytes 16.2, median_pct 15.8"
+      },
+      {
+        "finding": "Unsupported claim (12.4%): add a source link or put it in the facts sheet: \"Documents gained less in total because most of their bytes are pictures, which are already compressed; the median docume\"",
+        "kind": "blocker",
+        "claim": "24",
+        "source": "ours: summary.json docx.fixes.rezip median_pct 12.4"
+      },
+      {
+        "finding": "Unsupported claim (13.9%): add a source link or put it in the facts sheet: \"Even zlib's default level 6 recovered most of it (13.9% of spreadsheet bytes), so the gap comes from the speed setting t\"",
+        "kind": "blocker",
+        "claim": "25",
+        "source": "https://www.zlib.net/manual.html ; ours: summary.json xlsx.fixes.rezip6 pct_of_all_bytes 13.9"
+      },
+      {
+        "finding": "Unsupported claim (12%): add a source link or put it in the facts sheet: \"Level 9 isn't always the smallest on very repetitive XML: in 11 of the 303 files level 6 came out smaller, by up to 12%.\"",
+        "kind": "blocker",
+        "claim": "27",
+        "source": "ours: results.json fixes.rezip6 < fixes.rezip in 11 files; worst ca-xlsx-041 124,700 vs 141,871 (12.1%); totals 147,477,260 vs 149,609,644"
+      },
+      {
+        "finding": "Unsupported claim (1.4%): add a source link or put it in the facts sheet: \"Across the whole sample level 9 was 1.4% smaller than level 6, so it is the sensible default.\"",
+        "kind": "blocker",
+        "claim": "27",
+        "source": "ours: results.json fixes.rezip6 < fixes.rezip in 11 files; worst ca-xlsx-041 124,700 vs 141,871 (12.1%); totals 147,477,260 vs 149,609,644"
+      },
+      {
+        "finding": "Unsupported claim (10%, 10 times): add a source link or put it in the facts sheet: \"That took at least 10% off 22 of the 201 spreadsheets and at least a quarter off 7. 62 of the 795 sheets declared a used\"",
+        "kind": "blocker",
+        "claim": "50",
+        "source": "ours: summary.json xlsx.fixes.empty files_10pct 22; empty_formatted_25pct (7); sheets 795; sheets_range_10x_data 62"
+      },
+      {
+        "finding": "Unsupported claim (2,074): add a source link or put it in the facts sheet: \"The worst was a 4.3 MB Australian classification table with 2,074 values in 303 rows.\"",
+        "kind": "blocker",
+        "claim": "51",
+        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303)"
+      },
+      {
+        "finding": "Unsupported claim (1,048,575, 1,048,272, 430,802): add a source link or put it in the facts sheet: \"Its sheet ran to row 1,048,575: the 1,048,272 rows below the data were empty except for a row height, and 430,802 more c\"",
+        "kind": "blocker",
+        "claim": "52",
+        "source": "ours: results.json au-xlsx-005 (last_row_any 1,048,575; last_row_data 303, so 1,048,272 rows; empty_cells 430,802); sheet XML read: `<row r=\"451605\" ht=\"12.3\" …/>`"
+      },
+      {
+        "finding": "Unsupported claim (98%): add a source link or put it in the facts sheet: \"Without those rows and cells, and rezipped, the file was 68 KB, 98% smaller.\"",
+        "kind": "blocker",
+        "claim": "9",
+        "source": "ours: results.json au-xlsx-005 (bytes 4,252,269; data_cells 2,074; last_row_data 303; last_row_any 1,048,575; empty_cells 430,802; fixes.empty 68,156)"
+      },
+      {
+        "finding": "Unsupported claim (1,334, 14,908, 29%, 78%): add a source link or put it in the facts sheet: \"Four spreadsheets carried between 1,334 and 14,908 named cell styles, which made up 29% to 78% of each file.\"",
+        "kind": "blocker",
+        "claim": "32",
+        "source": "ours: summary.json xlsx.styles (named_styles 14,908 / 2,178 / 1,976 / 1,334; styles_pct 77.8 / 60.4 / 28.9 / 31.9)"
+      },
+      {
+        "finding": "Unsupported claim (14,908, 78%): add a source link or put it in the facts sheet: \"In the 14,908-style file, a 136 KB budget table, the styles were 78% of the file, while its sheets used only 227 cell fo\"",
+        "kind": "blocker",
+        "claim": "33",
+        "source": "ours: results.json au-xlsx-008 (bytes 136,490; cell_formats_used 227); manifest: \"victoria-police-annual-report-2017-18-budget-portfolio\""
+      },
+      {
+        "finding": "Unsupported claim (76%, 79%): add a source link or put it in the facts sheet: \"In 5 spreadsheets those copies were a quarter or more of the file, and in three of them, 76% to 79%.\"",
+        "kind": "blocker",
+        "claim": "35",
+        "source": "ours: summary.json xlsx.cache_heavy (external links 79.4, 77.2, 76.3, 46.8, 29.3)"
+      },
+      {
+        "finding": "Unsupported claim (4,794): add a source link or put it in the facts sheet: \"The 102 documents were smaller, with a median size of 35 KB and a median of 4,794 characters of text.\"",
+        "kind": "blocker",
+        "claim": "36",
+        "source": "ours: summary.json docx.median_bytes 34,901, text_chars_median 4,794"
+      },
+      {
+        "finding": "Unsupported claim (3,270): add a source link or put it in the facts sheet: \"On pixel count, 18 of the 170 placed pictures we could measure were stored at more than 300 pixels per inch at the size \"",
+        "kind": "blocker",
+        "claim": "37",
+        "source": "ours: summary.json docx.images over_300ppi 18, with_ppi 170; ppi_examples ca-docx-004 image3.png 384 px shown 0.12 in, 3,270 ppi"
+      },
+      {
+        "finding": "Unsupported claim (10%): add a source link or put it in the facts sheet: \"When we downscaled each picture to 220 pixels per inch at its printed size and re-saved it in its own format, 14 of the \"",
+        "kind": "blocker",
+        "claim": "38",
+        "source": "ours: summary.json docx.fixes.images files_10pct 14"
+      },
+      {
+        "finding": "Unsupported claim (10%, 19%, 38%): add a source link or put it in the facts sheet: \"That made 177 of 200 spreadsheets (one more took over three minutes and was stopped) and 95 of 102 documents at least 10\"",
+        "kind": "blocker",
+        "claim": "46",
+        "source": "ours: summary.json xlsx.fixes.libreoffice_resave (files_measured 200, files_10pct 177, median_pct 18.8, grew 14; resave_failed uk-xlsx-010 \"over 180 s\"); docx (102, 95, 37.5, grew 0)"
+      },
+      {
+        "finding": "Unsupported claim (16%): add a source link or put it in the facts sheet: \"On a typical spreadsheet in our sample this alone saved about 16%.\"",
+        "kind": "blocker",
+        "claim": "42",
+        "source": "ours: summary.json xlsx.fixes.rezip median_pct 15.8"
+      }
+    ]
+  }
+}
