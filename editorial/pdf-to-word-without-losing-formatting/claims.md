@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | We made 9 PDFs whose contents we knew exactly, plus 3 scans and 3 OCR'd copies | ours: gen.py, corpus/manifest.json, convert.py | 12 manifest entries (9 text, 3 scans); convert.py writes 3 `-ocr` PDFs |
 | 2 | Every converter kept between 98.6% and 100% of the words of every text PDF | ours: results.json `words_recall` | min 0.9963 (LibreOffice, pdf2docx), 0.9858 (ours, columns-2); max 1.0 |
-| 3 | Words (average per file) 99.96%, 99.96%, 99.59% | ours: results.json, mean of `words_recall` over the 9 text PDFs | 99.96, 99.96, 99.59 |
+| 3 | Words (average per file) 99.96% 99.96% 99.59% (LibreOffice, pdf2docx, ours) | ours: results.json, mean of `words_recall` over the 9 text PDFs | 99.96, 99.96, 99.59 |
 | 4 | a real Word list, the running page header, and page numbers never came back from any of them | ours: summary.md counts | lists 0/21, header 0/3, page_numbers 0/3 for all three |
 | 5 | Each header came back as ordinary text, repeated once for every page | ours: results.json `header_in_body` | 3, 4, 4 in report-1/2/3 for each converter; pdfinfo pages 3, 4, 4 |
 | 6 | All 9 were tagged PDFs | ours: `pdfinfo corpus/*.pdf` | "Tagged: yes", Producer LibreOffice 26.2.6.3 |
@@ -16,7 +16,7 @@
 | 10 | two of the three converters lost every bold phrase, and all three lost every italic one (font with no real bold face) | ours: summary.md "faux, Carlito" rows | bold 15/17, 0/17, 0/17; italic 0/19 all |
 | 11 | Even then, one converter in three gave back only a picture of each page | ours: results.json scan-N-ocr, pdf2docx | words_recall 0, images_found ≥1 |
 | 12 | LibreOffice 26.8.4 | https://download.documentfoundation.org/libreoffice/stable/ | 26.8.4 listed; tarball sha256 85f94dd9… matched; `soffice --version` |
-| 13 | pdf2docx 0.5.13, 3,600 stars on GitHub; Artifex no longer actively maintains it | https://github.com/ArtifexSoftware/pdf2docx | "3.6k" stars; "pdf2docx is no longer actively maintained by Artifex"; MIT |
+| 13 | pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub; Artifex, its developer, no longer actively maintains it | https://github.com/ArtifexSoftware/pdf2docx | "3.6k" stars; "pdf2docx is no longer actively maintained by Artifex"; MIT |
 | 14 | pdf2docx 0.5.13 | https://pypi.org/project/pdf2docx/ | 0.5.13 uploaded 2026-05-01 |
 | 15 | Three layouts: report, tables, two-column newsletter; fonts Liberation Serif, Carlito and DejaVu Sans | ours: gen.py FONTS, report/tables_doc/columns_doc | as written |
 | 16 | The text is from The Federalist Papers, in the public domain | https://www.gutenberg.org/ebooks/1404 | Project Gutenberg eBook #1404; public domain in the USA |
@@ -60,3 +60,4 @@
 | 54 | 24 pages: 72 body paragraphs, 57 headings, 51 bold and 61 italic phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links | ours: summary.md totals; truth files | 72, 57, 51, 61, 21, 525+45, 3, 3, 3 |
 | 55 | scans: 200 dpi greyscale, tilted 0.4 to 0.8°, light noise and blur, JPEG; OCR at 300 dpi with Tesseract 5.5.0 | ours: gen.py `scan`, convert.py `ocr`; `tesseract --version` | as written |
 | 56 | the Ubuntu package, 26.2.6, failed to open any PDF on this server | ours: convert.py first run, times.json history | "source file could not be loaded" for all 15 |
+| 57 | LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx; pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub | https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/ | rows 12–14: 26.8.4 stable; pdf2docx 0.5.13, "3.6k" stars |

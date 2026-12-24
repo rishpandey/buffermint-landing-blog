@@ -6,7 +6,7 @@
 # pg1404.txt = Project Gutenberg eBook #1404, sha256 0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-work=${WORK:-/tmp/p2w}
+work=${WORK:-/home/agent/pdf2word-study}
 python=${PYTHON:-$work/venv/bin/python}
 "$python" "$here/gen.py" "$work/src/pg1404.txt" "$work/corpus"
 "$python" -W ignore "$here/convert.py" "$work/corpus" "$work/out"

@@ -1,6 +1,8 @@
 ---
-title: "PDF to Word without losing formatting: we scored 3 converters"
-seo_description: "We converted 15 PDFs with a known structure to Word and scored every item. The words always survived; lists, page headers and page numbers never did."
+featured_image: assets/img/uploads/pdf-to-word-without-losing-formatting-cover-a62f2d-1200.jpeg
+featured_thumbnail: assets/img/uploads/pdf-to-word-without-losing-formatting-cover-a62f2d-600.jpeg
+title: "PDF to Word without losing formatting: 3 converters scored"
+seo_description: "Can you convert PDF to Word without losing formatting? We scored 15 test PDFs in 3 converters: words survived; lists, headers and page numbers never did."
 keyword: pdf to word without losing formatting
 author: Rishabh Pandey
 show_meta: true
@@ -20,7 +22,9 @@ Can you convert a PDF to Word without losing formatting? The words, yes. The str
 
 ## What we tested
 
-We wrote each test document in Word format with a script, so we knew every heading, bold phrase, list item and table cell in it, then saved it as a PDF with LibreOffice's ordinary PDF export. There were three layouts: a report (headings, lists, a link, a chart, a table, a running header and page numbers), a set of tables (one ruled table running over a page break, one with a merged title cell, one with no borders at all) and a two-column newsletter. Each was made three times, once per font: Liberation Serif, Carlito and DejaVu Sans. The text is from The Federalist Papers, which are in the public domain.
+We wrote each test document in Word format with a script, so we knew every heading, bold phrase, list item and table cell in it, then saved it as a PDF with LibreOffice's ordinary PDF export.
+
+There were three layouts: a report (headings, lists, a link, a chart, a table, a running header and page numbers), a set of tables (one ruled table running over a page break, one with a merged title cell, one with no borders at all) and a two-column newsletter. Each was made three times, once per font: Liberation Serif, Carlito and DejaVu Sans. The text is from The Federalist Papers, which are in the public domain.
 
 Three converters, run on 24 December 2026:
 
@@ -30,7 +34,7 @@ Three converters, run on 24 December 2026:
 
 We couldn't test Word's own PDF import or Acrobat's export, which need a licence and don't run on the Linux server we used. The scripts, the test PDFs and every score are published (see [How we measured](#how-we-measured)), so you can run the same files through any converter you use.
 
-## What survives a PDF to Word conversion
+## PDF to Word without losing formatting: what survived
 
 Counts are over the 9 text PDFs: found in the Word file / in the source.
 
@@ -117,7 +121,9 @@ If the file is private (a contract, a payslip), note that our converter runs in 
 
 ## How we measured
 
-On 24 December 2026, on a Linux server (Ubuntu 26.04). We wrote the documents with python-docx 1.2.0 and exported them to PDF with LibreOffice 26.2.6.3, whose default export is tagged. Paragraphs of 300 to 700 characters were drawn from Project Gutenberg's text of The Federalist Papers; each document's contents were saved alongside it as the answer key. The 9 text PDFs have 24 pages: 72 body paragraphs, 57 headings, 51 bold and 61 italic three-word phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links.
+On 24 December 2026, on a Linux server (Ubuntu 26.04). We wrote the documents with python-docx 1.2.0 and exported them to PDF with LibreOffice 26.2.6.3, whose default export is tagged. Paragraphs of 300 to 700 characters were drawn from Project Gutenberg's text of The Federalist Papers; each document's contents were saved alongside it as the answer key.
+
+The 9 text PDFs have 24 pages: 72 body paragraphs, 57 headings, 51 bold and 61 italic three-word phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links.
 
 The scans are the three reports rendered at 200 dpi in greyscale, tilted 0.4 to 0.8°, with light noise and blur, saved as JPEG. For the OCR'd copies, Tesseract 5.5.0 read each page at 300 dpi and wrote a searchable PDF.
 

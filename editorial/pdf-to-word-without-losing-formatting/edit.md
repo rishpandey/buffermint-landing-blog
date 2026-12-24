@@ -25,4 +25,6 @@ Yes: the first line answers it ("the words, yes; the structure, rarely"), and th
 - Our own converter is one of the three tested and its losses (links, borderless table, mixed columns, faux bold) are reported as plainly as the others'.
 
 ## Content studio check
-See the end of this file after `node ../bin/content-studio check`.
+- First run (2026-12-24): SEO score 85; fact-check 2 blockers, 3 warnings, 4 sourced in claims.md. SEO warnings fixed: title cut from 61 to 58 characters ("… 3 converters scored"); the keyword put in the description and in one `##` heading ("PDF to Word without losing formatting: what survived"); the two long paragraphs (What we tested, How we measured) split. Blockers: "3,600" (GitHub stars) and "99.96% …" (words row) were sourced but worded differently in claims.md; rows 3 and 13 reworded and row 57 added with the post's exact sentence (it also names 26.8.4).
+- Last run: SEO score 94, 0 failed; fact-check **0 blockers**, 3 warnings, 6 sourced in claims.md.
+- Warnings that stay: three links not fetched because robots.txt disallows them (the Microsoft 365 blog post, TDF's download listing, our GitHub editorial folder); we opened the first two ourselves on 2026-12-24 (see research.md) and the third is this repo. Readability: 21 words per sentence on average (aim 20), and "2 paragraphs over 120 words", which are the five-bullet findings list and the results table, not prose paragraphs; left as they are.

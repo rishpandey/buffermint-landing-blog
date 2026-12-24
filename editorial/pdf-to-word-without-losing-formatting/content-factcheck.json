@@ -1,0 +1,270 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: PDF to Word without losing formatting: 3 converters scored (6 to fix)",
+  "created_at": "2026-12-24T14:51:57.155Z",
+  "data": {
+    "ready": false,
+    "ok": true,
+    "content_md5": "c58dd0a1f3e5f5b544f5c31c89c03017",
+    "checked_at": "2026-12-24T14:51:57.154Z",
+    "blockers": [],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting)",
+      "Not checked: https://www.microsoft.com/en-us/microsoft-365/blog/?p=836 (www.microsoft.com/robots.txt disallows /en-us/microsoft-365/blog/?…)",
+      "Not checked: https://download.documentfoundation.org/libreoffice/stable/ (download.documentfoundation.org/robots.txt disallows /libreoffice/stable/)"
+    ],
+    "links": [
+      {
+        "url": "/tools/pdf/pdf-to-word/",
+        "text": "PDF to Word converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/pdf-to-excel/",
+        "text": "PDF to Excel converter",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/ocr-pdf/",
+        "text": "OCR",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/ocr-accuracy-scan-quality",
+        "text": "OCR accuracy test",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/workflows/scanned-pdf-to-word/",
+        "text": "scanned PDF to Word workflow",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/are-online-pdf-converters-safe",
+        "text": "are online PDF converters safe?",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting",
+        "text": "the editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting"
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/word/opening-pdfs-in-word",
+        "text": "Opening PDFs in Word",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/microsoft-365/blog/?p=836",
+        "text": "Unlock PDFs with Word 2013",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "www.microsoft.com/robots.txt disallows /en-us/microsoft-365/blog/?…"
+      },
+      {
+        "url": "https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers",
+        "text": "Does a PDF file have styles, headers and footers?",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html",
+        "text": "Command line usage: searchable PDF output",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.pdflib.com/pdflib-cookbook/text_output/invisible_text/",
+        "text": "Invisible text",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/ArtifexSoftware/pdf2docx",
+        "text": "pdf2docx",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://pypi.org/project/pdf2docx/",
+        "text": "pdf2docx 0.5.13",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://download.documentfoundation.org/libreoffice/stable/",
+        "text": "LibreOffice stable releases",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "download.documentfoundation.org/robots.txt disallows /libreoffice/stable/"
+      },
+      {
+        "url": "https://www.gutenberg.org/ebooks/1404",
+        "text": "The Federalist Papers",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "- The words always survived. Every converter kept between 98.6% and 100% of the words of every text PDF. - Three things never came back from any of them: a real Word list (bullets you can continue by pressing Enter), the running page header, and page numbers.",
+        "numbers": [
+          "98.6%",
+          "100%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub.",
+        "numbers": [
+          "3,600"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 99.96% | 99.96% | 99.59% | | Paragraphs kept whole | 0 / 72 | 60 / 72 | 46 / 72 | | Headings as Word headings | 0 / 57 | 0 / 57 | 42 / 57 | | Headings on a line of their own | 57 / 57 | 16 / 57 | 44 / 57 | | Bold phrases | 41 / 51 | 34 / 51 | 32 / 51 | | Italic phrases | 31 / 61 | 41 / 61 | 40 / 61 | | Ruled ta",
+        "numbers": [
+          "99.96%",
+          "99.96%",
+          "99.59%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page.",
+        "numbers": [
+          "1,369"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- LibreOffice read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that scored 0.59. - pdf2docx found no words at all.",
+        "numbers": [
+          "99%",
+          "2,753"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its Word file was the page pictures again: it ignored the invisible text layer. - Ours read the OCR layer into paragraphs in the right order (0.98) and rebuilt the table, with 95% of its cells right, but the chart was lost and all but 2 of the 30 headings came back as plain text.",
+        "numbers": [
+          "95%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (98.6%, 100%): add a source link or put it in the facts sheet: \"- The words always survived. Every converter kept between 98.6% and 100% of the words of every text PDF. - Three things \"",
+        "kind": "blocker",
+        "claim": "2",
+        "source": "ours: results.json `words_recall`"
+      },
+      {
+        "finding": "Unsupported claim (3,600): add a source link or put it in the facts sheet: \"- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library\"",
+        "kind": "blocker",
+        "claim": "57",
+        "source": "https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/"
+      },
+      {
+        "finding": "Unsupported claim (99.96%, 99.96%, 99.59%): add a source link or put it in the facts sheet: \"| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 99.96% | 99.96% | 99.59% | | Par\"",
+        "kind": "blocker",
+        "claim": "3",
+        "source": "ours: results.json, mean of `words_recall` over the 9 text PDFs"
+      },
+      {
+        "finding": "Unsupported claim (1,369): add a source link or put it in the facts sheet: \"That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page.\"",
+        "kind": "blocker",
+        "claim": "33",
+        "source": "ours: summary.md `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+3+2"
+      },
+      {
+        "finding": "Unsupported claim (99%, 2,753): add a source link or put it in the facts sheet: \"- LibreOffice read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that score\"",
+        "kind": "blocker",
+        "claim": "49",
+        "source": "ours: summary.md \"scans after Tesseract OCR\""
+      },
+      {
+        "finding": "Unsupported claim (95%): add a source link or put it in the facts sheet: \"Its Word file was the page pictures again: it ignored the invisible text layer. - Ours read the OCR layer into paragraph\"",
+        "kind": "blocker",
+        "claim": "51",
+        "source": "ours: summary.md / results.json"
+      }
+    ]
+  }
+}
