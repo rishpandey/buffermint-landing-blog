@@ -18,8 +18,6 @@ import sys
 import zlib
 from pathlib import Path
 
-import pymupdf
-
 DASHES = "-­‐‑‒–—−"
 
 
@@ -89,6 +87,8 @@ def any_hit(d):
 
 
 def measure(path, tok, other_words, tmp):
+    import pymupdf  # only here: the unit tests of the pure helpers run on a bare python3
+
     doc = pymupdf.open(path)
     text = pdftotext(path)
     res = {"file": Path(path).name, "bytes": Path(path).stat().st_size}
