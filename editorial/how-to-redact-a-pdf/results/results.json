@@ -1,0 +1,439 @@
+[
+ {
+  "file": "00-original.pdf",
+  "bytes": 35783,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "01-word-black-highlight.pdf",
+  "bytes": 36002,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "02-word-white-text.pdf",
+  "bytes": 35892,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "03-drawn-rectangle.pdf",
+  "bytes": 36701,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "04-rectangle-annotation.pdf",
+  "bytes": 38082,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "05-print-to-pdf-cairo.pdf",
+  "bytes": 53792,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 0,
+   "account": 0
+  },
+  "bookmark": {
+   "name": 0,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 0
+  },
+  "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 3,
+   "account": 2
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "06-print-to-pdf-ghostscript.pdf",
+  "bytes": 28353,
+  "copy": {
+   "name": 4,
+   "account": 2
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 0
+  },
+  "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 3,
+   "account": 2
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "07-print-as-image.pdf",
+  "bytes": 194712,
+  "copy": {
+   "name": 0,
+   "account": 0
+  },
+  "earlier": [],
+  "title": {
+   "name": 0,
+   "account": 0
+  },
+  "bookmark": {
+   "name": 0,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 0
+  },
+  "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 0,
+   "account": 0
+  },
+  "other_words_kept": 0.0,
+  "pages_with_text": 0,
+  "pages": 2
+ },
+ {
+  "file": "08-redact-tool.pdf",
+  "bytes": 36086,
+  "copy": {
+   "name": 0,
+   "account": 0
+  },
+  "earlier": [],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "09-redact-tool-incremental-save.pdf",
+  "bytes": 56671,
+  "copy": {
+   "name": 0,
+   "account": 0
+  },
+  "earlier": [
+   {
+    "name": 4,
+    "account": 2
+   }
+  ],
+  "title": {
+   "name": 2,
+   "account": 2
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 4,
+   "account": 3
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "10-redact-tool-and-sanitise.pdf",
+  "bytes": 29601,
+  "copy": {
+   "name": 0,
+   "account": 0
+  },
+  "earlier": [],
+  "title": {
+   "name": 0,
+   "account": 0
+  },
+  "bookmark": {
+   "name": 1,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 1
+  },
+  "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 2,
+   "account": 1
+  },
+  "other_words_kept": 1.0,
+  "pages_with_text": 2,
+  "pages": 2
+ },
+ {
+  "file": "11-buffermint-redact-pdf.pdf",
+  "bytes": 248978,
+  "copy": {
+   "name": 0,
+   "account": 0
+  },
+  "earlier": [],
+  "title": {
+   "name": 0,
+   "account": 0
+  },
+  "bookmark": {
+   "name": 0,
+   "account": 0
+  },
+  "comment": {
+   "name": 0,
+   "account": 0
+  },
+  "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
+  "anywhere": {
+   "name": 0,
+   "account": 0
+  },
+  "other_words_kept": 0.0,
+  "pages_with_text": 0,
+  "pages": 2
+ }
+]
