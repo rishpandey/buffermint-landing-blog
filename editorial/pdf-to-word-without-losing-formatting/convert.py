@@ -59,7 +59,7 @@ def main():
         jobs.append((m['name'], pdf))
         if m['kind'] == 'scan':
             o = os.path.join(out, 'ocr', m['name'] + '-ocr.pdf')
-            if os.path.exists(o):
+            if os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(pdf):  # redo OCR when the scan was rebuilt
                 jobs.append((m['name'] + '-ocr', o)); continue
             t = time.time(); ocr(pdf, o); times[f"ocr/{m['name']}"] = round(time.time() - t, 2)
             jobs.append((m['name'] + '-ocr', o))

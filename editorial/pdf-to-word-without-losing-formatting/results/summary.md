@@ -177,6 +177,7 @@
 | headings_own_line | 57 / 57 | 15 / 57 | 42 / 57 |
 | headings_run_in | 0 / 57 | 42 / 57 | 13 / 57 |
 | headings_run_in_break | 0 / 57 | 42 / 57 | 0 / 57 |
+| paragraphs_merged | 0 / 72 | 0 / 72 | 0 / 72 |
 | bold | 43 / 51 | 33 / 51 | 32 / 51 |
 | italic | 33 / 63 | 43 / 63 | 39 / 63 |
 | list_items_own_line | 21 / 21 | 0 / 21 | 9 / 21 |

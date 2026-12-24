@@ -170,6 +170,38 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r['tables'], 0.6)              # Title + one A/B row: 3 of the 5 source cells
         self.assertEqual(r['merged'], 0)
 
+    def test_a_child_style_that_turns_bold_off_stays_off(self):
+        f = os.path.join(self.dir, 'st.docx')
+        write_docx(f, '<w:p><w:pPr><w:pStyle w:val="Plain"/></w:pPr><w:r><w:t xml:space="preserve">The first paragraph of the test.</w:t></w:r></w:p>')
+        with zipfile.ZipFile(f) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        parts['word/styles.xml'] = (f'<w:styles {NSDECL}>'
+                                    '<w:style w:type="paragraph" w:styleId="Strong"><w:name w:val="Strong body"/><w:rPr><w:b/></w:rPr></w:style>'
+                                    '<w:style w:type="paragraph" w:styleId="Plain"><w:name w:val="Plain body"/><w:basedOn w:val="Strong"/><w:rPr><w:b w:val="0"/></w:rPr></w:style>'
+                                    '</w:styles>').encode()
+        with zipfile.ZipFile(f, 'w') as z:
+            for n, b in parts.items():
+                z.writestr(n, b)
+        r = score(truth(paragraphs=[], body_order=['The first paragraph of the test.'], headings=[], bullets=[],
+                        tables=[], links=[], header=None, footer_page_numbers=False), f)
+        self.assertEqual(r['bold'], 0)
+
+    def test_a_cell_word_split_over_two_runs_still_matches(self):
+        f = os.path.join(self.dir, 'cell.docx')
+        write_docx(f, '<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Fil</w:t></w:r><w:r><w:t>ing fee</w:t></w:r></w:p></w:tc></w:tr></w:tbl>')
+        r = score(truth(tables=[{'cells': [['Filing fee']], 'ruled': True, 'merged_first_row': False}], paragraphs=[],
+                        bold=[], bullets=[], headings=[], links=[], header=None, footer_page_numbers=False,
+                        body_order=['Filing fee']), f)
+        self.assertEqual(r['tables'], 1)
+
+    def test_two_source_paragraphs_merged_into_one_are_not_kept_whole(self):
+        f = os.path.join(self.dir, 'm.docx')
+        write_docx(f, para(P1 + ' ' + P2))
+        r = score(truth(bold=[], bullets=[], headings=[], tables=[], links=[], header=None, footer_page_numbers=False,
+                        body_order=[P1, P2]), f)
+        self.assertEqual(r['paragraphs'], 0)
+        self.assertEqual(r['paragraphs_merged'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

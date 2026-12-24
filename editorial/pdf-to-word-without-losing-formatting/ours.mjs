@@ -7,8 +7,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 // playwright is resolved from the folder the script runs in (run.sh cds to the work folder, which has it), then from here
-const req = createRequire(path.join(process.cwd(), 'noop.js'));
-const pw = await import(req.resolve('playwright')).catch(() => import('playwright-core'));
+let pw;
+try { pw = await import(createRequire(path.join(process.cwd(), 'noop.js')).resolve('playwright')); } catch { pw = await import('playwright'); }
 const chromium = pw.chromium || pw.default.chromium;
 
 const [corpus, out] = process.argv.slice(2);
@@ -41,6 +41,8 @@ for (const [name, pdf] of jobs) {
     times[`buffermint/${name}:status`] = (await page.textContent('#st')).trim().slice(0, 200);
   } catch (e) {
     times[`buffermint/${name}`] = 'error: ' + String(e.message).split('\n')[0].slice(0, 200);
+    // what the page said when it gave no file (a scan: "No text found …"), never a stale message from an earlier run
+    times[`buffermint/${name}:status`] = ((await page.textContent('#st').catch(() => '')) || '').trim().slice(0, 200);
   }
   console.log(name, times[`buffermint/${name}`]);
   await page.close();

@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: PDF to Word without losing formatting: 3 converters scored (6 to fix)",
-  "created_at": "2026-12-24T15:07:38.088Z",
+  "created_at": "2026-12-24T15:11:24.274Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "b06a8afbcb640ef89e5481d3c3a6e34d",
-    "checked_at": "2026-12-24T15:07:38.088Z",
+    "content_md5": "30fcb99f5ad7b40fc43940d66cc2fa2e",
+    "checked_at": "2026-12-24T15:11:24.274Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting)",

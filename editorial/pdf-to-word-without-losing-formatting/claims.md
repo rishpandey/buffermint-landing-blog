@@ -38,7 +38,7 @@
 | 32 | iText adds that most PDFs found online are untagged or badly tagged | https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers | most PDFs online are untagged or improperly tagged |
 | 33 | 1,371 boxes for 23 pages, about 60 a page | ours: summary.json `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+2+2 | 1371; 23 pages; 59.6 |
 | 34 | pdf2docx put 42 of the 57 headings in the same Word paragraph as the text after them, with only a line break between | ours: summary.md `headings_run_in`, `headings_run_in_break`; out/pdf2docx/report-1.docx | 42 / 57 and 42 / 57 (`1.1 Scope </w:t>…<w:br/>…This provision`) |
-| 35 | Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings; it ran the other 13 straight into the text after them | ours: summary.md `headings_own_line`, `headings`, `headings_run_in`, `headings_run_in_break` | 42, 40, 13, 0 with a break |
+| 35 | Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings; it ran 13 of the other 15 straight into the text after them | ours: summary.md `headings_own_line`, `headings`, `headings_run_in`, `headings_run_in_break` | 42, 40, 13, 0 with a break |
 | 36 | Carlito was installed only in its regular weight | ours: `fc-list \| grep -i carlito` | only Carlito-Regular.ttf |
 | 37 | LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19° | ours: report-2.pdf content stream | `2 Tr` (fill then stroke); Tm `1 0 0.3462535606 1 …` = atan(0.346) ≈ 19.1° |
 | 38 | Bold, real faces 30/34, 33/34, 32/34; faked 13/17, 0/17, 0/17 | ours: summary.md | as written |

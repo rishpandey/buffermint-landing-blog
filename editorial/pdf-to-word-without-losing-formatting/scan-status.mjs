@@ -1,7 +1,8 @@
 // What our PDF to Word page says for a scan with no text layer (corpus scan-1.pdf): run under bin/one-chrome.
 import path from 'node:path';
 import { createRequire } from 'node:module';
-const pw = await import(createRequire(path.join(process.cwd(), 'noop.js')).resolve('playwright')).catch(() => import('playwright-core'));
+let pw;
+try { pw = await import(createRequire(path.join(process.cwd(), 'noop.js')).resolve('playwright')); } catch { pw = await import('playwright'); }
 const chromium = pw.chromium || pw.default.chromium;
 const b = await chromium.launch(); const p = await b.newPage();
 await p.goto('https://buffermint.com/tools/pdf/pdf-to-word/');

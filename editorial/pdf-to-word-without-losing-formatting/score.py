@@ -6,7 +6,8 @@ Usage: score.py <corpus dir> <out dir>   ->  <out>/results.json (one row per con
 Measures, each a share from 0 to 1 unless noted:
   words      word recall (truth words found, as a multiset) and precision (output words that belong)
   order      difflib ratio of the output word sequence against the source's reading order
-  paragraphs source paragraphs that come back whole inside one Word paragraph (not split at each line)
+  paragraphs source paragraphs that come back whole inside one Word paragraph that holds no other source paragraph
+             (not split at each line, not merged); paragraphs_merged: whole but sharing a paragraph with another
   headings   source headings that come back as Word headings (a Heading style or an outline level);
              heading_look: ... or at least as a bold or bigger line with the same text
   headings_own_line / headings_run_in  the heading's text alone in a Word paragraph / in the same paragraph as the text
@@ -68,7 +69,7 @@ class Docx:
                 while cur.get('based') in raw and cur['based'] not in seen:
                     seen.add(cur['based']); cur = raw[cur['based']]
                     for k in ('outline', 'bold', 'size'):
-                        if out[k] in (None, False) and cur[k] not in (None, False):
+                        if out[k] is None and cur[k] is not None:  # unset inherits; an explicit off stays off
                             out[k] = cur[k]
                 self.styles[sid] = out
         rels = {}
@@ -107,8 +108,11 @@ class Docx:
 
     @staticmethod
     def _outline(e):
-        # outline levels 0-8 are heading levels; 9 means body text
-        return e is not None and e.get(q('val'), '0').isdigit() and int(e.get(q('val'), '0')) <= 8
+        # outline levels 0-8 are heading levels; 9 means body text; None = not set here
+        if e is None:
+            return None
+        v = e.get(q('val'), '0')
+        return v.isdigit() and int(v) <= 8
 
     @staticmethod
     def _sz(e):
@@ -173,8 +177,12 @@ def score(truth, path):
     R['order'] = round(difflib.SequenceMatcher(None, tw, gw, autojunk=False).ratio(), 4) if gw else 0
     R['output_paragraphs'] = sum(1 for _, t in d.paras if t.strip())
     np_ = [norm(t) for _, t in d.paras]
-    whole = sum(1 for s in truth['paragraphs'] if any(norm(s) in x for x in np_))
+    srcs = [norm(x) for x in truth['paragraphs']]
+    # whole = inside one output paragraph that holds no other complete source paragraph (merging isn't keeping)
+    whole = sum(1 for i, s in enumerate(srcs) if any(s in x and not any(j != i and o in x for j, o in enumerate(srcs)) for x in np_))
+    merged_paras = sum(1 for i, s in enumerate(srcs) if any(s in x and any(j != i and o in x for j, o in enumerate(srcs)) for x in np_))
     R['paragraphs'] = frac(whole, len(truth['paragraphs']))
+    R['paragraphs_merged'] = frac(merged_paras, len(truth['paragraphs']))
     # headings
     hs, hl = 0, 0
     for h in truth['headings']:
@@ -197,7 +205,14 @@ def score(truth, path):
         hit = [t for _, t in d.paras if norm(t).startswith(nh + ' ')]
         if hit:
             run_in += 1
-            if any('\n' in t and norm(t.split('\n', 1)[0]) == nh for t in hit):
+            def broken_after(t):
+                pre = ''
+                for piece in t.split('\n')[:-1]:
+                    pre += ' ' + piece
+                    if norm(pre) == nh:
+                        return True
+                return False
+            if any(broken_after(t) for t in hit):
                 run_in_break += 1
     R['headings_own_line'] = frac(own, len(truth['headings']))
     R['headings_run_in'] = frac(run_in, len(truth['headings']))
@@ -229,13 +244,23 @@ def score(truth, path):
     # tables: every output table row, in order, as (cell texts, grid spans)
     rows = []
     for tbl in d.doc.iter(q('tbl')):
+        grid = len(tbl.findall('w:tblGrid/w:gridCol', NS))
         for tr in tbl.iterfind('w:tr', NS):
             cells, spans = [], []
             for tc in tr.iterfind('w:tc', NS):
-                cells.append(norm(' '.join(x.text or '' for x in tc.iter(q('t')))))
+                # runs of a cell paragraph joined as written (a word split over two runs stays whole), paragraphs by a space
+                cells.append(norm(' '.join(''.join(Docx.rtext(r) for r in cp.iterfind('.//w:r', NS)) for cp in tc.iter(q('p')))))
                 g = tc.find('w:tcPr/w:gridSpan', NS)
                 spans.append(int(g.get(q('val'), '1')) if g is not None else 1)
-            rows.append((cells, spans))
+            # old-style horizontal merge: a restart cell followed by continue cells counts as one cell spanning them
+            hm = [tc.find('w:tcPr/w:hMerge', NS) for tc in tr.iterfind('w:tc', NS)]
+            if hm and hm[0] is not None and hm[0].get(q('val')) == 'restart':
+                n = 1
+                while n < len(hm) and hm[n] is not None and hm[n].get(q('val'), 'continue') == 'continue':
+                    n += 1
+                spans[0] = n
+            width = max(grid, sum(spans))
+            rows.append((cells, spans, width))
     R['output_tables'] = sum(1 for _ in d.doc.iter(q('tbl')))
     used = set()  # each output row can stand for one source row only
     merged_ok = 0
@@ -250,7 +275,7 @@ def score(truth, path):
                 if title:
                     want = [want[0]]
                 best, bi = 0, None
-                for i, (g, _) in enumerate(rows):
+                for i, (g, _, _) in enumerate(rows):
                     if i in used:
                         continue
                     hit = sum(1 for j, c in enumerate(want) if c and j < len(g) and g[j] == c)
@@ -259,7 +284,7 @@ def score(truth, path):
                 if bi is not None:
                     used.add(bi)
                     # the merged title counts only when that very cell spans every column of the table
-                    if title and best and rows[bi][1][0] >= len(r):
+                    if title and best and rows[bi][1][0] >= max(len(r), rows[bi][2]):
                         merged_ok += 1
                 tok += best; tn += sum(1 for c in want if c)
             per.append({'ruled': t['ruled'], 'merged': t['merged_first_row'], 'cells': tn, 'exact': tok})
@@ -318,7 +343,7 @@ def main():
                     try:
                         row.update(score(truth, p))
                     except Exception as e:
-                        row['error'] = repr(e)[:200]
+                        row['score_error'] = repr(e)[:200]  # a scorer failure, not the converter's
                 else:
                     row['error'] = 'no output'
                 res.append(row)

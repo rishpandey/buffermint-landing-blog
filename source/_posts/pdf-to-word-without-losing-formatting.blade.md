@@ -74,7 +74,7 @@ That is fine for changing a word and saving straight back to PDF. It is no good 
 
 ## Headings, bold and italic are judged by appearance
 
-pdf2docx made no Word headings at all. It also put 42 of the 57 headings in the same Word paragraph as the text after them, with only a line break between. The heading still starts its own line, but you can't make it a heading without restyling the paragraph under it. Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings, the kind that show in the navigation pane and a table of contents; it ran the other 13 straight into the text after them.
+pdf2docx made no Word headings at all. It also put 42 of the 57 headings in the same Word paragraph as the text after them, with only a line break between. The heading still starts its own line, but you can't make it a heading without restyling the paragraph under it. Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings, the kind that show in the navigation pane and a table of contents; it ran 13 of the other 15 straight into the text after them.
 
 The font mattered more than we expected. Carlito, one of our three fonts, was installed only in its regular weight, so LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19°. The result looks right on the page, but nothing in the file says "bold".
 

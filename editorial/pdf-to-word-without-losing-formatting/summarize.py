@@ -52,8 +52,10 @@ def main():
                 vals = [r[k] for r in rs if r.get(k) is not None]
                 m[k] = {'mean': round(sum(vals) / len(vals), 3) if vals else None, 'min': min(vals) if vals else None,
                         'max': max(vals) if vals else None, 'files': len(vals)}
-            m['header_in_body_total'] = sum(r.get('header_in_body', 0) for r in rs)
-            m['boxes_total'] = sum(r.get('boxes', 0) for r in rs)
+            ok_rows = [r for r in rs if 'error' not in r]  # lower-is-better totals only from files the converter did
+            m['header_in_body_total'] = sum(r.get('header_in_body', 0) for r in ok_rows)
+            m['boxes_total'] = sum(r.get('boxes', 0) for r in ok_rows)
+            m['score_errors'] = sum(1 for r in rs if 'score_error' in r)
             m['outputs'] = sum(1 for r in rs if 'error' not in r)
             m['seconds_mean'] = round(sum(r['seconds'] for r in rs if isinstance(r.get('seconds'), (int, float))) / max(1, sum(1 for r in rs if isinstance(r.get('seconds'), (int, float)))), 2)
             S[group][c] = m
@@ -76,7 +78,7 @@ def main():
     T = {r['file']: json.load(open(os.path.join(corpus, r['file'] + '.truth.json'))) for r in rows if r['kind'] in ('report', 'tables', 'columns')}
     n_of = {'paragraphs': lambda t: len(t['paragraphs']), 'headings': lambda t: len(t['headings']), 'heading_look': lambda t: len(t['headings']),
             'headings_own_line': lambda t: len(t['headings']), 'headings_run_in': lambda t: len(t['headings']),
-            'headings_run_in_break': lambda t: len(t['headings']),
+            'headings_run_in_break': lambda t: len(t['headings']), 'paragraphs_merged': lambda t: len(t['paragraphs']),
             'bold': lambda t: len(t['bold']), 'italic': lambda t: len(t['italic']),
             'list_items_own_line': lambda t: len(t['bullets']) + len(t['numbered']), 'lists': lambda t: len(t['bullets']) + len(t['numbered']),
             'links': lambda t: len(t['links']), 'merged': lambda t: t['merged'], 'images': lambda t: t['images'],

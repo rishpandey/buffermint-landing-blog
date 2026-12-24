@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: pdf to word without losing formatting",
-  "created_at": "2026-12-24T15:07:36.020Z",
+  "created_at": "2026-12-24T15:11:22.246Z",
   "data": {
     "score": 94,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 2053 words."
+        "detail": "3 times in 2055 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "2053 words."
+        "detail": "2055 words."
       },
       {
         "id": "links.internal",
@@ -126,7 +126,7 @@
       }
     ],
     "stats": {
-      "words": 2053,
+      "words": 2055,
       "sentences": 97,
       "reading_ease": 75,
       "reading_minutes": 9,
