@@ -72,6 +72,8 @@ def main():
             if only and c != only:
                 continue
             o = os.path.join(out, c, name + '.docx'); t = time.time()
+            if os.path.exists(o):
+                os.remove(o)  # a failed rerun must not leave the last run's file to be scored
             try:
                 fn(pdf, o); times[f'{c}/{name}'] = round(time.time() - t, 2)
             except Exception as e:

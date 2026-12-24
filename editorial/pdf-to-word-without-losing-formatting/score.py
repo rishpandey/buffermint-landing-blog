@@ -9,7 +9,8 @@ Measures, each a share from 0 to 1 unless noted:
   paragraphs source paragraphs that come back whole inside one Word paragraph (not split at each line)
   headings   source headings that come back as Word headings (a Heading style or an outline level);
              heading_look: ... or at least as a bold or bigger line with the same text
-  headings_own_line / headings_run_in  the heading's text alone in a paragraph / run into the next paragraph
+  headings_own_line / headings_run_in  the heading's text alone in a Word paragraph / in the same paragraph as the text
+             after it; headings_run_in_break: of those, separated from that text by a line break
   bold/italic source bold (italic) phrases found inside bold (italic) runs
   list_items_own_line  list items that come back one per paragraph (typed bullet or not)
   lists      list items that come back as real Word list items (numbering), not typed bullets
@@ -54,12 +55,22 @@ class Docx:
         self.styles = {}
         if 'word/styles.xml' in z.namelist():
             st = etree.fromstring(z.read('word/styles.xml'))
+            raw = {}
             for s in st.iterfind('w:style', NS):
-                sid = s.get(q('styleId')); n = s.find('w:name', NS)
-                ol = s.find('w:pPr/w:outlineLvl', NS)
-                self.styles[sid] = {'name': (n.get(q('val')) if n is not None else sid), 'outline': ol is not None,
-                                    'bold': s.find('w:rPr/w:b', NS) is not None,
-                                    'size': self._sz(s.find('w:rPr/w:sz', NS))}
+                sid = s.get(q('styleId')); n = s.find('w:name', NS); b = s.find('w:rPr/w:b', NS)
+                base = s.find('w:basedOn', NS)
+                raw[sid] = {'name': (n.get(q('val')) if n is not None else sid), 'outline': self._outline(s.find('w:pPr/w:outlineLvl', NS)),
+                            'bold': None if b is None else self._on(b), 'size': self._sz(s.find('w:rPr/w:sz', NS)),
+                            'based': base.get(q('val')) if base is not None else None}
+            # a style inherits what it doesn't set from the style it is based on
+            for sid, v in raw.items():
+                seen, cur, out = set(), v, dict(v)
+                while cur.get('based') in raw and cur['based'] not in seen:
+                    seen.add(cur['based']); cur = raw[cur['based']]
+                    for k in ('outline', 'bold', 'size'):
+                        if out[k] in (None, False) and cur[k] not in (None, False):
+                            out[k] = cur[k]
+                self.styles[sid] = out
         rels = {}
         rp = 'word/_rels/document.xml.rels'
         if rp in z.namelist():
@@ -73,9 +84,31 @@ class Docx:
         self.paras = []
         for p in body.iter(q('p')):
             # a paragraph that holds a text box: take its own runs only; the box's paragraphs come by themselves
-            txt = ''.join(t.text or '' for t in p.iterfind('.//w:r/w:t', NS) if self._owner(t) is p)
+            txt = ''.join(self.rtext(r) for r in p.iterfind('.//w:r', NS) if self._owner(r) is p)
             self.paras.append((p, txt))
         self.text = '\n'.join(t for _, t in self.paras)
+
+    @staticmethod
+    def rtext(r):
+        # a run's text; a line break or carriage return is a newline and a tab a space, so words on either side stay apart
+        out = []
+        for c in r:
+            if c.tag == q('t'):
+                out.append(c.text or '')
+            elif c.tag in (q('br'), q('cr')):
+                out.append('\n')
+            elif c.tag == q('tab'):
+                out.append(' ')
+        return ''.join(out)
+
+    @staticmethod
+    def _on(e):
+        return e is not None and e.get(q('val')) not in ('0', 'false', 'off')
+
+    @staticmethod
+    def _outline(e):
+        # outline levels 0-8 are heading levels; 9 means body text
+        return e is not None and e.get(q('val'), '0').isdigit() and int(e.get(q('val'), '0')) <= 8
 
     @staticmethod
     def _sz(e):
@@ -94,7 +127,7 @@ class Docx:
 
     def is_heading(self, p):
         st = self.style(p)
-        return p.find('w:pPr/w:outlineLvl', NS) is not None or st.get('outline') or str(st.get('name', '')).lower().startswith('heading')
+        return self._outline(p.find('w:pPr/w:outlineLvl', NS)) or st.get('outline') or str(st.get('name', '')).lower().startswith('heading')
 
     def runs(self, p):
         """(text, bold, italic, size) for the paragraph's own runs."""
@@ -103,12 +136,18 @@ class Docx:
         for r in p.iterfind('.//w:r', NS):
             if self._owner(r) is not p:
                 continue
-            t = ''.join(x.text or '' for x in r.iterfind('w:t', NS))
-            if not t:
+            t = self.rtext(r)
+            if not t.strip():
                 continue
             rpr = r.find('w:rPr', NS)
-            on = lambda tag: rpr is not None and rpr.find('w:' + tag, NS) is not None and rpr.find('w:' + tag, NS).get(q('val')) not in ('0', 'false')
-            b = on('b') or (st.get('bold') and not (rpr is not None and rpr.find('w:b', NS) is not None))
+            on = lambda tag: rpr is not None and self._on(rpr.find('w:' + tag, NS))
+            # a character style (w:rStyle) and then the paragraph style give the weight the run doesn't set itself
+            rs = rpr.find('w:rStyle', NS) if rpr is not None else None
+            inherited = self.styles.get(rs.get(q('val')), {}).get('bold') if rs is not None else None
+            if inherited is None:
+                inherited = st.get('bold')
+            own_b = rpr.find('w:b', NS) if rpr is not None else None
+            b = on('b') if own_b is not None else bool(inherited)
             size = self._sz(rpr.find('w:sz', NS)) if rpr is not None else None
             out.append((t, bool(b), on('i'), size or st.get('size')))
         return out
@@ -148,12 +187,21 @@ def score(truth, path):
                 if rs and (all(b for _, b, _, _ in rs) or max((s or 0) for *_, s in rs) >= 13):
                     hl += 1; break
     R['headings'] = frac(hs, len(truth['headings']))
-    # on a line of its own, or run into the start of the next paragraph ("1.1 Scope Notwithstanding …")
-    own = sum(1 for h in truth['headings'] if any(norm(t) == norm(h['text']) for _, t in d.paras))
-    run_in = sum(1 for h in truth['headings'] if not any(norm(t) == norm(h['text']) for _, t in d.paras)
-                 and any(norm(t).startswith(norm(h['text']) + ' ') for _, t in d.paras))
+    # alone in a Word paragraph, or sharing one with the text after it ("1.1 Scope" + line break + "This provision …");
+    # _break: of those, the ones where a line break separates them, so the heading still shows on a line of its own
+    own = run_in = run_in_break = 0
+    for h in truth['headings']:
+        nh = norm(h['text'])
+        if any(norm(t) == nh for _, t in d.paras):
+            own += 1; continue
+        hit = [t for _, t in d.paras if norm(t).startswith(nh + ' ')]
+        if hit:
+            run_in += 1
+            if any('\n' in t and norm(t.split('\n', 1)[0]) == nh for t in hit):
+                run_in_break += 1
     R['headings_own_line'] = frac(own, len(truth['headings']))
     R['headings_run_in'] = frac(run_in, len(truth['headings']))
+    R['headings_run_in_break'] = frac(run_in_break, len(truth['headings']))
     R['heading_look'] = frac(hl, len(truth['headings']))
     # bold / italic phrases
     for key, idx in [('bold', 1), ('italic', 2)]:
@@ -178,25 +226,41 @@ def score(truth, path):
                 break
     R['list_items_own_line'] = frac(own, len(items)) if items else None
     R['lists'] = frac(real, len(items)) if items else None
-    # tables: every output table row, in order
+    # tables: every output table row, in order, as (cell texts, grid spans)
     rows = []
     for tbl in d.doc.iter(q('tbl')):
         for tr in tbl.iterfind('w:tr', NS):
-            cells = []
+            cells, spans = [], []
             for tc in tr.iterfind('w:tc', NS):
-                cells.append(norm(''.join(x.text or '' for x in tc.iter(q('t')))))
-            rows.append(cells)
+                cells.append(norm(' '.join(x.text or '' for x in tc.iter(q('t')))))
+                g = tc.find('w:tcPr/w:gridSpan', NS)
+                spans.append(int(g.get(q('val'), '1')) if g is not None else 1)
+            rows.append((cells, spans))
     R['output_tables'] = sum(1 for _ in d.doc.iter(q('tbl')))
+    used = set()  # each output row can stand for one source row only
+    merged_ok = 0
     if truth['tables']:
         ok = n = 0
         per = []
         for t in truth['tables']:
             tok = tn = 0
-            for r in t['cells']:
+            for ri, r in enumerate(t['cells']):
                 want = [norm(c) if c else '' for c in r]
-                if truth.get('merged') and t.get('merged_first_row') and r is t['cells'][0]:
+                title = t.get('merged_first_row') and ri == 0
+                if title:
                     want = [want[0]]
-                best = max((sum(1 for i, c in enumerate(want) if c and i < len(g) and g[i] == c) for g in rows), default=0)
+                best, bi = 0, None
+                for i, (g, _) in enumerate(rows):
+                    if i in used:
+                        continue
+                    hit = sum(1 for j, c in enumerate(want) if c and j < len(g) and g[j] == c)
+                    if hit > best:
+                        best, bi = hit, i
+                if bi is not None:
+                    used.add(bi)
+                    # the merged title counts only when that very cell spans every column of the table
+                    if title and best and rows[bi][1][0] >= len(r):
+                        merged_ok += 1
                 tok += best; tn += sum(1 for c in want if c)
             per.append({'ruled': t['ruled'], 'merged': t['merged_first_row'], 'cells': tn, 'exact': tok})
             ok += tok; n += tn
@@ -206,8 +270,7 @@ def score(truth, path):
     else:
         R['tables'] = None
     if truth.get('merged'):
-        spans = d.doc.findall('.//w:tc/w:tcPr/w:gridSpan', NS)
-        R['merged'] = frac(min(len([s for s in spans if int(s.get(q('val'), '1')) > 1]), truth['merged']), truth['merged'])
+        R['merged'] = frac(merged_ok, truth['merged'])
     pics = len(d.doc.findall('.//a:blip', NS)) + len(d.doc.findall('.//v:imagedata', NS))
     R['images_found'] = pics
     R['images'] = frac(min(pics, truth['images']), truth['images']) if truth['images'] else None
@@ -249,7 +312,9 @@ def main():
                 p = os.path.join(out, conv, n + '.docx')
                 row = {'converter': conv, 'file': n, 'kind': m['kind'] + ('+ocr' if n.endswith('-ocr') else ''), 'font': m['font'],
                        'seconds': times.get(f'{conv}/{n}')}
-                if os.path.exists(p):
+                if isinstance(row['seconds'], str) and row['seconds'].startswith('error'):
+                    row['error'] = row['seconds']
+                elif os.path.exists(p):
                     try:
                         row.update(score(truth, p))
                     except Exception as e:

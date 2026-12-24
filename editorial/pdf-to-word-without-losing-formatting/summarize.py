@@ -28,6 +28,15 @@ def src_cells(t, ruled):
 
 def main():
     rows = json.load(open(sys.argv[1])); out = sys.argv[2]
+    # a file a converter gave no output for scores 0 on every measure another converter's row has for that file
+    applies = {}
+    for r in rows:
+        if 'error' not in r:
+            applies.setdefault(r['file'], set()).update(k for k in MEASURES + ['headings_own_line', 'headings_run_in', 'headings_run_in_break'] if r.get(k) is not None)
+    for r in rows:
+        if 'error' in r:
+            for k in applies.get(r['file'], ()):
+                r[k] = 0
     S = {}
     for group, pick in [('text PDFs (9)', lambda r: r['kind'] in ('report', 'tables', 'columns')),
                         ('scans, no OCR (3)', lambda r: r['kind'] == 'scan'),
@@ -67,6 +76,7 @@ def main():
     T = {r['file']: json.load(open(os.path.join(corpus, r['file'] + '.truth.json'))) for r in rows if r['kind'] in ('report', 'tables', 'columns')}
     n_of = {'paragraphs': lambda t: len(t['paragraphs']), 'headings': lambda t: len(t['headings']), 'heading_look': lambda t: len(t['headings']),
             'headings_own_line': lambda t: len(t['headings']), 'headings_run_in': lambda t: len(t['headings']),
+            'headings_run_in_break': lambda t: len(t['headings']),
             'bold': lambda t: len(t['bold']), 'italic': lambda t: len(t['italic']),
             'list_items_own_line': lambda t: len(t['bullets']) + len(t['numbered']), 'lists': lambda t: len(t['bullets']) + len(t['numbered']),
             'links': lambda t: len(t['links']), 'merged': lambda t: t['merged'], 'images': lambda t: t['images'],

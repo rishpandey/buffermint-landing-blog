@@ -136,6 +136,40 @@ class ScoreTest(unittest.TestCase):
                         tables=[], links=[], header=None, footer_page_numbers=False), f)
         self.assertEqual(r['bold'], 0)
 
+    def test_outline_level_9_is_body_text_not_a_heading(self):
+        f = os.path.join(self.dir, 'ol.docx')
+        write_docx(f, '<w:p><w:pPr><w:outlineLvl w:val="9"/></w:pPr><w:r><w:t>Scope</w:t></w:r></w:p>'
+                      '<w:p><w:pPr><w:outlineLvl w:val="1"/></w:pPr><w:r><w:t>Method</w:t></w:r></w:p>')
+        r = score(truth(headings=[{'text': 'Scope', 'level': 1}, {'text': 'Method', 'level': 2}], paragraphs=[], bold=[],
+                        bullets=[], tables=[], links=[], header=None, footer_page_numbers=False, body_order=['Scope', 'Method']), f)
+        self.assertEqual(r['headings'], 0.5)
+
+    def test_a_heading_and_text_split_by_a_line_break_share_a_paragraph(self):
+        """pdf2docx's way: heading, <w:br/>, body text, all in one Word paragraph. Words stay apart; it is not a heading."""
+        f = os.path.join(self.dir, 'br.docx')
+        write_docx(f, f'<w:p><w:r><w:t>Scope</w:t></w:r><w:r><w:br/></w:r><w:r><w:t>{P1}</w:t></w:r></w:p>')
+        r = score(truth(paragraphs=[P1], bold=[], bullets=[], tables=[], links=[], header=None, footer_page_numbers=False,
+                        body_order=['Scope', P1]), f)
+        self.assertEqual(r['words_recall'], 1)          # "Scope" and "The" are not glued into one word
+        self.assertEqual(r['headings_own_line'], 0)
+        self.assertEqual(r['headings_run_in'], 1)
+        self.assertEqual(r['headings_run_in_break'], 1)
+        self.assertEqual(r['paragraphs'], 1)
+
+    def test_one_output_row_stands_for_one_source_row_and_a_merge_must_be_on_the_title(self):
+        f = os.path.join(self.dir, 't.docx')
+        # the source has the row ['A', 'B'] twice; the output has it once. The title is not merged, but another cell is.
+        body = ('<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Title</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>'
+                '<w:tr><w:tc><w:p><w:r><w:t>A</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc></w:tr>'
+                '<w:tr><w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p><w:r><w:t>x</w:t></w:r></w:p></w:tc></w:tr></w:tbl>')
+        write_docx(f, body)
+        t = truth(tables=[{'cells': [['Title', None], ['A', 'B'], ['A', 'B']], 'ruled': True, 'merged_first_row': True}],
+                  merged=1, paragraphs=[], bold=[], bullets=[], headings=[], links=[], header=None, footer_page_numbers=False,
+                  body_order=['Title', 'A', 'B', 'A', 'B'])
+        r = score(t, f)
+        self.assertEqual(r['tables'], 0.6)              # Title + one A/B row: 3 of the 5 source cells
+        self.assertEqual(r['merged'], 0)
+
 
 if __name__ == '__main__':
     unittest.main()

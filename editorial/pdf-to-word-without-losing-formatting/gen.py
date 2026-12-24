@@ -268,11 +268,11 @@ def main():
     manifest = []
     for v, font in enumerate(FONTS):
         rng = random.Random(1000 + v)
-        pool = rng.sample(P, 40)
-        for kind, fn in [('report', report), ('tables', tables_doc), ('columns', columns_doc)]:
+        pool = rng.sample(P, 120)  # 40 paragraphs for each layout, none shared between them
+        for li, (kind, fn) in enumerate([('report', report), ('tables', tables_doc), ('columns', columns_doc)]):
             name = f'{kind}-{v + 1}'
             base = os.path.join(outdir, name)
-            doc, tr = fn(base, font, pool, v + 1)
+            doc, tr = fn(base, font, pool[li * 40:(li + 1) * 40], v + 1)
             doc.save(base + '.docx'); export(base + '.docx', outdir)
             json.dump(tr.d, open(base + '.truth.json', 'w'), indent=1)
             manifest.append({'name': name, 'kind': kind, 'font': font})

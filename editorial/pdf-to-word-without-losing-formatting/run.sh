@@ -10,6 +10,6 @@ work=${WORK:-/home/agent/pdf2word-study}
 python=${PYTHON:-$work/venv/bin/python}
 "$python" "$here/gen.py" "$work/src/pg1404.txt" "$work/corpus"
 "$python" -W ignore "$here/convert.py" "$work/corpus" "$work/out"
-(cd "$work" && node "$here/ours.mjs" corpus out)
+(cd "$work" && "$here/../../../bin/one-chrome" node "$here/ours.mjs" corpus out)
 "$python" "$here/score.py" "$work/corpus" "$work/out"
 "$python" "$here/summarize.py" "$work/out/results.json" "$work/out"

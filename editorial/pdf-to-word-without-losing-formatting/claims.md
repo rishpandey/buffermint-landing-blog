@@ -5,8 +5,8 @@
 | # | Claim (as written in the post) | Source | What the source says |
 |---|---|---|---|
 | 1 | We made 9 PDFs whose contents we knew exactly, plus 3 scans and 3 OCR'd copies | ours: gen.py, corpus/manifest.json, convert.py | 12 manifest entries (9 text, 3 scans); convert.py writes 3 `-ocr` PDFs |
-| 2 | Every converter kept between 98.6% and 100% of the words of every text PDF | ours: results.json `words_recall` | min 0.9963 (LibreOffice, pdf2docx), 0.9858 (ours, columns-2); max 1.0 |
-| 3 | Words (average per file) 99.96% 99.96% 99.59% (LibreOffice, pdf2docx, ours) | ours: results.json, mean of `words_recall` over the 9 text PDFs | 99.96, 99.96, 99.59 |
+| 2 | Every converter kept between 98.5% and 100% of the words of every text PDF | ours: results.json `words_recall` | min 1.0 (LibreOffice, pdf2docx), 0.9847 (ours); max 1.0 |
+| 3 | Words (average per file) 100% 100% 99.63% (LibreOffice, pdf2docx, ours) | ours: results.json, mean of `words_recall` over the 9 text PDFs | 100.0, 100.0, 99.63 |
 | 4 | a real Word list, the running page header, and page numbers never came back from any of them | ours: summary.md counts | lists 0/21, header 0/3, page_numbers 0/3 for all three |
 | 5 | Each header came back as ordinary text, repeated once for every page | ours: results.json `header_in_body` | 3, 4, 4 in report-1/2/3 for each converter; pdfinfo pages 3, 4, 4 |
 | 6 | All 9 were tagged PDFs | ours: `pdfinfo corpus/*.pdf` | "Tagged: yes", Producer LibreOffice 26.2.6.3 |
@@ -20,12 +20,12 @@
 | 14 | pdf2docx 0.5.13 | https://pypi.org/project/pdf2docx/ | 0.5.13 uploaded 2026-05-01 |
 | 15 | Three layouts: report, tables, two-column newsletter; fonts Liberation Serif, Carlito and DejaVu Sans | ours: gen.py FONTS, report/tables_doc/columns_doc | as written |
 | 16 | The text is from The Federalist Papers, in the public domain | https://www.gutenberg.org/ebooks/1404 | Project Gutenberg eBook #1404; public domain in the USA |
-| 17 | Paragraphs kept whole 0/72, 60/72, 46/72 | ours: summary.md `paragraphs` | as written |
-| 18 | Headings as Word headings 0/57, 0/57, 42/57 | ours: summary.md `headings` | as written |
-| 19 | Headings on a line of their own 57/57, 16/57, 44/57 | ours: summary.md `headings_own_line`, `headings_run_in` | own line 57, 16, 44; run into the next paragraph 0, 40, 10 |
-| 20 | Bold phrases 41/51, 34/51, 32/51 | ours: summary.md `bold` | as written |
-| 21 | Italic phrases 31/61, 41/61, 40/61 | ours: summary.md `italic` | as written |
-| 22 | Ruled table cells 0/525, 521/525, 521/525 | ours: summary.md `tables_ruled` | as written |
+| 17 | Paragraphs kept whole 0/72, 58/72, 39/72 | ours: summary.md `paragraphs` | as written |
+| 18 | Headings as Word headings 0/57, 0/57, 40/57 | ours: summary.md `headings` | as written |
+| 19 | Headings alone in their paragraph 57/57, 15/57, 42/57 | ours: summary.md `headings_own_line` | as written |
+| 20 | Bold phrases 43/51, 33/51, 32/51 | ours: summary.md `bold` | as written |
+| 21 | Italic phrases 33/63, 43/63, 39/63 | ours: summary.md `italic` | as written |
+| 22 | Ruled table cells 0/525, 524/525, 524/525 | ours: summary.md `tables_ruled` | as written |
 | 23 | Borderless table cells 0/45, 45/45, 0/45 | ours: summary.md `tables_borderless` | as written |
 | 24 | Merged cells 0/3, 3/3, 3/3 | ours: summary.md `merged` | as written |
 | 25 | Pictures 3/3 for all | ours: summary.md `images` | 3 / 3 each |
@@ -36,28 +36,28 @@
 | 30 | A tagged PDF carries a structure tree that names each part, including repeating headers as page furniture | https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers | StructTreeRoot; paragraphs, tables; repeating header/footer marked as artifacts |
 | 31 | Microsoft's help page lists "PDF tags" among the elements known to convert badly | https://support.microsoft.com/en-us/word/opening-pdfs-in-word | "Some elements are known to be problematic…": … "PDF tags" |
 | 32 | iText adds that most PDFs found online are untagged or badly tagged | https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers | most PDFs online are untagged or improperly tagged |
-| 33 | 1,369 boxes for 24 pages, about 57 a page | ours: summary.md `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+3+2 | 1369; 24 pages; 57.0 |
-| 34 | pdf2docx joined 40 of the 57 headings onto the paragraph that followed | ours: summary.md `headings_run_in` | 40 / 57 for pdf2docx |
-| 35 | Ours kept 44 headings on their own line and styled 42 as real Word headings | ours: rows 18–19 | 44, 42 |
+| 33 | 1,371 boxes for 23 pages, about 60 a page | ours: summary.json `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+2+2 | 1371; 23 pages; 59.6 |
+| 34 | pdf2docx put 42 of the 57 headings in the same Word paragraph as the text after them, with only a line break between | ours: summary.md `headings_run_in`, `headings_run_in_break`; out/pdf2docx/report-1.docx | 42 / 57 and 42 / 57 (`1.1 Scope </w:t>…<w:br/>…This provision`) |
+| 35 | Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings; it ran the other 13 straight into the text after them | ours: summary.md `headings_own_line`, `headings`, `headings_run_in`, `headings_run_in_break` | 42, 40, 13, 0 with a break |
 | 36 | Carlito was installed only in its regular weight | ours: `fc-list \| grep -i carlito` | only Carlito-Regular.ttf |
 | 37 | LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19° | ours: report-2.pdf content stream | `2 Tr` (fill then stroke); Tm `1 0 0.3462535606 1 …` = atan(0.346) ≈ 19.1° |
-| 38 | Bold, real faces 26/34, 34/34, 32/34; faked 15/17, 0/17, 0/17 | ours: summary.md | as written |
-| 39 | Italic, real faces 31/42, 41/42, 40/42; faked 0/19 all | ours: summary.md | as written |
-| 40 | our converter styled only 6 of 19 headings as Word headings with faked bold, against 36 of 38 with a real bold face | ours: summary.md "headings, faux/real" | 6/19, 36/38 |
+| 38 | Bold, real faces 30/34, 33/34, 32/34; faked 13/17, 0/17, 0/17 | ours: summary.md | as written |
+| 39 | Italic, real faces 33/43, 43/43, 39/43; faked 0/20 all | ours: summary.md | as written |
+| 40 | our converter styled only 6 of 19 headings as Word headings with faked bold, against 34 of 38 with a real bold face | ours: summary.md "headings, faux/real" | 6/19, 34/38 |
 | 41 | because it uses weight to spot them | https://buffermint.com/tools/pdf/pdf-to-word/ | the page says it "marks bigger or bold lines as headings" |
 | 42 | `pdffonts` lists only a "Regular" face when the styles were faked | ours: `pdffonts corpus/report-2.pdf` | Carlito-Regular (and OpenSymbol) only; report-1 lists Bold and Italic faces |
-| 43 | The 4 misses were the same in both: two words split mid-word ("independenc" / "e"), two in rows cut by a page break | ours: miss listing (tables-1, tables-3) | "the complete independenc e" ×2; "the argument under"→"the argument", "the erection of"→"the erection", same in both |
-| 44 | pdf2docx rebuilt the borderless table with all 45 cells right; ours ran the whole table into one paragraph | ours: summary.md; out/buffermint/tables-1.docx | 45/45; paragraph "Fee Rate Charged Card 1.70% 22.52 …" |
-| 45 | pdf2docx rebuilt the newsletter as a two-column Word section; order 0.97 | ours: summary.md two-column | columns 3/3; order mean 0.973 |
-| 46 | Ours mixed lines on page one of two of the three newsletters and scored 0.85; LibreOffice 0.70 | ours: out/buffermint/columns-2.docx, columns-3.docx; summary.md | interleaved lines in both; order 0.846; 0.696 |
+| 43 | 524 of 525 cells exact; the one miss, the same in both, a row cut by a page break | ours: miss listing on tables-1 | "no person acquainted" → "no person" in pdf2docx and ours; the word ran onto the next page |
+| 44 | pdf2docx rebuilt the borderless table with all 45 cells right; ours turned it into lines of plain text, and in one file ran the whole table into a single paragraph | ours: summary.md; out/buffermint/tables-1..3.docx | 45/45; tables-1 one paragraph "Fee Rate Charged Card 1.70% 22.52 …", tables-2 and -3 one line per row |
+| 45 | pdf2docx rebuilt the newsletter as a two-column Word section; order 1.00 | ours: summary.md two-column | columns 3/3; order 1.0 in all three |
+| 46 | Ours read across both columns in all three newsletters and scored 0.74; LibreOffice 0.70 | ours: out/buffermint/columns-1..3.docx; summary.md | lines from both columns mixed; order 0.714, 0.744, 0.760 (mean 0.739); LibreOffice 0.700 |
 | 47 | All three found no words in our three scans; ours said "No text found" and pointed to OCR | ours: results.json scan-N; scan-status.mjs run | words 0; status "No text found. This looks like a scanned PDF: run it through OCR first, or use "Exact look"…" |
 | 48 | Tesseract 5.5 adds the recognised text as an invisible layer over the page image | https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html ; https://www.pdflib.com/pdflib-cookbook/text_output/invisible_text/ ; ours: `3 Tr` in out/ocr/scan-1-ocr.pdf | "a pdf with the image and a separate searchable text layer"; invisible text = textrendering 3, used for OCR text over a scan |
-| 49 | LibreOffice read the OCR'd text, 99% of the words, as 2,753 boxes, order 0.59 | ours: summary.md "scans after Tesseract OCR" | recall 0.992; boxes_total 2753; order 0.590 |
+| 49 | LibreOffice read the OCR'd text, 99% of the words, as 2,760 boxes, order 0.59 | ours: summary.md "scans after Tesseract OCR" | recall 0.993; boxes_total 2760; order 0.590 |
 | 50 | pdf2docx found no words at all after OCR; its Word file was the page pictures | ours: results.json scan-N-ocr pdf2docx | words_recall 0; images_found 1 per file |
-| 51 | Ours read the OCR layer in the right order (0.98), table 95% of cells, chart lost, all but 2 of the 30 headings plain text | ours: summary.md / results.json | order 0.983; tables 0.947; images 0; headings 0, 0.2, 0 of 10 each |
+| 51 | Ours read the OCR layer in the right order (0.98), table 95% of cells, chart lost, all but 2 of the 30 headings plain text | ours: summary.md / results.json | order 0.984; tables 0.947; images 0; headings 0, 0.2, 0 of 10 each |
 | 52 | our converter runs in your browser and doesn't upload the file | https://buffermint.com/tools/pdf/pdf-to-word/ ; ours: /articles/are-online-pdf-converters-safe | "Everything happens in your browser: your document is never uploaded"; our Playwright run saw no upload |
 | 53 | python-docx 1.2.0, LibreOffice 26.2.6.3 export (default is tagged), Ubuntu 26.04 | ours: `pip show python-docx`, `pdfinfo` Producer and Tagged, `soffice --version` | 1.2.0; LibreOffice 26.2.6.3; Tagged: yes with default settings |
-| 54 | 24 pages: 72 body paragraphs, 57 headings, 51 bold and 61 italic phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links | ours: summary.md totals; truth files | 72, 57, 51, 61, 21, 525+45, 3, 3, 3 |
+| 54 | 23 pages: 72 body paragraphs, 57 headings, 51 bold and 63 italic phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links | ours: summary.md totals; truth files | 72, 57, 51, 63, 21, 525+45, 3, 3, 3 |
 | 55 | scans: 200 dpi greyscale, tilted 0.4 to 0.8°, light noise and blur, JPEG; OCR at 300 dpi with Tesseract 5.5.0 | ours: gen.py `scan`, convert.py `ocr`; `tesseract --version` | as written |
 | 56 | the Ubuntu package, 26.2.6, failed to open any PDF on this server | ours: convert.py first run, times.json history | "source file could not be loaded" for all 15 |
 | 57 | LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx; pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub | https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/ | rows 12–14: 26.8.4 stable; pdf2docx 0.5.13, "3.6k" stars |

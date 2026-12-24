@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: PDF to Word without losing formatting: 3 converters scored (6 to fix)",
-  "created_at": "2026-12-24T14:51:57.155Z",
+  "created_at": "2026-12-24T15:07:38.088Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "c58dd0a1f3e5f5b544f5c31c89c03017",
-    "checked_at": "2026-12-24T14:51:57.154Z",
+    "content_md5": "b06a8afbcb640ef89e5481d3c3a6e34d",
+    "checked_at": "2026-12-24T15:07:38.088Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting)",
@@ -146,9 +146,9 @@
     "claims": [
       {
         "kind": "number",
-        "text": "- The words always survived. Every converter kept between 98.6% and 100% of the words of every text PDF. - Three things never came back from any of them: a real Word list (bullets you can continue by pressing Enter), the running page header, and page numbers.",
+        "text": "- The words always survived. Every converter kept between 98.5% and 100% of the words of every text PDF. - Three things never came back from any of them: a real Word list (bullets you can continue by pressing Enter), the running page header, and page numbers.",
         "numbers": [
-          "98.6%",
+          "98.5%",
           "100%"
         ],
         "cues": [],
@@ -173,11 +173,11 @@
       },
       {
         "kind": "number",
-        "text": "| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 99.96% | 99.96% | 99.59% | | Paragraphs kept whole | 0 / 72 | 60 / 72 | 46 / 72 | | Headings as Word headings | 0 / 57 | 0 / 57 | 42 / 57 | | Headings on a line of their own | 57 / 57 | 16 / 57 | 44 / 57 | | Bold phrases | 41 / 51 | 34 / 51 | 32 / 51 | | Italic phrases | 31 / 61 | 41 / 61 | 40 / 61 | | Ruled ta",
+        "text": "| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 100% | 100% | 99.63% | | Paragraphs kept whole | 0 / 72 | 58 / 72 | 39 / 72 | | Headings as Word headings | 0 / 57 | 0 / 57 | 40 / 57 | | Headings alone in their paragraph | 57 / 57 | 15 / 57 | 42 / 57 | | Bold phrases | 43 / 51 | 33 / 51 | 32 / 51 | | Italic phrases | 33 / 63 | 43 / 63 | 39 / 63 | | Ruled tabl",
         "numbers": [
-          "99.96%",
-          "99.96%",
-          "99.59%"
+          "100%",
+          "100%",
+          "99.63%"
         ],
         "cues": [],
         "links": [],
@@ -188,9 +188,9 @@
       },
       {
         "kind": "number",
-        "text": "That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page.",
+        "text": "That's because it put every line of text in its own positioned text box: 1,371 boxes for 23 pages, about 60 a page.",
         "numbers": [
-          "1,369"
+          "1,371"
         ],
         "cues": [],
         "links": [],
@@ -201,10 +201,10 @@
       },
       {
         "kind": "number",
-        "text": "- LibreOffice read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that scored 0.59. - pdf2docx found no words at all.",
+        "text": "- LibreOffice read the OCR'd text, 99% of the words, but as 2,760 tiny boxes for the three files, in an order that scored 0.59. - pdf2docx found no words at all.",
         "numbers": [
           "99%",
-          "2,753"
+          "2,760"
         ],
         "cues": [],
         "links": [],
@@ -230,7 +230,7 @@
     "guard": [],
     "sourced": [
       {
-        "finding": "Unsupported claim (98.6%, 100%): add a source link or put it in the facts sheet: \"- The words always survived. Every converter kept between 98.6% and 100% of the words of every text PDF. - Three things \"",
+        "finding": "Unsupported claim (98.5%, 100%): add a source link or put it in the facts sheet: \"- The words always survived. Every converter kept between 98.5% and 100% of the words of every text PDF. - Three things \"",
         "kind": "blocker",
         "claim": "2",
         "source": "ours: results.json `words_recall`"
@@ -242,19 +242,19 @@
         "source": "https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/"
       },
       {
-        "finding": "Unsupported claim (99.96%, 99.96%, 99.59%): add a source link or put it in the facts sheet: \"| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 99.96% | 99.96% | 99.59% | | Par\"",
+        "finding": "Unsupported claim (100%, 100%, 99.63%): add a source link or put it in the facts sheet: \"| Item | LibreOffice | pdf2docx | Ours | |---|---|---|---| | Words (average per file) | 100% | 100% | 99.63% | | Paragra\"",
         "kind": "blocker",
         "claim": "3",
         "source": "ours: results.json, mean of `words_recall` over the 9 text PDFs"
       },
       {
-        "finding": "Unsupported claim (1,369): add a source link or put it in the facts sheet: \"That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page.\"",
+        "finding": "Unsupported claim (1,371): add a source link or put it in the facts sheet: \"That's because it put every line of text in its own positioned text box: 1,371 boxes for 23 pages, about 60 a page.\"",
         "kind": "blocker",
         "claim": "33",
-        "source": "ours: summary.md `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+3+2"
+        "source": "ours: summary.json `boxes_total` (text PDFs, LibreOffice); pdfinfo page counts 2+2+2+3+4+4+2+2+2"
       },
       {
-        "finding": "Unsupported claim (99%, 2,753): add a source link or put it in the facts sheet: \"- LibreOffice read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that score\"",
+        "finding": "Unsupported claim (99%, 2,760): add a source link or put it in the facts sheet: \"- LibreOffice read the OCR'd text, 99% of the words, but as 2,760 tiny boxes for the three files, in an order that score\"",
         "kind": "blocker",
         "claim": "49",
         "source": "ours: summary.md \"scans after Tesseract OCR\""

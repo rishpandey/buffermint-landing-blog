@@ -14,7 +14,7 @@ extends: _layouts.post
 
 Can you convert a PDF to Word without losing formatting? The words, yes. The structure, rarely. We made 9 PDFs whose contents we knew exactly, plus 3 scans and 3 OCR'd copies of them, ran all 15 through three free converters, and scored each Word file item by item against the document it came from.
 
-- **The words always survived.** Every converter kept between 98.6% and 100% of the words of every text PDF.
+- **The words always survived.** Every converter kept between 98.5% and 100% of the words of every text PDF.
 - **Three things never came back from any of them:** a real Word list (bullets you can continue by pressing Enter), the running page header, and page numbers. Each header came back as ordinary text, repeated once for every page.
 - **Our PDFs said where their headings and lists were, and no converter used it.** All 9 were tagged PDFs: the file itself marks which lines are headings, list items and table cells. What the converters rebuilt was guessed from how the page looks.
 - **Guessing from looks has a blind spot.** In the set written in a font with no real bold face, two of the three converters lost every bold phrase, and all three lost every italic one.
@@ -40,13 +40,13 @@ Counts are over the 9 text PDFs: found in the Word file / in the source.
 
 | Item | LibreOffice | pdf2docx | Ours |
 |---|---|---|---|
-| Words (average per file) | 99.96% | 99.96% | 99.59% |
-| Paragraphs kept whole | 0 / 72 | 60 / 72 | 46 / 72 |
-| Headings as Word headings | 0 / 57 | 0 / 57 | 42 / 57 |
-| Headings on a line of their own | 57 / 57 | 16 / 57 | 44 / 57 |
-| Bold phrases | 41 / 51 | 34 / 51 | 32 / 51 |
-| Italic phrases | 31 / 61 | 41 / 61 | 40 / 61 |
-| Ruled table cells | 0 / 525 | 521 / 525 | 521 / 525 |
+| Words (average per file) | 100% | 100% | 99.63% |
+| Paragraphs kept whole | 0 / 72 | 58 / 72 | 39 / 72 |
+| Headings as Word headings | 0 / 57 | 0 / 57 | 40 / 57 |
+| Headings alone in their paragraph | 57 / 57 | 15 / 57 | 42 / 57 |
+| Bold phrases | 43 / 51 | 33 / 51 | 32 / 51 |
+| Italic phrases | 33 / 63 | 43 / 63 | 39 / 63 |
+| Ruled table cells | 0 / 525 | 524 / 525 | 524 / 525 |
 | Borderless table cells | 0 / 45 | 45 / 45 | 0 / 45 |
 | Merged cells | 0 / 3 | 3 / 3 | 3 / 3 |
 | Pictures | 3 / 3 | 3 / 3 | 3 / 3 |
@@ -68,34 +68,34 @@ iText adds that most PDFs found online are untagged or badly tagged, so guessing
 
 ## LibreOffice keeps the look by putting each line in a box
 
-LibreOffice's Word files looked closest to the PDFs. That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page. Not one paragraph came back whole, because each line is a separate box; and no table came back as a table, because each cell is a box too.
+LibreOffice's Word files looked closest to the PDFs. That's because it put every line of text in its own positioned text box: 1,371 boxes for 23 pages, about 60 a page. Not one paragraph came back whole, because each line is a separate box; and no table came back as a table, because each cell is a box too.
 
 That is fine for changing a word and saving straight back to PDF. It is no good for editing: retype a sentence and the next line does not move up.
 
 ## Headings, bold and italic are judged by appearance
 
-pdf2docx made no Word headings at all. Worse, it joined 40 of the 57 headings onto the paragraph that followed, so "1.1 Scope" became the first two words of a paragraph. Ours kept 44 headings on their own line and styled 42 as real Word headings, the kind that show in the navigation pane and a table of contents.
+pdf2docx made no Word headings at all. It also put 42 of the 57 headings in the same Word paragraph as the text after them, with only a line break between. The heading still starts its own line, but you can't make it a heading without restyling the paragraph under it. Ours kept 42 headings in paragraphs of their own and styled 40 as real Word headings, the kind that show in the navigation pane and a table of contents; it ran the other 13 straight into the text after them.
 
 The font mattered more than we expected. Carlito, one of our three fonts, was installed only in its regular weight, so LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19°. The result looks right on the page, but nothing in the file says "bold".
 
 | Kept | LibreOffice | pdf2docx | Ours |
 |---|---|---|---|
-| Bold, fonts with a real bold face | 26 / 34 | 34 / 34 | 32 / 34 |
-| Bold, faked bold | 15 / 17 | 0 / 17 | 0 / 17 |
-| Italic, fonts with a real italic face | 31 / 42 | 41 / 42 | 40 / 42 |
-| Italic, faked italic | 0 / 19 | 0 / 19 | 0 / 19 |
+| Bold, fonts with a real bold face | 30 / 34 | 33 / 34 | 32 / 34 |
+| Bold, faked bold | 13 / 17 | 0 / 17 | 0 / 17 |
+| Italic, fonts with a real italic face | 33 / 43 | 43 / 43 | 39 / 43 |
+| Italic, faked italic | 0 / 20 | 0 / 20 | 0 / 20 |
 
-With faked bold, our converter also styled only 6 of 19 headings as Word headings, against 36 of 38 with a real bold face, because it uses weight to spot them. If a converted file has lost its bold in one document and not in another, check which font the PDF used: `pdffonts` or your PDF reader's document properties lists only a "Regular" face when the styles were faked.
+With faked bold, our converter also styled only 6 of 19 headings as Word headings, against 34 of 38 with a real bold face, because it uses weight to spot them. If a converted file has lost its bold in one document and not in another, check which font the PDF used: `pdffonts` or your PDF reader's document properties lists only a "Regular" face when the styles were faked.
 
 ## Tables: lines help, page breaks hurt
 
-Tables drawn with lines survived well in pdf2docx and ours: 521 of 525 cells exact. The 4 misses were the same in both. Two were words split mid-word in a narrow cell ("independenc" / "e"), which came back with a space in them. The other two were in rows cut by a page break, where the end of a cell that ran onto the next page went missing.
+Tables drawn with lines survived well in pdf2docx and ours: 524 of 525 cells exact. The one miss was the same in both: a row cut by a page break, where the end of a cell that ran onto the next page went missing.
 
-The table with no borders, a fee list lined up in columns the way many statements and invoices print them, is where they parted. pdf2docx rebuilt it as a table with all 45 cells right; ours ran the whole table into one paragraph. If your PDFs are statements or price lists, that row of the table matters more than any other. (Our [PDF to Excel converter](/tools/pdf/pdf-to-excel/) is the better choice when the table is all you need.)
+The table with no borders, a fee list lined up in columns the way many statements and invoices print them, is where they parted. pdf2docx rebuilt it as a table with all 45 cells right; ours turned it into lines of plain text, and in one file ran the whole table into a single paragraph. If your PDFs are statements or price lists, that row of the table matters more than any other. (Our [PDF to Excel converter](/tools/pdf/pdf-to-excel/) is the better choice when the table is all you need.)
 
 ## Two columns
 
-pdf2docx was the only converter that rebuilt the newsletter as a real two-column Word section, with the text in the right order: 0.97 on our word-order score, where 1 is perfect. Ours mixed lines from the left and right columns on page one of two of the three newsletters and scored 0.85 on average; LibreOffice's boxes scored 0.70.
+pdf2docx was the only converter that rebuilt the newsletter as a real two-column Word section, with the text in exactly the right order: 1.00 on our word-order score, where 1 is perfect. Ours read across both columns in all three newsletters, mixing lines from the left and right, and scored 0.74; LibreOffice's boxes scored 0.70.
 
 ## Scanned PDFs: OCR first, and check what you got
 
@@ -103,7 +103,7 @@ A scan is a picture of a page. All three converters found no words in our three 
 
 After [OCR](/tools/pdf/ocr-pdf/) (we used Tesseract 5.5, which adds the recognised text as an invisible layer over the page image), the results split:
 
-- **LibreOffice** read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that scored 0.59.
+- **LibreOffice** read the OCR'd text, 99% of the words, but as 2,760 tiny boxes for the three files, in an order that scored 0.59.
 - **pdf2docx** found no words at all. Its Word file was the page pictures again: it ignored the invisible text layer.
 - **Ours** read the OCR layer into paragraphs in the right order (0.98) and rebuilt the table, with 95% of its cells right, but the chart was lost and all but 2 of the 30 headings came back as plain text.
 
@@ -123,7 +123,7 @@ If the file is private (a contract, a payslip), note that our converter runs in 
 
 On 24 December 2026, on a Linux server (Ubuntu 26.04). We wrote the documents with python-docx 1.2.0 and exported them to PDF with LibreOffice 26.2.6.3, whose default export is tagged. Paragraphs of 300 to 700 characters were drawn from Project Gutenberg's text of The Federalist Papers; each document's contents were saved alongside it as the answer key.
 
-The 9 text PDFs have 24 pages: 72 body paragraphs, 57 headings, 51 bold and 61 italic three-word phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links.
+The 9 text PDFs have 23 pages: 72 body paragraphs, 57 headings, 51 bold and 63 italic three-word phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links.
 
 The scans are the three reports rendered at 200 dpi in greyscale, tilted 0.4 to 0.8°, with light noise and blur, saved as JPEG. For the OCR'd copies, Tesseract 5.5.0 read each page at 300 dpi and wrote a searchable PDF.
 
