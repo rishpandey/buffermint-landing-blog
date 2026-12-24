@@ -1,0 +1,21 @@
+# Edit: how-to-redact-a-pdf
+
+Separate pass on 2026-12-25, after the draft was committed, reading the whole post as the reader who has to send a redacted PDF today.
+
+- **Opening:** answers the question in the first paragraph and five bullets (which methods failed, and where); kept.
+- **Sections:** each makes one point from the table (boxes, print, real redaction, saving, flattening, the steps). No section restates another; the steps at the end are the only list of advice and each step comes from a measured result.
+
+## Changes
+1. "the way most office documents become PDFs": cut, an unsourced generalisation; now "LibreOffice's ordinary PDF export".
+2. "all of which the word processor made without being asked": wrong, we typed the title and wrote the comment. Now: we put them there the way people do while writing, and the export carried them into the file.
+3. "A proper redaction tool … Ours did": "ours" read as our own tool; now "PyMuPDF's did".
+4. Added why the comment survived the real redaction (its note icon sat in the margin, outside every box), from the file itself, so the reader knows why a box-based tool misses it.
+5. "none of them removes the page text" (print drivers): overclaim from two engines; now "neither of ours".
+6. Adobe paragraph: cut "our test shows why that second step exists"; replaced with the measured fact (PyMuPDF's sanitise skipped bookmarks and comments).
+7. Saving: cut the advice to check that the result is no bigger than the original, a heuristic we didn't test (a full-save redaction can grow too); kept the measured fact that every file saved as new had no earlier version.
+8. Step 5: said where the test script is.
+9. Manafort: the draft said readers copied the text out; our source says the text stayed in the file and could be read, so the sentence now says that, and that reporters read it.
+10. Title count checked: 11 methods in the table plus the control; research.md said 12, fixed there.
+
+## Content studio check
+See the end of this file (filled after `content-studio check`).
