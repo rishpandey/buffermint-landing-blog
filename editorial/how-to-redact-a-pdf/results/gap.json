@@ -1,0 +1,17 @@
+{
+ "original": {
+  "end_of_account_word": 281.24,
+  "next_word_x": 367.24,
+  "gap_pt": 86.0
+ },
+ "redacted": {
+  "end_of_account_word": 281.24,
+  "next_word_x": 367.24,
+  "gap_pt": 86.0
+ },
+ "account_width_pt": 79.99,
+ "space_width_pt": 3.0,
+ "digit_widths_pt": [
+  6.0
+ ]
+}
