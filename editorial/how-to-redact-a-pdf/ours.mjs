@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { oursProblem } from './ours-check.mjs';
 
 let pw;
 try { pw = await import(createRequire(path.join(process.cwd(), 'noop.js')).resolve('playwright')); } catch { pw = await import('playwright'); }
@@ -39,3 +40,5 @@ try {
 await browser.close();
 fs.writeFileSync(path.join(out, 'ours.json'), JSON.stringify(log, null, 1));
 console.log(log);
+const problem = oursProblem(log, fs.existsSync(outFile));
+if (problem) { console.error(`ours.mjs: ${problem}`); process.exitCode = 1; }

@@ -145,7 +145,7 @@
  },
  {
   "file": "04-rectangle-annotation.pdf",
-  "bytes": 38088,
+  "bytes": 38082,
   "copy": {
    "name": 4,
    "account": 2
@@ -181,7 +181,7 @@
  },
  {
   "file": "05-print-to-pdf-cairo.pdf",
-  "bytes": 53793,
+  "bytes": 53792,
   "copy": {
    "name": 4,
    "account": 2
@@ -253,7 +253,7 @@
  },
  {
   "file": "07-print-as-image.pdf",
-  "bytes": 194713,
+  "bytes": 194712,
   "copy": {
    "name": 0,
    "account": 0
@@ -325,7 +325,7 @@
  },
  {
   "file": "09-redact-tool-incremental-save.pdf",
-  "bytes": 56677,
+  "bytes": 56671,
   "copy": {
    "name": 0,
    "account": 0
@@ -402,7 +402,7 @@
  },
  {
   "file": "11-buffermint-redact-pdf.pdf",
-  "bytes": 248977,
+  "bytes": 248978,
   "copy": {
    "name": 0,
    "account": 0

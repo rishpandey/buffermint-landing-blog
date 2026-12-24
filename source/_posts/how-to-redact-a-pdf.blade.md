@@ -51,15 +51,15 @@ Every method covered the same 6 visible copies. Then a script looked for the nam
 | Redaction tool and sanitise | 0/6 | bookmark, comment, link | 100% | 29 KB |
 | Our [Redact PDF](/tools/pdf/redact-pdf/) tool | 0/6 | none | 0% | 243 KB |
 
-The highlight and white text were set in the Word file before export; the print and image rows started from the rectangle annotation. The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the files and scripts are linked below, so anyone can run the same check on those.
+The highlight and white text were set in the Word file before export; the print and image rows started from the rectangle annotation. The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the test letter and scripts are linked below, so anyone can run the same check on those.
 
 ## A box only covers the text
 
-A black rectangle, a black highlight and white type all change what the page looks like, not what it holds. The letters are still in the file, in order, and any PDF reader's copy, search or text export finds them. That's what happened to Paul Manafort's lawyers in January 2019: black boxes were drawn over a court filing, the [text underneath stayed in the file](https://eclecticlight.co/2019/03/11/pdf-without-adobe-17-unredacting-manaforts-documents-and-recovering-pdf-versions/), and reporters read it. The [District of Minnesota's guide for filers](https://www.mnd.uscourts.gov/sites/mnd/files/Best_Practices-Redaction_of_Information.pdf) warns against white text and black boxes for this reason, and the [NSA's 2005 guide](https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf) calls covering text with black "the most common mistake".
+A black rectangle, a black highlight and white type all change what the page looks like, not what it holds. The letters are still in the file, in order, and any PDF reader's copy, search or text export finds them. That's what happened to a court filing for Paul Manafort in January 2019: black boxes were drawn over the text, the [text underneath stayed in the file](https://eclecticlight.co/2019/03/11/pdf-without-adobe-17-unredacting-manaforts-documents-and-recovering-pdf-versions/), and any PDF reader's text view showed every redacted word. The [District of Minnesota's guide for filers](https://www.mnd.uscourts.gov/sites/mnd/files/Best_Practices-Redaction_of_Information.pdf) warns against white text and black boxes for this reason, and the [NSA's 2005 guide](https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf) calls covering text with black "the most common mistake".
 
 ## "Print to PDF" isn't a redaction
 
-Printing to a new PDF is often suggested as the free way to make a box permanent. It does draw the box into the page, so it can't be clicked away. But a PDF printer keeps text as text, so the account number was still under the box in both engines, 6 copies out of 6.
+Printing to a new PDF is often suggested as the free way to make a box permanent. It does draw the box into the page, so it can't be clicked away. But a PDF printer keeps text as text, so the name and the account number were still under the boxes in both engines, all 6 copies.
 
 What the two engines did to the hidden places differed. The cairo engine dropped the title, bookmark, comment and link; Ghostscript, told to draw annotations into the page as a printer does, dropped the comment and link objects with that setting, but kept the title and the bookmark. So the result depends on which print driver your computer happens to use, and neither of ours removed the page text.
 
@@ -85,9 +85,9 @@ Use Save As, to a new file name, after redacting. Every file we saved that way h
 
 ## Flattening: nothing left, and nothing to search
 
-Turning each page into a picture removes everything the page held as text, data or notes. Our print-as-image file and our own tool, which flattens every page that has a box, left the secrets nowhere in the file. The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were 5 to 7 times bigger than the original.
+Turning each page into a picture removes everything the page held as text, data or notes. Our print-as-image file and our own tool, which flattens every page that has a box, both wrote the pages into a new file, and left the secrets nowhere in it. The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were 5 to 7 times bigger than the original.
 
-On a long document where only one page needs a redaction, our tool keeps the other pages as they were; on this letter both pages had a box, so both became images.
+On a long document where only one page needs a redaction, our tool copies the other pages with their text intact; on this letter both pages had a box, so both became images.
 
 ## How to redact a PDF so it stays redacted
 
@@ -96,19 +96,19 @@ On a long document where only one page needs a redaction, our tool keeps the oth
 3. **Search the hidden places.** Open the PDF's properties, the bookmarks panel and the comments list and look for the name, and remember that a link's target can stay after its text is gone; delete the comments and bookmarks that hold it, and clear the title with a sanitise step or a [metadata cleaner](/tools/pdf/pdf-metadata/).
 4. **Save as a new file,** never over the one you redacted.
 5. **Check the result.** Select all, copy and paste into a text editor, or run it through [PDF to text](/tools/pdf/pdf-to-text/), and search for the secret. Our test script, linked below, does all seven checks at once.
-6. **When it must be certain, flatten.** Accept that the redacted pages lose their searchable text.
+6. **When it must be certain, flatten** into a new file, and still check the title and bookmarks as in step 3. Accept that the redacted pages lose their searchable text.
 
 If the file is private, the tool you redact with shouldn't keep a copy; we tested [what popular online PDF tools do with your file](/articles/are-online-pdf-converters-safe).
 
 ## How we tested
 
-In December 2026, on a Linux server (Ubuntu 26.04). We generated the letter with python-docx 1.2.0 in Liberation Serif 12 pt and exported it with LibreOffice 26.2.6.3, comments and bookmarks on. Boxes were placed with PyMuPDF 2.3's text search, 1 point larger than the text on each side.
+In December 2026, on a Linux server (Ubuntu 26.04). We generated the letter with python-docx 1.2.0 with the body in Liberation Serif 12 pt (headings in Carlito, LibreOffice's stand-in for Calibri) and exported it with LibreOffice 26.2.6.3, comments and bookmarks on. Boxes were placed with PyMuPDF 2.3's text search, 1 point larger than the text on each side.
 
 The two "print" engines were poppler 26.01's pdftocairo and Ghostscript 10.06.0's PDF writer. Print as image rendered each page at 150 dpi. The redaction tool was PyMuPDF 2.3's redaction, saved fully, saved incrementally, and with its scrub step. Our own tool ran as live on buffermint.com, in headless Chromium, using its search for the name plus its e-mail and long-number patterns at the default 150 dpi.
 
 The check used pdftotext from poppler 26.01 for the page text, PyMuPDF for the metadata, bookmarks, comments and every link object in the file, and a scan of every string in the raw file and its compressed streams (that scan can't read page text drawn in embedded font subsets, which is what pdftotext is for). Earlier versions were tested by cutting the file at each earlier end-of-file marker.
 
-Limits: one letter, one font, one export path. Acrobat, Preview and Word may do better or worse at each step; the method is what carries over. The scripts, the test letter and the results are in our [blog repository](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf).
+Limits: one letter, one body font, one export path. Acrobat, Preview and Word may do better or worse at each step; the method is what carries over. The scripts, the test letter and the results are in our [blog repository](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf).
 
 ## Sources
 

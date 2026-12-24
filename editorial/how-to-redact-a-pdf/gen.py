@@ -9,9 +9,11 @@ The secrets are visible 6 times (heading, 4 in the body, the e-mail address) and
 the document title (Info and XMP), the bookmark made from the heading, a reviewer's comment, and the mailto: link.
 """
 import json
-import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export import export_pdf  # noqa: E402
 
 from docx import Document
 from docx.enum.text import WD_BREAK, WD_COLOR_INDEX
@@ -137,8 +139,7 @@ def main(out):
                        "UseTaggedPDF": {"type": "boolean", "value": "true"}})
     for style in ("original", "highlight", "whitetext"):
         build(style).save(out / f"{style}.docx")
-        subprocess.run(["soffice", "--headless", "--convert-to", f"pdf:writer_pdf_Export:{opts}", "--outdir", str(out),
-                        str(out / f"{style}.docx")], check=True, capture_output=True)
+        export_pdf(out / f"{style}.docx", out, f"pdf:writer_pdf_Export:{opts}")
     (out / "secrets.json").write_text(json.dumps({"name": NAME, "account": ACCOUNT, "email": EMAIL}, indent=1))
 
 
