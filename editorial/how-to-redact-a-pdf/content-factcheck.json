@@ -1,0 +1,186 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How to redact a PDF: we tested 11 methods for leftovers (3 to fix)",
+  "created_at": "2026-12-24T19:05:10.370Z",
+  "data": {
+    "ready": false,
+    "ok": true,
+    "content_md5": "a0dfb9ee7107ad86a43ab95db361f76f",
+    "checked_at": "2026-12-24T19:05:10.370Z",
+    "blockers": [],
+    "warnings": [
+      "Not checked: https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf (www.ca7.uscourts.gov/robots.txt disallows /assets/pdf/nsa-redact.pdf)",
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf)"
+    ],
+    "links": [
+      {
+        "url": "/tools/pdf/redact-pdf/",
+        "text": "Redact PDF",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://eclecticlight.co/2019/03/11/pdf-without-adobe-17-unredacting-manaforts-documents-and-recovering-pdf-versions/",
+        "text": "text underneath stayed in the file",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.mnd.uscourts.gov/sites/mnd/files/Best_Practices-Redaction_of_Information.pdf",
+        "text": "District of Minnesota's guide for filers",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf",
+        "text": "NSA's 2005 guide",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "www.ca7.uscourts.gov/robots.txt disallows /assets/pdf/nsa-redact.pdf"
+      },
+      {
+        "url": "https://www.adobe.com/acrobat/resources/how-to-redact-a-pdf.html",
+        "text": "guide to redacting",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://arxiv.org/abs/2206.02285",
+        "text": "2023 study",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://blog.didierstevens.com/2008/05/07/solving-a-little-pdf-puzzle/",
+        "text": "Didier Stevens",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/pdf/pdf-metadata/",
+        "text": "metadata cleaner",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/pdf/pdf-to-text/",
+        "text": "PDF to text",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/articles/are-online-pdf-converters-safe",
+        "text": "what popular online PDF tools do with your file",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf",
+        "text": "blog repository",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf"
+      },
+      {
+        "url": "https://pymupdf.readthedocs.io/en/latest/page.html",
+        "text": "Page reference",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "The secrets show 6 times on the pages: the heading, the greeting, the account number twice, the e-mail address and the name again on page 2.",
+        "numbers": [
+          "6 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Method | Copies | Earlier version | Title | Bookmark | Comment | Link | Kept | Size | |---|---|---|---|---|---|---|---|---| | Black highlight in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB | | White text in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB | | Black rectangle drawn on the page | 6/6 | – | yes | yes | yes | yes | 100% | 36 KB | | Black re",
+        "numbers": [
+          "100%",
+          "100%",
+          "100%",
+          "100%",
+          "100%",
+          "100%",
+          "0%",
+          "100%",
+          "100%",
+          "100%",
+          "0%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were 5 to 7 times bigger than the original.",
+        "numbers": [
+          "7 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (6 times): add a source link or put it in the facts sheet: \"The secrets show 6 times on the pages: the heading, the greeting, the account number twice, the e-mail address and the n\"",
+        "kind": "blocker",
+        "claim": "7",
+        "source": "ours: gen.py; results/methods.json"
+      },
+      {
+        "finding": "Unsupported claim (100%, 100%, 100%, 100%, 100%, 100%, 0%, 100%, 100%, 100%, 0%): add a source link or put it in the facts sheet: \"| Method | Copies | Earlier version | Title | Bookmark | Comment | Link | Kept | Size | |---|---|---|---|---|---|---|---\"",
+        "kind": "blocker",
+        "claim": "28",
+        "source": "ours: results/table.md"
+      },
+      {
+        "finding": "Unsupported claim (7 times): add a source link or put it in the facts sheet: \"The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were\"",
+        "kind": "blocker",
+        "claim": "24",
+        "source": "ours: results/results.json rows 07, 11"
+      }
+    ]
+  }
+}

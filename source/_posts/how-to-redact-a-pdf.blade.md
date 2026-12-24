@@ -1,4 +1,6 @@
 ---
+featured_image: assets/img/uploads/how-to-redact-a-pdf-cover-f26389-1200.jpeg
+featured_thumbnail: assets/img/uploads/how-to-redact-a-pdf-cover-f26389-600.jpeg
 title: "How to redact a PDF: we tested 11 methods for leftovers"
 seo_description: "How to redact a PDF so the text is really gone: we redacted one letter 11 ways and searched each file. Most kept the name and number somewhere."
 keyword: how to redact a pdf
@@ -10,7 +12,7 @@ date: 2026-12-20
 extends: _layouts.post
 ---
 
-How do you redact a PDF so the hidden text is really gone? We wrote a two-page letter with a name, an account number and an e-mail address in it, redacted it 11 different ways, and then searched every file for the secrets in seven places: the page text, earlier saved versions, the document title, the bookmarks, the comments, the links and the raw bytes.
+To find out how to redact a PDF so the hidden text is really gone, we wrote a two-page letter with a name, an account number and an e-mail address in it, redacted it 11 different ways, and searched every file for the secrets in seven places: the page text, earlier saved versions, the document title, the bookmarks, the comments, the links and the raw bytes.
 
 - **Black boxes, black highlight and white text hid nothing.** In all four ways of covering the text, select-all and paste gave back every one of the 6 visible copies.
 - **"Print to PDF" didn't help.** Both print engines we tried kept all 6 copies as copyable text under the boxes.
@@ -63,11 +65,15 @@ What the two engines did to the hidden places differed. The cairo engine dropped
 
 ## A real redaction tool cleans the page, not the file
 
-A proper redaction tool removes the letters under each box from the page itself. PyMuPDF's did: no copy, search or raw-byte scan found any of the 6 visible copies afterwards. But the tool works on what is drawn on the page. The title, the bookmark and the comment are stored elsewhere in the file, so the name and account number were all still there, one click away in the reader's Properties, Bookmarks and Comments panels. The link was the only hidden place that went, because it sat under a box; the comment's note icon sat in the margin, outside every box.
+A proper redaction tool removes the letters under each box from the page itself. PyMuPDF's did: no copy, search or raw-byte scan found any of the 6 visible copies afterwards.
+
+But the tool works on what is drawn on the page. The title, the bookmark and the comment are stored elsewhere in the file, so the name and account number were all still there, one click away in the reader's Properties, Bookmarks and Comments panels. The link was the only hidden place that went, because it sat under a box; the comment's note icon sat two lines lower, outside every box.
 
 Its sanitise step, which clears metadata, links and hidden text, removed the title too. The bookmark and the comment survived it. Adobe's own [guide to redacting](https://www.adobe.com/acrobat/resources/how-to-redact-a-pdf.html) tells Acrobat users to keep the sanitise option on and to run Remove Hidden Information, which it says covers metadata, comments and attachments. PyMuPDF's sanitise step skipped the bookmarks and comments, so check what any such step took out.
 
-One more trace stays even after a clean redaction. The words after the account number didn't move: they still started 86 points to the right of the word before it, exactly the width of the number plus two spaces. In our font every digit is the same width, so the gap gives away the number's length. A [2023 study](https://arxiv.org/abs/2206.02285) found that 11 redaction tools, Acrobat among them, leak information about redacted text through character positions like these, and used the tiny shifts to recover names from real redacted reports.
+One more trace stays even after a clean redaction. The words after the account number didn't move: they still started 86 points to the right of the word before it, exactly the width of the number plus two spaces.
+
+In our font every digit is the same width, so the gap gives away the number's length. A [2023 study](https://arxiv.org/abs/2206.02285) found that 11 redaction tools, Acrobat among them, leak information about redacted text through character positions like these, and used the tiny shifts to recover names from real redacted reports.
 
 ## Save as a new file
 
@@ -77,7 +83,9 @@ Use Save As, to a new file name, after redacting. Every file we saved that way h
 
 ## Flattening: nothing left, and nothing to search
 
-Turning each page into a picture removes everything the page held as text, data or notes. Our print-as-image file and our own tool, which flattens every page that has a box, left the secrets nowhere in the file. The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were 5 to 7 times bigger than the original. On a long document where only one page needs a redaction, our tool keeps the other pages as they were; on this letter both pages had a box, so both became images.
+Turning each page into a picture removes everything the page held as text, data or notes. Our print-as-image file and our own tool, which flattens every page that has a box, left the secrets nowhere in the file. The cost is the rest of the text: neither file could be searched, copied or read aloud by a screen reader, and both were 5 to 7 times bigger than the original.
+
+On a long document where only one page needs a redaction, our tool keeps the other pages as they were; on this letter both pages had a box, so both became images.
 
 ## How to redact a PDF so it stays redacted
 
