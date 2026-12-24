@@ -1,0 +1,82 @@
+{
+ "kind": "columns",
+ "font": "Carlito",
+ "headings": [
+  {
+   "text": "Newsletter, issue 12",
+   "level": 1
+  },
+  {
+   "text": "From the editor",
+   "level": 2
+  },
+  {
+   "text": "Around the office",
+   "level": 2
+  },
+  {
+   "text": "Letters",
+   "level": 2
+  },
+  {
+   "text": "Coming up",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "This branch of trade ought not to be considered as a partial benefit. All the navigating States may, in different degrees, advantageously participate in it, and under circumstances of a greater extension of mercantile capital, would not be unlikely to do it. As a nursery of seamen, it now is, or when time shall have more nearly assimilated the principles of navigation in the several States, will become, a universal resource. To the establishment of a navy, it must be indispensable.",
+  "All this is admitted, it will perhaps be said; but does it follow, from an admission of numbers for the measure of representation, or of slaves combined with free citizens as a ratio of taxation, that slaves ought to be included in the numerical rule of representation? Slaves are considered as property, not as persons. They ought therefore to be comprehended in estimates of taxation which are founded on property, and to be excluded from representation which is regulated by a census of persons. This is the objection, as I understand it, stated in its full force. I shall be equally candid in stating the reasoning which may be offered on the opposite side.",
+  "In times of insurrection, or invasion, it would be natural and proper that the militia of a neighboring State should be marched into another, to resist a common enemy, or to guard the republic against the violence of faction or sedition. This was frequently the case, in respect to the first object, in the course of the late war; and this mutual succor is, indeed, a principal end of our political association. If the power of affording it be placed under the direction of the Union, there will be no danger of a supine and listless inattention to the dangers of a neighbor, till its near approach had superadded the incitements of self-preservation to the too feeble impulses of duty and sympathy.",
+  "Independent of all other reasonings upon the subject, it is a full answer to those who require a more peremptory provision against military establishments in time of peace, to say that the whole power of the proposed government is to be in the hands of the representatives of the people. This is the essential, and, after all, only efficacious security for the rights and privileges of the people, which is attainable in civil society.(1)",
+  "\"If a single member should attempt to usurp the supreme authority, he could not be supposed to have an equal authority and credit in all the confederate states. Were he to have too great influence over one, this would alarm the rest. Were he to subdue a part, that which would still remain free might oppose him with forces independent of those which he had usurped and overpower him before he could be settled in his usurpation.\"",
+  "As to the mode of collection in this State, under our own Constitution, the trial by jury is in most cases out of use. The taxes are usually levied by the more summary proceeding of distress and sale, as in cases of rent. And it is acknowledged on all hands, that this is essential to the efficacy of the revenue laws. The dilatory course of a trial at law to recover the taxes imposed on individuals, would neither suit the exigencies of the public nor promote the convenience of the citizens. It would often occasion an accumulation of costs, more burdensome than the original sum of the tax to be levied.",
+  "This is one of those truths which, to a correct and unprejudiced mind, carries its own evidence along with it; and may be obscured, but cannot be made plainer by argument or reasoning. It rests upon axioms as simple as they are universal; the MEANS ought to be proportioned to the END; the persons, from whose agency the attainment of any END is expected, ought to possess the MEANS by which it is to be attained.",
+  "THE importance of the Union, in a commercial light, is one of those points about which there is least room to entertain a difference of opinion, and which has, in fact, commanded the most general assent of men who have any acquaintance with the subject. This applies as well to our intercourse with foreign countries as with each other.",
+  "(The observations made on the subject of taxation apply with greater force to the case of the militia. For however different the rules of discipline may be in different States, they are the same throughout each particular State; and depend on circumstances which can differ but little in different parts of the same State.)(E1)"
+ ],
+ "bold": [
+  "as a partial",
+  "follow, from an",
+  "to the first",
+  "establishments in time",
+  "he to have",
+  "in this State,",
+  "be obscured, but",
+  "which has, in",
+  "throughout each particular"
+ ],
+ "italic": [
+  "superadded the incitements",
+  "in the hands",
+  "influence over one,",
+  "the exigencies of",
+  "the attainment of",
+  "with the subject.",
+  "different parts of"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [],
+ "merged": 0,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 2,
+ "body_order": [
+  "Newsletter, issue 12",
+  "This branch of trade ought not to be considered as a partial benefit. All the navigating States may, in different degrees, advantageously participate in it, and under circumstances of a greater extension of mercantile capital, would not be unlikely to do it. As a nursery of seamen, it now is, or when time shall have more nearly assimilated the principles of navigation in the several States, will become, a universal resource. To the establishment of a navy, it must be indispensable.",
+  "From the editor",
+  "All this is admitted, it will perhaps be said; but does it follow, from an admission of numbers for the measure of representation, or of slaves combined with free citizens as a ratio of taxation, that slaves ought to be included in the numerical rule of representation? Slaves are considered as property, not as persons. They ought therefore to be comprehended in estimates of taxation which are founded on property, and to be excluded from representation which is regulated by a census of persons. This is the objection, as I understand it, stated in its full force. I shall be equally candid in stating the reasoning which may be offered on the opposite side.",
+  "In times of insurrection, or invasion, it would be natural and proper that the militia of a neighboring State should be marched into another, to resist a common enemy, or to guard the republic against the violence of faction or sedition. This was frequently the case, in respect to the first object, in the course of the late war; and this mutual succor is, indeed, a principal end of our political association. If the power of affording it be placed under the direction of the Union, there will be no danger of a supine and listless inattention to the dangers of a neighbor, till its near approach had superadded the incitements of self-preservation to the too feeble impulses of duty and sympathy.",
+  "Around the office",
+  "Independent of all other reasonings upon the subject, it is a full answer to those who require a more peremptory provision against military establishments in time of peace, to say that the whole power of the proposed government is to be in the hands of the representatives of the people. This is the essential, and, after all, only efficacious security for the rights and privileges of the people, which is attainable in civil society.(1)",
+  "\"If a single member should attempt to usurp the supreme authority, he could not be supposed to have an equal authority and credit in all the confederate states. Were he to have too great influence over one, this would alarm the rest. Were he to subdue a part, that which would still remain free might oppose him with forces independent of those which he had usurped and overpower him before he could be settled in his usurpation.\"",
+  "Letters",
+  "As to the mode of collection in this State, under our own Constitution, the trial by jury is in most cases out of use. The taxes are usually levied by the more summary proceeding of distress and sale, as in cases of rent. And it is acknowledged on all hands, that this is essential to the efficacy of the revenue laws. The dilatory course of a trial at law to recover the taxes imposed on individuals, would neither suit the exigencies of the public nor promote the convenience of the citizens. It would often occasion an accumulation of costs, more burdensome than the original sum of the tax to be levied.",
+  "This is one of those truths which, to a correct and unprejudiced mind, carries its own evidence along with it; and may be obscured, but cannot be made plainer by argument or reasoning. It rests upon axioms as simple as they are universal; the MEANS ought to be proportioned to the END; the persons, from whose agency the attainment of any END is expected, ought to possess the MEANS by which it is to be attained.",
+  "Coming up",
+  "THE importance of the Union, in a commercial light, is one of those points about which there is least room to entertain a difference of opinion, and which has, in fact, commanded the most general assent of men who have any acquaintance with the subject. This applies as well to our intercourse with foreign countries as with each other.",
+  "(The observations made on the subject of taxation apply with greater force to the case of the militia. For however different the rules of discipline may be in different States, they are the same throughout each particular State; and depend on circumstances which can differ but little in different parts of the same State.)(E1)"
+ ]
+}

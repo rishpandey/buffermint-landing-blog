@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "Carlito",
+ "headings": [
+  {
+   "text": "Statement 1002",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "I mean not, by any thing here said, to throw censure on the measures which have been pursued by Congress. I am sensible they could not have done otherwise. The public interest, the necessity of the case, imposed upon them the task of overleaping their constitutional limits. But is not the fact an alarming proof of the danger resulting from a government which does not possess regular powers commensurate to its objects? A dissolution or usurpation is the dreadful dilemma to which it is continually exposed.",
+  "THE SECOND class of powers, lodged in the general government, consists of those which regulate the intercourse with foreign nations, to wit: to make treaties; to send and receive ambassadors, other public ministers, and consuls; to define and punish piracies and felonies committed on the high seas, and offenses against the law of nations; to regulate foreign commerce, including a power to prohibit, after the year 1808, the importation of slaves, and to lay an intermediate duty of ten dollars per head, as a discouragement to such importations."
+ ],
+ "bold": [
+  "throw censure on"
+ ],
+ "italic": [
+  "in the general"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "002-22004"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2022"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "If the nation",
+     "",
+     "752.77",
+     "2,447.77"
+    ],
+    [
+     "02 Mar",
+     "The neighborhood of",
+     "230.17",
+     "",
+     "2,217.60"
+    ],
+    [
+     "03 Mar",
+     "Had the greeks",
+     "525.18",
+     "",
+     "1,692.42"
+    ],
+    [
+     "04 Mar",
+     "The first thing",
+     "",
+     "576.43",
+     "2,268.85"
+    ],
+    [
+     "05 Mar",
+     "The president is",
+     "854.71",
+     "",
+     "1,414.14"
+    ],
+    [
+     "06 Mar",
+     "My last paper",
+     "",
+     "454.35",
+     "1,868.49"
+    ],
+    [
+     "07 Mar",
+     "The second class",
+     "",
+     "330.79",
+     "2,199.28"
+    ],
+    [
+     "08 Mar",
+     "In the extent",
+     "",
+     "384.13",
+     "2,583.41"
+    ],
+    [
+     "09 Mar",
+     "In the constitution",
+     "506.66",
+     "",
+     "2,076.75"
+    ],
+    [
+     "10 Mar",
+     "The second class",
+     "163.16",
+     "",
+     "1,913.59"
+    ],
+    [
+     "11 Mar",
+     "The president is",
+     "",
+     "461.65",
+     "2,375.24"
+    ],
+    [
+     "12 Mar",
+     "It is not",
+     "",
+     "167.75",
+     "2,542.99"
+    ],
+    [
+     "13 Mar",
+     "Ii it is",
+     "",
+     "662.29",
+     "3,205.28"
+    ],
+    [
+     "14 Mar",
+     "If the nation",
+     "711.82",
+     "",
+     "2,493.46"
+    ],
+    [
+     "15 Mar",
+     "My last paper",
+     "",
+     "149.26",
+     "2,642.72"
+    ],
+    [
+     "16 Mar",
+     "It can be",
+     "591.15",
+     "",
+     "2,051.57"
+    ],
+    [
+     "17 Mar",
+     "In this review",
+     "832.72",
+     "",
+     "1,218.85"
+    ],
+    [
+     "18 Mar",
+     "The fifth point",
+     "597.21",
+     "",
+     "621.64"
+    ],
+    [
+     "19 Mar",
+     "It can be",
+     "",
+     "318.94",
+     "940.58"
+    ],
+    [
+     "20 Mar",
+     "It is not",
+     "652.78",
+     "",
+     "287.80"
+    ],
+    [
+     "21 Mar",
+     "Let it be",
+     "",
+     "846.83",
+     "1,134.63"
+    ],
+    [
+     "22 Mar",
+     "In the constitution",
+     "789.64",
+     "",
+     "344.99"
+    ],
+    [
+     "23 Mar",
+     "If under this",
+     "",
+     "282.06",
+     "627.05"
+    ],
+    [
+     "24 Mar",
+     "The president is",
+     "508.16",
+     "",
+     "118.89"
+    ],
+    [
+     "25 Mar",
+     "This exceptionable principle",
+     "531.21",
+     "",
+     "-412.32"
+    ],
+    [
+     "26 Mar",
+     "These are not",
+     "442.57",
+     "",
+     "-854.89"
+    ],
+    [
+     "27 Mar",
+     "This exceptionable principle",
+     "",
+     "794.45",
+     "-60.44"
+    ],
+    [
+     "28 Mar",
+     "In cases where",
+     "",
+     "654.72",
+     "594.28"
+    ],
+    [
+     "29 Mar",
+     "That we may",
+     "897.38",
+     "",
+     "-303.10"
+    ],
+    [
+     "30 Mar",
+     "We found in",
+     "589.35",
+     "",
+     "-892.45"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "4",
+     "2,063.31"
+    ],
+    [
+     "Office",
+     "2",
+     "2,275.39"
+    ],
+    [
+     "Software",
+     "3",
+     "2,569.13"
+    ],
+    [
+     "Meals",
+     "4",
+     "2,483.01"
+    ],
+    [
+     "Other",
+     "1",
+     "1,297.61"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "0.64%",
+     "22.25"
+    ],
+    [
+     "Transfer",
+     "1.12%",
+     "2.38"
+    ],
+    [
+     "Exchange",
+     "0.79%",
+     "4.98"
+    ],
+    [
+     "Late payment",
+     "0.60%",
+     "55.20"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1002",
+  "I mean not, by any thing here said, to throw censure on the measures which have been pursued by Congress. I am sensible they could not have done otherwise. The public interest, the necessity of the case, imposed upon them the task of overleaping their constitutional limits. But is not the fact an alarming proof of the danger resulting from a government which does not possess regular powers commensurate to its objects? A dissolution or usurpation is the dreadful dilemma to which it is continually exposed.",
+  "Account",
+  "002-22004",
+  "Period",
+  "1 to 31 March 2022",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "If the nation",
+  "752.77",
+  "2,447.77",
+  "02 Mar",
+  "The neighborhood of",
+  "230.17",
+  "2,217.60",
+  "03 Mar",
+  "Had the greeks",
+  "525.18",
+  "1,692.42",
+  "04 Mar",
+  "The first thing",
+  "576.43",
+  "2,268.85",
+  "05 Mar",
+  "The president is",
+  "854.71",
+  "1,414.14",
+  "06 Mar",
+  "My last paper",
+  "454.35",
+  "1,868.49",
+  "07 Mar",
+  "The second class",
+  "330.79",
+  "2,199.28",
+  "08 Mar",
+  "In the extent",
+  "384.13",
+  "2,583.41",
+  "09 Mar",
+  "In the constitution",
+  "506.66",
+  "2,076.75",
+  "10 Mar",
+  "The second class",
+  "163.16",
+  "1,913.59",
+  "11 Mar",
+  "The president is",
+  "461.65",
+  "2,375.24",
+  "12 Mar",
+  "It is not",
+  "167.75",
+  "2,542.99",
+  "13 Mar",
+  "Ii it is",
+  "662.29",
+  "3,205.28",
+  "14 Mar",
+  "If the nation",
+  "711.82",
+  "2,493.46",
+  "15 Mar",
+  "My last paper",
+  "149.26",
+  "2,642.72",
+  "16 Mar",
+  "It can be",
+  "591.15",
+  "2,051.57",
+  "17 Mar",
+  "In this review",
+  "832.72",
+  "1,218.85",
+  "18 Mar",
+  "The fifth point",
+  "597.21",
+  "621.64",
+  "19 Mar",
+  "It can be",
+  "318.94",
+  "940.58",
+  "20 Mar",
+  "It is not",
+  "652.78",
+  "287.80",
+  "21 Mar",
+  "Let it be",
+  "846.83",
+  "1,134.63",
+  "22 Mar",
+  "In the constitution",
+  "789.64",
+  "344.99",
+  "23 Mar",
+  "If under this",
+  "282.06",
+  "627.05",
+  "24 Mar",
+  "The president is",
+  "508.16",
+  "118.89",
+  "25 Mar",
+  "This exceptionable principle",
+  "531.21",
+  "-412.32",
+  "26 Mar",
+  "These are not",
+  "442.57",
+  "-854.89",
+  "27 Mar",
+  "This exceptionable principle",
+  "794.45",
+  "-60.44",
+  "28 Mar",
+  "In cases where",
+  "654.72",
+  "594.28",
+  "29 Mar",
+  "That we may",
+  "897.38",
+  "-303.10",
+  "30 Mar",
+  "We found in",
+  "589.35",
+  "-892.45",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "4",
+  "2,063.31",
+  "Office",
+  "2",
+  "2,275.39",
+  "Software",
+  "3",
+  "2,569.13",
+  "Meals",
+  "4",
+  "2,483.01",
+  "Other",
+  "1",
+  "1,297.61",
+  "Fees",
+  "THE SECOND class of powers, lodged in the general government, consists of those which regulate the intercourse with foreign nations, to wit: to make treaties; to send and receive ambassadors, other public ministers, and consuls; to define and punish piracies and felonies committed on the high seas, and offenses against the law of nations; to regulate foreign commerce, including a power to prohibit, after the year 1808, the importation of slaves, and to lay an intermediate duty of ten dollars per head, as a discouragement to such importations.",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "0.64%",
+  "22.25",
+  "Transfer",
+  "1.12%",
+  "2.38",
+  "Exchange",
+  "0.79%",
+  "4.98",
+  "Late payment",
+  "0.60%",
+  "55.20"
+ ]
+}

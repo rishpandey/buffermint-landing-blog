@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "DejaVu Sans",
+ "headings": [
+  {
+   "text": "Statement 1003",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "Sparta, Athens, Rome, and Carthage were all republics; two of them, Athens and Carthage, of the commercial kind. Yet were they as often engaged in wars, offensive and defensive, as the neighboring monarchies of the same times. Sparta was little better than a wellregulated camp; and Rome was never sated of carnage and conquest.",
+  "I have thought it proper to quote at length these interesting passages, because they contain a luminous abridgment of the principal arguments in favor of the Union, and must effectually remove the false impressions which a misapplication of other parts of the work was calculated to make. They have, at the same time, an intimate connection with the more immediate design of this paper; which is, to illustrate the tendency of the Union to repress domestic faction and insurrection."
+ ],
+ "bold": [
+  "kind. Yet were"
+ ],
+ "italic": [
+  "the same time,"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "003-87678"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2023"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "But in a",
+     "336.11",
+     "",
+     "5,121.89"
+    ],
+    [
+     "02 Mar",
+     "Hence it appears",
+     "63.65",
+     "",
+     "5,058.24"
+    ],
+    [
+     "03 Mar",
+     "The history of",
+     "237.12",
+     "",
+     "4,821.12"
+    ],
+    [
+     "04 Mar",
+     "The history of",
+     "489.17",
+     "",
+     "4,331.95"
+    ],
+    [
+     "05 Mar",
+     "Who are to",
+     "576.97",
+     "",
+     "3,754.98"
+    ],
+    [
+     "06 Mar",
+     "The variety of",
+     "781.90",
+     "",
+     "2,973.08"
+    ],
+    [
+     "07 Mar",
+     "Sparta athens rome",
+     "605.91",
+     "",
+     "2,367.17"
+    ],
+    [
+     "08 Mar",
+     "Hence it appears",
+     "",
+     "43.30",
+     "2,410.47"
+    ],
+    [
+     "09 Mar",
+     "From such a",
+     "",
+     "428.11",
+     "2,838.58"
+    ],
+    [
+     "10 Mar",
+     "These appeared to",
+     "",
+     "644.15",
+     "3,482.73"
+    ],
+    [
+     "11 Mar",
+     "Who are to",
+     "656.67",
+     "",
+     "2,826.06"
+    ],
+    [
+     "12 Mar",
+     "But in a",
+     "791.59",
+     "",
+     "2,034.47"
+    ],
+    [
+     "13 Mar",
+     "But in a",
+     "447.92",
+     "",
+     "1,586.55"
+    ],
+    [
+     "14 Mar",
+     "The number of",
+     "",
+     "702.18",
+     "2,288.73"
+    ],
+    [
+     "15 Mar",
+     "What remedy can",
+     "458.98",
+     "",
+     "1,829.75"
+    ],
+    [
+     "16 Mar",
+     "The three last",
+     "483.02",
+     "",
+     "1,346.73"
+    ],
+    [
+     "17 Mar",
+     "In this country",
+     "814.26",
+     "",
+     "532.47"
+    ],
+    [
+     "18 Mar",
+     "I have thought",
+     "",
+     "771.48",
+     "1,303.95"
+    ],
+    [
+     "19 Mar",
+     "Taking it for",
+     "630.26",
+     "",
+     "673.69"
+    ],
+    [
+     "20 Mar",
+     "Assuming it therefore",
+     "814.70",
+     "",
+     "-141.01"
+    ],
+    [
+     "21 Mar",
+     "In the first",
+     "",
+     "571.51",
+     "430.50"
+    ],
+    [
+     "22 Mar",
+     "From such a",
+     "260.04",
+     "",
+     "170.46"
+    ],
+    [
+     "23 Mar",
+     "The history of",
+     "",
+     "84.22",
+     "254.68"
+    ],
+    [
+     "24 Mar",
+     "What remedy can",
+     "807.90",
+     "",
+     "-553.22"
+    ],
+    [
+     "25 Mar",
+     "The number of",
+     "",
+     "693.07",
+     "139.85"
+    ],
+    [
+     "26 Mar",
+     "The constitution of",
+     "",
+     "546.46",
+     "686.31"
+    ],
+    [
+     "27 Mar",
+     "These appeared to",
+     "648.00",
+     "",
+     "38.31"
+    ],
+    [
+     "28 Mar",
+     "From such a",
+     "",
+     "457.35",
+     "495.66"
+    ],
+    [
+     "29 Mar",
+     "If a single",
+     "11.47",
+     "",
+     "484.19"
+    ],
+    [
+     "30 Mar",
+     "Assuming it therefore",
+     "33.08",
+     "",
+     "451.11"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "7",
+     "910.26"
+    ],
+    [
+     "Office",
+     "5",
+     "510.79"
+    ],
+    [
+     "Software",
+     "1",
+     "2,940.66"
+    ],
+    [
+     "Meals",
+     "6",
+     "975.80"
+    ],
+    [
+     "Other",
+     "3",
+     "2,695.15"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "1.44%",
+     "52.32"
+    ],
+    [
+     "Transfer",
+     "1.47%",
+     "52.14"
+    ],
+    [
+     "Exchange",
+     "2.20%",
+     "7.05"
+    ],
+    [
+     "Late payment",
+     "2.93%",
+     "48.88"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1003",
+  "Sparta, Athens, Rome, and Carthage were all republics; two of them, Athens and Carthage, of the commercial kind. Yet were they as often engaged in wars, offensive and defensive, as the neighboring monarchies of the same times. Sparta was little better than a wellregulated camp; and Rome was never sated of carnage and conquest.",
+  "Account",
+  "003-87678",
+  "Period",
+  "1 to 31 March 2023",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "But in a",
+  "336.11",
+  "5,121.89",
+  "02 Mar",
+  "Hence it appears",
+  "63.65",
+  "5,058.24",
+  "03 Mar",
+  "The history of",
+  "237.12",
+  "4,821.12",
+  "04 Mar",
+  "The history of",
+  "489.17",
+  "4,331.95",
+  "05 Mar",
+  "Who are to",
+  "576.97",
+  "3,754.98",
+  "06 Mar",
+  "The variety of",
+  "781.90",
+  "2,973.08",
+  "07 Mar",
+  "Sparta athens rome",
+  "605.91",
+  "2,367.17",
+  "08 Mar",
+  "Hence it appears",
+  "43.30",
+  "2,410.47",
+  "09 Mar",
+  "From such a",
+  "428.11",
+  "2,838.58",
+  "10 Mar",
+  "These appeared to",
+  "644.15",
+  "3,482.73",
+  "11 Mar",
+  "Who are to",
+  "656.67",
+  "2,826.06",
+  "12 Mar",
+  "But in a",
+  "791.59",
+  "2,034.47",
+  "13 Mar",
+  "But in a",
+  "447.92",
+  "1,586.55",
+  "14 Mar",
+  "The number of",
+  "702.18",
+  "2,288.73",
+  "15 Mar",
+  "What remedy can",
+  "458.98",
+  "1,829.75",
+  "16 Mar",
+  "The three last",
+  "483.02",
+  "1,346.73",
+  "17 Mar",
+  "In this country",
+  "814.26",
+  "532.47",
+  "18 Mar",
+  "I have thought",
+  "771.48",
+  "1,303.95",
+  "19 Mar",
+  "Taking it for",
+  "630.26",
+  "673.69",
+  "20 Mar",
+  "Assuming it therefore",
+  "814.70",
+  "-141.01",
+  "21 Mar",
+  "In the first",
+  "571.51",
+  "430.50",
+  "22 Mar",
+  "From such a",
+  "260.04",
+  "170.46",
+  "23 Mar",
+  "The history of",
+  "84.22",
+  "254.68",
+  "24 Mar",
+  "What remedy can",
+  "807.90",
+  "-553.22",
+  "25 Mar",
+  "The number of",
+  "693.07",
+  "139.85",
+  "26 Mar",
+  "The constitution of",
+  "546.46",
+  "686.31",
+  "27 Mar",
+  "These appeared to",
+  "648.00",
+  "38.31",
+  "28 Mar",
+  "From such a",
+  "457.35",
+  "495.66",
+  "29 Mar",
+  "If a single",
+  "11.47",
+  "484.19",
+  "30 Mar",
+  "Assuming it therefore",
+  "33.08",
+  "451.11",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "7",
+  "910.26",
+  "Office",
+  "5",
+  "510.79",
+  "Software",
+  "1",
+  "2,940.66",
+  "Meals",
+  "6",
+  "975.80",
+  "Other",
+  "3",
+  "2,695.15",
+  "Fees",
+  "I have thought it proper to quote at length these interesting passages, because they contain a luminous abridgment of the principal arguments in favor of the Union, and must effectually remove the false impressions which a misapplication of other parts of the work was calculated to make. They have, at the same time, an intimate connection with the more immediate design of this paper; which is, to illustrate the tendency of the Union to repress domestic faction and insurrection.",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "1.44%",
+  "52.32",
+  "Transfer",
+  "1.47%",
+  "52.14",
+  "Exchange",
+  "2.20%",
+  "7.05",
+  "Late payment",
+  "2.93%",
+  "48.88"
+ ]
+}

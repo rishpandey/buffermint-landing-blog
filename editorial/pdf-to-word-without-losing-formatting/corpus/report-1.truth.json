@@ -1,0 +1,208 @@
+{
+ "kind": "report",
+ "font": "Liberation Serif",
+ "headings": [
+  {
+   "text": "Review of the year 2021",
+   "level": 1
+  },
+  {
+   "text": "1. Background",
+   "level": 1
+  },
+  {
+   "text": "1.1 Scope",
+   "level": 2
+  },
+  {
+   "text": "1.2 Method",
+   "level": 2
+  },
+  {
+   "text": "2. Findings",
+   "level": 1
+  },
+  {
+   "text": "2.1 Results",
+   "level": 2
+  },
+  {
+   "text": "2.2 Costs",
+   "level": 2
+  },
+  {
+   "text": "3. Recommendations",
+   "level": 1
+  },
+  {
+   "text": "3.1 Next steps",
+   "level": 2
+  },
+  {
+   "text": "3.2 Risks",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges.",
+  "\"Should a popular insurrection happen in one of the confederate states the others are able to quell it. Should abuses creep into one part, they are reformed by those that remain sound. The state may be destroyed on one side, and not on the other; the confederacy may be dissolved, and the confederates preserve their sovereignty.\"",
+  "In the first place, as these constitutions invest the State legislatures with absolute sovereignty, in all cases not excepted by the existing articles of Confederation, all the authorities contained in the proposed Constitution, so far as they exceed those enumerated in the Confederation, would have been annulled, and the new Congress would have been reduced to the same impotent condition with their predecessors.",
+  "All that need be remarked on the power to coin money, regulate the value thereof, and of foreign coin, is, that by providing for this last case, the Constitution has supplied a material omission in the articles of Confederation. The authority of the existing Congress is restrained to the regulation of coin STRUCK by their own authority, or that of the respective States. It must be seen at once that the proposed uniformity in the VALUE of the current coin might be destroyed by subjecting that of foreign coin to the different regulations of the different States.",
+  "Will it be sufficient to mark, with precision, the boundaries of these departments, in the constitution of the government, and to trust to these parchment barriers against the encroaching spirit of power? This is the security which appears to have been principally relied on by the compilers of most of the American constitutions. But experience assures us, that the efficacy of the provision has been greatly overrated; and that some more adequate defense is indispensably necessary for the more feeble, against the more powerful, members of the government. The legislative department is everywhere extending the sphere of its activity, and drawing all power into its impetuous vortex.",
+  "Nothing can be more evident than that the thirteen States will be able to support a national government better than one half, or one third, or any number less than the whole. This reflection must have great weight in obviating that objection to the proposed plan, which is founded on the principle of expense; an objection, however, which, when we come to take a nearer view of it, will appear in every light to stand on mistaken ground.",
+  "The principal purposes to be answered by union are these--the common defense of the members; the preservation of the public peace as well against internal convulsions as external attacks; the regulation of commerce with other nations and between the States; the superintendence of our intercourse, political and commercial, with foreign countries.",
+  "The precautions for their responsibility are comprised in the article respecting impeachments. They are liable to be impeached for malconduct by the House of Representatives, and tried by the Senate; and, if convicted, may be dismissed from office, and disqualified for holding any other. This is the only provision on the point which is consistent with the necessary independence of the judicial character, and is the only one which we find in our own Constitution in respect to our own judges.",
+  "The framers of the existing Confederation, fully aware of the danger to the Union from the separate possession of military forces by the States, have, in express terms, prohibited them from having either ships or troops, unless with the consent of Congress. The truth is, that the existence of a federal government and military establishments under State authority are not less at variance with each other than a due supply of the federal treasury and the system of quotas and requisitions.",
+  "This is a power of very great importance, and required by considerations similar to those which show the propriety of the former. The proviso annexed is proper in itself, and was probably rendered absolutely necessary by jealousies and questions concerning the Western territory sufficiently known to the public.",
+  "These considerations teach us to applaud the wisdom of those States who have committed the judicial power, in the last resort, not to a part of the legislature, but to distinct and independent bodies of men. Contrary to the supposition of those who have represented the plan of the convention, in this respect, as novel and unprecedented, it is but a copy of the constitutions of New Hampshire, Massachusetts, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina, and Georgia; and the preference which has been given to those models is highly to be commended.",
+  "The aim of every political constitution is, or ought to be, first to obtain for rulers men who possess most wisdom to discern, and most virtue to pursue, the common good of the society; and in the next place, to take the most effectual precautions for keeping them virtuous whilst they continue to hold their public trust. The elective mode of obtaining rulers is the characteristic policy of republican government. The means relied on in this form of government for preventing their degeneracy are numerous and various. The most effectual one, is such a limitation of the term of appointments as will maintain a proper responsibility to the people."
+ ],
+ "bold": [
+  "executive, and supreme",
+  "the judges bears",
+  "State legislatures with",
+  "provision has been",
+  "are these--the common",
+  "Confederation, fully aware",
+  "applaud the wisdom"
+ ],
+ "italic": [
+  "not only of",
+  "regard to their",
+  "Should abuses creep",
+  "so far as",
+  "of the respective",
+  "of the government.",
+  "the principle of",
+  "the preservation of",
+  "is the only",
+  "The truth is,",
+  "power of very",
+  "given to those",
+  "means relied on"
+ ],
+ "bullets": [
+  "From these considerations it appears that those",
+  "First in a single republic all the",
+  "Very different nevertheless was the experiment from",
+  "A good government implies two things first"
+ ],
+ "numbered": [
+  "This unhappy people seem to be",
+  "The power of constituting inferior courts",
+  "Upon the whole there can be"
+ ],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Region",
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    [
+     "North",
+     "129",
+     "955",
+     "499",
+     "543"
+    ],
+    [
+     "South",
+     "722",
+     "880",
+     "885",
+     "102"
+    ],
+    [
+     "East",
+     "812",
+     "556",
+     "372",
+     "838"
+    ],
+    [
+     "West",
+     "921",
+     "334",
+     "705",
+     "204"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 0,
+ "images": 1,
+ "links": [
+  {
+   "text": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/1404"
+  }
+ ],
+ "header": "Annual review 2021",
+ "footer_page_numbers": true,
+ "columns": 1,
+ "body_order": [
+  "Review of the year 2021",
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "1. Background",
+  "1.1 Scope",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges.",
+  "\"Should a popular insurrection happen in one of the confederate states the others are able to quell it. Should abuses creep into one part, they are reformed by those that remain sound. The state may be destroyed on one side, and not on the other; the confederacy may be dissolved, and the confederates preserve their sovereignty.\"",
+  "1.2 Method",
+  "In the first place, as these constitutions invest the State legislatures with absolute sovereignty, in all cases not excepted by the existing articles of Confederation, all the authorities contained in the proposed Constitution, so far as they exceed those enumerated in the Confederation, would have been annulled, and the new Congress would have been reduced to the same impotent condition with their predecessors.",
+  "All that need be remarked on the power to coin money, regulate the value thereof, and of foreign coin, is, that by providing for this last case, the Constitution has supplied a material omission in the articles of Confederation. The authority of the existing Congress is restrained to the regulation of coin STRUCK by their own authority, or that of the respective States. It must be seen at once that the proposed uniformity in the VALUE of the current coin might be destroyed by subjecting that of foreign coin to the different regulations of the different States.",
+  "From these considerations it appears that those",
+  "First in a single republic all the",
+  "Very different nevertheless was the experiment from",
+  "A good government implies two things first",
+  "The full text is at Project Gutenberg.",
+  "2. Findings",
+  "2.1 Results",
+  "Will it be sufficient to mark, with precision, the boundaries of these departments, in the constitution of the government, and to trust to these parchment barriers against the encroaching spirit of power? This is the security which appears to have been principally relied on by the compilers of most of the American constitutions. But experience assures us, that the efficacy of the provision has been greatly overrated; and that some more adequate defense is indispensably necessary for the more feeble, against the more powerful, members of the government. The legislative department is everywhere extending the sphere of its activity, and drawing all power into its impetuous vortex.",
+  "Nothing can be more evident than that the thirteen States will be able to support a national government better than one half, or one third, or any number less than the whole. This reflection must have great weight in obviating that objection to the proposed plan, which is founded on the principle of expense; an objection, however, which, when we come to take a nearer view of it, will appear in every light to stand on mistaken ground.",
+  "2.2 Costs",
+  "The principal purposes to be answered by union are these--the common defense of the members; the preservation of the public peace as well against internal convulsions as external attacks; the regulation of commerce with other nations and between the States; the superintendence of our intercourse, political and commercial, with foreign countries.",
+  "The precautions for their responsibility are comprised in the article respecting impeachments. They are liable to be impeached for malconduct by the House of Representatives, and tried by the Senate; and, if convicted, may be dismissed from office, and disqualified for holding any other. This is the only provision on the point which is consistent with the necessary independence of the judicial character, and is the only one which we find in our own Constitution in respect to our own judges.",
+  "Region",
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "North",
+  "129",
+  "955",
+  "499",
+  "543",
+  "South",
+  "722",
+  "880",
+  "885",
+  "102",
+  "East",
+  "812",
+  "556",
+  "372",
+  "838",
+  "West",
+  "921",
+  "334",
+  "705",
+  "204",
+  "3. Recommendations",
+  "3.1 Next steps",
+  "The framers of the existing Confederation, fully aware of the danger to the Union from the separate possession of military forces by the States, have, in express terms, prohibited them from having either ships or troops, unless with the consent of Congress. The truth is, that the existence of a federal government and military establishments under State authority are not less at variance with each other than a due supply of the federal treasury and the system of quotas and requisitions.",
+  "This is a power of very great importance, and required by considerations similar to those which show the propriety of the former. The proviso annexed is proper in itself, and was probably rendered absolutely necessary by jealousies and questions concerning the Western territory sufficiently known to the public.",
+  "3.2 Risks",
+  "These considerations teach us to applaud the wisdom of those States who have committed the judicial power, in the last resort, not to a part of the legislature, but to distinct and independent bodies of men. Contrary to the supposition of those who have represented the plan of the convention, in this respect, as novel and unprecedented, it is but a copy of the constitutions of New Hampshire, Massachusetts, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina, and Georgia; and the preference which has been given to those models is highly to be commended.",
+  "The aim of every political constitution is, or ought to be, first to obtain for rulers men who possess most wisdom to discern, and most virtue to pursue, the common good of the society; and in the next place, to take the most effectual precautions for keeping them virtuous whilst they continue to hold their public trust. The elective mode of obtaining rulers is the characteristic policy of republican government. The means relied on in this form of government for preventing their degeneracy are numerous and various. The most effectual one, is such a limitation of the term of appointments as will maintain a proper responsibility to the people.",
+  "This unhappy people seem to be",
+  "The power of constituting inferior courts",
+  "Upon the whole there can be"
+ ]
+}

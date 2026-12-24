@@ -1,0 +1,83 @@
+{
+ "kind": "columns",
+ "font": "Liberation Serif",
+ "headings": [
+  {
+   "text": "Newsletter, issue 11",
+   "level": 1
+  },
+  {
+   "text": "From the editor",
+   "level": 2
+  },
+  {
+   "text": "Around the office",
+   "level": 2
+  },
+  {
+   "text": "Letters",
+   "level": 2
+  },
+  {
+   "text": "Coming up",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "HAVING in the three last numbers taken a summary review of the principal circumstances and events which have depicted the genius and fate of other confederate governments, I shall now proceed in the enumeration of the most important of those defects which have hitherto disappointed our hopes from the system established among ourselves. To form a safe and satisfactory judgment of the proper remedy, it is absolutely necessary that we should be well acquainted with the extent and malignity of the disease.",
+  "A second observation to be made is that the immediate object of the federal Constitution is to secure the union of the thirteen primitive States, which we know to be practicable; and to add to them such other States as may arise in their own bosoms, or in their neighborhoods, which we cannot doubt to be equally practicable. The arrangements that may be necessary for those angles and fractions of our territory which lie on our northwestern frontier, must be left to those whom further discoveries and experience will render more equal to the task.",
+  "Is the CONSEQUENCE from this doctrine admissible? If we say that five or six hundred citizens are as many as can jointly exercise their right of suffrage, must we not deprive the people of the immediate choice of their public servants, in every instance where the administration of the government does not require as many of them as will amount to one for that number of citizens?",
+  "The truth is, that the great principles of the Constitution proposed by the convention may be considered less as absolutely new, than as the expansion of principles which are found in the articles of Confederation. The misfortune under the latter system has been, that these principles are so feeble and confined as to justify all the charges of inefficiency which have been urged against it, and to require a degree of enlargement which gives to the new system the aspect of an entire transformation of the old.",
+  "Had no other enumeration or definition of the powers of the Congress been found in the Constitution, than the general expressions just cited, the authors of the objection might have had some color for it; though it would have been difficult to find a reason for so awkward a form of describing an authority to legislate in all possible cases. A power to destroy the freedom of the press, the trial by jury, or even to regulate the course of descents, or the forms of conveyances, must be very singularly expressed by the terms \"to raise money for the general welfare.\"",
+  "That we may form a correct judgment on this subject, it will be proper to review the several powers conferred on the government of the Union; and that this may be the more conveniently done they may be reduced into different classes as they relate to the following different objects: 1. Security against foreign danger; 2. Regulation of the intercourse with foreign nations; 3. Maintenance of harmony and proper intercourse among the States; 4. Certain miscellaneous objects of general utility; 5. Restraint of the States from certain injurious acts; 6. Provisions for giving due efficacy to all these powers.",
+  "The President is also to be authorized to receive ambassadors and other public ministers. This, though it has been a rich theme of declamation, is more a matter of dignity than of authority. It is a circumstance which will be without consequence in the administration of the government; and it was far more convenient that it should be arranged in this manner, than that there should be a necessity of convening the legislature, or one of its branches, upon every arrival of a foreign minister, though it were merely to take the place of a departed predecessor.",
+  "\"It may be replied, perhaps, that slaves are not included in the estimate of representatives in any of the States possessing them. They neither vote themselves nor increase the votes of their masters. Upon what principle, then, ought they to be taken into the federal estimate of representation? In rejecting them altogether, the Constitution would, in this respect, have followed the very laws which have been appealed to as the proper guide.",
+  "It is evident that it can have no influence upon the legislature, in regard to the amount of taxes to be laid, to the objects upon which they are to be imposed, or to the rule by which they are to be apportioned. If it can have any influence, therefore, it must be upon the mode of collection, and the conduct of the officers intrusted with the execution of the revenue laws."
+ ],
+ "bold": [
+  "the genius and",
+  "object of the",
+  "say that five",
+  "which have been",
+  "to destroy the",
+  "this may be",
+  "This, though it",
+  "that slaves are",
+  "evident that it"
+ ],
+ "italic": [
+  "on our northwestern",
+  "many as can",
+  "and to require",
+  "conveyances, must be",
+  "1. Security against",
+  "there should be",
+  "altogether, the Constitution",
+  "collection, and the"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [],
+ "merged": 0,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 2,
+ "body_order": [
+  "Newsletter, issue 11",
+  "HAVING in the three last numbers taken a summary review of the principal circumstances and events which have depicted the genius and fate of other confederate governments, I shall now proceed in the enumeration of the most important of those defects which have hitherto disappointed our hopes from the system established among ourselves. To form a safe and satisfactory judgment of the proper remedy, it is absolutely necessary that we should be well acquainted with the extent and malignity of the disease.",
+  "From the editor",
+  "A second observation to be made is that the immediate object of the federal Constitution is to secure the union of the thirteen primitive States, which we know to be practicable; and to add to them such other States as may arise in their own bosoms, or in their neighborhoods, which we cannot doubt to be equally practicable. The arrangements that may be necessary for those angles and fractions of our territory which lie on our northwestern frontier, must be left to those whom further discoveries and experience will render more equal to the task.",
+  "Is the CONSEQUENCE from this doctrine admissible? If we say that five or six hundred citizens are as many as can jointly exercise their right of suffrage, must we not deprive the people of the immediate choice of their public servants, in every instance where the administration of the government does not require as many of them as will amount to one for that number of citizens?",
+  "Around the office",
+  "The truth is, that the great principles of the Constitution proposed by the convention may be considered less as absolutely new, than as the expansion of principles which are found in the articles of Confederation. The misfortune under the latter system has been, that these principles are so feeble and confined as to justify all the charges of inefficiency which have been urged against it, and to require a degree of enlargement which gives to the new system the aspect of an entire transformation of the old.",
+  "Had no other enumeration or definition of the powers of the Congress been found in the Constitution, than the general expressions just cited, the authors of the objection might have had some color for it; though it would have been difficult to find a reason for so awkward a form of describing an authority to legislate in all possible cases. A power to destroy the freedom of the press, the trial by jury, or even to regulate the course of descents, or the forms of conveyances, must be very singularly expressed by the terms \"to raise money for the general welfare.\"",
+  "Letters",
+  "That we may form a correct judgment on this subject, it will be proper to review the several powers conferred on the government of the Union; and that this may be the more conveniently done they may be reduced into different classes as they relate to the following different objects: 1. Security against foreign danger; 2. Regulation of the intercourse with foreign nations; 3. Maintenance of harmony and proper intercourse among the States; 4. Certain miscellaneous objects of general utility; 5. Restraint of the States from certain injurious acts; 6. Provisions for giving due efficacy to all these powers.",
+  "The President is also to be authorized to receive ambassadors and other public ministers. This, though it has been a rich theme of declamation, is more a matter of dignity than of authority. It is a circumstance which will be without consequence in the administration of the government; and it was far more convenient that it should be arranged in this manner, than that there should be a necessity of convening the legislature, or one of its branches, upon every arrival of a foreign minister, though it were merely to take the place of a departed predecessor.",
+  "Coming up",
+  "\"It may be replied, perhaps, that slaves are not included in the estimate of representatives in any of the States possessing them. They neither vote themselves nor increase the votes of their masters. Upon what principle, then, ought they to be taken into the federal estimate of representation? In rejecting them altogether, the Constitution would, in this respect, have followed the very laws which have been appealed to as the proper guide.",
+  "It is evident that it can have no influence upon the legislature, in regard to the amount of taxes to be laid, to the objects upon which they are to be imposed, or to the rule by which they are to be apportioned. If it can have any influence, therefore, it must be upon the mode of collection, and the conduct of the officers intrusted with the execution of the revenue laws."
+ ]
+}

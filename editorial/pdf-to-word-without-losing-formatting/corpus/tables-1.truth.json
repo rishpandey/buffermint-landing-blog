@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "Liberation Serif",
+ "headings": [
+  {
+   "text": "Statement 1001",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "In the case particularly under consideration, there is no such contradiction as appears in the example cited; there is no power on either side to annul the acts of the other. And in practice there is little reason to apprehend any inconvenience; because, in a short course of time, the wants of the States will naturally reduce themselves within A VERY NARROW COMPASS; and in the interim, the United States will, in all probability, find it convenient to abstain wholly from those objects to which the particular States would be inclined to resort.",
+  "\"It is very probable,\" (says he(1)) \"that mankind would have been obliged at length to live constantly under the government of a single person, had they not contrived a kind of constitution that has all the internal advantages of a republican, together with the external force of a monarchical government. I mean a CONFEDERATE REPUBLIC.\""
+ ],
+ "bold": [
+  "no power on"
+ ],
+ "italic": [
+  "he(1)) \"that mankind"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "001-84606"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2021"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "This convention composed",
+     "233.29",
+     "",
+     "7,708.71"
+    ],
+    [
+     "02 Mar",
+     "There are other",
+     "427.66",
+     "",
+     "7,281.05"
+    ],
+    [
+     "03 Mar",
+     "The restraint on",
+     "89.00",
+     "",
+     "7,192.05"
+    ],
+    [
+     "04 Mar",
+     "Having now seen",
+     "",
+     "392.33",
+     "7,584.38"
+    ],
+    [
+     "05 Mar",
+     "In the case",
+     "627.77",
+     "",
+     "6,956.61"
+    ],
+    [
+     "06 Mar",
+     "The powers of",
+     "534.08",
+     "",
+     "6,422.53"
+    ],
+    [
+     "07 Mar",
+     "Under a vigorous",
+     "32.38",
+     "",
+     "6,390.15"
+    ],
+    [
+     "08 Mar",
+     "In the government",
+     "",
+     "13.24",
+     "6,403.39"
+    ],
+    [
+     "09 Mar",
+     "The restraint on",
+     "",
+     "872.29",
+     "7,275.68"
+    ],
+    [
+     "10 Mar",
+     "In the first",
+     "203.41",
+     "",
+     "7,072.27"
+    ],
+    [
+     "11 Mar",
+     "What would the",
+     "499.81",
+     "",
+     "6,572.46"
+    ],
+    [
+     "12 Mar",
+     "The powers of",
+     "",
+     "686.05",
+     "7,258.51"
+    ],
+    [
+     "13 Mar",
+     "It is very",
+     "",
+     "377.48",
+     "7,635.99"
+    ],
+    [
+     "14 Mar",
+     "One thing at",
+     "",
+     "171.39",
+     "7,807.38"
+    ],
+    [
+     "15 Mar",
+     "An ambitious man",
+     "113.20",
+     "",
+     "7,694.18"
+    ],
+    [
+     "16 Mar",
+     "This view of",
+     "843.11",
+     "",
+     "6,851.07"
+    ],
+    [
+     "17 Mar",
+     "To state the",
+     "276.51",
+     "",
+     "6,574.56"
+    ],
+    [
+     "18 Mar",
+     "What would the",
+     "762.35",
+     "",
+     "5,812.21"
+    ],
+    [
+     "19 Mar",
+     "At present i",
+     "768.69",
+     "",
+     "5,043.52"
+    ],
+    [
+     "20 Mar",
+     "These are some",
+     "375.81",
+     "",
+     "4,667.71"
+    ],
+    [
+     "21 Mar",
+     "The propriety of",
+     "",
+     "795.05",
+     "5,462.76"
+    ],
+    [
+     "22 Mar",
+     "The maxims on",
+     "82.39",
+     "",
+     "5,380.37"
+    ],
+    [
+     "23 Mar",
+     "One thing at",
+     "701.71",
+     "",
+     "4,678.66"
+    ],
+    [
+     "24 Mar",
+     "These are some",
+     "",
+     "336.62",
+     "5,015.28"
+    ],
+    [
+     "25 Mar",
+     "Similar sentiments have",
+     "",
+     "43.92",
+     "5,059.20"
+    ],
+    [
+     "26 Mar",
+     "No person acquainted",
+     "535.90",
+     "",
+     "4,523.30"
+    ],
+    [
+     "27 Mar",
+     "But in the",
+     "155.89",
+     "",
+     "4,367.41"
+    ],
+    [
+     "28 Mar",
+     "In the case",
+     "694.62",
+     "",
+     "3,672.79"
+    ],
+    [
+     "29 Mar",
+     "The propriety of",
+     "212.80",
+     "",
+     "3,459.99"
+    ],
+    [
+     "30 Mar",
+     "The president may",
+     "",
+     "321.18",
+     "3,781.17"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "11",
+     "1,666.59"
+    ],
+    [
+     "Office",
+     "12",
+     "66.84"
+    ],
+    [
+     "Software",
+     "12",
+     "1,561.87"
+    ],
+    [
+     "Meals",
+     "3",
+     "1,580.10"
+    ],
+    [
+     "Other",
+     "9",
+     "656.18"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "1.70%",
+     "22.52"
+    ],
+    [
+     "Transfer",
+     "1.89%",
+     "56.52"
+    ],
+    [
+     "Exchange",
+     "1.53%",
+     "48.99"
+    ],
+    [
+     "Late payment",
+     "1.54%",
+     "1.09"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1001",
+  "In the case particularly under consideration, there is no such contradiction as appears in the example cited; there is no power on either side to annul the acts of the other. And in practice there is little reason to apprehend any inconvenience; because, in a short course of time, the wants of the States will naturally reduce themselves within A VERY NARROW COMPASS; and in the interim, the United States will, in all probability, find it convenient to abstain wholly from those objects to which the particular States would be inclined to resort.",
+  "Account",
+  "001-84606",
+  "Period",
+  "1 to 31 March 2021",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "This convention composed",
+  "233.29",
+  "7,708.71",
+  "02 Mar",
+  "There are other",
+  "427.66",
+  "7,281.05",
+  "03 Mar",
+  "The restraint on",
+  "89.00",
+  "7,192.05",
+  "04 Mar",
+  "Having now seen",
+  "392.33",
+  "7,584.38",
+  "05 Mar",
+  "In the case",
+  "627.77",
+  "6,956.61",
+  "06 Mar",
+  "The powers of",
+  "534.08",
+  "6,422.53",
+  "07 Mar",
+  "Under a vigorous",
+  "32.38",
+  "6,390.15",
+  "08 Mar",
+  "In the government",
+  "13.24",
+  "6,403.39",
+  "09 Mar",
+  "The restraint on",
+  "872.29",
+  "7,275.68",
+  "10 Mar",
+  "In the first",
+  "203.41",
+  "7,072.27",
+  "11 Mar",
+  "What would the",
+  "499.81",
+  "6,572.46",
+  "12 Mar",
+  "The powers of",
+  "686.05",
+  "7,258.51",
+  "13 Mar",
+  "It is very",
+  "377.48",
+  "7,635.99",
+  "14 Mar",
+  "One thing at",
+  "171.39",
+  "7,807.38",
+  "15 Mar",
+  "An ambitious man",
+  "113.20",
+  "7,694.18",
+  "16 Mar",
+  "This view of",
+  "843.11",
+  "6,851.07",
+  "17 Mar",
+  "To state the",
+  "276.51",
+  "6,574.56",
+  "18 Mar",
+  "What would the",
+  "762.35",
+  "5,812.21",
+  "19 Mar",
+  "At present i",
+  "768.69",
+  "5,043.52",
+  "20 Mar",
+  "These are some",
+  "375.81",
+  "4,667.71",
+  "21 Mar",
+  "The propriety of",
+  "795.05",
+  "5,462.76",
+  "22 Mar",
+  "The maxims on",
+  "82.39",
+  "5,380.37",
+  "23 Mar",
+  "One thing at",
+  "701.71",
+  "4,678.66",
+  "24 Mar",
+  "These are some",
+  "336.62",
+  "5,015.28",
+  "25 Mar",
+  "Similar sentiments have",
+  "43.92",
+  "5,059.20",
+  "26 Mar",
+  "No person acquainted",
+  "535.90",
+  "4,523.30",
+  "27 Mar",
+  "But in the",
+  "155.89",
+  "4,367.41",
+  "28 Mar",
+  "In the case",
+  "694.62",
+  "3,672.79",
+  "29 Mar",
+  "The propriety of",
+  "212.80",
+  "3,459.99",
+  "30 Mar",
+  "The president may",
+  "321.18",
+  "3,781.17",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "11",
+  "1,666.59",
+  "Office",
+  "12",
+  "66.84",
+  "Software",
+  "12",
+  "1,561.87",
+  "Meals",
+  "3",
+  "1,580.10",
+  "Other",
+  "9",
+  "656.18",
+  "Fees",
+  "\"It is very probable,\" (says he(1)) \"that mankind would have been obliged at length to live constantly under the government of a single person, had they not contrived a kind of constitution that has all the internal advantages of a republican, together with the external force of a monarchical government. I mean a CONFEDERATE REPUBLIC.\"",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "1.70%",
+  "22.52",
+  "Transfer",
+  "1.89%",
+  "56.52",
+  "Exchange",
+  "1.53%",
+  "48.99",
+  "Late payment",
+  "1.54%",
+  "1.09"
+ ]
+}
