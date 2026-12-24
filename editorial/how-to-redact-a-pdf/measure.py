@@ -7,8 +7,9 @@ Places:
   title    the document title and other Info fields, and the XMP metadata
   bookmark the outline (bookmarks)
   comment  the text of annotations (comments, notes)
-  link     link targets (URIs)
-  anywhere the raw bytes: every string and every decompressed stream, in ASCII, UTF-16 and hex strings
+  link     link targets (/URI actions in any object of the file; link_on_page: those a page still lists)
+  anywhere the raw bytes: every literal and hex string (unescaped, UTF-16 decoded) in the file and in every Flate stream;
+           it can't read page text drawn in subset fonts (pdftotext covers that) or ASCII85/LZW streams
 Also: characters of other text kept (the rest of the letter), pages that hold text, file size.
 """
 import json
@@ -29,8 +30,8 @@ def norm(s):
 
 
 def tokens(sec):
-    # the name's distinctive part (also in the e-mail address) and the account digits
-    return {"name": "okonkwo", "account": norm(sec["account"])}
+    # the surname (also inside the e-mail address) and the account digits, both from secrets.json
+    return {"name": norm(sec["name"].split()[-1]), "account": norm(sec["account"])}
 
 
 def count_copies(text, tok):
@@ -44,15 +45,66 @@ def pdftotext(path):
 
 
 def revisions(path, tmp):
-    """Every earlier revision of the file: the bytes up to each %%EOF before the last."""
+    """Every earlier revision of the file: the bytes up to each %%EOF before the last that closes a revision (a startxref
+    just before it). A linearized file's first %%EOF closes its first-page section, not a revision, so it is skipped."""
     b = Path(path).read_bytes()
-    ends = [m.end() for m in re.finditer(rb"%%EOF[\r\n]*", b)]
+    ends = [m for m in re.finditer(rb"%%EOF[\r\n]*", b)]
+    linearized = b"/Linearized" in b[:2048]
     out = []
-    for i, e in enumerate(ends[:-1]):
+    for i, m in enumerate(ends[:-1]):
+        if not re.search(rb"startxref\s+\d+\s*$", b[max(0, m.start() - 64):m.start()]):
+            continue  # "%%EOF" inside a stream or a string
+        if linearized and i == 0:
+            continue
         p = Path(tmp) / f"rev{i}.pdf"
-        p.write_bytes(b[:e])
+        p.write_bytes(b[:m.end()])
         out.append(p)
     return out
+
+
+ESC = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f", b"(": b"(", b")": b")", b"\\": b"\\"}
+
+
+def literal_strings(c):
+    """The PDF literal strings in a chunk, unescaped: (...) with nested brackets, \\ddd octal and \\n-style escapes."""
+    out, i, n = [], 0, len(c)
+    while True:
+        i = c.find(b"(", i)
+        if i < 0:
+            return out
+        depth, j, buf = 1, i + 1, bytearray()
+        while j < n and depth:
+            ch = c[j:j + 1]
+            if ch == b"\\" and j + 1 < n:
+                nx = c[j + 1:j + 2]
+                oct_ = re.match(rb"[0-7]{1,3}", c[j + 1:j + 4])
+                if oct_:
+                    buf.append(int(oct_.group(), 8) & 0xFF)
+                    j += 1 + len(oct_.group())
+                    continue
+                if nx in b"\r\n":  # a line continuation
+                    j += 2 + (c[j + 1:j + 3] == b"\r\n")
+                    continue
+                buf += ESC.get(nx, nx)
+                j += 2
+                continue
+            if ch == b"(":
+                depth += 1
+            elif ch == b")":
+                depth -= 1
+                if not depth:
+                    break
+            buf += ch
+            j += 1
+        out.append(bytes(buf))
+        i = j + 1
+
+
+def decoded(sb):
+    """A PDF string's bytes as text: UTF-16 with a byte-order mark, otherwise byte by byte."""
+    if sb[:2] == b"\xfe\xff":
+        return sb[2:].decode("utf-16-be", "ignore")
+    return sb.decode("latin-1")
 
 
 def raw_hits(path, tok):
@@ -75,9 +127,8 @@ def raw_hits(path, tok):
                 hb = bytes.fromhex(re.sub(rb"\s", b"", h).decode())
             except ValueError:
                 continue
-            texts += [hb.decode("latin-1"), hb.decode("utf-16-be", "ignore")]
-        for s in re.findall(rb"\xfe\xff(?:[\x00-\xff][\x00-\xff])+?(?=\)|$)", c):  # UTF-16 literal strings
-            texts.append(s[2:].decode("utf-16-be", "ignore"))
+            texts.append(decoded(hb))
+        texts += [decoded(x) for x in literal_strings(c)]
     t = norm("\n".join(texts))
     return {k: t.count(v) for k, v in tok.items()}
 
@@ -102,7 +153,11 @@ def measure(path, tok, other_words, tmp):
         notes += [a.info.get("content", "") + " " + a.info.get("title", "") for a in page.annots()]
         links += [l.get("uri", "") or "" for l in page.get_links()]
     res["comment"] = count_copies(" ".join(notes), tok)
-    res["link"] = count_copies(" ".join(links), tok)
+    # link targets: every object in the file that holds a /URI action, whether or not a page still lists it (a link a
+    # redaction took off the page can stay in the file, kept alive by the tagged PDF's structure tree)
+    uris = [doc.xref_object(x, compressed=True) for x in range(1, doc.xref_length())]
+    res["link"] = count_copies(" ".join(o for o in uris if "/URI" in o), tok)
+    res["link_on_page"] = count_copies(" ".join(links), tok)
     res["anywhere"] = raw_hits(path, tok)
     words = set(re.findall(r"[a-z]{4,}", text.lower()))
     res["other_words_kept"] = round(len(words & other_words) / len(other_words), 3)
@@ -120,6 +175,7 @@ def main(corpus, out):
     tmp = out / "tmp"
     tmp.mkdir(exist_ok=True)
     rows = [measure(p, tok, other, tmp) for p in sorted(out.glob("[0-9][0-9]-*.pdf"))]
+    visible = sum(measure(corpus / "original.pdf", tok, other, tmp)["copy"].values())
     (out / "results.json").write_text(json.dumps(rows, indent=1))
     cols = ["copy", "earlier", "title", "bookmark", "comment", "link", "anywhere"]
     print("| file | " + " | ".join(cols) + " | other words kept | KB |")
@@ -128,9 +184,9 @@ def main(corpus, out):
         for c in cols:
             v = r[c]
             if c == "earlier":
-                cells.append("–" if not v else ("yes " + str(max(sum(x.values()) for x in v)) if any(any_hit(x) for x in v) else "no"))
+                cells.append("–" if not v else (f"yes {max(sum(x.values()) for x in v)}/{visible}" if any(any_hit(x) for x in v) else "no"))
             elif c == "copy":
-                cells.append(f"{sum(v.values())}/6")
+                cells.append(f"{sum(v.values())}/{visible}")
             else:
                 cells.append("yes" if any_hit(v) else "no")
         print(f"| {r['file']} | " + " | ".join(cells) + f" | {r['other_words_kept']:.0%} | {r['bytes'] / 1024:.0f} |")

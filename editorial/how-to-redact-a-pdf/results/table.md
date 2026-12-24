@@ -7,7 +7,7 @@
 | 05-print-to-pdf-cairo.pdf | 6/6 | – | no | no | no | no | yes | 100% | 53 |
 | 06-print-to-pdf-ghostscript.pdf | 6/6 | – | yes | yes | no | no | yes | 100% | 28 |
 | 07-print-as-image.pdf | 0/6 | – | no | no | no | no | no | 0% | 190 |
-| 08-redact-tool.pdf | 0/6 | – | yes | yes | yes | no | yes | 100% | 35 |
-| 09-redact-tool-incremental-save.pdf | 0/6 | yes 6 | yes | yes | yes | no | yes | 100% | 55 |
-| 10-redact-tool-and-sanitise.pdf | 0/6 | – | no | yes | yes | no | yes | 100% | 29 |
+| 08-redact-tool.pdf | 0/6 | – | yes | yes | yes | yes | yes | 100% | 35 |
+| 09-redact-tool-incremental-save.pdf | 0/6 | yes 6/6 | yes | yes | yes | yes | yes | 100% | 55 |
+| 10-redact-tool-and-sanitise.pdf | 0/6 | – | no | yes | yes | yes | yes | 100% | 29 |
 | 11-buffermint-redact-pdf.pdf | 0/6 | – | no | no | no | no | no | 0% | 243 |

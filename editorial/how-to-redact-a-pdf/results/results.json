@@ -23,9 +23,13 @@
    "name": 1,
    "account": 0
   },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -55,9 +59,13 @@
    "name": 1,
    "account": 0
   },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -87,9 +95,13 @@
    "name": 1,
    "account": 0
   },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -119,9 +131,13 @@
    "name": 1,
    "account": 0
   },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -151,9 +167,13 @@
    "name": 1,
    "account": 0
   },
+  "link_on_page": {
+   "name": 1,
+   "account": 0
+  },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -161,7 +181,7 @@
  },
  {
   "file": "05-print-to-pdf-cairo.pdf",
-  "bytes": 53791,
+  "bytes": 53793,
   "copy": {
    "name": 4,
    "account": 2
@@ -183,9 +203,13 @@
    "name": 0,
    "account": 0
   },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
   "anywhere": {
-   "name": 3,
-   "account": 2
+   "name": 7,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -193,7 +217,7 @@
  },
  {
   "file": "06-print-to-pdf-ghostscript.pdf",
-  "bytes": 28352,
+  "bytes": 28353,
   "copy": {
    "name": 4,
    "account": 2
@@ -215,9 +239,13 @@
    "name": 0,
    "account": 0
   },
+  "link_on_page": {
+   "name": 0,
+   "account": 0
+  },
   "anywhere": {
-   "name": 1,
-   "account": 1
+   "name": 4,
+   "account": 3
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -225,7 +253,7 @@
  },
  {
   "file": "07-print-as-image.pdf",
-  "bytes": 194716,
+  "bytes": 194713,
   "copy": {
    "name": 0,
    "account": 0
@@ -244,6 +272,10 @@
    "account": 0
   },
   "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
    "name": 0,
    "account": 0
   },
@@ -276,12 +308,16 @@
    "account": 1
   },
   "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
    "name": 0,
    "account": 0
   },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -313,12 +349,16 @@
    "account": 1
   },
   "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
    "name": 0,
    "account": 0
   },
   "anywhere": {
-   "name": 4,
-   "account": 3
+   "name": 6,
+   "account": 4
   },
   "other_words_kept": 1.0,
   "pages_with_text": 2,
@@ -345,11 +385,15 @@
    "account": 1
   },
   "link": {
+   "name": 1,
+   "account": 0
+  },
+  "link_on_page": {
    "name": 0,
    "account": 0
   },
   "anywhere": {
-   "name": 2,
+   "name": 3,
    "account": 1
   },
   "other_words_kept": 1.0,
@@ -377,6 +421,10 @@
    "account": 0
   },
   "link": {
+   "name": 0,
+   "account": 0
+  },
+  "link_on_page": {
    "name": 0,
    "account": 0
   },

@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: How to redact a PDF: we tested 11 methods for leftovers (3 to fix)",
-  "created_at": "2026-12-24T19:07:58.524Z",
+  "created_at": "2026-12-24T19:12:26.796Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "4920baaa96180ec4193557fabb526155",
-    "checked_at": "2026-12-24T19:07:58.523Z",
+    "content_md5": "bc906c16a7fb8fd79fe9d5770d93f58e",
+    "checked_at": "2026-12-24T19:12:26.795Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf (www.ca7.uscourts.gov/robots.txt disallows /assets/pdf/nsa-redact.pdf)",

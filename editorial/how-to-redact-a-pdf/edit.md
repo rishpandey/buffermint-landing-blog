@@ -25,3 +25,10 @@ Last run 2026-12-25: SEO score 94, 0 failed (warnings: 21 words per sentence on 
 
 ## After the check
 13. The results table had 9 columns and overflowed a phone screen (tests/post-tables). Folded title, bookmark, comment and link into one "Hidden" column that names what was left, and the earlier-version result into the Copies cell of its row; shortened the method names and said in a line under the table which rows started from which file.
+
+## After the code review (2026-12-25)
+14. The link: the first measure read links only from the pages, so it missed that the redaction tool left the link object (with the e-mail address) in the file through the tagged PDF's structure tree. The measure now reads every object; the table, the bullets and the real-redaction section say the link stayed, as an orphan, in all three redaction-tool files.
+15. "no copy, search or raw-byte scan found…": the raw scan can't read page text in subset fonts, so it proved nothing there; now "neither a copy and paste nor a text search", and "How we tested" says what the raw scan can't see.
+16. "On 25 December 2026" in a post dated 20 December: now "In December 2026".
+17. "written in a word processor": the letter was generated with python-docx; now "generated as a Word file".
+18. Ghostscript: said it dropped the comment and link because of the setting we gave it (draw annotations into the page), not by itself.

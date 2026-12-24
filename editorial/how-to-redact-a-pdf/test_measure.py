@@ -20,7 +20,7 @@ try:
 except ImportError:
     pymupdf = None
 
-TOK = {"name": "okonkwo", "account": "441722906631"}
+TOK = {"name": "okonkwo", "account": "441722906631"}  # tokens() gives "okonkwovale"; the shorter one is enough here
 
 
 class Helpers(unittest.TestCase):
@@ -31,12 +31,37 @@ class Helpers(unittest.TestCase):
     def test_earlier_revisions_are_cut_at_each_earlier_eof(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / "a.pdf"
-            f.write_bytes(b"%PDF-1.7\nfirst\n%%EOF\nsecond\n%%EOF\n")
+            f.write_bytes(b"%PDF-1.7\nfirst\nstartxref\n9\n%%EOF\nsecond\nstartxref\n30\n%%EOF\n")
             revs = measure.revisions(f, t)
             self.assertEqual(len(revs), 1)
-            self.assertEqual(revs[0].read_bytes(), b"%PDF-1.7\nfirst\n%%EOF\n")
+            self.assertEqual(revs[0].read_bytes(), b"%PDF-1.7\nfirst\nstartxref\n9\n%%EOF\n")
             f.write_bytes(b"%PDF-1.7\nonly\n%%EOF\n")
             self.assertEqual(measure.revisions(f, t), [])
+
+    def test_an_eof_inside_a_stream_or_a_linearized_first_section_is_no_revision(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "a.pdf"
+            f.write_bytes(b"%PDF-1.7\nstream\n%%EOF\nendstream\nstartxref\n9\n%%EOF\n")
+            self.assertEqual(measure.revisions(f, t), [])
+            f.write_bytes(b"%PDF-1.7\n1 0 obj <</Linearized 1>> endobj\nstartxref\n0\n%%EOF\nrest\nstartxref\n9\n%%EOF\n")
+            self.assertEqual(measure.revisions(f, t), [])
+
+    def test_literal_strings_are_unescaped(self):
+        title = "\ufeffOkonkwo".encode("utf-16-be")
+        octal = b"".join(b"\\%03o" % x for x in title)
+        got = measure.literal_strings(b"<</Title (" + octal + b") /A (a\\(b\\) (c) \\\\d\\n)>>")
+        self.assertEqual(measure.decoded(got[0]), "Okonkwo")
+        self.assertEqual(got[1], b"a(b) (c) \\d\n")
+
+    def test_raw_scan_finds_an_octal_escaped_utf16_title(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "c.pdf"
+            title = "\ufeff4417-2290-6631 Okonkwo".encode("utf-16-be")
+            f.write_bytes(b"1 0 obj <</Title (" + b"".join(b"\\%03o" % x for x in title) + b")>> endobj\n")
+            self.assertEqual(measure.raw_hits(f, TOK), {"name": 1, "account": 1})
+
+    def test_tokens_come_from_the_secrets(self):
+        self.assertEqual(measure.tokens({"name": "Jo Smith-Ng", "account": "12-34"}), {"name": "smithng", "account": "1234"})
 
     def test_raw_scan_reads_compressed_streams_hex_and_utf16(self):
         with tempfile.TemporaryDirectory() as t:

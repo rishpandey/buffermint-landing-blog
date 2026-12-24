@@ -16,13 +16,13 @@ To find out how to redact a PDF so the hidden text is really gone, we wrote a tw
 
 - **Black boxes, black highlight and white text hid nothing.** In all four ways of covering the text, select-all and paste gave back every one of the 6 visible copies.
 - **"Print to PDF" didn't help.** Both print engines we tried kept all 6 copies as copyable text under the boxes.
-- **A real redaction tool removed the page text, but not the rest.** The name and number were still in the document title, the bookmark and a reviewer's comment. Its sanitise step cleared the title and left the other two.
+- **A real redaction tool removed the page text, but not the rest.** The name and number were still in the document title, the bookmark and a reviewer's comment, and the e-mail address was still in the file as a link target. Its sanitise step cleared the title and left the other three.
 - **An incremental save undid everything.** Redacted and then saved over the same file, the letter still held the whole original one revision back, and cutting the file at its first end marker gave it back.
 - **Only flattening the pages to images left the secrets nowhere in the file,** and it cost every other word on those pages, which could no longer be searched or copied.
 
 ## What we tested
 
-The letter is fictional: a reply to a complaint, written in a word processor and exported to PDF with LibreOffice's ordinary PDF export. The secrets show 6 times on the pages: the heading, the greeting, the account number twice, the e-mail address and the name again on page 2.
+The letter is fictional: a reply to a complaint, generated as a Word file (.docx) and exported to PDF with LibreOffice's ordinary PDF export. The secrets show 6 times on the pages: the heading, the greeting, the account number twice, the e-mail address and the name again on page 2.
 
 They also sit in 4 places you don't see on the page. We put them there the way people do while writing, and the PDF export carried all four into the file without asking:
 
@@ -46,12 +46,12 @@ Every method covered the same 6 visible copies. Then a script looked for the nam
 | Print to PDF (cairo) | 6/6 | none | 100% | 53 KB |
 | Print to PDF (Ghostscript) | 6/6 | title, bookmark | 100% | 28 KB |
 | Print as image | 0/6 | none | 0% | 190 KB |
-| Redaction tool, new file | 0/6 | title, bookmark, comment | 100% | 35 KB |
-| Redaction tool, saved over the file | 0/6, but 6/6 in the earlier version | title, bookmark, comment | 100% | 55 KB |
-| Redaction tool and sanitise | 0/6 | bookmark, comment | 100% | 29 KB |
+| Redaction tool, new file | 0/6 | all 4 | 100% | 35 KB |
+| Redaction tool, saved over the file | 0/6, but 6/6 in the earlier version | all 4 | 100% | 55 KB |
+| Redaction tool and sanitise | 0/6 | bookmark, comment, link | 100% | 29 KB |
 | Our [Redact PDF](/tools/pdf/redact-pdf/) tool | 0/6 | none | 0% | 243 KB |
 
-The highlight and white text were set in the word processor before export; the print and image rows started from the rectangle annotation. The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the files and scripts are linked below, so anyone can run the same check on those.
+The highlight and white text were set in the Word file before export; the print and image rows started from the rectangle annotation. The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the files and scripts are linked below, so anyone can run the same check on those.
 
 ## A box only covers the text
 
@@ -61,15 +61,17 @@ A black rectangle, a black highlight and white type all change what the page loo
 
 Printing to a new PDF is often suggested as the free way to make a box permanent. It does draw the box into the page, so it can't be clicked away. But a PDF printer keeps text as text, so the account number was still under the box in both engines, 6 copies out of 6.
 
-What the two engines did to the hidden places differed. The cairo engine dropped the title, bookmark, comment and link; Ghostscript dropped the comment and link but kept the title and the bookmark. So the result depends on which print driver your computer happens to use, and neither of ours removed the page text.
+What the two engines did to the hidden places differed. The cairo engine dropped the title, bookmark, comment and link; Ghostscript, told to draw annotations into the page as a printer does, dropped the comment and link objects with that setting, but kept the title and the bookmark. So the result depends on which print driver your computer happens to use, and neither of ours removed the page text.
 
 ## A real redaction tool cleans the page, not the file
 
-A proper redaction tool removes the letters under each box from the page itself. PyMuPDF's did: no copy, search or raw-byte scan found any of the 6 visible copies afterwards.
+A proper redaction tool removes the letters under each box from the page itself. PyMuPDF's did: neither a copy and paste nor a text search found any of the 6 visible copies afterwards.
 
-But the tool works on what is drawn on the page. The title, the bookmark and the comment are stored elsewhere in the file, so the name and account number were all still there, one click away in the reader's Properties, Bookmarks and Comments panels. The link was the only hidden place that went, because it sat under a box; the comment's note icon sat two lines lower, outside every box.
+But the tool works on what is drawn on the page. The title, the bookmark and the comment are stored elsewhere in the file, so the name and account number were all still there, one click away in the reader's Properties, Bookmarks and Comments panels. The comment's note icon sat two lines lower, outside every box.
 
-Its sanitise step, which clears metadata, links and hidden text, removed the title too. The bookmark and the comment survived it. Adobe's own [guide to redacting](https://www.adobe.com/acrobat/resources/how-to-redact-a-pdf.html) tells Acrobat users to keep the sanitise option on and to run Remove Hidden Information, which it says covers metadata, comments and attachments. PyMuPDF's sanitise step skipped the bookmarks and comments, so check what any such step took out.
+The link was subtler. It sat under a box, and the tool took it off the page, so nothing on the page could be clicked. But the PDF was tagged for accessibility, and its tag for the link still pointed at the link object, so the object, with the e-mail address as its target, stayed in the file.
+
+Its sanitise step, which clears metadata, links and hidden text, removed the title too. The bookmark, the comment and the orphaned link survived it. Adobe's own [guide to redacting](https://www.adobe.com/acrobat/resources/how-to-redact-a-pdf.html) tells Acrobat users to keep the sanitise option on and to run Remove Hidden Information, which it says covers metadata, comments and attachments. PyMuPDF's sanitise step skipped the bookmarks, the comments and the orphaned link, so check what any such step took out.
 
 One more trace stays even after a clean redaction. The words after the account number didn't move: they still started 86 points to the right of the word before it, exactly the width of the number plus two spaces.
 
@@ -91,7 +93,7 @@ On a long document where only one page needs a redaction, our tool keeps the oth
 
 1. **Fix the source if you have it.** Replace the name or number with "[REDACTED]" in the original document, including the document title and comments, then make the PDF.
 2. **Use a tool that removes the text,** not one that draws shapes. If you are not sure which kind you have, assume it draws shapes.
-3. **Search the hidden places.** Open the PDF's properties, the bookmarks panel and the comments list and look for the name; delete the comments and bookmarks that hold it, and clear the title with a sanitise step or a [metadata cleaner](/tools/pdf/pdf-metadata/).
+3. **Search the hidden places.** Open the PDF's properties, the bookmarks panel and the comments list and look for the name, and remember that a link's target can stay after its text is gone; delete the comments and bookmarks that hold it, and clear the title with a sanitise step or a [metadata cleaner](/tools/pdf/pdf-metadata/).
 4. **Save as a new file,** never over the one you redacted.
 5. **Check the result.** Select all, copy and paste into a text editor, or run it through [PDF to text](/tools/pdf/pdf-to-text/), and search for the secret. Our test script, linked below, does all seven checks at once.
 6. **When it must be certain, flatten.** Accept that the redacted pages lose their searchable text.
@@ -100,11 +102,11 @@ If the file is private, the tool you redact with shouldn't keep a copy; we teste
 
 ## How we tested
 
-On 25 December 2026, on a Linux server (Ubuntu 26.04). We wrote the letter with python-docx 1.2.0 in Liberation Serif 12 pt and exported it with LibreOffice 26.2.6.3, comments and bookmarks on. Boxes were placed with PyMuPDF 2.3's text search, 1 point larger than the text on each side.
+In December 2026, on a Linux server (Ubuntu 26.04). We generated the letter with python-docx 1.2.0 in Liberation Serif 12 pt and exported it with LibreOffice 26.2.6.3, comments and bookmarks on. Boxes were placed with PyMuPDF 2.3's text search, 1 point larger than the text on each side.
 
 The two "print" engines were poppler 26.01's pdftocairo and Ghostscript 10.06.0's PDF writer. Print as image rendered each page at 150 dpi. The redaction tool was PyMuPDF 2.3's redaction, saved fully, saved incrementally, and with its scrub step. Our own tool ran as live on buffermint.com, in headless Chromium, using its search for the name plus its e-mail and long-number patterns at the default 150 dpi.
 
-The check used pdftotext from poppler 26.01 for the text, PyMuPDF for the metadata, bookmarks, comments and links, and a scan of every string and decompressed stream in the raw file. Earlier versions were tested by cutting the file at each earlier end-of-file marker.
+The check used pdftotext from poppler 26.01 for the page text, PyMuPDF for the metadata, bookmarks, comments and every link object in the file, and a scan of every string in the raw file and its compressed streams (that scan can't read page text drawn in embedded font subsets, which is what pdftotext is for). Earlier versions were tested by cutting the file at each earlier end-of-file marker.
 
 Limits: one letter, one font, one export path. Acrobat, Preview and Word may do better or worse at each step; the method is what carries over. The scripts, the test letter and the results are in our [blog repository](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-to-redact-a-pdf).
 
