@@ -23,7 +23,7 @@ Measures, each a share from 0 to 1 unless noted:
   boxes      count of text boxes and frames (positioned text a user has to drag, not type into)
 """
 import difflib, json, os, re, sys, zipfile
-from lxml import etree
+import xml.etree.ElementTree as etree  # standard library only, so the repo's check can run the tests
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 NS = {'w': W, 'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
@@ -47,8 +47,10 @@ class Docx:
         self.z = z
         self.doc = etree.fromstring(z.read('word/document.xml'))
         # a drawing is stored twice (mc:Choice for Word 2010+, mc:Fallback VML for older readers): count it once
+        parent = {c: p for p in self.doc.iter() for c in p}
         for fb in self.doc.findall('.//{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback'):
-            fb.getparent().remove(fb)
+            parent[fb].remove(fb)
+        self.parent = {c: p for p in self.doc.iter() for c in p}
         self.styles = {}
         if 'word/styles.xml' in z.namelist():
             st = etree.fromstring(z.read('word/styles.xml'))
@@ -79,11 +81,11 @@ class Docx:
     def _sz(e):
         return int(e.get(q('val'))) / 2 if e is not None and e.get(q('val')) else None
 
-    @staticmethod
-    def _owner(t):
-        e = t.getparent()
+    def _owner(self, t):
+        # the nearest enclosing paragraph (a text box's paragraphs sit inside the anchor paragraph's run)
+        e = self.parent.get(t)
         while e is not None and e.tag != q('p'):
-            e = e.getparent()
+            e = self.parent.get(e)
         return e
 
     def style(self, p):

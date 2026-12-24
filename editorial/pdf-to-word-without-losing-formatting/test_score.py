@@ -1,19 +1,60 @@
 #!/usr/bin/env python3
-"""Tests for score.py: build small .docx files with known contents and check what each measure finds.
+"""Tests for score.py: write small .docx files with known contents and check what each measure finds.
 
-Run: python -m unittest test_score.py   (needs python-docx and lxml, as score.py does)
+Standard library only (the repo's check runs every editorial test_*.py with `python3 -I`).
+Run: python3 test_score.py
 """
-import os, re, shutil, tempfile, unittest, zipfile
+import os, shutil, sys, tempfile, unittest, zipfile
 
-from docx import Document
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from score import score
 
 URL = 'https://example.org/x'
 P1 = 'The first paragraph of the test has enough words in it to check that it comes back whole.'
 P2 = 'A second paragraph follows with a few more words so that the order can be measured too.'
+NSDECL = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+          'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
+          'xmlns:v="urn:schemas-microsoft-com:vml"')
+STYLES = (f'<w:styles {NSDECL}>'
+          '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style>'
+          '<w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/></w:style>'
+          '</w:styles>')
+HL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink'
+
+
+def para(text, style=None, num=False, bold=None):
+    ppr = ''
+    if style or num:
+        ppr = '<w:pPr>' + (f'<w:pStyle w:val="{style}"/>' if style else '') + ('<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>' if num else '') + '</w:pPr>'
+    if bold:
+        a, b = text.split(bold, 1)
+        runs = f'<w:r><w:t xml:space="preserve">{a}</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>{bold}</w:t></w:r><w:r><w:t xml:space="preserve">{b}</w:t></w:r>'
+    else:
+        runs = f'<w:r><w:t xml:space="preserve">{text}</w:t></w:r>'
+    return f'<w:p>{ppr}{runs}</w:p>'
+
+
+def table(rows):
+    return '<w:tbl>' + ''.join('<w:tr>' + ''.join(f'<w:tc><w:p><w:r><w:t>{c}</w:t></w:r></w:p></w:tc>' for c in r) + '</w:tr>' for r in rows) + '</w:tbl>'
+
+
+def write_docx(path, body, header=None, footer_page=False, link=False):
+    rels = ['<Relationship Id="rS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>']
+    parts = {'word/styles.xml': STYLES}
+    if link:
+        rels.append(f'<Relationship Id="rL" Type="{HL}" Target="{URL}" TargetMode="External"/>')
+    if header:
+        parts['word/header1.xml'] = f'<w:hdr {NSDECL}>{para(header)}</w:hdr>'
+    if footer_page:
+        parts['word/footer1.xml'] = (f'<w:ftr {NSDECL}><w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                                     '<w:r><w:instrText>PAGE</w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>')
+    parts['word/document.xml'] = f'<w:document {NSDECL}><w:body>{body}</w:body></w:document>'
+    parts['word/_rels/document.xml.rels'] = ('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                                             + ''.join(rels) + '</Relationships>')
+    with zipfile.ZipFile(path, 'w') as z:
+        for n, b in parts.items():
+            z.writestr(n, b)
 
 
 def truth(**kw):
@@ -26,47 +67,6 @@ def truth(**kw):
     return t
 
 
-def good_docx(path):
-    """A Word file that keeps everything: heading style, bold run, list style, table, link, header, PAGE field."""
-    d = Document()
-    d.sections[0].header.paragraphs[0].text = 'Running head'
-    fp = d.sections[0].footer.paragraphs[0]
-    for kind, txt in [('begin', None), (None, 'PAGE'), ('end', None)]:
-        r = OxmlElement('w:r')
-        if kind:
-            f = OxmlElement('w:fldChar'); f.set(qn('w:fldCharType'), kind); r.append(f)
-        else:
-            it = OxmlElement('w:instrText'); it.text = txt; r.append(it)
-        fp._p.append(r)
-    d.add_heading('Scope', 1)
-    p = d.add_paragraph('The '); p.add_run('first paragraph of').bold = True
-    p.add_run(' the test has enough words in it to check that it comes back whole.')
-    d.add_paragraph(P2)
-    d.add_paragraph('One item here', style='List Bullet')
-    t = d.add_table(rows=2, cols=2)
-    for i, row in enumerate([['A', 'B'], ['1', '2']]):
-        for j, v in enumerate(row):
-            t.cell(i, j).text = v
-    p = d.add_paragraph()
-    rid = p.part.relate_to(URL, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True)
-    h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
-    r = OxmlElement('w:r'); tt = OxmlElement('w:t'); tt.text = 'link'; r.append(tt); h.append(r); p._p.append(h)
-    d.save(path)
-
-
-def flat_docx(path):
-    """What a weak conversion looks like: heading run into the paragraph, lines split, typed bullet, header in the body."""
-    d = Document()
-    d.add_paragraph('Running head')
-    cut = P1.index(' has ')
-    d.add_paragraph('Scope ' + P1[:cut])
-    d.add_paragraph(P1[cut + 1:])
-    d.add_paragraph(P2)
-    d.add_paragraph('• One item here')
-    d.add_paragraph('A B 1 2')
-    d.save(path)
-
-
 class ScoreTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -75,7 +75,12 @@ class ScoreTest(unittest.TestCase):
         shutil.rmtree(self.dir)
 
     def test_a_faithful_docx_scores_full_marks(self):
-        f = os.path.join(self.dir, 'good.docx'); good_docx(f)
+        """Heading style, bold run, list numbering, table, link, header part and PAGE field: everything kept."""
+        f = os.path.join(self.dir, 'good.docx')
+        body = (para('Scope', style='Heading1') + para(P1, bold='first paragraph of') + para(P2)
+                + para('One item here', style='ListBullet', num=True) + table([['A', 'B'], ['1', '2']])
+                + '<w:p><w:hyperlink r:id="rL"><w:r><w:t>link</w:t></w:r></w:hyperlink></w:p>')
+        write_docx(f, body, header='Running head', footer_page=True, link=True)
         r = score(truth(), f)
         for k in ['words_recall', 'paragraphs', 'headings', 'headings_own_line', 'bold', 'list_items_own_line', 'lists',
                   'tables', 'links', 'header', 'page_numbers']:
@@ -85,7 +90,12 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r['boxes'], 0)
 
     def test_a_flattened_docx_loses_structure_but_keeps_words(self):
-        f = os.path.join(self.dir, 'flat.docx'); flat_docx(f)
+        """What a weak conversion looks like: header in the body, heading run into the text, lines split, typed bullet."""
+        f = os.path.join(self.dir, 'flat.docx')
+        cut = P1.index(' has ')
+        body = (para('Running head') + para('Scope ' + P1[:cut]) + para(P1[cut + 1:]) + para(P2)
+                + para('• One item here') + para('A B 1 2'))
+        write_docx(f, body)
         r = score(truth(), f)
         self.assertEqual(r['words_recall'], 1)
         self.assertLess(r['words_precision'], 1)        # the header's words are extra body text
@@ -102,25 +112,29 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r['links'], 0)
 
     def test_text_box_fallback_copies_are_counted_once(self):
-        f = os.path.join(self.dir, 'box.docx'); Document().save(f)
-        W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
-        box = lambda: (f'<w:txbxContent><w:p><w:r><w:t>{P1}</w:t></w:r></w:p></w:txbxContent>')
-        alt = ('<w:p><w:r><mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">'
-               f'<mc:Choice Requires="wps"><w:drawing><wps:txbx xmlns:wps="x">{box()}</wps:txbx></w:drawing></mc:Choice>'
-               f'<mc:Fallback><w:pict><v:textbox xmlns:v="urn:schemas-microsoft-com:vml">{box()}</v:textbox></w:pict></mc:Fallback>'
-               '</mc:AlternateContent></w:r></w:p>')
-        src = zipfile.ZipFile(f); parts = {n: src.read(n) for n in src.namelist()}; src.close()
-        xml = parts['word/document.xml'].decode()
-        parts['word/document.xml'] = re.sub(r'(<w:body>)', r'\1' + alt, xml, count=1).encode()
-        with zipfile.ZipFile(f, 'w') as z:
-            for n, b in parts.items():
-                z.writestr(n, b)
+        f = os.path.join(self.dir, 'box.docx')
+        box = f'<w:txbxContent><w:p><w:r><w:t>{P1}</w:t></w:r></w:p></w:txbxContent>'
+        body = ('<w:p><w:r><mc:AlternateContent>'
+                f'<mc:Choice Requires="wps"><w:drawing>{box}</w:drawing></mc:Choice>'
+                f'<mc:Fallback><w:pict><v:textbox>{box}</v:textbox></w:pict></mc:Fallback>'
+                '</mc:AlternateContent></w:r></w:p>')
+        write_docx(f, body)
         r = score(truth(paragraphs=[P1], body_order=[P1], headings=[], bold=[], bullets=[], tables=[], links=[],
                         header=None, footer_page_numbers=False), f)
         self.assertEqual(r['boxes'], 1)
         self.assertEqual(r['words_recall'], 1)
         self.assertEqual(r['words_precision'], 1)       # not 0.5: the fallback copy is dropped
         self.assertEqual(r['paragraphs'], 1)
+
+    def test_a_bold_style_counts_and_an_explicit_off_does_not(self):
+        """A run is bold through <w:b/>, but <w:b w:val="0"/> (what pdf2docx writes for faux bold) is not bold."""
+        f = os.path.join(self.dir, 'b.docx')
+        body = ('<w:p><w:r><w:rPr><w:b w:val="0"/></w:rPr><w:t xml:space="preserve">The first paragraph of </w:t></w:r>'
+                '<w:r><w:t>the test.</w:t></w:r></w:p>')
+        write_docx(f, body)
+        r = score(truth(paragraphs=[], body_order=['The first paragraph of the test.'], headings=[], bullets=[],
+                        tables=[], links=[], header=None, footer_page_numbers=False), f)
+        self.assertEqual(r['bold'], 0)
 
 
 if __name__ == '__main__':
