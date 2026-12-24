@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: PDF to Word without losing formatting: 3 converters scored (6 to fix)",
-  "created_at": "2026-12-24T15:11:24.274Z",
+  "created_at": "2026-12-24T15:42:00.162Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "30fcb99f5ad7b40fc43940d66cc2fa2e",
-    "checked_at": "2026-12-24T15:11:24.274Z",
+    "content_md5": "59a2f6f386bb888df5805096202a7b5f",
+    "checked_at": "2026-12-24T15:42:00.161Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/pdf-to-word-without-losing-formatting)",
@@ -160,9 +160,9 @@
       },
       {
         "kind": "number",
-        "text": "- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub.",
+        "text": "- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library with about 3,500 stars on GitHub (as of December 2026).",
         "numbers": [
-          "3,600"
+          "3,500"
         ],
         "cues": [],
         "links": [],
@@ -236,7 +236,7 @@
         "source": "ours: results.json `words_recall`"
       },
       {
-        "finding": "Unsupported claim (3,600): add a source link or put it in the facts sheet: \"- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library\"",
+        "finding": "Unsupported claim (3,500): add a source link or put it in the facts sheet: \"- LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx. - pdf2docx 0.5.13, an open-source Python library\"",
         "kind": "blocker",
         "claim": "57",
         "source": "https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/"
