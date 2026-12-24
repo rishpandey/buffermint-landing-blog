@@ -398,7 +398,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://www.mnd.uscourts.gov/sites/mnd/files/Best_Practices-Redaction_of_Information.pdf *(read 2026-10-31: names white text and word-processor black boxes as methods not to use)*, https://daringfireball.net/linked/2025/12/23/trump-doj-pdf-redactions (found 2026-10-31; accounts of this incident conflict, so use it only if a primary source settles it), https://www.dccourts.gov/sites/default/files/COA-efiling-cases-online-PDFs/Tips%20for%20Redacting%20Briefs.pdf (found 2026-10-31), https://helpx.adobe.com/acrobat/using/removing-sensitive-content-pdfs.html (403 to our fetcher, open in a browser).
 - **Internal links:** /tools/pdf/redact-pdf/, /tools/pdf/pdf-metadata/, /tools/pdf/flatten-pdf/, /articles/are-online-pdf-converters-safe.
 - **Bar:** cares ✓ (`how to redact a pdf` level 4) · evergreen ✓ · own research ✓ (four methods tested with pdftotext and qpdf) · new ✓ (which methods leave the text recoverable, shown).
-- **Status:** todo
+- **Status:** writing (lane t-20261224-blog-post, 2026-12-25)
 
 ### 35. UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included · `next`
 - **Keyword:** `uuid v7` (level 4; HN 69; Wikipedia "Universally unique identifier" 31,225/mo). Also `uuid generator` (level 5; HN 18), `uuid vs ulid` (level 4). Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).
