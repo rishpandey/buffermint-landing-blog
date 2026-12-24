@@ -40,6 +40,7 @@ CATEGORIES = [
     ('embedded objects', r'^(xl|word)/embeddings/'),
     ('embedded fonts', r'^word/fonts/'),
     ('pivot cache', r'^xl/pivotcache/'),
+    ('data model', r'^xl/model/'),  # the Power Pivot data model (item.data), a compressed copy of the source data
     ('sheet data', r'^xl/worksheets/sheet[^/]*\.xml$'),
     ('shared strings', r'^xl/sharedstrings\.xml$'),
     ('styles', r'^(xl|word)/styles\.xml$|^word/styleswitheffects\.xml$|^word/stylesWithEffects\.xml$'),
@@ -192,10 +193,18 @@ def docx_details(zf, names):
         x = doc if src == 'word/document.xml' else zf.read(src)
         for block in re.findall(rb'<w:drawing>.*?</w:drawing>', x, re.S):
             ext = re.search(rb'<wp:extent cx="(\d+)" cy="(\d+)"', block)
+            # a cropped picture (a:srcRect, in 1/1000 of a percent per side) shows only part of its pixels in
+            # the extent: scale the extent up to the whole picture's size on the page
+            crop = re.search(rb'<a:srcRect\b([^>]*)/?>', block)
+            fx = fy = 1.0
+            if crop:
+                side = {k.decode(): int(v) for k, v in re.findall(rb'\b([ltrb])="(-?\d+)"', crop[1])}
+                fx = max(0.01, 1 - (side.get('l', 0) + side.get('r', 0)) / 100000)
+                fy = max(0.01, 1 - (side.get('t', 0) + side.get('b', 0)) / 100000)
             for rid in re.findall(rb'r:embed="([^"]+)"', block):
                 tgt = rels.get((src, rid.decode()))
                 if ext and tgt:
-                    cx, cy = int(ext[1]), int(ext[2])
+                    cx, cy = round(int(ext[1]) / fx), round(int(ext[2]) / fy)
                     prev = shown.get(tgt)
                     if not prev or cx > prev[0]:  # the largest place it is shown
                         shown[tgt] = (cx, cy)
@@ -238,6 +247,8 @@ def shrink_image(name, data, shown):
     except Exception:  # noqa: BLE001
         return None
     fmt = im.format
+    if getattr(im, 'n_frames', 1) > 1:  # an animated GIF or multi-page TIFF would keep only its first frame
+        return None
     w, h = im.size
     if shown and shown[0] > 0 and shown[1] > 0:
         tw = round(TARGET_PPI * shown[0] / EMU_PER_INCH); th = round(TARGET_PPI * shown[1] / EMU_PER_INCH)
@@ -265,13 +276,26 @@ def shrink_image(name, data, shown):
 
 
 class Sink:
-    """A write-only stream that only counts bytes (ZipFile treats it as unseekable)."""
+    """A seekable stream that keeps no bytes, only the size of what was written. Seekable, so ZipFile writes
+    a plain ZIP (sizes patched into each local header) with no data descriptors or zip64 extras: the same
+    bytes rezip.py writes to a real file."""
     def __init__(self):
-        self.n = 0
+        self.pos = self.n = 0
 
     def write(self, b):
-        self.n += len(b)
+        self.pos += len(b)
+        self.n = max(self.n, self.pos)
         return len(b)
+
+    def tell(self):
+        return self.pos
+
+    def seekable(self):
+        return True
+
+    def seek(self, off, whence=0):
+        self.pos = off if whence == 0 else self.pos + off if whence == 1 else self.n + off
+        return self.pos
 
     def flush(self):
         pass
@@ -289,7 +313,9 @@ def zip_size(zf, keep=lambda n: True, replace=None, level=9):
             zi = zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.compress_level = level
-            with z.open(zi, 'w', force_zip64=True) as w:
+            # zip64 only for a part that needs it (ZipFile decides from file_size), as a real rezip does
+            zi.file_size = len(replace[i.filename]) if i.filename in replace else i.file_size
+            with z.open(zi, 'w') as w:
                 if i.filename in replace:
                     w.write(replace[i.filename])
                 else:

@@ -248,6 +248,61 @@ class Units(unittest.TestCase):
         self.assertEqual(o.category('xl/pivotCache/pivotCacheRecords1.xml'), 'pivot cache')
         self.assertEqual(o.category('word/media/image3.emf'), 'media')
         self.assertEqual(o.category('word/header2.xml'), 'document text')
+        self.assertEqual(o.category('xl/model/item.data'), 'data model')
+
+
+class Rezip(unittest.TestCase):
+    def test_zip_size_is_what_rezip_py_writes(self):
+        # the measured size must be a plain ZIP's, as rezip.py writes it: no zip64 extras or data descriptors
+        import subprocess
+        d = tempfile.mkdtemp()
+        src, dst = os.path.join(d, 'a.xlsx'), os.path.join(d, 'b.xlsx')
+        parts = {'[Content_Types].xml': CT, 'xl/workbook.xml': b'<workbook/>', 'xl/worksheets/sheet1.xml': sheet(200, 50)}
+        parts.update({f'xl/x{i}.xml': b'<x/>' * i for i in range(30)})  # many small parts: per-part overhead shows
+        write_zip(src, parts)
+        subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rezip.py'), src, dst],
+                       check=True)
+        with zipfile.ZipFile(src) as zf:
+            self.assertEqual(o.zip_size(zf), os.path.getsize(dst))
+            self.assertLess(o.zip_size(zf, level=6), os.path.getsize(src))
+
+    def test_sink_counts_like_a_file_after_seeks(self):
+        s = o.Sink()
+        s.write(b'abcdef'); s.seek(2); s.write(b'XY')
+        self.assertEqual((s.n, s.tell()), (6, 4))
+        s.seek(0, 2)
+        self.assertEqual(s.tell(), 6)
+
+
+class Pictures(unittest.TestCase):
+    def test_a_cropped_picture_counts_its_whole_size_on_the_page(self):
+        # shown 1 in wide with half the picture cropped away (l=50%): the whole picture is 2 in at that scale
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, 'c.docx')
+        doc = (b'<w:document><w:body><w:p><w:r><w:drawing><wp:inline><wp:extent cx="914400" cy="914400"/>'
+               b'<pic:blipFill><a:blip r:embed="rId1"/><a:srcRect l="50000"/></pic:blipFill></wp:inline></w:drawing>'
+               b'</w:r></w:p></w:body></w:document>')
+        rels = b'<Relationships><Relationship Id="rId1" Target="media/a.png"/></Relationships>'
+        write_zip(p, {'[Content_Types].xml': CT, 'word/document.xml': doc, 'word/_rels/document.xml.rels': rels,
+                      'word/media/a.png': b'x'})
+        zf = zipfile.ZipFile(p)
+        self.assertEqual(o.docx_details(zf, zf.namelist())['shown'], {'word/media/a.png': (1828800, 914400)})
+
+    def test_an_animated_picture_is_left_alone(self):
+        class Im:
+            format, size, mode, info, n_frames = 'GIF', (100, 100), 'P', {}, 40
+            def load(self): pass
+            def save(self, b, *a, **k): b.write(b'g')  # one frame: smaller, so it would count as a saving
+        class Stub:
+            LANCZOS = 1
+            @staticmethod
+            def open(_): return Im()
+        orig = o.Image
+        o.Image = Stub
+        try:
+            self.assertIsNone(o.shrink_image('word/media/x.gif', b'GIF89a fake', None))
+        finally:
+            o.Image = orig
 
 
 if __name__ == '__main__':
