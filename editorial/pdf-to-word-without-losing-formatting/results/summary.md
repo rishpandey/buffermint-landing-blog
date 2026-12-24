@@ -174,6 +174,8 @@
 | paragraphs | 0 / 72 | 60 / 72 | 46 / 72 |
 | headings | 0 / 57 | 0 / 57 | 42 / 57 |
 | heading_look | 57 / 57 | 16 / 57 | 42 / 57 |
+| headings_own_line | 57 / 57 | 16 / 57 | 44 / 57 |
+| headings_run_in | 0 / 57 | 40 / 57 | 10 / 57 |
 | bold | 41 / 51 | 34 / 51 | 32 / 51 |
 | italic | 31 / 61 | 41 / 61 | 40 / 61 |
 | list_items_own_line | 21 / 21 | 0 / 21 | 9 / 21 |

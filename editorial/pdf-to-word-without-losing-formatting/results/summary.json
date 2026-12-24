@@ -2213,6 +2213,14 @@
     57,
     57
    ],
+   "headings_own_line": [
+    57,
+    57
+   ],
+   "headings_run_in": [
+    0,
+    57
+   ],
    "bold": [
     41,
     51
@@ -2303,6 +2311,14 @@
     16,
     57
    ],
+   "headings_own_line": [
+    16,
+    57
+   ],
+   "headings_run_in": [
+    40,
+    57
+   ],
    "bold": [
     34,
     51
@@ -2391,6 +2407,14 @@
    ],
    "heading_look": [
     42,
+    57
+   ],
+   "headings_own_line": [
+    44,
+    57
+   ],
+   "headings_run_in": [
+    10,
     57
    ],
    "bold": [

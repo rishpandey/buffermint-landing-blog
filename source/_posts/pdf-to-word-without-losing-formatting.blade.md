@@ -10,11 +10,11 @@ date: 2026-12-22
 extends: _layouts.post
 ---
 
-Can you convert a PDF to Word without losing formatting? The words, yes. The structure, rarely. We made 9 PDFs whose contents we knew exactly, plus 3 scans and 3 OCR'd copies of those scans, ran them through three free converters, and scored the Word files item by item against the documents they came from.
+Can you convert a PDF to Word without losing formatting? The words, yes. The structure, rarely. We made 9 PDFs whose contents we knew exactly, plus 3 scans and 3 OCR'd copies of them, ran all 15 through three free converters, and scored each Word file item by item against the document it came from.
 
 - **The words always survived.** Every converter kept between 98.6% and 100% of the words of every text PDF.
 - **Three things never came back from any of them:** a real Word list (bullets you can continue by pressing Enter), the running page header, and page numbers. Each header came back as ordinary text, repeated once for every page.
-- **Our PDFs said where their headings and lists were, and nobody used it.** All 9 were tagged PDFs: the file itself marks which lines are headings, list items and table cells. What the converters rebuilt was guessed from how the page looks.
+- **Our PDFs said where their headings and lists were, and no converter used it.** All 9 were tagged PDFs: the file itself marks which lines are headings, list items and table cells. What the converters rebuilt was guessed from how the page looks.
 - **Guessing from looks has a blind spot.** In the set written in a font with no real bold face, two of the three converters lost every bold phrase, and all three lost every italic one.
 - **A scan has no words to convert.** Run it through OCR first. Even then, one converter in three gave back only a picture of each page.
 
@@ -25,10 +25,10 @@ We wrote each test document in Word format with a script, so we knew every headi
 Three converters, run on 24 December 2026:
 
 - **LibreOffice 26.8.4**, opening the PDF in Writer and saving it as .docx.
-- **pdf2docx 0.5.13**, a widely used open-source Python library.
+- **pdf2docx 0.5.13**, an open-source Python library with 3,600 stars on GitHub. Its page now says Artifex, its developer, no longer actively maintains it.
 - **Our own [PDF to Word converter](/tools/pdf/pdf-to-word/)**, in its "Editable text" mode, driven in a browser the way a person uses it.
 
-We couldn't test Word's own PDF import or Acrobat's export: they need Windows or a paid licence, and we ran the test on a Linux server. The scripts, the test PDFs and every score are published (see [How we measured](#how-we-measured)), so you can run the same files through any converter you use.
+We couldn't test Word's own PDF import or Acrobat's export, which need a licence and don't run on the Linux server we used. The scripts, the test PDFs and every score are published (see [How we measured](#how-we-measured)), so you can run the same files through any converter you use.
 
 ## What survives a PDF to Word conversion
 
@@ -36,7 +36,7 @@ Counts are over the 9 text PDFs: found in the Word file / in the source.
 
 | Item | LibreOffice | pdf2docx | Ours |
 |---|---|---|---|
-| Words | 100% | 100% | 99.6% |
+| Words (average per file) | 99.96% | 99.96% | 99.59% |
 | Paragraphs kept whole | 0 / 72 | 60 / 72 | 46 / 72 |
 | Headings as Word headings | 0 / 57 | 0 / 57 | 42 / 57 |
 | Headings on a line of their own | 57 / 57 | 16 / 57 | 44 / 57 |
@@ -52,7 +52,7 @@ Counts are over the 9 text PDFs: found in the Word file / in the source.
 | Running header | 0 / 3 | 0 / 3 | 0 / 3 |
 | Page numbers | 0 / 3 | 0 / 3 | 0 / 3 |
 
-No converter won every row. pdf2docx kept the most paragraphs, tables, links and columns, but never made a Word heading. Ours made Word headings but flattened the borderless table and dropped the links. LibreOffice kept the look of every line and none of the document's structure.
+No converter won every row. pdf2docx kept the most paragraphs, tables, links and columns, but made no Word headings. Ours made Word headings but flattened the borderless table and dropped the links. LibreOffice kept the look of every line and none of the structure.
 
 ## Why a converter has to guess
 
@@ -64,15 +64,15 @@ iText adds that most PDFs found online are untagged or badly tagged, so guessing
 
 ## LibreOffice keeps the look by putting each line in a box
 
-LibreOffice's Word files looked closest to the PDFs. That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page. Not one paragraph came back whole, because each line is a separate box; no table came back as a table, because each cell is a box too; and in the two-column newsletter the boxes read back in an order that scored 0.70 against the real one (1.0 is perfect).
+LibreOffice's Word files looked closest to the PDFs. That's because it put every line of text in its own positioned text box: 1,369 boxes for 24 pages, about 57 a page. Not one paragraph came back whole, because each line is a separate box; and no table came back as a table, because each cell is a box too.
 
-That is fine for a one-word fix you will save straight back to PDF. It is no good for editing: retype a sentence and the next line does not move up.
+That is fine for changing a word and saving straight back to PDF. It is no good for editing: retype a sentence and the next line does not move up.
 
 ## Headings, bold and italic are judged by appearance
 
 pdf2docx made no Word headings at all. Worse, it joined 40 of the 57 headings onto the paragraph that followed, so "1.1 Scope" became the first two words of a paragraph. Ours kept 44 headings on their own line and styled 42 as real Word headings, the kind that show in the navigation pane and a table of contents.
 
-The font made the biggest difference. Carlito, one of our three fonts, was installed only in its regular weight, so LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19°. The result looks right on the page, but nothing in the file says "bold".
+The font mattered more than we expected. Carlito, one of our three fonts, was installed only in its regular weight, so LibreOffice drew the bold by outlining the regular letters and the italic by slanting them about 19°. The result looks right on the page, but nothing in the file says "bold".
 
 | Kept | LibreOffice | pdf2docx | Ours |
 |---|---|---|---|
@@ -91,7 +91,7 @@ The table with no borders, a fee list lined up in columns the way many statement
 
 ## Two columns
 
-pdf2docx was the only converter that rebuilt the newsletter as a real two-column Word section, with the text in the right order (0.97). Ours mixed lines from the left and right columns on page one of two of the three newsletters and scored 0.85 on average; LibreOffice's boxes scored 0.70.
+pdf2docx was the only converter that rebuilt the newsletter as a real two-column Word section, with the text in the right order: 0.97 on our word-order score, where 1 is perfect. Ours mixed lines from the left and right columns on page one of two of the three newsletters and scored 0.85 on average; LibreOffice's boxes scored 0.70.
 
 ## Scanned PDFs: OCR first, and check what you got
 
@@ -101,14 +101,14 @@ After [OCR](/tools/pdf/ocr-pdf/) (we used Tesseract 5.5, which adds the recognis
 
 - **LibreOffice** read the OCR'd text, 99% of the words, but as 2,753 tiny boxes for the three files, in an order that scored 0.59.
 - **pdf2docx** found no words at all. Its Word file was the page pictures again: it ignored the invisible text layer.
-- **Ours** read the OCR layer into paragraphs in the right order (0.98) and rebuilt the table, with 95% of its cells right, but the chart was lost and all but one of the 30 headings came back as plain text.
+- **Ours** read the OCR layer into paragraphs in the right order (0.98) and rebuilt the table, with 95% of its cells right, but the chart was lost and all but 2 of the 30 headings came back as plain text.
 
 Our [OCR accuracy test](/articles/ocr-accuracy-scan-quality) covers what scan quality does to the words themselves. Our [scanned PDF to Word workflow](/tools/workflows/scanned-pdf-to-word/) runs both steps in one go.
 
 ## How to get the cleanest Word file
 
 1. **Ask for the original.** If someone has the .docx the PDF came from, nothing here beats it.
-2. **Pick by what is in the document.** For statements, invoices and anything with borderless tables, or for two columns, use a converter that rebuilds tables and columns; pdf2docx did best here. For reports you will restructure, one that makes real headings saves the most work. For a one-word fix before saving back to PDF, LibreOffice's look-alike boxes are fine.
+2. **Pick by what is in the document.** For statements, invoices, borderless tables or two columns, use a converter that rebuilds tables and columns; pdf2docx did best here. For a report you will restructure, one that makes real headings saves the most work. For a one-word fix, LibreOffice's boxes will do.
 3. **Fix the header and footer first.** Delete the header text repeated at the top of each page and put it back once in Word's header, with a page number field. No converter did this for us.
 4. **Then the lists and headings.** Select the typed bullets and apply a list style; apply Heading 1 and 2 to the headings that came back as bold text. This is what makes the document editable again.
 5. **For a scan, OCR first,** then convert the searchable PDF, and check the tables and headings by eye.

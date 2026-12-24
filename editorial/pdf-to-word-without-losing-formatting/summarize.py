@@ -66,6 +66,7 @@ def main():
     corpus = sys.argv[3] if len(sys.argv) > 3 else corpus
     T = {r['file']: json.load(open(os.path.join(corpus, r['file'] + '.truth.json'))) for r in rows if r['kind'] in ('report', 'tables', 'columns')}
     n_of = {'paragraphs': lambda t: len(t['paragraphs']), 'headings': lambda t: len(t['headings']), 'heading_look': lambda t: len(t['headings']),
+            'headings_own_line': lambda t: len(t['headings']), 'headings_run_in': lambda t: len(t['headings']),
             'bold': lambda t: len(t['bold']), 'italic': lambda t: len(t['italic']),
             'list_items_own_line': lambda t: len(t['bullets']) + len(t['numbered']), 'lists': lambda t: len(t['bullets']) + len(t['numbered']),
             'links': lambda t: len(t['links']), 'merged': lambda t: t['merged'], 'images': lambda t: t['images'],

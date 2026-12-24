@@ -9,6 +9,7 @@ Measures, each a share from 0 to 1 unless noted:
   paragraphs source paragraphs that come back whole inside one Word paragraph (not split at each line)
   headings   source headings that come back as Word headings (a Heading style or an outline level);
              heading_look: ... or at least as a bold or bigger line with the same text
+  headings_own_line / headings_run_in  the heading's text alone in a paragraph / run into the next paragraph
   bold/italic source bold (italic) phrases found inside bold (italic) runs
   list_items_own_line  list items that come back one per paragraph (typed bullet or not)
   lists      list items that come back as real Word list items (numbering), not typed bullets
@@ -145,6 +146,12 @@ def score(truth, path):
                 if rs and (all(b for _, b, _, _ in rs) or max((s or 0) for *_, s in rs) >= 13):
                     hl += 1; break
     R['headings'] = frac(hs, len(truth['headings']))
+    # on a line of its own, or run into the start of the next paragraph ("1.1 Scope Notwithstanding …")
+    own = sum(1 for h in truth['headings'] if any(norm(t) == norm(h['text']) for _, t in d.paras))
+    run_in = sum(1 for h in truth['headings'] if not any(norm(t) == norm(h['text']) for _, t in d.paras)
+                 and any(norm(t).startswith(norm(h['text']) + ' ') for _, t in d.paras))
+    R['headings_own_line'] = frac(own, len(truth['headings']))
+    R['headings_run_in'] = frac(run_in, len(truth['headings']))
     R['heading_look'] = frac(hl, len(truth['headings']))
     # bold / italic phrases
     for key, idx in [('bold', 1), ('italic', 2)]:
