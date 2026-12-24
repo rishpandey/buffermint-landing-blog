@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: how to redact a pdf",
-  "created_at": "2026-12-24T19:05:08.353Z",
+  "created_at": "2026-12-24T19:07:56.502Z",
   "data": {
     "score": 94,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "4 times in 1712 words."
+        "detail": "4 times in 1747 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1712 words."
+        "detail": "1747 words."
       },
       {
         "id": "links.internal",
@@ -126,10 +126,10 @@
       }
     ],
     "stats": {
-      "words": 1712,
-      "sentences": 81,
+      "words": 1747,
+      "sentences": 83,
       "reading_ease": 68,
-      "reading_minutes": 7,
+      "reading_minutes": 8,
       "h1": 1,
       "h2": 10,
       "h3": 0,

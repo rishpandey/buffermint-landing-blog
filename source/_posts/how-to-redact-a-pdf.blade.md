@@ -35,23 +35,23 @@ Every method covered the same 6 visible copies. Then a script looked for the nam
 
 ## The results
 
-"Copies" is how many of the 6 visible copies came back with an ordinary copy and paste. "Kept" is the share of the letter's other words that could still be copied or searched.
+"Copies" is how many of the 6 visible copies came back with an ordinary copy and paste. "Hidden" is which of the 4 hidden places still held a secret. "Kept" is the share of the letter's other words that could still be copied or searched.
 
-| Method | Copies | Earlier version | Title | Bookmark | Comment | Link | Kept | Size |
-|---|---|---|---|---|---|---|---|---|
-| Black highlight in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB |
-| White text in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB |
-| Black rectangle drawn on the page | 6/6 | – | yes | yes | yes | yes | 100% | 36 KB |
-| Black rectangle as an annotation | 6/6 | – | yes | yes | yes | yes | 100% | 37 KB |
-| Annotation, then print to PDF (cairo) | 6/6 | – | no | no | no | no | 100% | 53 KB |
-| Annotation, then print to PDF (Ghostscript) | 6/6 | – | yes | yes | no | no | 100% | 28 KB |
-| Annotation, then print as image | 0/6 | – | no | no | no | no | 0% | 190 KB |
-| Redaction tool, saved as a new file | 0/6 | – | yes | yes | yes | no | 100% | 35 KB |
-| Redaction tool, saved over the file | 0/6 | **6/6** | yes | yes | yes | no | 100% | 55 KB |
-| Redaction tool plus its sanitise step | 0/6 | – | no | yes | yes | no | 100% | 29 KB |
-| Our [Redact PDF](/tools/pdf/redact-pdf/) tool | 0/6 | – | no | no | no | no | 0% | 243 KB |
+| Method | Copies | Hidden | Kept | Size |
+|---|---|---|---|---|
+| Black highlight | 6/6 | all 4 | 100% | 35 KB |
+| White text | 6/6 | all 4 | 100% | 35 KB |
+| Rectangle drawn on the page | 6/6 | all 4 | 100% | 36 KB |
+| Rectangle annotation | 6/6 | all 4 | 100% | 37 KB |
+| Print to PDF (cairo) | 6/6 | none | 100% | 53 KB |
+| Print to PDF (Ghostscript) | 6/6 | title, bookmark | 100% | 28 KB |
+| Print as image | 0/6 | none | 0% | 190 KB |
+| Redaction tool, new file | 0/6 | title, bookmark, comment | 100% | 35 KB |
+| Redaction tool, saved over the file | 0/6, but 6/6 in the earlier version | title, bookmark, comment | 100% | 55 KB |
+| Redaction tool and sanitise | 0/6 | bookmark, comment | 100% | 29 KB |
+| Our [Redact PDF](/tools/pdf/redact-pdf/) tool | 0/6 | none | 0% | 243 KB |
 
-The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the files and scripts are linked below, so anyone can run the same check on those.
+The highlight and white text were set in the word processor before export; the print and image rows started from the rectangle annotation. The unredacted original, our control, had the secrets in every column. The redaction tool is PyMuPDF, an open-source PDF library whose redaction removes the text under each box. We couldn't test Adobe Acrobat Pro, Apple Preview or Microsoft Word on our Linux server; the files and scripts are linked below, so anyone can run the same check on those.
 
 ## A box only covers the text
 

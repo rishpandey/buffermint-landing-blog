@@ -22,3 +22,6 @@ Separate pass on 2026-12-25, after the draft was committed, reading the whole po
 
 ## Content studio check
 Last run 2026-12-25: SEO score 94, 0 failed (warnings: 21 words per sentence on average, and two long blocks, which are the results table and the bullet lists). Fact check: 0 blockers, 2 warnings, 3 findings sourced in claims.md. The warnings are links it may not fetch (ca7.uscourts.gov and github.com disallow robots); the NSA guide was opened and read with pdftotext on 2026-12-25 (research.md), and the GitHub link points at this folder once the branch is merged. An earlier run flagged the District of Minnesota PDF as unreachable; it answered on the next run and was read on 2026-12-25.
+
+## After the check
+13. The results table had 9 columns and overflowed a phone screen (tests/post-tables). Folded title, bookmark, comment and link into one "Hidden" column that names what was left, and the earlier-version result into the Copies cell of its row; shortened the method names and said in a line under the table which rows started from which file.

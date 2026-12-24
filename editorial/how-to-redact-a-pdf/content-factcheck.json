@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: How to redact a PDF: we tested 11 methods for leftovers (3 to fix)",
-  "created_at": "2026-12-24T19:05:10.370Z",
+  "created_at": "2026-12-24T19:07:58.524Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "a0dfb9ee7107ad86a43ab95db361f76f",
-    "checked_at": "2026-12-24T19:05:10.370Z",
+    "content_md5": "4920baaa96180ec4193557fabb526155",
+    "checked_at": "2026-12-24T19:07:58.523Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://www.ca7.uscourts.gov/assets/pdf/nsa-redact.pdf (www.ca7.uscourts.gov/robots.txt disallows /assets/pdf/nsa-redact.pdf)",
@@ -126,7 +126,7 @@
       },
       {
         "kind": "number",
-        "text": "| Method | Copies | Earlier version | Title | Bookmark | Comment | Link | Kept | Size | |---|---|---|---|---|---|---|---|---| | Black highlight in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB | | White text in the word processor | 6/6 | – | yes | yes | yes | yes | 100% | 35 KB | | Black rectangle drawn on the page | 6/6 | – | yes | yes | yes | yes | 100% | 36 KB | | Black re",
+        "text": "| Method | Copies | Hidden | Kept | Size | |---|---|---|---|---| | Black highlight | 6/6 | all 4 | 100% | 35 KB | | White text | 6/6 | all 4 | 100% | 35 KB | | Rectangle drawn on the page | 6/6 | all 4 | 100% | 36 KB | | Rectangle annotation | 6/6 | all 4 | 100% | 37 KB | | Print to PDF (cairo) | 6/6 | none | 100% | 53 KB | | Print to PDF (Ghostscript) | 6/6 | title, bookmark | 100% | 28 KB | | Pr",
         "numbers": [
           "100%",
           "100%",
@@ -170,7 +170,7 @@
         "source": "ours: gen.py; results/methods.json"
       },
       {
-        "finding": "Unsupported claim (100%, 100%, 100%, 100%, 100%, 100%, 0%, 100%, 100%, 100%, 0%): add a source link or put it in the facts sheet: \"| Method | Copies | Earlier version | Title | Bookmark | Comment | Link | Kept | Size | |---|---|---|---|---|---|---|---\"",
+        "finding": "Unsupported claim (100%, 100%, 100%, 100%, 100%, 100%, 0%, 100%, 100%, 100%, 0%): add a source link or put it in the facts sheet: \"| Method | Copies | Hidden | Kept | Size | |---|---|---|---|---| | Black highlight | 6/6 | all 4 | 100% | 35 KB | | Whit\"",
         "kind": "blocker",
         "claim": "28",
         "source": "ours: results/table.md"
