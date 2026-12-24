@@ -1,0 +1,82 @@
+{
+ "kind": "columns",
+ "font": "Liberation Serif",
+ "headings": [
+  {
+   "text": "Newsletter, issue 11",
+   "level": 1
+  },
+  {
+   "text": "From the editor",
+   "level": 2
+  },
+  {
+   "text": "Around the office",
+   "level": 2
+  },
+  {
+   "text": "Letters",
+   "level": 2
+  },
+  {
+   "text": "Coming up",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges.",
+  "\"Should a popular insurrection happen in one of the confederate states the others are able to quell it. Should abuses creep into one part, they are reformed by those that remain sound. The state may be destroyed on one side, and not on the other; the confederacy may be dissolved, and the confederates preserve their sovereignty.\"",
+  "In the first place, as these constitutions invest the State legislatures with absolute sovereignty, in all cases not excepted by the existing articles of Confederation, all the authorities contained in the proposed Constitution, so far as they exceed those enumerated in the Confederation, would have been annulled, and the new Congress would have been reduced to the same impotent condition with their predecessors.",
+  "All that need be remarked on the power to coin money, regulate the value thereof, and of foreign coin, is, that by providing for this last case, the Constitution has supplied a material omission in the articles of Confederation. The authority of the existing Congress is restrained to the regulation of coin STRUCK by their own authority, or that of the respective States. It must be seen at once that the proposed uniformity in the VALUE of the current coin might be destroyed by subjecting that of foreign coin to the different regulations of the different States.",
+  "From these considerations it appears that those gentlemen are greatly mistaken who suppose that alliances offensive and defensive might be formed between these confederacies, and would produce that combination and union of wills of arms and of resources, which would be necessary to put and keep them in a formidable state of defense against foreign enemies.",
+  "First. In a single republic, all the power surrendered by the people is submitted to the administration of a single government; and the usurpations are guarded against by a division of the government into distinct and separate departments. In the compound republic of America, the power surrendered by the people is first divided between two distinct governments, and then the portion allotted to each subdivided among distinct and separate departments. Hence a double security arises to the rights of the people. The different governments will control each other, at the same time that each will be controlled by itself.",
+  "Very different, nevertheless, was the experiment from the theory. The powers, like those of the present Congress, were administered by deputies appointed wholly by the cities in their political capacities; and exercised over them in the same capacities. Hence the weakness, the disorders, and finally the destruction of the confederacy. The more powerful members, instead of being kept in awe and subordination, tyrannized successively over all the rest. Athens, as we learn from Demosthenes, was the arbiter of Greece seventy-three years. The Lacedaemonians next governed it twenty-nine years; at a subsequent period, after the battle of Leuctra, the Thebans had their turn of domination.",
+  "A good government implies two things: first, fidelity to the object of government, which is the happiness of the people; secondly, a knowledge of the means by which that object can be best attained. Some governments are deficient in both these qualities; most governments are deficient in the first. I scruple not to assert, that in American governments too little attention has been paid to the last. The federal Constitution avoids this error; and what merits particular notice, it provides for the last in a mode which increases the security for the first."
+ ],
+ "bold": [
+  "executive, and supreme",
+  "than is discoverable",
+  "one of the",
+  "State legislatures with",
+  "of the respective",
+  "produce that combination",
+  "to the administration",
+  "experiment from the",
+  "not to assert,"
+ ],
+ "italic": [
+  "regard to their",
+  "Should abuses creep",
+  "so far as",
+  "put and keep",
+  "a division of",
+  "over all the",
+  "governments too little"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [],
+ "merged": 0,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 2,
+ "body_order": [
+  "Newsletter, issue 11",
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "From the editor",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges.",
+  "\"Should a popular insurrection happen in one of the confederate states the others are able to quell it. Should abuses creep into one part, they are reformed by those that remain sound. The state may be destroyed on one side, and not on the other; the confederacy may be dissolved, and the confederates preserve their sovereignty.\"",
+  "Around the office",
+  "In the first place, as these constitutions invest the State legislatures with absolute sovereignty, in all cases not excepted by the existing articles of Confederation, all the authorities contained in the proposed Constitution, so far as they exceed those enumerated in the Confederation, would have been annulled, and the new Congress would have been reduced to the same impotent condition with their predecessors.",
+  "All that need be remarked on the power to coin money, regulate the value thereof, and of foreign coin, is, that by providing for this last case, the Constitution has supplied a material omission in the articles of Confederation. The authority of the existing Congress is restrained to the regulation of coin STRUCK by their own authority, or that of the respective States. It must be seen at once that the proposed uniformity in the VALUE of the current coin might be destroyed by subjecting that of foreign coin to the different regulations of the different States.",
+  "Letters",
+  "From these considerations it appears that those gentlemen are greatly mistaken who suppose that alliances offensive and defensive might be formed between these confederacies, and would produce that combination and union of wills of arms and of resources, which would be necessary to put and keep them in a formidable state of defense against foreign enemies.",
+  "First. In a single republic, all the power surrendered by the people is submitted to the administration of a single government; and the usurpations are guarded against by a division of the government into distinct and separate departments. In the compound republic of America, the power surrendered by the people is first divided between two distinct governments, and then the portion allotted to each subdivided among distinct and separate departments. Hence a double security arises to the rights of the people. The different governments will control each other, at the same time that each will be controlled by itself.",
+  "Coming up",
+  "Very different, nevertheless, was the experiment from the theory. The powers, like those of the present Congress, were administered by deputies appointed wholly by the cities in their political capacities; and exercised over them in the same capacities. Hence the weakness, the disorders, and finally the destruction of the confederacy. The more powerful members, instead of being kept in awe and subordination, tyrannized successively over all the rest. Athens, as we learn from Demosthenes, was the arbiter of Greece seventy-three years. The Lacedaemonians next governed it twenty-nine years; at a subsequent period, after the battle of Leuctra, the Thebans had their turn of domination.",
+  "A good government implies two things: first, fidelity to the object of government, which is the happiness of the people; secondly, a knowledge of the means by which that object can be best attained. Some governments are deficient in both these qualities; most governments are deficient in the first. I scruple not to assert, that in American governments too little attention has been paid to the last. The federal Constitution avoids this error; and what merits particular notice, it provides for the last in a mode which increases the security for the first."
+ ]
+}

@@ -389,7 +389,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://support.microsoft.com/en-us/word/opening-pdfs-in-word (found 2026-10-31; it doesn't list what is lost, so find Microsoft's fuller page), https://www.github.com/camelot-dev/camelot/wiki/Comparison-with-other-PDF-Table-Extraction-libraries-and-tools (found 2026-10-31; the maintainers' own comparison), https://kb.itextpdf.com/itext/does-a-pdf-file-have-styles-headers-and-footers (found 2026-10-31; iText, a PDF library's maker, on why a page holds glyphs and paths and no paragraphs or tables), https://www.compdf.com/blog/compdfkit-pdf-conversion-sdk-v3-0-test-report (found 2026-10-31; a vendor's own test, a claim to compare with ours). The PDF Association's site (403 to our fetcher) is worth a look in a browser for a standards-body page on tagged PDF.
 - **Internal links:** /tools/pdf/pdf-to-word/, /tools/pdf/ocr-pdf/, /tools/pdf/pdf-to-excel/, /articles/are-online-pdf-converters-safe.
 - **Bar:** cares ✓ (`pdf to word without losing formatting` level 4; `pdf to word` level 5) · evergreen ✓ · own research ✓ (4 document types scored) · new ✓ (what survives, item by item).
-- **Status:** todo
+- **Status:** writing (lane t-20261221-blog-post, 2026-12-24)
 
 ### 34. Redacting a PDF: four methods tested with pdftotext · `next`
 - **Keyword:** `how to redact a pdf` (level 4; HN 1; Wikipedia "Redaction" 2,591/mo). `redact pdf` (level 4; HN 3) is the tool page's term, for context only. Evidence: [Appendix C](#appendix-c-demand-evidence-2026-10-31).

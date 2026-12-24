@@ -1,0 +1,62 @@
+[
+ {
+  "name": "report-1",
+  "kind": "report",
+  "font": "Liberation Serif"
+ },
+ {
+  "name": "scan-1",
+  "kind": "scan",
+  "font": "Liberation Serif"
+ },
+ {
+  "name": "tables-1",
+  "kind": "tables",
+  "font": "Liberation Serif"
+ },
+ {
+  "name": "columns-1",
+  "kind": "columns",
+  "font": "Liberation Serif"
+ },
+ {
+  "name": "report-2",
+  "kind": "report",
+  "font": "Carlito"
+ },
+ {
+  "name": "scan-2",
+  "kind": "scan",
+  "font": "Carlito"
+ },
+ {
+  "name": "tables-2",
+  "kind": "tables",
+  "font": "Carlito"
+ },
+ {
+  "name": "columns-2",
+  "kind": "columns",
+  "font": "Carlito"
+ },
+ {
+  "name": "report-3",
+  "kind": "report",
+  "font": "DejaVu Sans"
+ },
+ {
+  "name": "scan-3",
+  "kind": "scan",
+  "font": "DejaVu Sans"
+ },
+ {
+  "name": "tables-3",
+  "kind": "tables",
+  "font": "DejaVu Sans"
+ },
+ {
+  "name": "columns-3",
+  "kind": "columns",
+  "font": "DejaVu Sans"
+ }
+]

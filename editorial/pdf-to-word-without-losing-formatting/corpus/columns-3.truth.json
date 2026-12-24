@@ -1,0 +1,82 @@
+{
+ "kind": "columns",
+ "font": "DejaVu Sans",
+ "headings": [
+  {
+   "text": "Newsletter, issue 13",
+   "level": 1
+  },
+  {
+   "text": "From the editor",
+   "level": 2
+  },
+  {
+   "text": "Around the office",
+   "level": 2
+  },
+  {
+   "text": "Letters",
+   "level": 2
+  },
+  {
+   "text": "Coming up",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "But what is to be the object of this capricious partiality in the national councils? Is it to be exercised in a discrimination between the different departments of industry, or between the different kinds of property, or between the different degrees of property? Will it lean in favor of the landed interest, or the moneyed interest, or the mercantile interest, or the manufacturing interest? Or, to speak in the fashionable language of the adversaries to the Constitution, will it court the elevation of \"the wealthy and the well-born,\" to the exclusion and debasement of all the rest of the society?",
+  "3. Candor, however, demands an acknowledgment that I do not think the claim of the governor to a right of nomination well founded. Yet it is always justifiable to reason from the practice of a government, till its propriety has been constitutionally questioned. And independent of this claim, when we take into view the other considerations, and pursue them through all their consequences, we shall be inclined to draw much the same conclusion.",
+  "The oracle who is always consulted and cited on this subject is the celebrated Montesquieu. If he be not the author of this invaluable precept in the science of politics, he has the merit at least of displaying and recommending it most effectually to the attention of mankind. Let us endeavor, in the first place, to ascertain his meaning on this point.",
+  "The principal purposes to be answered by union are these--the common defense of the members; the preservation of the public peace as well against internal convulsions as external attacks; the regulation of commerce with other nations and between the States; the superintendence of our intercourse, political and commercial, with foreign countries.",
+  "If the particular States in this country are disposed to stand in a similar relation to each other, and to drop the project of a general DISCRETIONARY SUPERINTENDENCE, the scheme would indeed be pernicious, and would entail upon us all the mischiefs which have been enumerated under the first head; but it would have the merit of being, at least, consistent and practicable Abandoning all views towards a confederate government, this would bring us to a simple alliance offensive and defensive; and would place us in a situation to be alternate friends and enemies of each other, as our mutual jealousies and rivalships, nourished by the intrigues of foreign nations, should prescribe to us.",
+  "Nothing can be more evident than that the thirteen States will be able to support a national government better than one half, or one third, or any number less than the whole. This reflection must have great weight in obviating that objection to the proposed plan, which is founded on the principle of expense; an objection, however, which, when we come to take a nearer view of it, will appear in every light to stand on mistaken ground.",
+  "As the duties of superintending the national defense and of securing the public peace against foreign or domestic violence involve a provision for casualties and dangers to which no possible limits can be assigned, the power of making that provision ought to know no other bounds than the exigencies of the nation and the resources of the community.",
+  "It is a sound and important principle that the representative ought to be acquainted with the interests and circumstances of his constituents. But this principle can extend no further than to those circumstances and interests to which the authority and care of the representative relate. An ignorance of a variety of minute and particular objects, which do not lie within the compass of legislation, is consistent with every attribute necessary to a due performance of the legislative trust. In determining the extent of information required in the exercise of a particular authority, recourse then must be had to the objects within the purview of that authority.",
+  "In America, it is evident that we must a long time depend for the means of revenue chiefly on such duties. In most parts of it, excises must be confined within a narrow compass. The genius of the people will ill brook the inquisitive and peremptory spirit of excise laws. The pockets of the farmers, on the other hand, will reluctantly yield but scanty supplies, in the unwelcome shape of impositions on their houses and lands; and personal property is too precarious and invisible a fund to be laid hold of in any other way than by the imperceptible agency of taxes on consumption."
+ ],
+ "bold": [
+  "different kinds of",
+  "right of nomination",
+  "the merit at",
+  "States; the superintendence",
+  "stand in a",
+  "more evident than",
+  "violence involve a",
+  "extend no further",
+  "but scanty supplies,"
+ ],
+ "italic": [
+  "we take into",
+  "it most effectually",
+  "and defensive; and",
+  "take a nearer",
+  "making that provision",
+  "those circumstances and",
+  "other way than"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [],
+ "merged": 0,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 2,
+ "body_order": [
+  "Newsletter, issue 13",
+  "But what is to be the object of this capricious partiality in the national councils? Is it to be exercised in a discrimination between the different departments of industry, or between the different kinds of property, or between the different degrees of property? Will it lean in favor of the landed interest, or the moneyed interest, or the mercantile interest, or the manufacturing interest? Or, to speak in the fashionable language of the adversaries to the Constitution, will it court the elevation of \"the wealthy and the well-born,\" to the exclusion and debasement of all the rest of the society?",
+  "From the editor",
+  "3. Candor, however, demands an acknowledgment that I do not think the claim of the governor to a right of nomination well founded. Yet it is always justifiable to reason from the practice of a government, till its propriety has been constitutionally questioned. And independent of this claim, when we take into view the other considerations, and pursue them through all their consequences, we shall be inclined to draw much the same conclusion.",
+  "The oracle who is always consulted and cited on this subject is the celebrated Montesquieu. If he be not the author of this invaluable precept in the science of politics, he has the merit at least of displaying and recommending it most effectually to the attention of mankind. Let us endeavor, in the first place, to ascertain his meaning on this point.",
+  "Around the office",
+  "The principal purposes to be answered by union are these--the common defense of the members; the preservation of the public peace as well against internal convulsions as external attacks; the regulation of commerce with other nations and between the States; the superintendence of our intercourse, political and commercial, with foreign countries.",
+  "If the particular States in this country are disposed to stand in a similar relation to each other, and to drop the project of a general DISCRETIONARY SUPERINTENDENCE, the scheme would indeed be pernicious, and would entail upon us all the mischiefs which have been enumerated under the first head; but it would have the merit of being, at least, consistent and practicable Abandoning all views towards a confederate government, this would bring us to a simple alliance offensive and defensive; and would place us in a situation to be alternate friends and enemies of each other, as our mutual jealousies and rivalships, nourished by the intrigues of foreign nations, should prescribe to us.",
+  "Letters",
+  "Nothing can be more evident than that the thirteen States will be able to support a national government better than one half, or one third, or any number less than the whole. This reflection must have great weight in obviating that objection to the proposed plan, which is founded on the principle of expense; an objection, however, which, when we come to take a nearer view of it, will appear in every light to stand on mistaken ground.",
+  "As the duties of superintending the national defense and of securing the public peace against foreign or domestic violence involve a provision for casualties and dangers to which no possible limits can be assigned, the power of making that provision ought to know no other bounds than the exigencies of the nation and the resources of the community.",
+  "Coming up",
+  "It is a sound and important principle that the representative ought to be acquainted with the interests and circumstances of his constituents. But this principle can extend no further than to those circumstances and interests to which the authority and care of the representative relate. An ignorance of a variety of minute and particular objects, which do not lie within the compass of legislation, is consistent with every attribute necessary to a due performance of the legislative trust. In determining the extent of information required in the exercise of a particular authority, recourse then must be had to the objects within the purview of that authority.",
+  "In America, it is evident that we must a long time depend for the means of revenue chiefly on such duties. In most parts of it, excises must be confined within a narrow compass. The genius of the people will ill brook the inquisitive and peremptory spirit of excise laws. The pockets of the farmers, on the other hand, will reluctantly yield but scanty supplies, in the unwelcome shape of impositions on their houses and lands; and personal property is too precarious and invisible a fund to be laid hold of in any other way than by the imperceptible agency of taxes on consumption."
+ ]
+}

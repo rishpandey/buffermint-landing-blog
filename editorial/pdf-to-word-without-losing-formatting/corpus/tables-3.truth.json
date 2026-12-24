@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "DejaVu Sans",
+ "headings": [
+  {
+   "text": "Statement 1003",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "But what is to be the object of this capricious partiality in the national councils? Is it to be exercised in a discrimination between the different departments of industry, or between the different kinds of property, or between the different degrees of property? Will it lean in favor of the landed interest, or the moneyed interest, or the mercantile interest, or the manufacturing interest? Or, to speak in the fashionable language of the adversaries to the Constitution, will it court the elevation of \"the wealthy and the well-born,\" to the exclusion and debasement of all the rest of the society?",
+  "3. Candor, however, demands an acknowledgment that I do not think the claim of the governor to a right of nomination well founded. Yet it is always justifiable to reason from the practice of a government, till its propriety has been constitutionally questioned. And independent of this claim, when we take into view the other considerations, and pursue them through all their consequences, we shall be inclined to draw much the same conclusion."
+ ],
+ "bold": [
+  "different kinds of"
+ ],
+ "italic": [
+  "take into view"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "003-87678"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2023"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "In america it",
+     "336.11",
+     "",
+     "5,121.89"
+    ],
+    [
+     "02 Mar",
+     "Having now seen",
+     "63.65",
+     "",
+     "5,058.24"
+    ],
+    [
+     "03 Mar",
+     "Let the point",
+     "237.12",
+     "",
+     "4,821.12"
+    ],
+    [
+     "04 Mar",
+     "Let the point",
+     "489.17",
+     "",
+     "4,331.95"
+    ],
+    [
+     "05 Mar",
+     "Without inquiring into",
+     "576.97",
+     "",
+     "3,754.98"
+    ],
+    [
+     "06 Mar",
+     "There is an",
+     "781.90",
+     "",
+     "2,973.08"
+    ],
+    [
+     "07 Mar",
+     "But what is",
+     "605.91",
+     "",
+     "2,367.17"
+    ],
+    [
+     "08 Mar",
+     "Having now seen",
+     "",
+     "43.30",
+     "2,410.47"
+    ],
+    [
+     "09 Mar",
+     "The framers of",
+     "",
+     "428.11",
+     "2,838.58"
+    ],
+    [
+     "10 Mar",
+     "In theory and",
+     "",
+     "644.15",
+     "3,482.73"
+    ],
+    [
+     "11 Mar",
+     "Without inquiring into",
+     "656.67",
+     "",
+     "2,826.06"
+    ],
+    [
+     "12 Mar",
+     "In america it",
+     "791.59",
+     "",
+     "2,034.47"
+    ],
+    [
+     "13 Mar",
+     "In america it",
+     "447.92",
+     "",
+     "1,586.55"
+    ],
+    [
+     "14 Mar",
+     "The complete independence",
+     "",
+     "702.18",
+     "2,288.73"
+    ],
+    [
+     "15 Mar",
+     "If the principles",
+     "458.98",
+     "",
+     "1,829.75"
+    ],
+    [
+     "16 Mar",
+     "There are a",
+     "483.02",
+     "",
+     "1,346.73"
+    ],
+    [
+     "17 Mar",
+     "It was shown",
+     "814.26",
+     "",
+     "532.47"
+    ],
+    [
+     "18 Mar",
+     "3 candor however",
+     "",
+     "771.48",
+     "1,303.95"
+    ],
+    [
+     "19 Mar",
+     "It was desirable",
+     "630.26",
+     "",
+     "673.69"
+    ],
+    [
+     "20 Mar",
+     "The erection of",
+     "814.70",
+     "",
+     "-141.01"
+    ],
+    [
+     "21 Mar",
+     "As to the",
+     "",
+     "571.51",
+     "430.50"
+    ],
+    [
+     "22 Mar",
+     "The framers of",
+     "260.04",
+     "",
+     "170.46"
+    ],
+    [
+     "23 Mar",
+     "Let the point",
+     "",
+     "84.22",
+     "254.68"
+    ],
+    [
+     "24 Mar",
+     "If the principles",
+     "807.90",
+     "",
+     "-553.22"
+    ],
+    [
+     "25 Mar",
+     "The complete independence",
+     "",
+     "693.07",
+     "139.85"
+    ],
+    [
+     "26 Mar",
+     "The oracle who",
+     "",
+     "546.46",
+     "686.31"
+    ],
+    [
+     "27 Mar",
+     "In theory and",
+     "648.00",
+     "",
+     "38.31"
+    ],
+    [
+     "28 Mar",
+     "The framers of",
+     "",
+     "457.35",
+     "495.66"
+    ],
+    [
+     "29 Mar",
+     "In the year",
+     "11.47",
+     "",
+     "484.19"
+    ],
+    [
+     "30 Mar",
+     "The erection of",
+     "33.08",
+     "",
+     "451.11"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "7",
+     "910.26"
+    ],
+    [
+     "Office",
+     "5",
+     "510.79"
+    ],
+    [
+     "Software",
+     "1",
+     "2,940.66"
+    ],
+    [
+     "Meals",
+     "6",
+     "975.80"
+    ],
+    [
+     "Other",
+     "3",
+     "2,695.15"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "1.44%",
+     "52.32"
+    ],
+    [
+     "Transfer",
+     "1.47%",
+     "52.14"
+    ],
+    [
+     "Exchange",
+     "2.20%",
+     "7.05"
+    ],
+    [
+     "Late payment",
+     "2.93%",
+     "48.88"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1003",
+  "But what is to be the object of this capricious partiality in the national councils? Is it to be exercised in a discrimination between the different departments of industry, or between the different kinds of property, or between the different degrees of property? Will it lean in favor of the landed interest, or the moneyed interest, or the mercantile interest, or the manufacturing interest? Or, to speak in the fashionable language of the adversaries to the Constitution, will it court the elevation of \"the wealthy and the well-born,\" to the exclusion and debasement of all the rest of the society?",
+  "Account",
+  "003-87678",
+  "Period",
+  "1 to 31 March 2023",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "In america it",
+  "336.11",
+  "5,121.89",
+  "02 Mar",
+  "Having now seen",
+  "63.65",
+  "5,058.24",
+  "03 Mar",
+  "Let the point",
+  "237.12",
+  "4,821.12",
+  "04 Mar",
+  "Let the point",
+  "489.17",
+  "4,331.95",
+  "05 Mar",
+  "Without inquiring into",
+  "576.97",
+  "3,754.98",
+  "06 Mar",
+  "There is an",
+  "781.90",
+  "2,973.08",
+  "07 Mar",
+  "But what is",
+  "605.91",
+  "2,367.17",
+  "08 Mar",
+  "Having now seen",
+  "43.30",
+  "2,410.47",
+  "09 Mar",
+  "The framers of",
+  "428.11",
+  "2,838.58",
+  "10 Mar",
+  "In theory and",
+  "644.15",
+  "3,482.73",
+  "11 Mar",
+  "Without inquiring into",
+  "656.67",
+  "2,826.06",
+  "12 Mar",
+  "In america it",
+  "791.59",
+  "2,034.47",
+  "13 Mar",
+  "In america it",
+  "447.92",
+  "1,586.55",
+  "14 Mar",
+  "The complete independence",
+  "702.18",
+  "2,288.73",
+  "15 Mar",
+  "If the principles",
+  "458.98",
+  "1,829.75",
+  "16 Mar",
+  "There are a",
+  "483.02",
+  "1,346.73",
+  "17 Mar",
+  "It was shown",
+  "814.26",
+  "532.47",
+  "18 Mar",
+  "3 candor however",
+  "771.48",
+  "1,303.95",
+  "19 Mar",
+  "It was desirable",
+  "630.26",
+  "673.69",
+  "20 Mar",
+  "The erection of",
+  "814.70",
+  "-141.01",
+  "21 Mar",
+  "As to the",
+  "571.51",
+  "430.50",
+  "22 Mar",
+  "The framers of",
+  "260.04",
+  "170.46",
+  "23 Mar",
+  "Let the point",
+  "84.22",
+  "254.68",
+  "24 Mar",
+  "If the principles",
+  "807.90",
+  "-553.22",
+  "25 Mar",
+  "The complete independence",
+  "693.07",
+  "139.85",
+  "26 Mar",
+  "The oracle who",
+  "546.46",
+  "686.31",
+  "27 Mar",
+  "In theory and",
+  "648.00",
+  "38.31",
+  "28 Mar",
+  "The framers of",
+  "457.35",
+  "495.66",
+  "29 Mar",
+  "In the year",
+  "11.47",
+  "484.19",
+  "30 Mar",
+  "The erection of",
+  "33.08",
+  "451.11",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "7",
+  "910.26",
+  "Office",
+  "5",
+  "510.79",
+  "Software",
+  "1",
+  "2,940.66",
+  "Meals",
+  "6",
+  "975.80",
+  "Other",
+  "3",
+  "2,695.15",
+  "Fees",
+  "3. Candor, however, demands an acknowledgment that I do not think the claim of the governor to a right of nomination well founded. Yet it is always justifiable to reason from the practice of a government, till its propriety has been constitutionally questioned. And independent of this claim, when we take into view the other considerations, and pursue them through all their consequences, we shall be inclined to draw much the same conclusion.",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "1.44%",
+  "52.32",
+  "Transfer",
+  "1.47%",
+  "52.14",
+  "Exchange",
+  "2.20%",
+  "7.05",
+  "Late payment",
+  "2.93%",
+  "48.88"
+ ]
+}

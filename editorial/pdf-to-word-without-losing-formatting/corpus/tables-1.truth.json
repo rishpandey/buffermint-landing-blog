@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "Liberation Serif",
+ "headings": [
+  {
+   "text": "Statement 1001",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges."
+ ],
+ "bold": [
+  "executive, and supreme"
+ ],
+ "italic": [
+  "of the judges"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "001-84606"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2021"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "All that need",
+     "233.29",
+     "",
+     "7,708.71"
+    ],
+    [
+     "02 Mar",
+     "These appeared to",
+     "427.66",
+     "",
+     "7,281.05"
+    ],
+    [
+     "03 Mar",
+     "The framers of",
+     "89.00",
+     "",
+     "7,192.05"
+    ],
+    [
+     "04 Mar",
+     "In the year",
+     "",
+     "392.33",
+     "7,584.38"
+    ],
+    [
+     "05 Mar",
+     "The constitution of",
+     "627.77",
+     "",
+     "6,956.61"
+    ],
+    [
+     "06 Mar",
+     "This is a",
+     "534.08",
+     "",
+     "6,422.53"
+    ],
+    [
+     "07 Mar",
+     "A protection against",
+     "32.38",
+     "",
+     "6,390.15"
+    ],
+    [
+     "08 Mar",
+     "Fourth the mutability",
+     "",
+     "13.24",
+     "6,403.39"
+    ],
+    [
+     "09 Mar",
+     "The framers of",
+     "",
+     "872.29",
+     "7,275.68"
+    ],
+    [
+     "10 Mar",
+     "Among the many",
+     "203.41",
+     "",
+     "7,072.27"
+    ],
+    [
+     "11 Mar",
+     "Such questions accordingly",
+     "499.81",
+     "",
+     "6,572.46"
+    ],
+    [
+     "12 Mar",
+     "This is a",
+     "",
+     "686.05",
+     "7,258.51"
+    ],
+    [
+     "13 Mar",
+     "This provision for",
+     "",
+     "377.48",
+     "7,635.99"
+    ],
+    [
+     "14 Mar",
+     "First in a",
+     "",
+     "171.39",
+     "7,807.38"
+    ],
+    [
+     "15 Mar",
+     "The power of",
+     "113.20",
+     "",
+     "7,694.18"
+    ],
+    [
+     "16 Mar",
+     "These are not",
+     "843.11",
+     "",
+     "6,851.07"
+    ],
+    [
+     "17 Mar",
+     "The precautions for",
+     "276.51",
+     "",
+     "6,574.56"
+    ],
+    [
+     "18 Mar",
+     "Such questions accordingly",
+     "762.35",
+     "",
+     "5,812.21"
+    ],
+    [
+     "19 Mar",
+     "A fifth desideratum",
+     "768.69",
+     "",
+     "5,043.52"
+    ],
+    [
+     "20 Mar",
+     "With regard to",
+     "375.81",
+     "",
+     "4,667.71"
+    ],
+    [
+     "21 Mar",
+     "This at best",
+     "",
+     "795.05",
+     "5,462.76"
+    ],
+    [
+     "22 Mar",
+     "If the nation",
+     "82.39",
+     "",
+     "5,380.37"
+    ],
+    [
+     "23 Mar",
+     "First in a",
+     "701.71",
+     "",
+     "4,678.66"
+    ],
+    [
+     "24 Mar",
+     "With regard to",
+     "",
+     "336.62",
+     "5,015.28"
+    ],
+    [
+     "25 Mar",
+     "The argument under",
+     "",
+     "43.92",
+     "5,059.20"
+    ],
+    [
+     "26 Mar",
+     "From these observations",
+     "535.90",
+     "",
+     "4,523.30"
+    ],
+    [
+     "27 Mar",
+     "Nothing can be",
+     "155.89",
+     "",
+     "4,367.41"
+    ],
+    [
+     "28 Mar",
+     "The constitution of",
+     "694.62",
+     "",
+     "3,672.79"
+    ],
+    [
+     "29 Mar",
+     "This at best",
+     "212.80",
+     "",
+     "3,459.99"
+    ],
+    [
+     "30 Mar",
+     "In this review",
+     "",
+     "321.18",
+     "3,781.17"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "11",
+     "1,666.59"
+    ],
+    [
+     "Office",
+     "12",
+     "66.84"
+    ],
+    [
+     "Software",
+     "12",
+     "1,561.87"
+    ],
+    [
+     "Meals",
+     "3",
+     "1,580.10"
+    ],
+    [
+     "Other",
+     "9",
+     "656.18"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "1.70%",
+     "22.52"
+    ],
+    [
+     "Transfer",
+     "1.89%",
+     "56.52"
+    ],
+    [
+     "Exchange",
+     "1.53%",
+     "48.99"
+    ],
+    [
+     "Late payment",
+     "1.54%",
+     "1.09"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1001",
+  "The constitution of North Carolina, which declares \"that the legislative, executive, and supreme judicial powers of government ought to be forever separate and distinct from each other,\" refers, at the same time, to the legislative department, the appointment not only of the executive chief, but all the principal officers within both that and the judiciary department.",
+  "Account",
+  "001-84606",
+  "Period",
+  "1 to 31 March 2021",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "All that need",
+  "233.29",
+  "7,708.71",
+  "02 Mar",
+  "These appeared to",
+  "427.66",
+  "7,281.05",
+  "03 Mar",
+  "The framers of",
+  "89.00",
+  "7,192.05",
+  "04 Mar",
+  "In the year",
+  "392.33",
+  "7,584.38",
+  "05 Mar",
+  "The constitution of",
+  "627.77",
+  "6,956.61",
+  "06 Mar",
+  "This is a",
+  "534.08",
+  "6,422.53",
+  "07 Mar",
+  "A protection against",
+  "32.38",
+  "6,390.15",
+  "08 Mar",
+  "Fourth the mutability",
+  "13.24",
+  "6,403.39",
+  "09 Mar",
+  "The framers of",
+  "872.29",
+  "7,275.68",
+  "10 Mar",
+  "Among the many",
+  "203.41",
+  "7,072.27",
+  "11 Mar",
+  "Such questions accordingly",
+  "499.81",
+  "6,572.46",
+  "12 Mar",
+  "This is a",
+  "686.05",
+  "7,258.51",
+  "13 Mar",
+  "This provision for",
+  "377.48",
+  "7,635.99",
+  "14 Mar",
+  "First in a",
+  "171.39",
+  "7,807.38",
+  "15 Mar",
+  "The power of",
+  "113.20",
+  "7,694.18",
+  "16 Mar",
+  "These are not",
+  "843.11",
+  "6,851.07",
+  "17 Mar",
+  "The precautions for",
+  "276.51",
+  "6,574.56",
+  "18 Mar",
+  "Such questions accordingly",
+  "762.35",
+  "5,812.21",
+  "19 Mar",
+  "A fifth desideratum",
+  "768.69",
+  "5,043.52",
+  "20 Mar",
+  "With regard to",
+  "375.81",
+  "4,667.71",
+  "21 Mar",
+  "This at best",
+  "795.05",
+  "5,462.76",
+  "22 Mar",
+  "If the nation",
+  "82.39",
+  "5,380.37",
+  "23 Mar",
+  "First in a",
+  "701.71",
+  "4,678.66",
+  "24 Mar",
+  "With regard to",
+  "336.62",
+  "5,015.28",
+  "25 Mar",
+  "The argument under",
+  "43.92",
+  "5,059.20",
+  "26 Mar",
+  "From these observations",
+  "535.90",
+  "4,523.30",
+  "27 Mar",
+  "Nothing can be",
+  "155.89",
+  "4,367.41",
+  "28 Mar",
+  "The constitution of",
+  "694.62",
+  "3,672.79",
+  "29 Mar",
+  "This at best",
+  "212.80",
+  "3,459.99",
+  "30 Mar",
+  "In this review",
+  "321.18",
+  "3,781.17",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "11",
+  "1,666.59",
+  "Office",
+  "12",
+  "66.84",
+  "Software",
+  "12",
+  "1,561.87",
+  "Meals",
+  "3",
+  "1,580.10",
+  "Other",
+  "9",
+  "656.18",
+  "Fees",
+  "This provision for the support of the judges bears every mark of prudence and efficacy; and it may be safely affirmed that, together with the permanent tenure of their offices, it affords a better prospect of their independence than is discoverable in the constitutions of any of the States in regard to their own judges.",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "1.70%",
+  "22.52",
+  "Transfer",
+  "1.89%",
+  "56.52",
+  "Exchange",
+  "1.53%",
+  "48.99",
+  "Late payment",
+  "1.54%",
+  "1.09"
+ ]
+}

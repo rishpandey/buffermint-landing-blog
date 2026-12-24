@@ -1,0 +1,528 @@
+{
+ "kind": "tables",
+ "font": "Carlito",
+ "headings": [
+  {
+   "text": "Statement 1002",
+   "level": 1
+  },
+  {
+   "text": "Transactions",
+   "level": 2
+  },
+  {
+   "text": "Summary by category",
+   "level": 2
+  },
+  {
+   "text": "Fees",
+   "level": 2
+  }
+ ],
+ "paragraphs": [
+  "The North is generally the region of strength, and many local circumstances render it probable that the most Northern of the proposed confederacies would, at a period not very distant, be unquestionably more formidable than any of the others. No sooner would this become evident than the NORTHERN HIVE would excite the same ideas and sensations in the more southern parts of America which it formerly did in the southern parts of Europe. Nor does it appear to be a rash conjecture that its young swarms might often be tempted to gather honey in the more blooming fields and milder air of their luxurious and more delicate neighbors.",
+  "Notwithstanding the calamities produced by the stadtholdership, it has been supposed that without his influence in the individual provinces, the causes of anarchy manifest in the confederacy would long ago have dissolved it. \"Under such a government,\" says the Abbe Mably, \"the Union could never have subsisted, if the provinces had not a spring within themselves, capable of quickening their tardiness, and compelling them to the same way of thinking. This spring is the stadtholder.\" It is remarked by Sir William Temple, \"that in the intermissions of the stadtholdership, Holland, by her riches and her authority, which drew the others into a sort of dependence, supplied the place.\""
+ ],
+ "bold": [
+  "many local circumstances"
+ ],
+ "italic": [
+  "and her authority,"
+ ],
+ "bullets": [],
+ "numbered": [],
+ "tables": [
+  {
+   "cells": [
+    [
+     "Account",
+     "002-22004"
+    ],
+    [
+     "Period",
+     "1 to 31 March 2022"
+    ],
+    [
+     "Currency",
+     "USD"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "01 Mar",
+     "In his political",
+     "",
+     "752.77",
+     "2,447.77"
+    ],
+    [
+     "02 Mar",
+     "This at best",
+     "230.17",
+     "",
+     "2,217.60"
+    ],
+    [
+     "03 Mar",
+     "Referring the examination",
+     "525.18",
+     "",
+     "1,692.42"
+    ],
+    [
+     "04 Mar",
+     "They considered that",
+     "",
+     "576.43",
+     "2,268.85"
+    ],
+    [
+     "05 Mar",
+     "If such suppositions",
+     "854.71",
+     "",
+     "1,414.14"
+    ],
+    [
+     "06 Mar",
+     "I have thought",
+     "",
+     "454.35",
+     "1,868.49"
+    ],
+    [
+     "07 Mar",
+     "Notwithstanding the calamities",
+     "",
+     "330.79",
+     "2,199.28"
+    ],
+    [
+     "08 Mar",
+     "Is the consequence",
+     "",
+     "384.13",
+     "2,583.41"
+    ],
+    [
+     "09 Mar",
+     "The only remaining",
+     "506.66",
+     "",
+     "2,076.75"
+    ],
+    [
+     "10 Mar",
+     "Notwithstanding the calamities",
+     "163.16",
+     "",
+     "1,913.59"
+    ],
+    [
+     "11 Mar",
+     "If such suppositions",
+     "",
+     "461.65",
+     "2,375.24"
+    ],
+    [
+     "12 Mar",
+     "In the government",
+     "",
+     "167.75",
+     "2,542.99"
+    ],
+    [
+     "13 Mar",
+     "Even in those",
+     "",
+     "662.29",
+     "3,205.28"
+    ],
+    [
+     "14 Mar",
+     "In his political",
+     "711.82",
+     "",
+     "2,493.46"
+    ],
+    [
+     "15 Mar",
+     "I have thought",
+     "",
+     "149.26",
+     "2,642.72"
+    ],
+    [
+     "16 Mar",
+     "This qualified negative",
+     "591.15",
+     "",
+     "2,051.57"
+    ],
+    [
+     "17 Mar",
+     "As to the",
+     "832.72",
+     "",
+     "1,218.85"
+    ],
+    [
+     "18 Mar",
+     "But however inclined",
+     "597.21",
+     "",
+     "621.64"
+    ],
+    [
+     "19 Mar",
+     "This qualified negative",
+     "",
+     "318.94",
+     "940.58"
+    ],
+    [
+     "20 Mar",
+     "In the government",
+     "652.78",
+     "",
+     "287.80"
+    ],
+    [
+     "21 Mar",
+     "From these and",
+     "",
+     "846.83",
+     "1,134.63"
+    ],
+    [
+     "22 Mar",
+     "The only remaining",
+     "789.64",
+     "",
+     "344.99"
+    ],
+    [
+     "23 Mar",
+     "This view of",
+     "",
+     "282.06",
+     "627.05"
+    ],
+    [
+     "24 Mar",
+     "If such suppositions",
+     "508.16",
+     "",
+     "118.89"
+    ],
+    [
+     "25 Mar",
+     "I mean not",
+     "531.21",
+     "",
+     "-412.32"
+    ],
+    [
+     "26 Mar",
+     "But in a",
+     "442.57",
+     "",
+     "-854.89"
+    ],
+    [
+     "27 Mar",
+     "I mean not",
+     "",
+     "794.45",
+     "-60.44"
+    ],
+    [
+     "28 Mar",
+     "Some perplexity respecting",
+     "",
+     "654.72",
+     "594.28"
+    ],
+    [
+     "29 Mar",
+     "A fourth objection",
+     "897.38",
+     "",
+     "-303.10"
+    ],
+    [
+     "30 Mar",
+     "A fifth desideratum",
+     "589.35",
+     "",
+     "-892.45"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": false
+  },
+  {
+   "cells": [
+    [
+     "Spending by category",
+     null,
+     null
+    ],
+    [
+     "Category",
+     "Count",
+     "Total"
+    ],
+    [
+     "Travel",
+     "4",
+     "2,063.31"
+    ],
+    [
+     "Office",
+     "2",
+     "2,275.39"
+    ],
+    [
+     "Software",
+     "3",
+     "2,569.13"
+    ],
+    [
+     "Meals",
+     "4",
+     "2,483.01"
+    ],
+    [
+     "Other",
+     "1",
+     "1,297.61"
+    ]
+   ],
+   "ruled": true,
+   "merged_first_row": true
+  },
+  {
+   "cells": [
+    [
+     "Fee",
+     "Rate",
+     "Charged"
+    ],
+    [
+     "Card",
+     "2.40%",
+     "4.35"
+    ],
+    [
+     "Transfer",
+     "1.40%",
+     "15.72"
+    ],
+    [
+     "Exchange",
+     "0.56%",
+     "7.80"
+    ],
+    [
+     "Late payment",
+     "0.67%",
+     "3.41"
+    ]
+   ],
+   "ruled": false,
+   "merged_first_row": false
+  }
+ ],
+ "merged": 1,
+ "images": 0,
+ "links": [],
+ "header": null,
+ "footer_page_numbers": false,
+ "columns": 1,
+ "body_order": [
+  "Statement 1002",
+  "The North is generally the region of strength, and many local circumstances render it probable that the most Northern of the proposed confederacies would, at a period not very distant, be unquestionably more formidable than any of the others. No sooner would this become evident than the NORTHERN HIVE would excite the same ideas and sensations in the more southern parts of America which it formerly did in the southern parts of Europe. Nor does it appear to be a rash conjecture that its young swarms might often be tempted to gather honey in the more blooming fields and milder air of their luxurious and more delicate neighbors.",
+  "Account",
+  "002-22004",
+  "Period",
+  "1 to 31 March 2022",
+  "Currency",
+  "USD",
+  "Transactions",
+  "Date",
+  "Description",
+  "Debit",
+  "Credit",
+  "Balance",
+  "01 Mar",
+  "In his political",
+  "752.77",
+  "2,447.77",
+  "02 Mar",
+  "This at best",
+  "230.17",
+  "2,217.60",
+  "03 Mar",
+  "Referring the examination",
+  "525.18",
+  "1,692.42",
+  "04 Mar",
+  "They considered that",
+  "576.43",
+  "2,268.85",
+  "05 Mar",
+  "If such suppositions",
+  "854.71",
+  "1,414.14",
+  "06 Mar",
+  "I have thought",
+  "454.35",
+  "1,868.49",
+  "07 Mar",
+  "Notwithstanding the calamities",
+  "330.79",
+  "2,199.28",
+  "08 Mar",
+  "Is the consequence",
+  "384.13",
+  "2,583.41",
+  "09 Mar",
+  "The only remaining",
+  "506.66",
+  "2,076.75",
+  "10 Mar",
+  "Notwithstanding the calamities",
+  "163.16",
+  "1,913.59",
+  "11 Mar",
+  "If such suppositions",
+  "461.65",
+  "2,375.24",
+  "12 Mar",
+  "In the government",
+  "167.75",
+  "2,542.99",
+  "13 Mar",
+  "Even in those",
+  "662.29",
+  "3,205.28",
+  "14 Mar",
+  "In his political",
+  "711.82",
+  "2,493.46",
+  "15 Mar",
+  "I have thought",
+  "149.26",
+  "2,642.72",
+  "16 Mar",
+  "This qualified negative",
+  "591.15",
+  "2,051.57",
+  "17 Mar",
+  "As to the",
+  "832.72",
+  "1,218.85",
+  "18 Mar",
+  "But however inclined",
+  "597.21",
+  "621.64",
+  "19 Mar",
+  "This qualified negative",
+  "318.94",
+  "940.58",
+  "20 Mar",
+  "In the government",
+  "652.78",
+  "287.80",
+  "21 Mar",
+  "From these and",
+  "846.83",
+  "1,134.63",
+  "22 Mar",
+  "The only remaining",
+  "789.64",
+  "344.99",
+  "23 Mar",
+  "This view of",
+  "282.06",
+  "627.05",
+  "24 Mar",
+  "If such suppositions",
+  "508.16",
+  "118.89",
+  "25 Mar",
+  "I mean not",
+  "531.21",
+  "-412.32",
+  "26 Mar",
+  "But in a",
+  "442.57",
+  "-854.89",
+  "27 Mar",
+  "I mean not",
+  "794.45",
+  "-60.44",
+  "28 Mar",
+  "Some perplexity respecting",
+  "654.72",
+  "594.28",
+  "29 Mar",
+  "A fourth objection",
+  "897.38",
+  "-303.10",
+  "30 Mar",
+  "A fifth desideratum",
+  "589.35",
+  "-892.45",
+  "Summary by category",
+  "Spending by category",
+  "Category",
+  "Count",
+  "Total",
+  "Travel",
+  "4",
+  "2,063.31",
+  "Office",
+  "2",
+  "2,275.39",
+  "Software",
+  "3",
+  "2,569.13",
+  "Meals",
+  "4",
+  "2,483.01",
+  "Other",
+  "1",
+  "1,297.61",
+  "Fees",
+  "Notwithstanding the calamities produced by the stadtholdership, it has been supposed that without his influence in the individual provinces, the causes of anarchy manifest in the confederacy would long ago have dissolved it. \"Under such a government,\" says the Abbe Mably, \"the Union could never have subsisted, if the provinces had not a spring within themselves, capable of quickening their tardiness, and compelling them to the same way of thinking. This spring is the stadtholder.\" It is remarked by Sir William Temple, \"that in the intermissions of the stadtholdership, Holland, by her riches and her authority, which drew the others into a sort of dependence, supplied the place.\"",
+  "Fee",
+  "Rate",
+  "Charged",
+  "Card",
+  "2.40%",
+  "4.35",
+  "Transfer",
+  "1.40%",
+  "15.72",
+  "Exchange",
+  "0.56%",
+  "7.80",
+  "Late payment",
+  "0.67%",
+  "3.41"
+ ]
+}

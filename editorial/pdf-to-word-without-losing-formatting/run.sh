@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Rerun the whole test (2026-12-24 on buffermint-vps, Ubuntu 26.04):
+#   python venv with python-docx 1.2.0, pdf2docx 0.5.13 (PyMuPDF 2.3), Pillow 13.0.0; Tesseract 5.5.0;
+#   LibreOffice 26.8.4 from The Document Foundation's .deb tarball, unpacked (LO_BIN=.../program/soffice.bin);
+#   Node 20 + Playwright for ours.mjs (buffermint.com/tools/pdf/pdf-to-word/, "Editable text").
+# pg1404.txt = Project Gutenberg eBook #1404, sha256 0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+work=${WORK:-/tmp/p2w}
+python=${PYTHON:-$work/venv/bin/python}
+"$python" "$here/gen.py" "$work/src/pg1404.txt" "$work/corpus"
+"$python" -W ignore "$here/convert.py" "$work/corpus" "$work/out"
+(cd "$work" && node "$here/ours.mjs" corpus out)
+"$python" "$here/score.py" "$work/corpus" "$work/out"
+"$python" "$here/summarize.py" "$work/out/results.json" "$work/out"

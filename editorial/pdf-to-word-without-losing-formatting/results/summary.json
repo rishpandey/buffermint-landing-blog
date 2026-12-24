@@ -1,0 +1,2174 @@
+{
+ "text PDFs (9)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 0.9963,
+    "max": 1.0,
+    "files": 9
+   },
+   "words_precision": {
+    "mean": 0.993,
+    "min": 0.9787,
+    "max": 1.0,
+    "files": 9
+   },
+   "order": {
+    "mean": 0.885,
+    "min": 0.6461,
+    "max": 0.9918,
+    "files": 9
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 9
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 9
+   },
+   "heading_look": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "bold": {
+    "mean": 0.873,
+    "min": 0.5556,
+    "max": 1.0,
+    "files": 9
+   },
+   "italic": {
+    "mean": 0.521,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "list_items_own_line": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 6
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 6
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "merged": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "header_in_body_total": 11,
+   "boxes_total": 1369,
+   "outputs": 9,
+   "seconds_mean": 0.85
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 0.9963,
+    "max": 1.0,
+    "files": 9
+   },
+   "words_precision": {
+    "mean": 0.993,
+    "min": 0.9787,
+    "max": 1.0,
+    "files": 9
+   },
+   "order": {
+    "mean": 0.987,
+    "min": 0.9221,
+    "max": 1.0,
+    "files": 9
+   },
+   "paragraphs": {
+    "mean": 0.875,
+    "min": 0.6667,
+    "max": 1.0,
+    "files": 9
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 9
+   },
+   "heading_look": {
+    "mean": 0.289,
+    "min": 0.0,
+    "max": 0.5,
+    "files": 9
+   },
+   "bold": {
+    "mean": 0.667,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "italic": {
+    "mean": 0.651,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.996,
+    "min": 0.9818,
+    "max": 1.0,
+    "files": 6
+   },
+   "tables_ruled": {
+    "mean": 0.996,
+    "min": 0.98,
+    "max": 1.0,
+    "files": 6
+   },
+   "tables_borderless": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "files": 3
+   },
+   "header_in_body_total": 11,
+   "boxes_total": 0,
+   "outputs": 9,
+   "seconds_mean": 1.24
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": 0.996,
+    "min": 0.9858,
+    "max": 1.0,
+    "files": 9
+   },
+   "words_precision": {
+    "mean": 0.991,
+    "min": 0.976,
+    "max": 1.0,
+    "files": 9
+   },
+   "order": {
+    "mean": 0.943,
+    "min": 0.7352,
+    "max": 0.9979,
+    "files": 9
+   },
+   "paragraphs": {
+    "mean": 0.678,
+    "min": 0.2222,
+    "max": 1.0,
+    "files": 9
+   },
+   "headings": {
+    "mean": 0.717,
+    "min": 0.2,
+    "max": 1.0,
+    "files": 9
+   },
+   "heading_look": {
+    "mean": 0.717,
+    "min": 0.2,
+    "max": 1.0,
+    "files": 9
+   },
+   "bold": {
+    "mean": 0.642,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "italic": {
+    "mean": 0.635,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 9
+   },
+   "list_items_own_line": {
+    "mean": 0.429,
+    "min": 0.4286,
+    "max": 0.4286,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.951,
+    "min": 0.8909,
+    "max": 1.0,
+    "files": 6
+   },
+   "tables_ruled": {
+    "mean": 0.996,
+    "min": 0.98,
+    "max": 1.0,
+    "files": 6
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "header_in_body_total": 11,
+   "boxes_total": 0,
+   "outputs": 9,
+   "seconds_mean": 0.7
+  }
+ },
+ "scans, no OCR (3)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "order": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 0.65
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "order": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 1.15
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "words_precision": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "order": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "paragraphs": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "headings": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "heading_look": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "bold": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "italic": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "list_items_own_line": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "lists": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_ruled": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "links": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "page_numbers": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 0,
+   "seconds_mean": 0.0
+  }
+ },
+ "scans after Tesseract OCR (3)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 0.992,
+    "min": 0.9867,
+    "max": 0.9982,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.976,
+    "min": 0.9744,
+    "max": 0.9792,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.59,
+    "min": 0.3432,
+    "max": 0.7691,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.433,
+    "min": 0.2,
+    "max": 0.8,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.429,
+    "min": 0.2857,
+    "max": 0.5714,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 11,
+   "boxes_total": 2753,
+   "outputs": 3,
+   "seconds_mean": 10.84
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "order": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 3.06
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": 0.992,
+    "min": 0.9867,
+    "max": 0.9982,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.976,
+    "min": 0.9744,
+    "max": 0.9792,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.983,
+    "min": 0.9797,
+    "max": 0.9886,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.59,
+    "min": 0.3077,
+    "max": 1.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.067,
+    "min": 0.0,
+    "max": 0.2,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.067,
+    "min": 0.0,
+    "max": 0.2,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.381,
+    "min": 0.2857,
+    "max": 0.4286,
+    "files": 3
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "tables": {
+    "mean": 0.947,
+    "min": 0.92,
+    "max": 0.96,
+    "files": 3
+   },
+   "tables_ruled": {
+    "mean": 0.947,
+    "min": 0.92,
+    "max": 0.96,
+    "files": 3
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "columns": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header_in_body_total": 11,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 4.69
+  }
+ },
+ "real bold/italic fonts (6)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 0.999,
+    "min": 0.9963,
+    "max": 1.0,
+    "files": 6
+   },
+   "words_precision": {
+    "mean": 0.993,
+    "min": 0.9787,
+    "max": 1.0,
+    "files": 6
+   },
+   "order": {
+    "mean": 0.879,
+    "min": 0.6461,
+    "max": 0.9918,
+    "files": 6
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 6
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 6
+   },
+   "heading_look": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 6
+   },
+   "bold": {
+    "mean": 0.847,
+    "min": 0.5556,
+    "max": 1.0,
+    "files": 6
+   },
+   "italic": {
+    "mean": 0.782,
+    "min": 0.2857,
+    "max": 1.0,
+    "files": 6
+   },
+   "list_items_own_line": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 4
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 4
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "merged": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "header_in_body_total": 7,
+   "boxes_total": 892,
+   "outputs": 6,
+   "seconds_mean": 0.86
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 0.999,
+    "min": 0.9963,
+    "max": 1.0,
+    "files": 6
+   },
+   "words_precision": {
+    "mean": 0.993,
+    "min": 0.9787,
+    "max": 1.0,
+    "files": 6
+   },
+   "order": {
+    "mean": 0.982,
+    "min": 0.9221,
+    "max": 1.0,
+    "files": 6
+   },
+   "paragraphs": {
+    "mean": 0.882,
+    "min": 0.6667,
+    "max": 1.0,
+    "files": 6
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 6
+   },
+   "heading_look": {
+    "mean": 0.3,
+    "min": 0.0,
+    "max": 0.5,
+    "files": 6
+   },
+   "bold": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 6
+   },
+   "italic": {
+    "mean": 0.976,
+    "min": 0.8571,
+    "max": 1.0,
+    "files": 6
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "tables": {
+    "mean": 0.994,
+    "min": 0.9818,
+    "max": 1.0,
+    "files": 4
+   },
+   "tables_ruled": {
+    "mean": 0.993,
+    "min": 0.98,
+    "max": 1.0,
+    "files": 4
+   },
+   "tables_borderless": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "links": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "columns": {
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "files": 2
+   },
+   "header_in_body_total": 7,
+   "boxes_total": 0,
+   "outputs": 6,
+   "seconds_mean": 1.32
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": 0.999,
+    "min": 0.9963,
+    "max": 1.0,
+    "files": 6
+   },
+   "words_precision": {
+    "mean": 0.992,
+    "min": 0.9787,
+    "max": 1.0,
+    "files": 6
+   },
+   "order": {
+    "mean": 0.962,
+    "min": 0.8053,
+    "max": 0.9979,
+    "files": 6
+   },
+   "paragraphs": {
+    "mean": 0.845,
+    "min": 0.4444,
+    "max": 1.0,
+    "files": 6
+   },
+   "headings": {
+    "mean": 0.933,
+    "min": 0.6,
+    "max": 1.0,
+    "files": 6
+   },
+   "heading_look": {
+    "mean": 0.933,
+    "min": 0.6,
+    "max": 1.0,
+    "files": 6
+   },
+   "bold": {
+    "mean": 0.963,
+    "min": 0.7778,
+    "max": 1.0,
+    "files": 6
+   },
+   "italic": {
+    "mean": 0.952,
+    "min": 0.7143,
+    "max": 1.0,
+    "files": 6
+   },
+   "list_items_own_line": {
+    "mean": 0.429,
+    "min": 0.4286,
+    "max": 0.4286,
+    "files": 2
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "tables": {
+    "mean": 0.948,
+    "min": 0.8909,
+    "max": 1.0,
+    "files": 4
+   },
+   "tables_ruled": {
+    "mean": 0.993,
+    "min": 0.98,
+    "max": 1.0,
+    "files": 4
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 2
+   },
+   "header_in_body_total": 7,
+   "boxes_total": 0,
+   "outputs": 6,
+   "seconds_mean": 0.72
+  }
+ },
+ "faux bold/italic, Carlito (3)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.994,
+    "min": 0.9823,
+    "max": 1.0,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.896,
+    "min": 0.7312,
+    "max": 0.9911,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.926,
+    "min": 0.7778,
+    "max": 1.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "tables": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "tables_ruled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 2
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "merged": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "header_in_body_total": 4,
+   "boxes_total": 477,
+   "outputs": 3,
+   "seconds_mean": 0.82
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.994,
+    "min": 0.9823,
+    "max": 1.0,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.996,
+    "min": 0.9911,
+    "max": 1.0,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.86,
+    "min": 0.6923,
+    "max": 1.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.267,
+    "min": 0.0,
+    "max": 0.5,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "tables": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "tables_ruled": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "tables_borderless": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "links": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "columns": {
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "files": 1
+   },
+   "header_in_body_total": 4,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 1.07
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": 0.99,
+    "min": 0.9858,
+    "max": 0.9966,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.989,
+    "min": 0.976,
+    "max": 0.9983,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.905,
+    "min": 0.7352,
+    "max": 0.9974,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.343,
+    "min": 0.2222,
+    "max": 0.5,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.283,
+    "min": 0.2,
+    "max": 0.4,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.283,
+    "min": 0.2,
+    "max": 0.4,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": 0.429,
+    "min": 0.4286,
+    "max": 0.4286,
+    "files": 1
+   },
+   "lists": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "tables": {
+    "mean": 0.955,
+    "min": 0.9091,
+    "max": 1.0,
+    "files": 2
+   },
+   "tables_ruled": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 2
+   },
+   "tables_borderless": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "merged": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "images": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 1
+   },
+   "links": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 1
+   },
+   "header": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "page_numbers": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 1
+   },
+   "header_in_body_total": 4,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 0.64
+  }
+ },
+ "two-column (3)": {
+  "libreoffice": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.696,
+    "min": 0.6461,
+    "max": 0.7312,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.667,
+    "min": 0.5556,
+    "max": 0.7778,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.333,
+    "min": 0.0,
+    "max": 0.7143,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "lists": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_ruled": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "links": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "page_numbers": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 346,
+   "outputs": 3,
+   "seconds_mean": 0.7
+  },
+  "pdf2docx": {
+   "words_recall": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.973,
+    "min": 0.9221,
+    "max": 1.0,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.778,
+    "min": 0.6667,
+    "max": 0.8889,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.067,
+    "min": 0.0,
+    "max": 0.2,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.667,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.619,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "lists": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_ruled": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "links": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "page_numbers": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "columns": {
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "files": 3
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 0.46
+  },
+  "buffermint": {
+   "words_recall": {
+    "mean": 0.994,
+    "min": 0.9858,
+    "max": 1.0,
+    "files": 3
+   },
+   "words_precision": {
+    "mean": 0.997,
+    "min": 0.9928,
+    "max": 1.0,
+    "files": 3
+   },
+   "order": {
+    "mean": 0.846,
+    "min": 0.7352,
+    "max": 0.9978,
+    "files": 3
+   },
+   "paragraphs": {
+    "mean": 0.481,
+    "min": 0.2222,
+    "max": 0.7778,
+    "files": 3
+   },
+   "headings": {
+    "mean": 0.6,
+    "min": 0.2,
+    "max": 1.0,
+    "files": 3
+   },
+   "heading_look": {
+    "mean": 0.6,
+    "min": 0.2,
+    "max": 1.0,
+    "files": 3
+   },
+   "bold": {
+    "mean": 0.593,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "italic": {
+    "mean": 0.571,
+    "min": 0.0,
+    "max": 1.0,
+    "files": 3
+   },
+   "list_items_own_line": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "lists": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_ruled": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "tables_borderless": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "merged": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "images": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "links": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "header": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "page_numbers": {
+    "mean": null,
+    "min": null,
+    "max": null,
+    "files": 0
+   },
+   "columns": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "files": 3
+   },
+   "header_in_body_total": 0,
+   "boxes_total": 0,
+   "outputs": 3,
+   "seconds_mean": 0.46
+  }
+ }
+}
