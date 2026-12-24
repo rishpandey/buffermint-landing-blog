@@ -23,7 +23,12 @@ def lo(pdf, out):
                             '--convert-to', 'docx:MS Word 2007 XML', '--outdir', d, os.path.abspath(pdf)], capture_output=True, timeout=600)
         if r.returncode != 81:
             break
-    shutil.move(os.path.join(d, os.path.basename(pdf)[:-4] + '.docx'), out); shutil.rmtree(d)
+    got = os.path.join(d, os.path.basename(pdf)[:-4] + '.docx')
+    if not os.path.exists(got):
+        shutil.rmtree(d)
+        msg = (r.stderr or r.stdout or b'').decode(errors='replace').strip()[-300:]
+        raise RuntimeError(f'LibreOffice ({LO}) wrote no .docx, exit {r.returncode}: {msg}')
+    shutil.move(got, out); shutil.rmtree(d)
 
 
 def p2d(pdf, out):

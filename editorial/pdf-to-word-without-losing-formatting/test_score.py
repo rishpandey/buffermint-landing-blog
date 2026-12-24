@@ -202,6 +202,69 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r['paragraphs'], 0)
         self.assertEqual(r['paragraphs_merged'], 1)
 
+    def _styled(self, name, body, styles):
+        f = os.path.join(self.dir, name)
+        write_docx(f, body)
+        with zipfile.ZipFile(f) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        parts['word/styles.xml'] = (f'<w:styles {NSDECL}>' + styles + '</w:styles>').encode()
+        with zipfile.ZipFile(f, 'w') as z:
+            for n, b in parts.items():
+                z.writestr(n, b)
+        return f
+
+    def bare(self, **kw):
+        t = dict(paragraphs=[], bold=[], italic=[], bullets=[], numbered=[], headings=[], tables=[], links=[], header=None,
+                 footer_page_numbers=False)
+        t.update(kw)
+        return truth(**t)
+
+    def test_a_bold_phrase_split_by_an_unstyled_space_run_is_kept(self):
+        f = os.path.join(self.dir, 'ws.docx')
+        write_docx(f, '<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>executive,</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r>'
+                      '<w:r><w:rPr><w:b/></w:rPr><w:t>and supreme</w:t></w:r><w:r><w:t xml:space="preserve"> power.</w:t></w:r></w:p>')
+        r = score(self.bare(bold=['executive, and supreme'], body_order=['executive, and supreme power.']), f)
+        self.assertEqual(r['bold'], 1)
+
+    def test_italic_from_a_character_style_counts(self):
+        f = self._styled('em.docx', '<w:p><w:r><w:rPr><w:rStyle w:val="Emphasis"/></w:rPr><w:t>the whole people</w:t></w:r>'
+                                    '<w:r><w:t xml:space="preserve"> agree.</w:t></w:r></w:p>',
+                         '<w:style w:type="character" w:styleId="Emphasis"><w:name w:val="Emphasis"/><w:rPr><w:i/></w:rPr></w:style>')
+        r = score(self.bare(italic=['the whole people'], body_order=['the whole people agree.']), f)
+        self.assertEqual(r['italic'], 1)
+
+    def test_a_direct_outline_level_9_beats_a_heading_style(self):
+        f = os.path.join(self.dir, 'ol9.docx')
+        write_docx(f, '<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:outlineLvl w:val="9"/></w:pPr><w:r><w:t>Scope</w:t></w:r></w:p>')
+        r = score(self.bare(headings=[{'text': 'Scope', 'level': 1}], body_order=['Scope']), f)
+        self.assertEqual(r['headings'], 0)
+
+    def test_phrases_and_headers_match_whole_words_only(self):
+        f = os.path.join(self.dir, 'wb.docx')
+        write_docx(f, '<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>also far ask</w:t></w:r></w:p>' + para('Annual review 20215 text'),
+                   header='Annual review 20215')
+        r = score(self.bare(bold=['so far as'], header='Annual review 2021', body_order=['also far ask', 'Annual review 20215 text']), f)
+        self.assertEqual(r['bold'], 0)
+        self.assertEqual(r['header'], 0)
+        self.assertEqual(r['header_in_body'], 0)
+
+    def test_a_list_style_without_numbering_or_numid_0_is_not_a_word_list(self):
+        f = os.path.join(self.dir, 'ls.docx')
+        write_docx(f, para('One item here', style='ListBullet')
+                   + '<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr></w:pPr><w:r><w:t>Two item here</w:t></w:r></w:p>'
+                   + para('Three item here', num=True))
+        r = score(self.bare(bullets=['One item here', 'Two item here', 'Three item here'],
+                            body_order=['One item here', 'Two item here', 'Three item here']), f)
+        self.assertEqual(r['list_items_own_line'], 1)
+        self.assertAlmostEqual(r['lists'], 0.3333)
+
+    def test_a_list_style_with_numbering_is_a_word_list(self):
+        f = self._styled('ln.docx', para('One item here', style='LB'),
+                         '<w:style w:type="paragraph" w:styleId="LB"><w:name w:val="List Bullet"/>'
+                         '<w:pPr><w:numPr><w:numId w:val="3"/></w:numPr></w:pPr></w:style>')
+        r = score(self.bare(bullets=['One item here'], body_order=['One item here']), f)
+        self.assertEqual(r['lists'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

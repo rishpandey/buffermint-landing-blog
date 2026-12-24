@@ -26,10 +26,10 @@ We wrote each test document in Word format with a script, so we knew every headi
 
 There were three layouts: a report (headings, lists, a link, a chart, a table, a running header and page numbers), a set of tables (one ruled table running over a page break, one with a merged title cell, one with no borders at all) and a two-column newsletter. Each was made three times, once per font: Liberation Serif, Carlito and DejaVu Sans. The text is from The Federalist Papers, which are in the public domain.
 
-Three converters, run on 24 December 2026:
+Three converters, run in December 2026:
 
 - **LibreOffice 26.8.4**, opening the PDF in Writer and saving it as .docx.
-- **pdf2docx 0.5.13**, an open-source Python library with 3,600 stars on GitHub. Its page now says Artifex, its developer, no longer actively maintains it.
+- **pdf2docx 0.5.13**, an open-source Python library with about 3,500 stars on GitHub (as of December 2026). Its page now says Artifex, its developer, no longer actively maintains it.
 - **Our own [PDF to Word converter](/tools/pdf/pdf-to-word/)**, in its "Editable text" mode, driven in a browser the way a person uses it.
 
 We couldn't test Word's own PDF import or Acrobat's export, which need a licence and don't run on the Linux server we used. The scripts, the test PDFs and every score are published (see [How we measured](#how-we-measured)), so you can run the same files through any converter you use.
@@ -121,13 +121,13 @@ If the file is private (a contract, a payslip), note that our converter runs in 
 
 ## How we measured
 
-On 24 December 2026, on a Linux server (Ubuntu 26.04). We wrote the documents with python-docx 1.2.0 and exported them to PDF with LibreOffice 26.2.6.3, whose default export is tagged. Paragraphs of 300 to 700 characters were drawn from Project Gutenberg's text of The Federalist Papers; each document's contents were saved alongside it as the answer key.
+In December 2026, on a Linux server (Ubuntu 26.04). We wrote the documents with python-docx 1.2.0 and exported them to PDF with LibreOffice 26.2.6.3, whose default export is tagged. Paragraphs of 300 to 700 characters were drawn from Project Gutenberg's text of The Federalist Papers; each document's contents were saved alongside it as the answer key.
 
 The 9 text PDFs have 23 pages: 72 body paragraphs, 57 headings, 51 bold and 63 italic three-word phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links.
 
 The scans are the three reports rendered at 200 dpi in greyscale, tilted 0.4 to 0.8°, with light noise and blur, saved as JPEG. For the OCR'd copies, Tesseract 5.5.0 read each page at 300 dpi and wrote a searchable PDF.
 
-LibreOffice 26.8.4 (The Document Foundation's own build; the Ubuntu package, 26.2.6, failed to open any PDF on this server), pdf2docx 0.5.13 with default settings, and our converter as live on buffermint.com that day, through headless Chromium.
+LibreOffice 26.8.4 (The Document Foundation's own build; the Ubuntu package, 26.2.6, failed to open any PDF on this server), pdf2docx 0.5.13 with default settings, and our converter as live on buffermint.com at the time, through headless Chromium.
 
 Our scoring script opened each Word file's XML and checked each item against the answer key: a paragraph counts if it is whole inside one Word paragraph, a heading if it has a Word heading style, a bold phrase if it sits in bold text, a table cell if it is in the right row and column. Word order is a sequence match between the converted text and the original, from 0 to 1.
 

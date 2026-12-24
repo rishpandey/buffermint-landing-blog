@@ -33,6 +33,9 @@ def main():
     for r in rows:
         if 'error' not in r:
             applies.setdefault(r['file'], set()).update(k for k in MEASURES + ['headings_own_line', 'headings_run_in', 'headings_run_in_break'] if r.get(k) is not None)
+    bad = [f"{r['converter']}/{r['file']}" for r in rows if 'score_error' in r]
+    if bad:  # a file the scorer failed on would silently drop out of every mean and count
+        sys.exit('summarize.py: score.py failed on ' + ', '.join(bad) + '; fix the scorer and score again')
     for r in rows:
         if 'error' in r:
             for k in applies.get(r['file'], ()):
@@ -63,7 +66,7 @@ def main():
     lines = []
     for g, d in S.items():
         lines.append(f'\n## {g}\n\n| measure | ' + ' | '.join(CONV) + ' |\n|---|' + '---|' * len(CONV))
-        for k in MEASURES + ['header_in_body_total', 'boxes_total', 'outputs', 'seconds_mean']:
+        for k in MEASURES + ['header_in_body_total', 'boxes_total', 'outputs', 'score_errors', 'seconds_mean']:
             cells = []
             for c in CONV:
                 v = d[c][k]

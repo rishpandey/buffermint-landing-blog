@@ -13,10 +13,10 @@
 | 7 | The report's tree listed 4 top-level headings, 6 subheadings, 7 list items, the table, the link and the chart | ours: PyMuPDF scan of StructElem /S in report-1/2/3 | H1 4, H2 6, LI 7, Table 1, Link 1, Figure 1 in each report |
 | 8 | None of the three converters turned the 21 tagged list items into a Word list | ours: summary.md `lists` | 0 / 21 for each |
 | 9 | the only Word headings came from our converter | ours: summary.md `headings` | 0/57, 0/57, 42/57 |
-| 10 | two of the three converters lost every bold phrase, and all three lost every italic one (font with no real bold face) | ours: summary.md "faux, Carlito" rows | bold 15/17, 0/17, 0/17; italic 0/19 all |
+| 10 | two of the three converters lost every bold phrase, and all three lost every italic one (font with no real bold face) | ours: summary.md "faux, Carlito" rows | bold 13/17, 0/17, 0/17; italic 0/20 all |
 | 11 | Even then, one converter in three gave back only a picture of each page | ours: results.json scan-N-ocr, pdf2docx | words_recall 0, images_found ≥1 |
 | 12 | LibreOffice 26.8.4 | https://download.documentfoundation.org/libreoffice/stable/ | 26.8.4 listed; tarball sha256 85f94dd9… matched; `soffice --version` |
-| 13 | pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub; Artifex, its developer, no longer actively maintains it | https://github.com/ArtifexSoftware/pdf2docx | "3.6k" stars; "pdf2docx is no longer actively maintained by Artifex"; MIT |
+| 13 | pdf2docx 0.5.13, an open-source Python library with about 3,500 stars on GitHub (as of December 2026); Artifex, its developer, no longer actively maintains it | https://github.com/ArtifexSoftware/pdf2docx | 3,553 stars (GitHub API `stargazers_count`, 2026-12-24; the page rounds to "3.6k"); "pdf2docx is no longer actively maintained by Artifex"; MIT |
 | 14 | pdf2docx 0.5.13 | https://pypi.org/project/pdf2docx/ | 0.5.13 uploaded 2026-05-01 |
 | 15 | Three layouts: report, tables, two-column newsletter; fonts Liberation Serif, Carlito and DejaVu Sans | ours: gen.py FONTS, report/tables_doc/columns_doc | as written |
 | 16 | The text is from The Federalist Papers, in the public domain | https://www.gutenberg.org/ebooks/1404 | Project Gutenberg eBook #1404; public domain in the USA |
@@ -44,7 +44,7 @@
 | 38 | Bold, real faces 30/34, 33/34, 32/34; faked 13/17, 0/17, 0/17 | ours: summary.md | as written |
 | 39 | Italic, real faces 33/43, 43/43, 39/43; faked 0/20 all | ours: summary.md | as written |
 | 40 | our converter styled only 6 of 19 headings as Word headings with faked bold, against 34 of 38 with a real bold face | ours: summary.md "headings, faux/real" | 6/19, 34/38 |
-| 41 | because it uses weight to spot them | https://buffermint.com/tools/pdf/pdf-to-word/ | the page says it "marks bigger or bold lines as headings" |
+| 41 | because it uses weight to spot them | https://buffermint.com/tools/pdf/pdf-to-word/ | the page says "Detect headings on to turn larger or bold lines into Word headings" |
 | 42 | `pdffonts` lists only a "Regular" face when the styles were faked | ours: `pdffonts corpus/report-2.pdf` | Carlito-Regular (and OpenSymbol) only; report-1 lists Bold and Italic faces |
 | 43 | 524 of 525 cells exact; the one miss, the same in both, a row cut by a page break | ours: miss listing on tables-1 | "no person acquainted" → "no person" in pdf2docx and ours; the word ran onto the next page |
 | 44 | pdf2docx rebuilt the borderless table with all 45 cells right; ours turned it into lines of plain text, and in one file ran the whole table into a single paragraph | ours: summary.md; out/buffermint/tables-1..3.docx | 45/45; tables-1 one paragraph "Fee Rate Charged Card 1.70% 22.52 …", tables-2 and -3 one line per row |
@@ -60,4 +60,4 @@
 | 54 | 23 pages: 72 body paragraphs, 57 headings, 51 bold and 63 italic phrases, 21 list items, 570 table cells, 3 merged cells, 3 pictures and 3 links | ours: summary.md totals; truth files | 72, 57, 51, 63, 21, 525+45, 3, 3, 3 |
 | 55 | scans: 200 dpi greyscale, tilted 0.4 to 0.8°, light noise and blur, JPEG; OCR at 300 dpi with Tesseract 5.5.0 | ours: gen.py `scan`, convert.py `ocr`; `tesseract --version` | as written |
 | 56 | the Ubuntu package, 26.2.6, failed to open any PDF on this server | ours: convert.py first run, times.json history | "source file could not be loaded" for all 15 |
-| 57 | LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx; pdf2docx 0.5.13, an open-source Python library with 3,600 stars on GitHub | https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/ | rows 12–14: 26.8.4 stable; pdf2docx 0.5.13, "3.6k" stars |
+| 57 | LibreOffice 26.8.4, opening the PDF in Writer and saving it as .docx; pdf2docx 0.5.13, an open-source Python library with about 3,500 stars on GitHub | https://github.com/ArtifexSoftware/pdf2docx ; https://download.documentfoundation.org/libreoffice/stable/ | rows 12–14: 26.8.4 stable; pdf2docx 0.5.13, 3,553 stars |

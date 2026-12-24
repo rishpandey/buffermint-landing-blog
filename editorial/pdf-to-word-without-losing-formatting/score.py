@@ -59,16 +59,18 @@ class Docx:
             raw = {}
             for s in st.iterfind('w:style', NS):
                 sid = s.get(q('styleId')); n = s.find('w:name', NS); b = s.find('w:rPr/w:b', NS)
+                i = s.find('w:rPr/w:i', NS); num = s.find('w:pPr/w:numPr/w:numId', NS)
                 base = s.find('w:basedOn', NS)
                 raw[sid] = {'name': (n.get(q('val')) if n is not None else sid), 'outline': self._outline(s.find('w:pPr/w:outlineLvl', NS)),
-                            'bold': None if b is None else self._on(b), 'size': self._sz(s.find('w:rPr/w:sz', NS)),
+                            'bold': None if b is None else self._on(b), 'italic': None if i is None else self._on(i),
+                            'num': None if num is None else num.get(q('val'), '0') != '0', 'size': self._sz(s.find('w:rPr/w:sz', NS)),
                             'based': base.get(q('val')) if base is not None else None}
             # a style inherits what it doesn't set from the style it is based on
             for sid, v in raw.items():
                 seen, cur, out = set(), v, dict(v)
                 while cur.get('based') in raw and cur['based'] not in seen:
                     seen.add(cur['based']); cur = raw[cur['based']]
-                    for k in ('outline', 'bold', 'size'):
+                    for k in ('outline', 'bold', 'italic', 'num', 'size'):
                         if out[k] is None and cur[k] is not None:  # unset inherits; an explicit off stays off
                             out[k] = cur[k]
                 self.styles[sid] = out
@@ -131,10 +133,20 @@ class Docx:
 
     def is_heading(self, p):
         st = self.style(p)
-        return self._outline(p.find('w:pPr/w:outlineLvl', NS)) or st.get('outline') or str(st.get('name', '')).lower().startswith('heading')
+        own = self._outline(p.find('w:pPr/w:outlineLvl', NS))
+        if own is not None:  # the paragraph's own outline level wins over its style's (9 = body text)
+            return own
+        return bool(st.get('outline')) or str(st.get('name', '')).lower().startswith('heading')
+
+    def is_list(self, p):
+        # real Word numbering: a numPr with numId other than 0 (0 = numbering off), on the paragraph or its style
+        n = p.find('w:pPr/w:numPr/w:numId', NS)
+        if n is not None:
+            return n.get(q('val'), '0') != '0'
+        return bool(self.style(p).get('num'))
 
     def runs(self, p):
-        """(text, bold, italic, size) for the paragraph's own runs."""
+        """(text, bold, italic, size) for the paragraph's own runs; a run of only spaces has bold/italic None (neutral)."""
         st = self.style(p)
         out = []
         for r in p.iterfind('.//w:r', NS):
@@ -142,23 +154,29 @@ class Docx:
                 continue
             t = self.rtext(r)
             if not t.strip():
+                out.append((t, None, None, None))
                 continue
             rpr = r.find('w:rPr', NS)
             on = lambda tag: rpr is not None and self._on(rpr.find('w:' + tag, NS))
             # a character style (w:rStyle) and then the paragraph style give the weight the run doesn't set itself
             rs = rpr.find('w:rStyle', NS) if rpr is not None else None
-            inherited = self.styles.get(rs.get(q('val')), {}).get('bold') if rs is not None else None
-            if inherited is None:
-                inherited = st.get('bold')
-            own_b = rpr.find('w:b', NS) if rpr is not None else None
-            b = on('b') if own_b is not None else bool(inherited)
+            def flag(tag, key):
+                if rpr is not None and rpr.find('w:' + tag, NS) is not None:
+                    return on(tag)
+                inherited = self.styles.get(rs.get(q('val')), {}).get(key) if rs is not None else None
+                return bool(st.get(key) if inherited is None else inherited)
             size = self._sz(rpr.find('w:sz', NS)) if rpr is not None else None
-            out.append((t, bool(b), on('i'), size or st.get('size')))
+            out.append((t, flag('b', 'bold'), flag('i', 'italic'), size or st.get('size')))
         return out
 
 
 def frac(a, b):
     return round(a / b, 4) if b else None
+
+
+def has(needle, hay):
+    # whole words only: 'so far as' isn't inside 'also far ask'
+    return f' {needle} ' in f' {hay} '
 
 
 def multiset_overlap(truth, got):
@@ -179,8 +197,8 @@ def score(truth, path):
     np_ = [norm(t) for _, t in d.paras]
     srcs = [norm(x) for x in truth['paragraphs']]
     # whole = inside one output paragraph that holds no other complete source paragraph (merging isn't keeping)
-    whole = sum(1 for i, s in enumerate(srcs) if any(s in x and not any(j != i and o in x for j, o in enumerate(srcs)) for x in np_))
-    merged_paras = sum(1 for i, s in enumerate(srcs) if any(s in x and any(j != i and o in x for j, o in enumerate(srcs)) for x in np_))
+    whole = sum(1 for i, s in enumerate(srcs) if any(has(s, x) and not any(j != i and has(o, x) for j, o in enumerate(srcs)) for x in np_))
+    merged_paras = sum(1 for i, s in enumerate(srcs) if any(has(s, x) and any(j != i and has(o, x) for j, o in enumerate(srcs)) for x in np_))
     R['paragraphs'] = frac(whole, len(truth['paragraphs']))
     R['paragraphs_merged'] = frac(merged_paras, len(truth['paragraphs']))
     # headings
@@ -191,7 +209,7 @@ def score(truth, path):
             if norm(t) == nh:
                 if d.is_heading(p):
                     hs += 1; hl += 1; break
-                rs = d.runs(p)
+                rs = [r for r in d.runs(p) if r[1] is not None]
                 if rs and (all(b for _, b, _, _ in rs) or max((s or 0) for *_, s in rs) >= 13):
                     hl += 1; break
     R['headings'] = frac(hs, len(truth['headings']))
@@ -222,9 +240,9 @@ def score(truth, path):
     for key, idx in [('bold', 1), ('italic', 2)]:
         runs_text = []
         for p, _ in d.paras:
-            seq = ''.join(r[0] if r[idx] else '\u0000' for r in d.runs(p))
+            seq = ''.join(r[0] if r[idx] or r[idx] is None else '\u0000' for r in d.runs(p))
             runs_text.extend(norm(x) for x in seq.split('\u0000') if x.strip())
-        found = sum(1 for ph in truth[key] if any(norm(ph) in x for x in runs_text))
+        found = sum(1 for ph in truth[key] if any(has(norm(ph), x) for x in runs_text))
         R[key] = frac(found, len(truth[key]))
     # lists: each item on its own line (paragraph), and whether that line is a real Word list item
     items = truth['bullets'] + truth['numbered']
@@ -235,8 +253,7 @@ def score(truth, path):
             nt = norm(re.sub(r'^[\s\u2022\u00b7\uf0b7\-]*(\d+[.)])?\s*', '', t))
             if nt == ni:
                 own += 1
-                st = d.style(p)
-                if p.find('w:pPr/w:numPr', NS) is not None or 'list' in str(st.get('name', '')).lower():
+                if d.is_list(p):
                     real += 1
                 break
     R['list_items_own_line'] = frac(own, len(items)) if items else None
@@ -312,8 +329,8 @@ def score(truth, path):
         R['links'] = frac(sum(1 for l in truth['links'] if l['url'].rstrip('/') in got), len(truth['links']))
     if truth['header']:
         nh = norm(truth['header'])
-        R['header'] = 1 if any(nh in norm(''.join(x.text or '' for x in h.iter(q('t')))) for h in d.headers) else 0
-        R['header_in_body'] = sum(1 for _, t in d.paras if nh in norm(t))
+        R['header'] = 1 if any(has(nh, norm(''.join(x.text or '' for x in h.iter(q('t'))))) for h in d.headers) else 0
+        R['header_in_body'] = sum(1 for _, t in d.paras if has(nh, norm(t)))
     if truth['footer_page_numbers']:
         R['page_numbers'] = 1 if any('PAGE' in (x.text or '') for f in d.footers for x in f.iter(q('instrText'))) or \
             any('PAGE' in (x.get(q('instr')) or '') for f in d.footers for x in f.iter(q('fldSimple'))) else 0

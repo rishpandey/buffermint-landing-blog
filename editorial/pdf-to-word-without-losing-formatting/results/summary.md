@@ -25,6 +25,7 @@
 | header_in_body_total | 11 | 11 | 11 |
 | boxes_total | 1371 | 0 | 0 |
 | outputs | 9 | 9 | 9 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 0.87 | 1.11 | 0.61 |
 
 ## scans, no OCR (3)
@@ -53,6 +54,7 @@
 | header_in_body_total | 0 | 0 | 0 |
 | boxes_total | 0 | 0 | 0 |
 | outputs | 3 | 3 | 0 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 0.63 | 1.12 | 0.0 |
 
 ## scans after Tesseract OCR (3)
@@ -81,6 +83,7 @@
 | header_in_body_total | 11 | 0 | 11 |
 | boxes_total | 2760 | 0 | 0 |
 | outputs | 3 | 3 | 3 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 10.74 | 2.85 | 4.69 |
 
 ## real bold/italic fonts (6)
@@ -109,6 +112,7 @@
 | header_in_body_total | 7 | 7 | 7 |
 | boxes_total | 898 | 0 | 0 |
 | outputs | 6 | 6 | 6 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 0.9 | 1.2 | 0.66 |
 
 ## faux bold/italic, Carlito (3)
@@ -137,6 +141,7 @@
 | header_in_body_total | 4 | 4 | 4 |
 | boxes_total | 473 | 0 | 0 |
 | outputs | 3 | 3 | 3 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 0.82 | 0.95 | 0.5 |
 
 ## two-column (3)
@@ -165,6 +170,7 @@
 | header_in_body_total | 0 | 0 | 0 |
 | boxes_total | 363 | 0 | 0 |
 | outputs | 3 | 3 | 3 |
+| score_errors | 0 | 0 | 0 |
 | seconds_mean | 0.73 | 0.51 | 0.48 |
 
 ## counts, text PDFs (9): found / total
