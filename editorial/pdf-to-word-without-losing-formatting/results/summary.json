@@ -2170,5 +2170,277 @@
    "outputs": 3,
    "seconds_mean": 0.46
   }
+ },
+ "counts, text PDFs (9)": {
+  "libreoffice real faces": {
+   "bold": [
+    26,
+    34
+   ],
+   "italic": [
+    31,
+    42
+   ],
+   "headings": [
+    0,
+    38
+   ]
+  },
+  "libreoffice faux, Carlito": {
+   "bold": [
+    15,
+    17
+   ],
+   "italic": [
+    0,
+    19
+   ],
+   "headings": [
+    0,
+    19
+   ]
+  },
+  "libreoffice": {
+   "paragraphs": [
+    0,
+    72
+   ],
+   "headings": [
+    0,
+    57
+   ],
+   "heading_look": [
+    57,
+    57
+   ],
+   "bold": [
+    41,
+    51
+   ],
+   "italic": [
+    31,
+    61
+   ],
+   "list_items_own_line": [
+    21,
+    21
+   ],
+   "lists": [
+    0,
+    21
+   ],
+   "links": [
+    0,
+    3
+   ],
+   "merged": [
+    0,
+    3
+   ],
+   "images": [
+    3,
+    3
+   ],
+   "header": [
+    0,
+    3
+   ],
+   "page_numbers": [
+    0,
+    3
+   ],
+   "columns": [
+    0,
+    3
+   ],
+   "tables_ruled": [
+    0,
+    525
+   ],
+   "tables_borderless": [
+    0,
+    45
+   ]
+  },
+  "pdf2docx real faces": {
+   "bold": [
+    34,
+    34
+   ],
+   "italic": [
+    41,
+    42
+   ],
+   "headings": [
+    0,
+    38
+   ]
+  },
+  "pdf2docx faux, Carlito": {
+   "bold": [
+    0,
+    17
+   ],
+   "italic": [
+    0,
+    19
+   ],
+   "headings": [
+    0,
+    19
+   ]
+  },
+  "pdf2docx": {
+   "paragraphs": [
+    60,
+    72
+   ],
+   "headings": [
+    0,
+    57
+   ],
+   "heading_look": [
+    16,
+    57
+   ],
+   "bold": [
+    34,
+    51
+   ],
+   "italic": [
+    41,
+    61
+   ],
+   "list_items_own_line": [
+    0,
+    21
+   ],
+   "lists": [
+    0,
+    21
+   ],
+   "links": [
+    3,
+    3
+   ],
+   "merged": [
+    3,
+    3
+   ],
+   "images": [
+    3,
+    3
+   ],
+   "header": [
+    0,
+    3
+   ],
+   "page_numbers": [
+    0,
+    3
+   ],
+   "columns": [
+    3,
+    3
+   ],
+   "tables_ruled": [
+    521,
+    525
+   ],
+   "tables_borderless": [
+    45,
+    45
+   ]
+  },
+  "buffermint real faces": {
+   "bold": [
+    32,
+    34
+   ],
+   "italic": [
+    40,
+    42
+   ],
+   "headings": [
+    36,
+    38
+   ]
+  },
+  "buffermint faux, Carlito": {
+   "bold": [
+    0,
+    17
+   ],
+   "italic": [
+    0,
+    19
+   ],
+   "headings": [
+    6,
+    19
+   ]
+  },
+  "buffermint": {
+   "paragraphs": [
+    46,
+    72
+   ],
+   "headings": [
+    42,
+    57
+   ],
+   "heading_look": [
+    42,
+    57
+   ],
+   "bold": [
+    32,
+    51
+   ],
+   "italic": [
+    40,
+    61
+   ],
+   "list_items_own_line": [
+    9,
+    21
+   ],
+   "lists": [
+    0,
+    21
+   ],
+   "links": [
+    0,
+    3
+   ],
+   "merged": [
+    3,
+    3
+   ],
+   "images": [
+    3,
+    3
+   ],
+   "header": [
+    0,
+    3
+   ],
+   "page_numbers": [
+    0,
+    3
+   ],
+   "columns": [
+    0,
+    3
+   ],
+   "tables_ruled": [
+    521,
+    525
+   ],
+   "tables_borderless": [
+    0,
+    45
+   ]
+  }
  }
 }

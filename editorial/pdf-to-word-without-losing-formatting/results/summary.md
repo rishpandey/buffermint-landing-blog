@@ -166,3 +166,29 @@
 | boxes_total | 346 | 0 | 0 |
 | outputs | 3 | 3 | 3 |
 | seconds_mean | 0.7 | 0.46 | 0.46 |
+
+## counts, text PDFs (9): found / total
+
+| item | libreoffice | pdf2docx | buffermint |
+|---|---|---|---|
+| paragraphs | 0 / 72 | 60 / 72 | 46 / 72 |
+| headings | 0 / 57 | 0 / 57 | 42 / 57 |
+| heading_look | 57 / 57 | 16 / 57 | 42 / 57 |
+| bold | 41 / 51 | 34 / 51 | 32 / 51 |
+| italic | 31 / 61 | 41 / 61 | 40 / 61 |
+| list_items_own_line | 21 / 21 | 0 / 21 | 9 / 21 |
+| lists | 0 / 21 | 0 / 21 | 0 / 21 |
+| links | 0 / 3 | 3 / 3 | 0 / 3 |
+| merged | 0 / 3 | 3 / 3 | 3 / 3 |
+| images | 3 / 3 | 3 / 3 | 3 / 3 |
+| header | 0 / 3 | 0 / 3 | 0 / 3 |
+| page_numbers | 0 / 3 | 0 / 3 | 0 / 3 |
+| columns | 0 / 3 | 3 / 3 | 0 / 3 |
+| tables_ruled | 0 / 525 | 521 / 525 | 521 / 525 |
+| tables_borderless | 0 / 45 | 45 / 45 | 0 / 45 |
+| bold, real faces | 26 / 34 | 34 / 34 | 32 / 34 |
+| italic, real faces | 31 / 42 | 41 / 42 | 40 / 42 |
+| headings, real faces | 0 / 38 | 0 / 38 | 36 / 38 |
+| bold, faux, Carlito | 15 / 17 | 0 / 17 | 0 / 17 |
+| italic, faux, Carlito | 0 / 19 | 0 / 19 | 0 / 19 |
+| headings, faux, Carlito | 0 / 19 | 0 / 19 | 6 / 19 |

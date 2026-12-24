@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """Sum results.json up into summary.json and summary.md: per converter, each measure pooled over the files it applies to.
 
-Usage: summarize.py <results.json> <out dir>
+Usage: summarize.py <results.json> <out dir> [corpus dir]
 Each cell is the mean of the per-file shares, with the lowest and highest file and the number of files it applies to;
 scans are kept apart from the 9 text PDFs. Faux styles: file set 2 (Carlito, regular face only) is
 also reported on its own for bold and italic.
 """
 import json, os, sys
-from collections import defaultdict
 
 CONV = ['libreoffice', 'pdf2docx', 'buffermint']
 MEASURES = ['words_recall', 'words_precision', 'order', 'paragraphs', 'headings', 'heading_look', 'bold', 'italic',
             'list_items_own_line', 'lists', 'tables', 'tables_ruled', 'tables_borderless', 'merged', 'images', 'links',
             'header', 'page_numbers', 'columns']
+
+
+def src_cells(t, ruled):
+    # non-empty source cells, as score.py counts them (a merged title row counts once)
+    n = 0
+    for tb in t['tables']:
+        if tb['ruled'] != ruled:
+            continue
+        for i, r in enumerate(tb['cells']):
+            row = r[:1] if (i == 0 and tb['merged_first_row']) else r
+            n += sum(1 for x in row if x)
+    return n
 
 
 def main():
@@ -50,6 +61,42 @@ def main():
                 else:
                     cells.append(str(v))
             lines.append(f'| {k} | ' + ' | '.join(cells) + ' |')
+    # pooled counts over the 9 text PDFs: found / total, from each file's share times its count in the truth file
+    corpus = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), '..', 'corpus')
+    corpus = sys.argv[3] if len(sys.argv) > 3 else corpus
+    T = {r['file']: json.load(open(os.path.join(corpus, r['file'] + '.truth.json'))) for r in rows if r['kind'] in ('report', 'tables', 'columns')}
+    n_of = {'paragraphs': lambda t: len(t['paragraphs']), 'headings': lambda t: len(t['headings']), 'heading_look': lambda t: len(t['headings']),
+            'bold': lambda t: len(t['bold']), 'italic': lambda t: len(t['italic']),
+            'list_items_own_line': lambda t: len(t['bullets']) + len(t['numbered']), 'lists': lambda t: len(t['bullets']) + len(t['numbered']),
+            'links': lambda t: len(t['links']), 'merged': lambda t: t['merged'], 'images': lambda t: t['images'],
+            'header': lambda t: 1 if t['header'] else 0, 'page_numbers': lambda t: 1 if t['footer_page_numbers'] else 0,
+            'columns': lambda t: 1 if t['columns'] > 1 else 0,
+            'tables_ruled': lambda t: src_cells(t, True), 'tables_borderless': lambda t: src_cells(t, False)}
+    C = {}
+    for c in CONV:
+        for grp, keep in [('real faces', lambda t: t['font'] != 'Carlito'), ('faux, Carlito', lambda t: t['font'] == 'Carlito')]:
+            for k in ['bold', 'italic', 'headings']:
+                found = tot = 0
+                for r in rows:
+                    if r['converter'] == c and r['file'] in T and keep(T[r['file']]) and r.get(k) is not None:
+                        n = n_of[k](T[r['file']]); tot += n; found += round(r[k] * n)
+                C.setdefault(c + ' ' + grp, {})[k] = [found, tot]
+        C[c] = {}
+        for k, f in n_of.items():
+            found = tot = 0
+            for r in rows:
+                if r['converter'] != c or r['file'] not in T or r.get(k) is None:
+                    continue
+                n = f(T[r['file']]); tot += n; found += round(r[k] * n)
+            C[c][k] = [found, tot]
+    S['counts, text PDFs (9)'] = C
+    json.dump(S, open(os.path.join(out, 'summary.json'), 'w'), indent=1)
+    lines.append('\n## counts, text PDFs (9): found / total\n\n| item | ' + ' | '.join(CONV) + ' |\n|---|' + '---|' * len(CONV))
+    for k in n_of:
+        lines.append(f'| {k} | ' + ' | '.join(f'{C[c][k][0]} / {C[c][k][1]}' for c in CONV) + ' |')
+    for grp in ['real faces', 'faux, Carlito']:
+        for k in ['bold', 'italic', 'headings']:
+            lines.append(f'| {k}, {grp} | ' + ' | '.join(f"{C[c + ' ' + grp][k][0]} / {C[c + ' ' + grp][k][1]}" for c in CONV) + ' |')
     open(os.path.join(out, 'summary.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 
