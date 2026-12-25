@@ -47,30 +47,30 @@ sha256,all 95 keyboard,95,10,2.72457e+09,2.27047e+08
 sha256,all 95 keyboard,95,12,2.45892e+13,2.0491e+12
 sha256,all 95 keyboard,95,14,2.21918e+17,1.84931e+16
 sha256,all 95 keyboard,95,16,2.00281e+21,1.66901e+20
-pbkdf2_sha256_600k,digits,10,6,67.6766,5.63971
-pbkdf2_sha256_600k,digits,10,8,6767.66,563.971
-pbkdf2_sha256_600k,digits,10,10,676766,56397.1
-pbkdf2_sha256_600k,digits,10,12,6.76766e+07,5.63971e+06
-pbkdf2_sha256_600k,digits,10,14,6.76766e+09,5.63971e+08
-pbkdf2_sha256_600k,digits,10,16,6.76766e+11,5.63971e+10
-pbkdf2_sha256_600k,lowercase,26,6,20906.4,1742.2
-pbkdf2_sha256_600k,lowercase,26,8,1.41327e+07,1.17772e+06
-pbkdf2_sha256_600k,lowercase,26,10,9.5537e+09,7.96142e+08
-pbkdf2_sha256_600k,lowercase,26,12,6.4583e+12,5.38192e+11
-pbkdf2_sha256_600k,lowercase,26,14,4.36581e+15,3.63818e+14
-pbkdf2_sha256_600k,lowercase,26,16,2.95129e+18,2.45941e+17
-pbkdf2_sha256_600k,letters+digits,62,6,3.84404e+06,320337
-pbkdf2_sha256_600k,letters+digits,62,8,1.47765e+10,1.23138e+09
-pbkdf2_sha256_600k,letters+digits,62,10,5.68009e+13,4.73341e+12
-pbkdf2_sha256_600k,letters+digits,62,12,2.18343e+17,1.81952e+16
-pbkdf2_sha256_600k,letters+digits,62,14,8.39309e+20,6.99424e+19
-pbkdf2_sha256_600k,letters+digits,62,16,3.2263e+24,2.68859e+23
-pbkdf2_sha256_600k,all 95 keyboard,95,6,4.97485e+07,4.14571e+06
-pbkdf2_sha256_600k,all 95 keyboard,95,8,4.4898e+11,3.7415e+10
-pbkdf2_sha256_600k,all 95 keyboard,95,10,4.05205e+15,3.3767e+14
-pbkdf2_sha256_600k,all 95 keyboard,95,12,3.65697e+19,3.04748e+18
-pbkdf2_sha256_600k,all 95 keyboard,95,14,3.30042e+23,2.75035e+22
-pbkdf2_sha256_600k,all 95 keyboard,95,16,2.97863e+27,2.48219e+26
+pbkdf2_sha256_600k,digits,10,6,67.7443,5.64536
+pbkdf2_sha256_600k,digits,10,8,6774.43,564.536
+pbkdf2_sha256_600k,digits,10,10,677443,56453.6
+pbkdf2_sha256_600k,digits,10,12,6.77443e+07,5.64536e+06
+pbkdf2_sha256_600k,digits,10,14,6.77443e+09,5.64536e+08
+pbkdf2_sha256_600k,digits,10,16,6.77443e+11,5.64536e+10
+pbkdf2_sha256_600k,lowercase,26,6,20927.3,1743.94
+pbkdf2_sha256_600k,lowercase,26,8,1.41468e+07,1.1789e+06
+pbkdf2_sha256_600k,lowercase,26,10,9.56327e+09,7.96939e+08
+pbkdf2_sha256_600k,lowercase,26,12,6.46477e+12,5.38731e+11
+pbkdf2_sha256_600k,lowercase,26,14,4.37018e+15,3.64182e+14
+pbkdf2_sha256_600k,lowercase,26,16,2.95424e+18,2.46187e+17
+pbkdf2_sha256_600k,letters+digits,62,6,3.84789e+06,320658
+pbkdf2_sha256_600k,letters+digits,62,8,1.47913e+10,1.23261e+09
+pbkdf2_sha256_600k,letters+digits,62,10,5.68577e+13,4.73815e+12
+pbkdf2_sha256_600k,letters+digits,62,12,2.18561e+17,1.82134e+16
+pbkdf2_sha256_600k,letters+digits,62,14,8.40149e+20,7.00124e+19
+pbkdf2_sha256_600k,letters+digits,62,16,3.22953e+24,2.69128e+23
+pbkdf2_sha256_600k,all 95 keyboard,95,6,4.97983e+07,4.14986e+06
+pbkdf2_sha256_600k,all 95 keyboard,95,8,4.49429e+11,3.74525e+10
+pbkdf2_sha256_600k,all 95 keyboard,95,10,4.0561e+15,3.38008e+14
+pbkdf2_sha256_600k,all 95 keyboard,95,12,3.66063e+19,3.05053e+18
+pbkdf2_sha256_600k,all 95 keyboard,95,14,3.30372e+23,2.7531e+22
+pbkdf2_sha256_600k,all 95 keyboard,95,16,2.98161e+27,2.48467e+26
 bcrypt_10,digits,10,6,173.913,14.4928
 bcrypt_10,digits,10,8,17391.3,1449.28
 bcrypt_10,digits,10,10,1.73913e+06,144928

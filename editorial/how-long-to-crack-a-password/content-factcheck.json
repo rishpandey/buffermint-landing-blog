@@ -1,18 +1,18 @@
 {
   "type": "content.fact_check",
   "title": "Fact check: How long to crack a password? It depends on the hash (17 to fix)",
-  "created_at": "2026-12-25T05:26:04.823Z",
+  "created_at": "2026-12-25T05:34:17.319Z",
   "data": {
     "ready": false,
     "ok": false,
-    "content_md5": "7065a12f24e9cfc8d9e7437821b2fb53",
-    "checked_at": "2026-12-25T05:26:04.822Z",
+    "content_md5": "d5645a489563584d90124ec74d3aceab",
+    "checked_at": "2026-12-25T05:34:17.319Z",
     "blockers": [
       "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.md (answered 404)"
     ],
     "warnings": [
       "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password)",
-      "The cited page doesn't show 164.1 billion, 22.0 billion, 8.87 million, 1,000, 184,000: \"The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nm\""
+      "The cited page doesn't show 164.1 billion, 22.0 billion, 8.87 million, 184,000: \"The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nm\""
     ],
     "links": [
       {
@@ -88,7 +88,7 @@
         "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password"
       },
       {
-        "url": "/tools/privacy/hash/",
+        "url": "/tools/dev/hash/",
         "text": "hash generator",
         "external": false,
         "verdict": "internal",
@@ -121,13 +121,13 @@
       },
       {
         "kind": "number",
-        "text": "| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 seconds | 33 seconds | 1.6 years | 4.1 years | 16 years | | 8 | 11 hours | 3.5 days | 14,000 years | 37,000 years | 146,000 years | | 10 | 12 years | 86 years | 128 million years | 330 million years | 1.3 billion years | | 12 | 104,000 years | 779,000 years | 1.2 trillion years | ",
+        "text": "| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 seconds | 33 seconds | 1.6 years | 4.1 years | 16 years | | 8 | 11 hours | 3.5 days | 14,000 years | 37,000 years | 146,000 years | | 10 | 12 years | 86 years | 129 million years | 330 million years | 1.3 billion years | | 12 | 104,000 years | 779,000 years | 1.2 trillion years | ",
         "numbers": [
           "600k",
           "14,000",
           "37,000",
           "146,000",
-          "128 million",
+          "129 million",
           "330 million",
           "1.3 billion",
           "104,000",
@@ -227,14 +227,14 @@
       },
       {
         "kind": "number",
-        "text": "| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times faster | | SHA-256 | 3.2 million | 6,944 times faster | | PBKDF2-SHA256, 600,000 rounds | 3.6 | 4,153 times faster | | bcrypt, cost 10 | 16 | 359 times faster | | bcrypt, cost 12 | 4 | 358 times faster | | Argon2id, 19 MiB, 2 passes | 27 | no published figure |",
+        "text": "| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times faster | | SHA-256 | 3.2 million | 6,944 times faster | | PBKDF2-SHA256, 600,000 rounds | 3.6 | 4,148 times faster | | bcrypt, cost 10 | 16 | 359 times faster | | bcrypt, cost 12 | 4 | 358 times faster | | Argon2id, 19 MiB, 2 passes | 27 | no published figure |",
         "numbers": [
           "4.3 million",
           "37,862 times",
           "3.2 million",
           "6,944 times",
           "600,000",
-          "4,153 times",
+          "4,148 times",
           "359 times",
           "358 times"
         ],
@@ -304,7 +304,7 @@
       },
       {
         "kind": "number",
-        "text": "Character counts matched an exactly uniform draw over every password the \"at least one of each type\" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.78 and 0.52).",
+        "text": "Character counts matched an exactly uniform draw over every password the \"at least one of each type\" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.44 and 0.36).",
         "numbers": [
           "24,191"
         ],
@@ -317,12 +317,11 @@
       },
       {
         "kind": "number",
-        "text": "The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nman's run, October 2022): MD5 164.1 billion guesses a second, SHA2-256 22.0 billion, PBKDF2-HMAC-SHA256 8.87 million at 1,000 rounds, and bcrypt 184,000 at cost 5. hashcat benchmarks slow hashes at low settings, so we scaled them.",
+        "text": "The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nman's run, October 2022): MD5 164.1 billion guesses a second, SHA2-256 22.0 billion, PBKDF2-HMAC-SHA256 8.87 million at the 999 iterations it lists, and bcrypt 184,000 at cost 5. hashcat benchmarks slow hashes at low settings, so we scaled them.",
         "numbers": [
           "164.1 billion",
           "22.0 billion",
           "8.87 million",
-          "1,000",
           "184,000"
         ],
         "cues": [],
@@ -352,12 +351,11 @@
       },
       {
         "kind": "number",
-        "text": "PBKDF2 at 600,000 rounds is 600 times slower than at 1,000 (14,776 a second).",
+        "text": "PBKDF2 at 600,000 rounds is about 600 times slower than at 999 (14,761 a second).",
         "numbers": [
           "600,000",
           "600 times",
-          "1,000",
-          "14,776"
+          "14,761"
         ],
         "cues": [],
         "links": [],
@@ -389,7 +387,7 @@
         "source": "ours: calc.py, results/table.md; OWASP for 600,000 (row 14)"
       },
       {
-        "finding": "Unsupported claim (600k, 14,000, 37,000, 146,000, 128 million, 330 million, 1.3 billion, 104,000, 779,000, 1.2 trillion, 3 trillion, 12 trillion): add a source link or put it in the facts sheet: \"| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 s\"",
+        "finding": "Unsupported claim (600k, 14,000, 37,000, 146,000, 129 million, 330 million, 1.3 billion, 104,000, 779,000, 1.2 trillion, 3 trillion, 12 trillion): add a source link or put it in the facts sheet: \"| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 s\"",
         "kind": "blocker",
         "claim": "40",
         "source": "ours: calc.py, results/table.md"
@@ -425,7 +423,7 @@
         "source": "ours: calc"
       },
       {
-        "finding": "Unsupported claim (4.3 million, 37,862 times, 3.2 million, 6,944 times, 600,000, 4,153 times, 359 times, 358 times): add a source link or put it in the facts sheet: \"| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times fa\"",
+        "finding": "Unsupported claim (4.3 million, 37,862 times, 3.2 million, 6,944 times, 600,000, 4,148 times, 359 times, 358 times): add a source link or put it in the facts sheet: \"| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times fa\"",
         "kind": "blocker",
         "claim": "44",
         "source": "ours: measure.py, results/cpu.json, results/table.md"
@@ -467,7 +465,7 @@
         "source": "ours: calc.py"
       },
       {
-        "finding": "Unsupported claim (600,000, 600 times, 1,000, 14,776): add a source link or put it in the facts sheet: \"PBKDF2 at 600,000 rounds is 600 times slower than at 1,000 (14,776 a second).\"",
+        "finding": "Unsupported claim (600,000, 600 times, 14,761): add a source link or put it in the facts sheet: \"PBKDF2 at 600,000 rounds is about 600 times slower than at 999 (14,761 a second).\"",
         "kind": "blocker",
         "claim": "35",
         "source": "ours: calc.py"

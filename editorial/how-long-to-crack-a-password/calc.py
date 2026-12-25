@@ -5,7 +5,7 @@ GPU rates: hashcat v6.2.6 --benchmark on one RTX 4090 at stock clocks (Chick3nma
 https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd, 14 Oct 2022). hashcat benchmarks
 slow hashes at a low work factor, so we scale them to the settings sites use:
   bcrypt: the benchmark is cost 5 (32 rounds); each +1 of cost doubles the work, so cost 10 = /32, cost 12 = /128.
-  PBKDF2-HMAC-SHA256: the benchmark is 1,000 iterations (hashcat prints 999); OWASP's 600,000 = /600.
+  PBKDF2-HMAC-SHA256: the benchmark lists 999 iterations; OWASP's 600,000 = x 999 / 600,000 (about /600).
 Argon2id has no published hashcat 6.2.6 figure, so it appears only in the CPU column (results/cpu.json).
 Times are the worst case (every combination tried); on average a random password falls in half that.
 Writes results/table.csv and results/table.md. No arguments; standard library only.
@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RTX4090 = {  # hashes per second, one card, hashcat 6.2.6 benchmark
     "md5": 164.1e9,
     "sha256": 21975.5e6,
-    "pbkdf2_sha256_600k": 8865.7e3 * 1000 / 600_000,
+    "pbkdf2_sha256_600k": 8865.7e3 * 999 / 600_000,
     "bcrypt_10": 184.0e3 * 32 / 2**10,
     "bcrypt_12": 184.0e3 * 32 / 2**12,
 }
@@ -45,18 +45,24 @@ def seconds(alphabet, length, rate):
     return alphabet**length / rate
 
 
+SINGULAR = {"years": "year", "days": "day", "hours": "hour", "minutes": "minute", "seconds": "second"}
+
+
 def human(s):
+    """A time in the largest unit it fills, rounded as shown; a value that rounds up to the next unit moves up."""
     if s < 1:
         return "under a second"
-    for size, name in UNITS:
-        if s >= size:
-            v = s / size
-            if name == "trillion years" and v >= 1000:
-                return "over 1,000 trillion years"
-            shown = f"{v:,.0f}" if v >= 10 else f"{v:.1f}".rstrip("0").rstrip(".")
-            if shown == "1":
-                name = name.replace("years", "year").replace("days", "day").replace("hours", "hour").replace("minutes", "minute").replace("seconds", "second")
-            return f"{shown} {name}"
+    for i, (size, name) in enumerate(UNITS):
+        if s < size and size != 1:
+            continue
+        v = s / size
+        if name == "trillion years" and v >= 999.5:
+            return "over 1,000 trillion years"
+        shown = f"{v:,.0f}" if v >= 10 else f"{v:.1f}".rstrip("0").rstrip(".")
+        # 999.7 thousand years shows as 1,000: say 1 million years instead (and 59.8 minutes as 1 hour)
+        if i > 0 and float(shown.replace(",", "")) * size >= UNITS[i - 1][0]:
+            return human(UNITS[i - 1][0])
+        return f"{shown} {SINGULAR.get(name, name) if shown == '1' else name}"
     return "under a second"
 
 
@@ -102,7 +108,8 @@ def main():
 
     cpu_path = os.path.join(HERE, "results", "cpu.json")
     if os.path.exists(cpu_path):
-        cpu = json.load(open(cpu_path))
+        with open(cpu_path) as f:
+            cpu = json.load(f)
         r = cpu["rates_hps"]
         md += ["", f"## Our CPU baseline: one core of {cpu['cpu']}, {cpu['run_at']}", "",
                "| Hash | Guesses per second | Slower than MD5 | One RTX 4090 vs this core |", "|---|---|---|---|"]

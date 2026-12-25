@@ -51,7 +51,10 @@ function expectedShare(L, sizes) {
   return sizes.map((s, c) => Number((BigInt(s) * valid(L - 1, sizes, all.filter((x) => x !== c)) * 10n ** 12n) / v) / 1e12);
 }
 
-const CLASSES = ['abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789', '!@#$%^&*()-_=+[]{};:,.?/~'];
+// the page's own character sets (its SETS line), so a change on the page changes the expectation too
+const setsLine = script.match(/const SETS = (\{[^\n]*\});/);
+if (!setsLine) throw new Error('could not find SETS in the generator script');
+const CLASSES = Object.values(new Function(`return ${setsLine[1]}`)());
 function checkPasswords(list, L) {
   const alphabet = CLASSES.join('');
   const counts = new Map([...alphabet].map((c) => [c, 0]));
@@ -72,6 +75,8 @@ function checkPasswords(list, L) {
 }
 
 const opts = { lo: true, up: true, dg: true, sy: true, amb: false, minDg: 1, minSy: 1 }; // the page's defaults
+// expectedShare() assumes at least one of each type and no more: the check is only valid at these minimums
+if (opts.minDg !== 1 || opts.minSy !== 1 || opts.amb) throw new Error('gen-check models minDg = minSy = 1 without look-alike removal only');
 const pws = Array.from({ length: N }, () => gen.password(16, opts));
 const alphabet = CLASSES.join('');
 const pwStats = checkPasswords(pws.map((r) => r.pw), 16);

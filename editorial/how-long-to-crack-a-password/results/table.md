@@ -8,7 +8,7 @@
 | 8 | under a second | under a second | 1.9 hours | 4.8 hours | 19 hours |
 | 10 | under a second | under a second | 7.8 days | 20 days | 81 days |
 | 12 | 6.1 seconds | 46 seconds | 2.1 years | 5.5 years | 22 years |
-| 14 | 10 minutes | 1.3 hours | 214 years | 551 years | 2.2 thousand years |
+| 14 | 10 minutes | 1.3 hours | 215 years | 551 years | 2.2 thousand years |
 | 16 | 17 hours | 5.3 days | 21 thousand years | 55 thousand years | 220 thousand years |
 
 ## lowercase (26 symbols)
@@ -26,8 +26,8 @@
 
 | Length | MD5 (unsalted) | SHA-256 (one round) | PBKDF2-SHA256, 600,000 rounds | bcrypt, cost 10 | bcrypt, cost 12 |
 |---|---|---|---|---|---|
-| 6 | under a second | 2.6 seconds | 44 days | 114 days | 1.3 years |
-| 8 | 22 minutes | 2.8 hours | 468 years | 1.2 thousand years | 4.8 thousand years |
+| 6 | under a second | 2.6 seconds | 45 days | 114 days | 1.3 years |
+| 8 | 22 minutes | 2.8 hours | 469 years | 1.2 thousand years | 4.8 thousand years |
 | 10 | 59 days | 1.2 years | 1.8 million years | 4.6 million years | 19 million years |
 | 12 | 623 years | 4.7 thousand years | 6.9 billion years | 18 billion years | 71 billion years |
 | 14 | 2.4 million years | 18 million years | 27 trillion years | 68 trillion years | 273 trillion years |
@@ -39,7 +39,7 @@
 |---|---|---|---|---|---|
 | 6 | 4.5 seconds | 33 seconds | 1.6 years | 4.1 years | 16 years |
 | 8 | 11 hours | 3.5 days | 14 thousand years | 37 thousand years | 146 thousand years |
-| 10 | 12 years | 86 years | 128 million years | 330 million years | 1.3 billion years |
+| 10 | 12 years | 86 years | 129 million years | 330 million years | 1.3 billion years |
 | 12 | 104 thousand years | 779 thousand years | 1.2 trillion years | 3 trillion years | 12 trillion years |
 | 14 | 942 million years | 7 billion years | over 1,000 trillion years | over 1,000 trillion years | over 1,000 trillion years |
 | 16 | 8.5 trillion years | 63 trillion years | over 1,000 trillion years | over 1,000 trillion years | over 1,000 trillion years |
@@ -59,7 +59,7 @@
 
 - MD5 (unsalted): 164,100,000,000.0
 - SHA-256 (one round): 21,975,500,000.0
-- PBKDF2-SHA256, 600,000 rounds: 14,776.2
+- PBKDF2-SHA256, 600,000 rounds: 14,761.4
 - bcrypt, cost 10: 5,750.0
 - bcrypt, cost 12: 1,437.5
 
@@ -78,7 +78,7 @@
 |---|---|---|---|
 | MD5 (unsalted) | 4,334,135.2 | 1× | 37,862× |
 | SHA-256 (one round) | 3,164,471.6 | 1× | 6,944× |
-| PBKDF2-SHA256, 600,000 rounds | 3.6 | 1,218,019× | 4,153× |
+| PBKDF2-SHA256, 600,000 rounds | 3.6 | 1,218,019× | 4,148× |
 | bcrypt, cost 10 | 16.0 | 270,898× | 359× |
 | bcrypt, cost 12 | 4.0 | 1,079,055× | 358× |
 | Argon2id, 19 MiB, t=2 | 26.9 | 161,027× | no published GPU figure |

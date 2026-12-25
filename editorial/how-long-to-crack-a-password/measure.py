@@ -7,6 +7,7 @@ PBKDF2, bcrypt and Argon2id are timed with their C implementations through Pytho
 overhead is far below the hash's own cost. Each figure is the median of three runs.
 """
 import hashlib
+import importlib.metadata
 import json
 import os
 import platform
@@ -65,7 +66,12 @@ TESTS = {
 def main():
     only = sys.argv[1:] or list(TESTS)
     cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), platform.processor())
-    rates = {}
+    path = os.path.join(HERE, "results", "cpu.json")
+    old = {}
+    if os.path.exists(path) and sys.argv[1:]:
+        with open(path) as f:
+            old = json.load(f).get("rates_hps", {})
+    rates = dict(old)  # rerunning one hash keeps the others' last figures
     for k in only:
         rates[k] = TESTS[k]()
         print(f"{k:22} {rates[k]:>16,.1f} H/s", flush=True)
@@ -76,11 +82,13 @@ def main():
         "python": platform.python_version(),
         "openssl": subprocess.run(["openssl", "version"], capture_output=True, text=True).stdout.strip(),
         "bcrypt": bcrypt.__version__,
-        "argon2_cffi": argon2.__version__ if hasattr(argon2, "__version__") else "see pip list",
+        "argon2_cffi": importlib.metadata.version("argon2-cffi"),
         "rates_hps": rates,
     }
+    if sys.argv[1:]:
+        out["rerun"] = only
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    with open(os.path.join(HERE, "results", "cpu.json"), "w") as f:
+    with open(path, "w") as f:
         json.dump(out, f, indent=2)
         f.write("\n")
 

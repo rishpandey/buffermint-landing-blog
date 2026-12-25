@@ -28,7 +28,7 @@ The worst case is the time to try every combination; a random password falls, on
 |---|---|---|---|---|---|
 | 6 | 4.5 seconds | 33 seconds | 1.6 years | 4.1 years | 16 years |
 | 8 | 11 hours | 3.5 days | 14,000 years | 37,000 years | 146,000 years |
-| 10 | 12 years | 86 years | 128 million years | 330 million years | 1.3 billion years |
+| 10 | 12 years | 86 years | 129 million years | 330 million years | 1.3 billion years |
 | 12 | 104,000 years | 779,000 years | 1.2 trillion years | 3 trillion years | 12 trillion years |
 
 Fewer kinds of character make the gap starker. An 8-character password of lowercase letters falls in **1.3 seconds** under MD5 and in 1.2 years under bcrypt cost 10. With letters and digits but no symbols, 10 characters take 59 days under MD5. With digits only, 8 characters fall in under a second under MD5 and take 4.8 hours under bcrypt cost 10.
@@ -62,7 +62,7 @@ To check the ratios without a graphics card, we timed each hash on one core of o
 |---|---|---|
 | MD5 | 4.3 million | 37,862 times faster |
 | SHA-256 | 3.2 million | 6,944 times faster |
-| PBKDF2-SHA256, 600,000 rounds | 3.6 | 4,153 times faster |
+| PBKDF2-SHA256, 600,000 rounds | 3.6 | 4,148 times faster |
 | bcrypt, cost 10 | 16 | 359 times faster |
 | bcrypt, cost 12 | 4 | 358 times faster |
 | Argon2id, 19 MiB, 2 passes | 27 | no published figure |
@@ -79,7 +79,7 @@ You can't see which hash a site uses, and nothing stops a site using a fast one.
 - **16 random lowercase letters**: 700 years under the same attack. 14 random letters and digits: about 200,000 years.
 - **5 random words** from a list of about 24,000: 72.8 bits, which holds for 133 years against 12 cards on MD5. 4 words would hold for about 48 hours.
 
-Those passphrase figures come from our [password generator](/tools/privacy/password-generator/), whose 16-character default reports 102.8 bits. We ran 10,000 of its passwords and 10,000 of its 5-word passphrases through its own code to check them. None repeated. Character counts matched an exactly uniform draw over every password the "at least one of each type" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.78 and 0.52). The entropy it reports is what it delivers.
+Those passphrase figures come from our [password generator](/tools/privacy/password-generator/), whose 16-character default reports 102.8 bits. We ran 10,000 of its passwords and 10,000 of its 5-word passphrases through its own code to check them. None repeated. Character counts matched an exactly uniform draw over every password the "at least one of each type" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.44 and 0.36). The entropy it reports is what it delivers.
 
 For comparison, NIST's guidelines now set 15 characters as the minimum for a password that is the only login factor, and 8 for one used with a second factor ([SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), section 3.1.1.2).
 
@@ -89,11 +89,11 @@ A word list of a billion leaked and common passwords takes about 6 milliseconds 
 
 ## How we worked it out
 
-The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks ([Chick3nman's run](https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd), October 2022): MD5 164.1 billion guesses a second, SHA2-256 22.0 billion, PBKDF2-HMAC-SHA256 8.87 million at 1,000 rounds, and bcrypt 184,000 at cost 5. hashcat benchmarks slow hashes at low settings, so we scaled them.
+The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks ([Chick3nman's run](https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd), October 2022): MD5 164.1 billion guesses a second, SHA2-256 22.0 billion, PBKDF2-HMAC-SHA256 8.87 million at the 999 iterations it lists, and bcrypt 184,000 at cost 5. hashcat benchmarks slow hashes at low settings, so we scaled them.
 
-bcrypt doubles its work with each step of cost, so cost 10 is 32 times slower than cost 5 (5,750 a second) and cost 12 is 128 times slower (1,437.5). PBKDF2 at 600,000 rounds is 600 times slower than at 1,000 (14,776 a second). A newer card, or one run faster, shortens every time by the same factor, and the ratios between hashes stay the same. This is the column to replace when cards change.
+bcrypt doubles its work with each step of cost, so cost 10 is 32 times slower than cost 5 (5,750 a second) and cost 12 is 128 times slower (1,437.5). PBKDF2 at 600,000 rounds is about 600 times slower than at 999 (14,761 a second). A newer card, or one run faster, shortens every time by the same factor, and the ratios between hashes stay the same. This is the column to replace when cards change.
 
-The CPU figures were measured on 25 December 2026 on one core of our 6-core virtual server while other jobs ran, so they are a floor. MD5 and SHA-256 came from `openssl speed` (OpenSSL 3.5.5) on 16-byte messages. PBKDF2 used Python 3.14's hashlib, bcrypt used the bcrypt 5.1.0 package, and Argon2id used argon2-cffi 25.1.0 at 19,456 KiB, 2 passes and 1 lane. Each figure is the median of three runs. The generator check ran the password generator's own script, unchanged, in Node 20.
+The CPU figures were measured in December 2026 on one core of our 6-core virtual server while other jobs ran, so they are a floor. MD5 and SHA-256 came from `openssl speed` (OpenSSL 3.5.5) on 16-byte messages. PBKDF2 used Python 3.14's hashlib, bcrypt used the bcrypt 5.1.0 package, and Argon2id used argon2-cffi 25.1.0 at 19,456 KiB, 2 passes and 1 lane. Each figure is the median of three runs. The generator check ran the password generator's own script, unchanged, in Node 20.
 
 Limits: the times are for random passwords and a brute-force attack, the worst case for the attacker. Salting makes no difference to one password's time; what it does, [OWASP says](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), is make "cracking large numbers of hashes significantly harder" and stop precomputed lookup tables. The scripts (`calc.py`, `measure.py`, `gen-check.mjs`) and their results are in our [blog repository](https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password). To see the hashes themselves, try our [hash generator](/tools/dev/hash/) and [bcrypt generator](/tools/privacy/bcrypt-generator/).
 
