@@ -1,0 +1,17 @@
+{
+  "run_at": "2026-12-25T05:19:22Z",
+  "cpu": "Intel Core Processor (Haswell, no TSX)",
+  "cores_used": 1,
+  "python": "3.14.4",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "bcrypt": "5.1.0",
+  "argon2_cffi": "25.1.0",
+  "rates_hps": {
+    "md5": 4334135.235,
+    "sha256": 3164471.621875,
+    "pbkdf2_sha256_600k": 3.558346389808659,
+    "bcrypt_10": 15.999129756267704,
+    "bcrypt_12": 4.016604150915263,
+    "argon2id_19m_t2_p1": 26.915568129723642
+  }
+}
