@@ -1,0 +1,483 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How long to crack a password? It depends on the hash (17 to fix)",
+  "created_at": "2026-12-25T05:26:04.823Z",
+  "data": {
+    "ready": false,
+    "ok": false,
+    "content_md5": "7065a12f24e9cfc8d9e7437821b2fb53",
+    "checked_at": "2026-12-25T05:26:04.822Z",
+    "blockers": [
+      "Dead link: https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.md (answered 404)"
+    ],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password)",
+      "The cited page doesn't show 164.1 billion, 22.0 billion, 8.87 million, 1,000, 184,000: \"The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nm\""
+    ],
+    "links": [
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.md",
+        "text": "results file",
+        "external": true,
+        "verdict": "dead",
+        "status": 404,
+        "detail": "answered 404"
+      },
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "text": "OWASP Password Storage Cheat Sheet",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        "text": "SP 800-63B-4",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.hivesystems.com/blog/are-your-passwords-in-the-green-2025",
+        "text": "Hive Systems",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/privacy/password-generator/",
+        "text": "password generator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9106",
+        "text": "RFC 9106",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/privacy/password-strength-checker/",
+        "text": "strength checker",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd",
+        "text": "Chick3nman's run",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password",
+        "text": "blog repository",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-to-crack-a-password"
+      },
+      {
+        "url": "/tools/privacy/hash/",
+        "text": "hash generator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "/tools/privacy/bcrypt-generator/",
+        "text": "bcrypt generator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "- For the same random 8-character password from all 95 keyboard characters, one RTX 4090 needs 11 hours if the site stored it as MD5, and 146,000 years if it used bcrypt at cost 12. - The hash is worth about four characters. Moving from MD5 to a slow password hash (PBKDF2 at 600,000 rounds, or bcrypt at cost 10 or 12) slows the attacker as much as making the password 3.6 to 4.1 characters longer.",
+        "numbers": [
+          "146,000",
+          "600,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 seconds | 33 seconds | 1.6 years | 4.1 years | 16 years | | 8 | 11 hours | 3.5 days | 14,000 years | 37,000 years | 146,000 years | | 10 | 12 years | 86 years | 128 million years | 330 million years | 1.3 billion years | | 12 | 104,000 years | 779,000 years | 1.2 trillion years | ",
+        "numbers": [
+          "600k",
+          "14,000",
+          "37,000",
+          "146,000",
+          "128 million",
+          "330 million",
+          "1.3 billion",
+          "104,000",
+          "779,000",
+          "1.2 trillion",
+          "3 trillion",
+          "12 trillion"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Every extra random character multiplies the work by the size of the alphabet: 95 times for all keyboard characters, 26 times for lowercase.",
+        "numbers": [
+          "95 times",
+          "26 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| From MD5 to | Extra characters (95 keyboard) | Extra characters (lowercase) | |---|---|---| | SHA-256, one round | 0.4 | 0.6 | | PBKDF2-SHA256, 600,000 rounds | 3.6 | 5.0 | | bcrypt, cost 10 | 3.8 | 5.3 | | bcrypt, cost 12 | 4.1 | 5.7 |",
+        "numbers": [
+          "600,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "This is why the OWASP Password Storage Cheat Sheet recommends Argon2id, a work factor of 10 or more for systems on bcrypt, and 600,000 rounds for PBKDF2-HMAC-SHA256, and why NIST's SP 800-63B-4 requires passwords to be salted and hashed, with a cost factor \"as high as practical\".",
+        "numbers": [
+          "600,000"
+        ],
+        "cues": [],
+        "links": [
+          "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+          "https://pages.nist.gov/800-63-4/sp800-63b.html"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "That is why the same password looks much safer in later years: on the same RTX 4090, bcrypt at cost 5 alone is about 890,000 times slower to check than MD5.",
+        "numbers": [
+          "890,000 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Its estimate assumes 10 billion guesses a second, about half of what one RTX 4090 manages against SHA-256.",
+        "numbers": [
+          "10 billion"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "That is 16 times too slow for MD5 on that card and over a million times too fast for bcrypt at cost 10, so treat any single number like it as one row of the table above.",
+        "numbers": [
+          "16 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times faster | | SHA-256 | 3.2 million | 6,944 times faster | | PBKDF2-SHA256, 600,000 rounds | 3.6 | 4,153 times faster | | bcrypt, cost 10 | 16 | 359 times faster | | bcrypt, cost 12 | 4 | 358 times faster | | Argon2id, 19 MiB, 2 passes | 27 | no published figure |",
+        "numbers": [
+          "4.3 million",
+          "37,862 times",
+          "3.2 million",
+          "6,944 times",
+          "600,000",
+          "4,153 times",
+          "359 times",
+          "358 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The card's advantage shrinks from about 38,000 times on MD5 to about 360 times on bcrypt.",
+        "numbers": [
+          "38,000 times",
+          "360 times"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "So the gap between the hashes is narrower on a server core than on a card: bcrypt at cost 10 is about 270,000 times slower to check than MD5 on our core, and about 28.5 million times slower on the RTX 4090.",
+        "numbers": [
+          "270,000 times",
+          "28.5 million"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "- 12 random characters from all keyboard characters: 8,700 years for 12 cards under MD5. - 16 random lowercase letters: 700 years under the same attack. 14 random letters and digits: about 200,000 years. - 5 random words from a list of about 24,000: 72.8 bits, which holds for 133 years against 12 cards on MD5. 4 words would hold for about 48 hours.",
+        "numbers": [
+          "8,700",
+          "200,000",
+          "24,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "We ran 10,000 of its passwords and 10,000 of its 5-word passphrases through its own code to check them.",
+        "numbers": [
+          "10,000",
+          "10,000"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Character counts matched an exactly uniform draw over every password the \"at least one of each type\" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.78 and 0.52).",
+        "numbers": [
+          "24,191"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The rates for the graphics card come from a published hashcat v6.2.6 benchmark of one RTX 4090 at stock clocks (Chick3nman's run, October 2022): MD5 164.1 billion guesses a second, SHA2-256 22.0 billion, PBKDF2-HMAC-SHA256 8.87 million at 1,000 rounds, and bcrypt 184,000 at cost 5. hashcat benchmarks slow hashes at low settings, so we scaled them.",
+        "numbers": [
+          "164.1 billion",
+          "22.0 billion",
+          "8.87 million",
+          "1,000",
+          "184,000"
+        ],
+        "cues": [],
+        "links": [
+          "https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": false,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "bcrypt doubles its work with each step of cost, so cost 10 is 32 times slower than cost 5 (5,750 a second) and cost 12 is 128 times slower (1,437.5).",
+        "numbers": [
+          "32 times",
+          "5,750",
+          "128 times",
+          "1,437.5"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "PBKDF2 at 600,000 rounds is 600 times slower than at 1,000 (14,776 a second).",
+        "numbers": [
+          "600,000",
+          "600 times",
+          "1,000",
+          "14,776"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "PBKDF2 used Python 3.14's hashlib, bcrypt used the bcrypt 5.1.0 package, and Argon2id used argon2-cffi 25.1.0 at 19,456 KiB, 2 passes and 1 lane.",
+        "numbers": [
+          "19,456"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (146,000, 600,000): add a source link or put it in the facts sheet: \"- For the same random 8-character password from all 95 keyboard characters, one RTX 4090 needs 11 hours if the site stor\"",
+        "kind": "blocker",
+        "claim": "39",
+        "source": "ours: calc.py, results/table.md; OWASP for 600,000 (row 14)"
+      },
+      {
+        "finding": "Unsupported claim (600k, 14,000, 37,000, 146,000, 128 million, 330 million, 1.3 billion, 104,000, 779,000, 1.2 trillion, 3 trillion, 12 trillion): add a source link or put it in the facts sheet: \"| Length | MD5 | SHA-256 | PBKDF2, 600k rounds | bcrypt cost 10 | bcrypt cost 12 | |---|---|---|---|---|---| | 6 | 4.5 s\"",
+        "kind": "blocker",
+        "claim": "40",
+        "source": "ours: calc.py, results/table.md"
+      },
+      {
+        "finding": "Unsupported claim (95 times, 26 times): add a source link or put it in the facts sheet: \"Every extra random character multiplies the work by the size of the alphabet: 95 times for all keyboard characters, 26 t\"",
+        "kind": "blocker",
+        "claim": "41",
+        "source": "ours: calc.py (keyspace = alphabet^length)"
+      },
+      {
+        "finding": "Unsupported claim (600,000): add a source link or put it in the facts sheet: \"| From MD5 to | Extra characters (95 keyboard) | Extra characters (lowercase) | |---|---|---| | SHA-256, one round | 0.4\"",
+        "kind": "blocker",
+        "claim": "42",
+        "source": "ours: calc.py, results/table.md"
+      },
+      {
+        "finding": "Unsupported claim (890,000 times): add a source link or put it in the facts sheet: \"That is why the same password looks much safer in later years: on the same RTX 4090, bcrypt at cost 5 alone is about 890\"",
+        "kind": "blocker",
+        "claim": "17",
+        "source": "ours: calc from the gist rates"
+      },
+      {
+        "finding": "Unsupported claim (10 billion): add a source link or put it in the facts sheet: \"Its estimate assumes 10 billion guesses a second, about half of what one RTX 4090 manages against SHA-256.\"",
+        "kind": "blocker",
+        "claim": "40",
+        "source": "ours: calc.py, results/table.md"
+      },
+      {
+        "finding": "Unsupported claim (16 times): add a source link or put it in the facts sheet: \"That is 16 times too slow for MD5 on that card and over a million times too fast for bcrypt at cost 10, so treat any sin\"",
+        "kind": "blocker",
+        "claim": "20",
+        "source": "ours: calc"
+      },
+      {
+        "finding": "Unsupported claim (4.3 million, 37,862 times, 3.2 million, 6,944 times, 600,000, 4,153 times, 359 times, 358 times): add a source link or put it in the facts sheet: \"| Hash | Guesses per second, one CPU core | One RTX 4090, compared | |---|---|---| | MD5 | 4.3 million | 37,862 times fa\"",
+        "kind": "blocker",
+        "claim": "44",
+        "source": "ours: measure.py, results/cpu.json, results/table.md"
+      },
+      {
+        "finding": "Unsupported claim (38,000 times, 360 times): add a source link or put it in the facts sheet: \"The card's advantage shrinks from about 38,000 times on MD5 to about 360 times on bcrypt.\"",
+        "kind": "blocker",
+        "claim": "45",
+        "source": "ours: results/table.md CPU table"
+      },
+      {
+        "finding": "Unsupported claim (270,000 times, 28.5 million): add a source link or put it in the facts sheet: \"So the gap between the hashes is narrower on a server core than on a card: bcrypt at cost 10 is about 270,000 times slow\"",
+        "kind": "blocker",
+        "claim": "23",
+        "source": "ours: results/cpu.json, calc"
+      },
+      {
+        "finding": "Unsupported claim (8,700, 200,000, 24,000): add a source link or put it in the facts sheet: \"- 12 random characters from all keyboard characters: 8,700 years for 12 cards under MD5. - 16 random lowercase letters: \"",
+        "kind": "blocker",
+        "claim": "46",
+        "source": "ours: calc (research.md), results/generator.json"
+      },
+      {
+        "finding": "Unsupported claim (10,000, 10,000): add a source link or put it in the facts sheet: \"We ran 10,000 of its passwords and 10,000 of its 5-word passphrases through its own code to check them.\"",
+        "kind": "blocker",
+        "claim": "47",
+        "source": "ours: gen-check.mjs, results/generator.json"
+      },
+      {
+        "finding": "Unsupported claim (24,191): add a source link or put it in the facts sheet: \"Character counts matched an exactly uniform draw over every password the \"at least one of each type\" rule allows, and wo\"",
+        "kind": "blocker",
+        "claim": "30",
+        "source": "ours: gen-check.mjs, results/generator.json"
+      },
+      {
+        "finding": "Unsupported claim (32 times, 5,750, 128 times, 1,437.5): add a source link or put it in the facts sheet: \"bcrypt doubles its work with each step of cost, so cost 10 is 32 times slower than cost 5 (5,750 a second) and cost 12 i\"",
+        "kind": "blocker",
+        "claim": "35",
+        "source": "ours: calc.py"
+      },
+      {
+        "finding": "Unsupported claim (600,000, 600 times, 1,000, 14,776): add a source link or put it in the facts sheet: \"PBKDF2 at 600,000 rounds is 600 times slower than at 1,000 (14,776 a second).\"",
+        "kind": "blocker",
+        "claim": "35",
+        "source": "ours: calc.py"
+      },
+      {
+        "finding": "Unsupported claim (19,456): add a source link or put it in the facts sheet: \"PBKDF2 used Python 3.14's hashlib, bcrypt used the bcrypt 5.1.0 package, and Argon2id used argon2-cffi 25.1.0 at 19,456 \"",
+        "kind": "blocker",
+        "claim": "36",
+        "source": "ours: results/cpu.json, measure.py"
+      }
+    ]
+  }
+}
