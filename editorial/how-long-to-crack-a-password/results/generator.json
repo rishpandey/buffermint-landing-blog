@@ -1,0 +1,43 @@
+{
+  "run_at": "2026-12-25T05:33:28.185Z",
+  "node": "v20.20.2",
+  "generator": "buffermint-tools/src/privacy/password-generator.html",
+  "password": {
+    "samples": 10000,
+    "length": 16,
+    "alphabet_size": 87,
+    "bits_reported": 102.84863758087207,
+    "bits_if_no_rules": 103.08709593357965,
+    "repeats": 0,
+    "outside_alphabet": 0,
+    "class_share_expected": [
+      0.2925,
+      0.2925,
+      0.1334,
+      0.2816
+    ],
+    "class_share_seen": [
+      0.2935,
+      0.2936,
+      0.1333,
+      0.2795
+    ],
+    "chi2": 87.41172054863897,
+    "df": 86,
+    "p": 0.4372689427646169,
+    "chi2_if_all_equal": 617.25545,
+    "p_if_all_equal": 2.588521039008544e-75,
+    "example": "••••••••••••••••"
+  },
+  "passphrase": {
+    "samples": 10000,
+    "words": 5,
+    "list_size": 24191,
+    "bits_reported": 72.81091393888411,
+    "bits_per_word": 14.562182787776822,
+    "repeats": 0,
+    "chi2": 24265.402360005457,
+    "df": 24190,
+    "p": 0.36486392840764076
+  }
+}

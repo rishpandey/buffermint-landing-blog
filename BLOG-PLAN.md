@@ -563,7 +563,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://hashcat.net/hashcat/ (to open), https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (to open), https://pages.nist.gov/800-63-4/sp800-63b.html (to open), https://www.rfc-editor.org/rfc/rfc9106 (Argon2, to open).
 - **Internal links:** /tools/privacy/password-generator/, /tools/privacy/password-strength-checker/, /tools/dev/hash/.
 - **Bar:** cares ✓ · evergreen ✓ (the method; GPU rates are one updatable column) · own research ✓ (a calculation readers can rerun, plus a measured baseline) · new ✓ (the table split by hash, which the widely shared chart leaves out).
-- **Status:** todo
+- **Status:** published 2026-12-25 (lane t-20261225-blog-post; dated 2026-12-12, the nearest free date; goes live when its review merges) → `/articles/how-long-to-crack-a-password` (hashcat 6.2.6 RTX 4090 benchmark scaled to bcrypt 10/12 and PBKDF2 600k: 4 character sets × 6 lengths × 5 hashes, one card and 12; 8 random characters of 95 take 11 hours under MD5 and 146,000 years under bcrypt 12, the hash worth about 4 characters; VPS CPU baseline incl. Argon2id; 10,000 passwords and passphrases from our generator checked)
 
 ### 52. OCR accuracy: what scan quality does to the error rate · `next`
 - **Keyword:** `ocr accuracy` (Content studio band high, score 100, Google and Bing; 35 ideas, 9 high, including "ocr accuracy benchmark" and "ocr accuracy rate"). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
