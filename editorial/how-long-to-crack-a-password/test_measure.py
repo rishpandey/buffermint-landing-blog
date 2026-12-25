@@ -45,5 +45,19 @@ class Rerun(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class CpuName(unittest.TestCase):
+    def test_no_proc_cpuinfo_falls_back(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            m = load_measure(tmp)
+            self.assertEqual(m.cpu_name(os.path.join(tmp, "missing")), m.platform.processor())
+            p = os.path.join(tmp, "cpuinfo")
+            with open(p, "w") as f:
+                f.write("processor\t: 0\nmodel name\t: Test CPU 9000\n")
+            self.assertEqual(m.cpu_name(p), "Test CPU 9000")
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CPU baseline: how many password guesses per second one core of our VPS checks for each hash.
 
-Run with a venv that has bcrypt and argon2-cffi (run.sh makes one). Writes results/cpu.json.
+Run with a venv that has the versions we used: pip install bcrypt==5.1.0 argon2-cffi==25.1.0. Writes results/cpu.json.
 MD5 and SHA-256 come from `openssl speed` on 16-byte inputs (a password-sized message, one hash per op);
 PBKDF2, bcrypt and Argon2id are timed with their C implementations through Python, where the call
 overhead is far below the hash's own cost. Each figure is the median of three runs.
@@ -63,9 +63,19 @@ TESTS = {
 }
 
 
+def cpu_name(path="/proc/cpuinfo"):
+    """The CPU model from /proc/cpuinfo (Linux); platform.processor() where that file doesn't exist (macOS)."""
+    if os.path.exists(path):
+        with open(path) as f:
+            name = next((l.split(":", 1)[1].strip() for l in f if l.startswith("model name")), None)
+        if name:
+            return name
+    return platform.processor()
+
+
 def main():
     only = sys.argv[1:] or list(TESTS)
-    cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), platform.processor())
+    cpu = cpu_name()
     path = os.path.join(HERE, "results", "cpu.json")
     old = {}
     if os.path.exists(path) and sys.argv[1:]:

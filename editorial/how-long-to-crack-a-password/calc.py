@@ -66,6 +66,11 @@ def human(s):
     return "under a second"
 
 
+def ratio(x):
+    """A slowdown as shown in the tables: one decimal under 10 (SHA-256 vs MD5 is 1.4×, not 1×)."""
+    return f"{x:.1f}×" if x < 10 else f"{x:,.0f}×"
+
+
 def extra_chars(fast, slow, alphabet):
     """How many extra random characters buy the same slowdown as moving from the fast hash to the slow one."""
     return math.log(fast / slow) / math.log(alphabet)
@@ -115,7 +120,7 @@ def main():
                "| Hash | Guesses per second | Slower than MD5 | One RTX 4090 vs this core |", "|---|---|---|---|"]
         for h, v in r.items():
             gpu = RTX4090.get(h)
-            md.append(f"| {HASH_LABEL[h]} | {v:,.1f} | {r['md5'] / v:,.0f}× | " + (f"{gpu / v:,.0f}×" if gpu else "no published GPU figure") + " |")
+            md.append(f"| {HASH_LABEL[h]} | {v:,.1f} | {ratio(r['md5'] / v)} | " + (ratio(gpu / v) if gpu else "no published GPU figure") + " |")
     with open(os.path.join(HERE, "results", "table.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     print("\n".join(md))

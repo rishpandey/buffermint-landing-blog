@@ -18,7 +18,7 @@ Read content-factcheck.json first (1 blocker: the results link 404s until this m
 | 12 | verified | rerun: calc.py reproduced results/table.md byte for byte (git diff empty, 2026-12-25) |
 | 13 | verified | rerun: calc.py reproduced results/table.md byte for byte (git diff empty, 2026-12-25) |
 | 14 | verified | OWASP cheat sheet (raw source, opened 2026-12-25) lines 11, 13, 14, 169: Argon2id 19 MiB/2/1 first; "For legacy systems using bcrypt, use a work factor of 10 or more"; PBKDF2-HMAC-SHA256 "600,000 iterations (recommended)" |
-| 15 | verified | SP 800-63B-4 §3.1.1.2: "Passwords SHALL be salted and hashed using a suitable password hashing scheme"; cost factor "SHOULD be as high as practical" (opened 2026-12-25) |
+| 15 | fixed | "with a cost factor" read as a requirement; now "says the cost factor should be".  SP 800-63B-4 §3.1.1.2: "Passwords SHALL be salted and hashed using a suitable password hashing scheme"; cost factor "SHOULD be as high as practical" (opened 2026-12-25) |
 | 16 | verified | Hive 2025 page: 2020 1×RTX 2080 MD5; 2022 8×A100 MD5; 2023 12×RTX 4090 MD5; 2024 "bcrypt set to the default of 5 i.e. 32 iterations"; 2025 12×RTX 5090 "bcrypt set to 10 i.e. 1024 iterations" (opened 2026-12-25) |
 | 17 | verified | 164.1e9 ÷ 184.0e3 = 891,848 (gist rates re-read in raw gist text) |
 | 18 | verified | password-generator.html:80 `Math.pow(2, bits - 1) / 1e10`, :100 "to guess at 10 billion/s" (buffermint-tools main, opened 2026-12-25) |
@@ -31,12 +31,12 @@ Read content-factcheck.json first (1 blocker: the results link 404s until this m
 | 25 | verified | hashcat 6.2.6 has no Argon2 mode (gist lists none); the review found no 4090 figure at m=19 MiB t=2 either; worded as "we found no", which holds |
 | 26 | verified | rerun: calc.py reproduced results/table.md byte for byte (git diff empty, 2026-12-25) |
 | 27 | verified | 26^16/1.969e12 = 702 y; 62^14/1.969e12 = 199,568 y |
-| 28 | verified | results/generator.json list_size 24,191, bits 72.81 (14.56/word); 2^58.25/1.969e12 = 48 h; review rerun of gen-check.mjs gave the same list size and bits |
+| 28 | fixed | "holds for" was a worst case read as a guarantee; now "up to" / "at most", and the list intro says the average is half.  results/generator.json list_size 24,191, bits 72.81 (14.56/word); 2^58.25/1.969e12 = 48 h; review rerun of gen-check.mjs gave the same list size and bits |
 | 29 | verified | generator.json bits_reported 102.85; review rerun 102.85 |
 | 30 | verified | generator.json committed run: 0/0 repeats, p 0.44 (86 df), 0.36 (24,190 df). Review rerun (fresh draw, 2026-12-25 06:20Z): 0/0 repeats, p 0.19 and 0.18, still uniform; class shares 29.2/29.3/13.3/28.3% vs 29.3/29.3/13.3/28.2% expected |
 | 31 | verified | SP 800-63B-4 §3.1.1.2 item 1: "a minimum of 15 characters" single-factor, "a minimum of eight characters" with MFA |
 | 32 | verified | Hive page: "Passwords that have not been randomly generated would be cracked significantly faster." (exact) |
-| 33 | verified | 1e9/164.1e9 = 6.1 ms; 1e9/1,437.5 s = 8.05 days |
+| 33 | fixed | was "about 6 milliseconds" for MD5: that is hashcat's brute-force rate, but a dictionary attack feeds words from the host, so the list's I/O dominates; now "about the time it takes to read the list from disk". bcrypt 12: 1e9/1,437.5 s = 8.05 days |
 | 34 | verified | raw gist: hashcat v6.2.6, RTX 4090, "stock clocks on an Asus Strix 4090"; mode 0 164.1 GH/s; 1400 21975.5 MH/s; 10900 [Iterations: 999] 8865.7 kH/s; 3200 [Iterations: 32] 184.0 kH/s; gist dated 14 Oct 2022 |
 | 35 | verified | 184,000/32 = 5,750; /128 = 1,437.5; 8,865,700×999/600,000 = 14,761 (calc.py RTX4090 dict) |
 | 36 | verified | results/cpu.json run_at 2026-12-25T05:19:22Z, OpenSSL 3.5.5, Python 3.14.4, bcrypt 5.1.0, argon2-cffi 25.1.0; measure.py: Argon2id m=19456 t=2 p=1, median of 3 |
@@ -58,4 +58,4 @@ Missing claims: one added (row 48, the review's own caveat). The date and the 2-
 ## Editor
 
 Read as someone who saw the coloured cracking chart and wants a length to use. The opening answers it (11 hours vs 146,000 years for the same password), the main table carries it, and the "characters per hash" table is the new angle, which no ranking page has: they each show one hash or one guess rate. Each section adds one point (table, exchange rate, why charts disagree, the server check, what to pick, method); no padding, no tips list. Public copy is neutral (our generator, strength checker, hash and bcrypt tools linked where they help; it even says where our own generator's estimate falls short). Dated facts (the card, the year) sit in "How we worked it out".
-Changes: (1) "they repeat their work thousands of times for every guess": Argon2 at t=2 doesn't, and bcrypt 10 is 1,024 rounds; now "many times for every guess, and Argon2 also needs a block of memory for each one". (2) The CPU section's 38,000× MD5 lead is partly our method (`openssl speed` times one hash per call, a cracker batches): added a sentence saying so and that the slow-hash figures are much less affected (claims row 48). Title unchanged, so the cover stands.
+Changes: (1) "they repeat their work thousands of times for every guess": Argon2 at t=2 doesn't, and bcrypt 10 is 1,024 rounds; now "many times for every guess, and Argon2 also needs a block of memory for each one". (2) The CPU section's 38,000× MD5 lead is partly our method (`openssl speed` times one hash per call, a cracker batches): added a sentence saying so and that the slow-hash figures are much less affected (claims row 48). (3) After the code review: NIST cost factor as a SHOULD; "holds for" → worst-case wording plus the half-on-average line; the billion-word MD5 figure; the generator's estimate is an average; the results link names table.csv for the 12-card times of every set. Title unchanged, so the cover stands.

@@ -53,6 +53,10 @@ class Calc(unittest.TestCase):
         r = next(x for x in rows if x["hash"] == "md5" and x["alphabet"] == 26 and x["length"] == 8)
         self.assertTrue(math.isclose(r["gpu_12_seconds"] * 12, r["gpu_1_seconds"]))
 
+    def test_ratio_keeps_a_decimal_under_10(self):
+        self.assertEqual(calc.ratio(4334135 / 3164472), "1.4×")  # SHA-256 vs MD5 on our core, was shown as 1×
+        self.assertEqual(calc.ratio(270898.4), "270,898×")
+
 
 if __name__ == "__main__":
     unittest.main()

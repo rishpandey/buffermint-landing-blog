@@ -76,8 +76,8 @@
 
 | Hash | Guesses per second | Slower than MD5 | One RTX 4090 vs this core |
 |---|---|---|---|
-| MD5 (unsalted) | 4,334,135.2 | 1× | 37,862× |
-| SHA-256 (one round) | 3,164,471.6 | 1× | 6,944× |
+| MD5 (unsalted) | 4,334,135.2 | 1.0× | 37,862× |
+| SHA-256 (one round) | 3,164,471.6 | 1.4× | 6,944× |
 | PBKDF2-SHA256, 600,000 rounds | 3.6 | 1,218,019× | 4,148× |
 | bcrypt, cost 10 | 16.0 | 270,898× | 359× |
 | bcrypt, cost 12 | 4.0 | 1,079,055× | 358× |

@@ -33,7 +33,7 @@ The worst case is the time to try every combination; a random password falls, on
 
 Fewer kinds of character make the gap starker. An 8-character password of lowercase letters falls in **1.3 seconds** under MD5 and in 1.2 years under bcrypt cost 10. With letters and digits but no symbols, 10 characters take 59 days under MD5. With digits only, 8 characters fall in under a second under MD5 and take 4.8 hours under bcrypt cost 10.
 
-A determined attacker rents more than one card. On a rig of 12 of them, every time above divides by 12: a random 8-character password of all keyboard characters falls in **56 minutes** under MD5, and a 10-character one in 352 days. The full table for four character sets, six lengths and both setups is in our [results file](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.md).
+A determined attacker rents more than one card. On a rig of 12 of them, every time above divides by 12: a random 8-character password of all keyboard characters falls in **56 minutes** under MD5, and a 10-character one in 352 days. The full table for four character sets and six lengths is in our [results file](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.md), and the 12-card times for every set are in [table.csv](https://github.com/rishpandey/buffermint-landing-blog/blob/main/editorial/how-long-to-crack-a-password/results/table.csv).
 
 ## What the hash is worth, in characters
 
@@ -46,13 +46,13 @@ Every extra random character multiplies the work by the size of the alphabet: 95
 | bcrypt, cost 10 | 3.8 | 5.3 |
 | bcrypt, cost 12 | 4.1 | 5.7 |
 
-That is the number most charts leave out. SHA-256 is a fast, general-purpose hash, so using it for passwords buys almost nothing over MD5. PBKDF2, bcrypt and Argon2 are slow on purpose: they repeat their work many times for every guess, and Argon2 also needs a block of memory for each one. This is why the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommends Argon2id, a work factor of 10 or more for systems on bcrypt, and 600,000 rounds for PBKDF2-HMAC-SHA256, and why NIST's [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) requires passwords to be salted and hashed, with a cost factor "as high as practical".
+That is the number most charts leave out. SHA-256 is a fast, general-purpose hash, so using it for passwords buys almost nothing over MD5. PBKDF2, bcrypt and Argon2 are slow on purpose: they repeat their work many times for every guess, and Argon2 also needs a block of memory for each one. This is why the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommends Argon2id, a work factor of 10 or more for systems on bcrypt, and 600,000 rounds for PBKDF2-HMAC-SHA256, and why NIST's [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) requires passwords to be salted and hashed, and says the cost factor should be "as high as practical".
 
 ## Why the charts and calculators disagree
 
 The widely shared coloured chart from [Hive Systems](https://www.hivesystems.com/blog/are-your-passwords-in-the-green-2025) states the hash it assumes, but it can only show one hash at a time. Its 2020 to 2023 editions assumed MD5. The 2024 edition switched to bcrypt at hashcat's default setting (cost 5), and the 2025 edition to bcrypt at cost 10 on 12 RTX 5090 cards. That is why the same password looks much safer in later years: on the same RTX 4090, bcrypt at cost 5 alone is about 890,000 times slower to check than MD5.
 
-A crack-time calculator usually works from one guessing rate too, and doesn't say which hash it stands for. Our own [password generator](/tools/privacy/password-generator/) does it too. Its estimate assumes 10 billion guesses a second, about half of what one RTX 4090 manages against SHA-256. That is 16 times too slow for MD5 on that card and over a million times too fast for bcrypt at cost 10, so treat any single number like it as one row of the table above.
+A crack-time calculator usually works from one guessing rate too, and doesn't say which hash it stands for. Our own [password generator](/tools/privacy/password-generator/) does it too. Its estimate assumes 10 billion guesses a second, about half of what one RTX 4090 manages against SHA-256. That is 16 times too slow for MD5 on that card and over a million times too fast for bcrypt at cost 10, so treat any single number like it as one row of the table above. (It also shows the average time, half the table's worst case.)
 
 ## The same gap on an ordinary server
 
@@ -73,11 +73,11 @@ Argon2id at OWASP's minimum setting checked 27 guesses a second on our core. Eac
 
 ## How long your password should be
 
-You can't see which hash a site uses, and nothing stops a site using a fast one. So size the password for MD5 on a rented rig, and anything better is a bonus:
+You can't see which hash a site uses, and nothing stops a site using a fast one. So size the password for MD5 on a rented rig, and anything better is a bonus. These are worst-case times; on average the password falls in half of each:
 
 - **12 random characters from all keyboard characters**: 8,700 years for 12 cards under MD5.
 - **16 random lowercase letters**: 700 years under the same attack. 14 random letters and digits: about 200,000 years.
-- **5 random words** from a list of about 24,000: 72.8 bits, which holds for 133 years against 12 cards on MD5. 4 words would hold for about 48 hours.
+- **5 random words** from a list of about 24,000: 72.8 bits, up to 133 years against 12 cards on MD5. 4 words would take at most about 48 hours.
 
 Those passphrase figures come from our [password generator](/tools/privacy/password-generator/), whose 16-character default reports 102.8 bits. We ran 10,000 of its passwords and 10,000 of its 5-word passphrases through its own code to check them. None repeated. Character counts matched an exactly uniform draw over every password the "at least one of each type" rule allows, and word counts matched a uniform draw from its 24,191 words (chi-square tests, p = 0.44 and 0.36). The entropy it reports is what it delivers.
 
@@ -85,7 +85,7 @@ For comparison, NIST's guidelines now set 15 characters as the minimum for a pas
 
 Randomness matters more than any row here. Attackers try leaked and common passwords before they try every combination, and Hive's own post says passwords that weren't randomly generated "would be cracked significantly faster".
 
-A word list of a billion leaked and common passwords takes about 6 milliseconds to try against one MD5 hash on one card, and about 8 days under bcrypt cost 12. A slow hash still helps a human-chosen password, but only random generation puts it in the table. Use a password manager, let it [generate the password](/tools/privacy/password-generator/), and check an existing one with a [strength checker](/tools/privacy/password-strength-checker/) that estimates from patterns, not just length.
+Against one MD5 hash, a word list of a billion leaked and common passwords is done in about the time it takes to read the list from disk. Under bcrypt cost 12, the hashing alone takes one card about 8 days. A slow hash still helps a human-chosen password, but only random generation puts it in the table. Use a password manager, let it [generate the password](/tools/privacy/password-generator/), and check an existing one with a [strength checker](/tools/privacy/password-strength-checker/) that estimates from patterns, not just length.
 
 ## How we worked it out
 
