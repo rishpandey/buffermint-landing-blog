@@ -46,7 +46,7 @@ Every extra random character multiplies the work by the size of the alphabet: 95
 | bcrypt, cost 10 | 3.8 | 5.3 |
 | bcrypt, cost 12 | 4.1 | 5.7 |
 
-That is the number most charts leave out. SHA-256 is a fast, general-purpose hash, so using it for passwords buys almost nothing over MD5. PBKDF2, bcrypt and Argon2 are slow on purpose: they repeat their work thousands of times for every guess. This is why the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommends Argon2id, a work factor of 10 or more for systems on bcrypt, and 600,000 rounds for PBKDF2-HMAC-SHA256, and why NIST's [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) requires passwords to be salted and hashed, with a cost factor "as high as practical".
+That is the number most charts leave out. SHA-256 is a fast, general-purpose hash, so using it for passwords buys almost nothing over MD5. PBKDF2, bcrypt and Argon2 are slow on purpose: they repeat their work many times for every guess, and Argon2 also needs a block of memory for each one. This is why the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommends Argon2id, a work factor of 10 or more for systems on bcrypt, and 600,000 rounds for PBKDF2-HMAC-SHA256, and why NIST's [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) requires passwords to be salted and hashed, with a cost factor "as high as practical".
 
 ## Why the charts and calculators disagree
 
@@ -67,7 +67,7 @@ To check the ratios without a graphics card, we timed each hash on one core of o
 | bcrypt, cost 12 | 4 | 358 times faster |
 | Argon2id, 19 MiB, 2 passes | 27 | no published figure |
 
-The card's advantage shrinks from about 38,000 times on MD5 to about 360 times on bcrypt. So the gap between the hashes is narrower on a server core than on a card: bcrypt at cost 10 is about 270,000 times slower to check than MD5 on our core, and about 28.5 million times slower on the RTX 4090. The attacker's hardware widens the gap, which is one more reason a chart made for one hash and one machine doesn't carry over.
+The card's advantage shrinks from about 38,000 times on MD5 to about 360 times on bcrypt. Part of the MD5 lead is our method: `openssl speed` times one hash per call, while a cracking tool batches thousands, so a tuned CPU cracker would narrow the fast-hash gap. The bcrypt and PBKDF2 figures, where each guess is slow anyway, are much less affected. So the gap between the hashes is narrower on a server core than on a card: bcrypt at cost 10 is about 270,000 times slower to check than MD5 on our core, and about 28.5 million times slower on the RTX 4090. The attacker's hardware widens the gap, which is one more reason a chart made for one hash and one machine doesn't carry over.
 
 Argon2id at OWASP's minimum setting checked 27 guesses a second on our core. Each guess fills 19 MiB of memory: Argon2 is built to be memory-hard, and its standard, [RFC 9106](https://www.rfc-editor.org/rfc/rfc9106), says its first recommended setting "maximizes adversarial costs on dedicated brute-force hardware". We found no published benchmark for one card at OWASP's setting, so the table leaves Argon2id out rather than guess.
 
