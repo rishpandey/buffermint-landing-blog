@@ -1,6 +1,6 @@
 # Claims: 128 vs 320 kbps
 
-Every checkable claim in the post. `ours:` rows come from `summary.txt` (`python3 analyze.py results.csv results-hf.csv`), the CSVs, `screen.txt` or `clips.json` in this folder.
+Every checkable claim in the post. `ours:` rows come from `summary.txt` (`python3 analyze.py results.csv results-hf.csv`), the CSVs, `screen-candidates.txt` or `clips.json` in this folder.
 
 | # | Claim (as written in the post) | Source | What the source says |
 |---|---|---|---|

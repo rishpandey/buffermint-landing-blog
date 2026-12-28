@@ -1,6 +1,6 @@
 # Edit: 128 vs 320 kbps
 
-A separate pass on 2026-12-28, after the draft was finished. I reread the post as the reader (someone choosing a bitrate, or wondering if 320 is worth the space) and checked every number against `summary.txt`, `results*.csv` and `screen.txt`.
+A separate pass on 2026-12-28, after the draft was finished. I reread the post as the reader (someone choosing a bitrate, or wondering if 320 is worth the space) and checked every number against `summary.txt`, `results*.csv` and `screen-candidates.txt`.
 
 ## Changes
 - **Opening:** it began with a statement of sizes. It now asks the reader's question ("Is a 320 kbps MP3 worth 2.5 times the space…?") and answers it in the same paragraph (85% of the gap is above 16 kHz), with the keyword in the first lines.
