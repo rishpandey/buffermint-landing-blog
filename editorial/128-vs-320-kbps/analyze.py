@@ -43,7 +43,7 @@ def matches(by, target="mp3 cbr320"):
   return goal, res
 
 def load_hf(path):
-  """results-hf.csv from bench_hf.py: {test: {setting: [scores]}}."""
+  """results-hf.csv from bench_hf.py: {test: {setting: {clip: score}}}."""
   out = {}
   for r in csv.DictReader(open(path, newline="")):
     out.setdefault(r["test"], {}).setdefault(r["setting"], {})[r["clip"]] = float(r["moslqo"])
@@ -51,6 +51,10 @@ def load_hf(path):
 
 def hf_report(path, main_by):
   hf = load_hf(path)
+  # only the clips the main table uses, so every median below is over the same clips
+  hf = {t: {k: {c: v for c, v in s.items() if c in main_by} for k, s in sets.items()} for t, sets in hf.items()}
+  missing = [c for c in main_by if any(c not in s for sets in hf.values() for s in sets.values())]
+  if missing: sys.exit(f"results-hf.csv lacks clips {missing}")
   lp = hf["lowpass-only"]
   print("\ncontrol (a) lossless audio, nothing removed but everything above F (median, min-max):")
   for f in sorted(lp, key=lambda k: int(k[:-1])):
@@ -67,7 +71,10 @@ def hf_report(path, main_by):
   gaps = sorted(l16["mp3 cbr320"][c] - l16["mp3 cbr128"][c] for c in l16["mp3 cbr128"])
   print(f"  320 minus 128 kbps MP3 at 16 kHz, per clip: median {st.median(gaps):.3f}, range {gaps[0]:.3f} to {gaps[-1]:.3f}")
   full = st.median(s["mp3 cbr320"]["mos"] - s["mp3 cbr128"]["mos"] for s in main_by.values())
-  if full > 0: print(f"  share of the full-band median gap ({full:.3f}) left at 16 kHz: {st.median(gaps) / full:.0%}")
+  if full > 0: print(f"  median gap at 16 kHz over the median full-band gap ({full:.3f}): {st.median(gaps) / full:.0%} left")
+  shares = sorted((l16["mp3 cbr320"][c] - l16["mp3 cbr128"][c]) / (s["mp3 cbr320"]["mos"] - s["mp3 cbr128"]["mos"])
+                  for c, s in main_by.items() if s["mp3 cbr320"]["mos"] > s["mp3 cbr128"]["mos"])
+  if shares: print(f"  per clip, share of its own gap left at 16 kHz: median {st.median(shares):.0%}, range {shares[0]:.0%} to {shares[-1]:.0%}")
 
 def main(path, hf_path=None):
   by = complete(load(path)); n = len(by)

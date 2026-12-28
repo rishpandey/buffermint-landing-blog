@@ -2,7 +2,8 @@
 """128 vs 320 kbps: score lossy encodes of lossless music clips with ViSQOL (audio mode).
 
 Usage: bench.py <clips.json> <workdir> <results.csv>
-clips.json: [{"id": ..., "file": <lossless source>, "start": <seconds>}, ...]
+clips.json: [{"id": ..., "local_file": <lossless source, downloaded from "download">, "start_s": <seconds>}, ...]
+(local_file is relative to the current folder: download each clip there first.)
 Each clip: a 30 s excerpt at 44.1 kHz/16-bit is the reference. Every encoder setting below encodes it with
 ffmpeg, the result is decoded back to 44.1 kHz WAV, both sides are resampled to 48 kHz (soxr, as ViSQOL's
 audio mode requires) and scored with visqol-jax (a JAX port of ViSQOL v3.3.3). The lowpass cutoff of each
@@ -11,6 +12,7 @@ encode is the highest frequency where its long-term spectrum stays within 20 dB 
 import csv, json, os, subprocess, sys, time
 import numpy as np, soundfile as sf
 import visqol_jax
+from clipsrc import clip_source
 
 SECONDS = 30
 SETTINGS = (
@@ -52,7 +54,8 @@ def main(clips_path, work, out):
   for c in clips:
     d = os.path.join(work, c["id"]); os.makedirs(d, exist_ok=True)
     ref = os.path.join(d, "ref.wav")
-    ff("-ss", str(c["start"]), "-t", str(SECONDS), "-i", c["file"], "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", ref)
+    src, start = clip_source(c)
+    ff("-ss", str(start), "-t", str(SECONDS), "-i", src, "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", ref)
     rx, sr = sf.read(ref, dtype="float32"); f, rdb = psd_db(rx, sr)
     floor = rdb.max() - 70
     r48 = load48(ref, os.path.join(d, "ref48.wav"))

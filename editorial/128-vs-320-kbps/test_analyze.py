@@ -53,6 +53,44 @@ class T(unittest.TestCase):
     self.assertIn("full 128 kbps MP3: 1 of 2", out)
     self.assertIn("320 minus 128 kbps MP3 at 16 kHz, per clip: median 0.000", out)
 
+  def test_every_clip_in_clips_json_resolves_for_bench(self):
+    import json, clipsrc
+    here = os.path.dirname(os.path.abspath(__file__))
+    clips = json.load(open(os.path.join(here, "clips.json")))
+    self.assertEqual(len(clips), 12)
+    for c in clips:
+      path, start = clipsrc.clip_source(c)
+      self.assertTrue(path.endswith(".flac")); self.assertGreaterEqual(start, 0)
+    with self.assertRaises(KeyError): clipsrc.clip_source({"id": "x"})
+
+  def test_screen_rule_keeps_exactly_the_benchmarked_clips(self):
+    import json, screenrule
+    here = os.path.dirname(os.path.abspath(__file__))
+    kept = {n for n, v in screenrule.read().items() if v == "keep"}
+    self.assertEqual(kept, {c["local_file"] for c in json.load(open(os.path.join(here, "clips.json")))})
+    self.assertEqual(len(screenrule.read()), 22)
+
+  def test_cliff_rule(self):
+    import screenrule
+    gradual = [-82, -85, -87, -79, -83, -89, -90, -91, -91, -92, -94, -96]  # solo piano: dark, no filter
+    self.assertIsNone(screenrule.cliff(gradual))
+    self.assertEqual(screenrule.cliff([-48, -49, -50, -65, -101] + [-101] * 7), 14)
+    self.assertIsNone(screenrule.cliff([-38] * 10 + [-77, -108]))  # a cut above 20 kHz doesn't count
+
+  def test_relabel_refuses_published_ids(self):
+    import relabel
+    self.assertTrue(relabel.already_published({"pop", "uzbek-song"}))
+    self.assertFalse(relabel.already_published({"pop", "electronic-vocal", "rock"}))
+
+  def test_hf_report_needs_every_main_clip(self):
+    main = analyze.load(fake(lambda c, k: 4.3))
+    f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+    w = csv.writer(f); w.writerow(["clip", "test", "setting", "moslqo"])
+    for fr in ("16k", "20k"): w.writerow(["a", "lowpass-only", fr, 4.5])
+    for k in analyze.ORDER: w.writerow(["a", "listener16k", k, 4.6])
+    f.close()
+    with self.assertRaises(SystemExit), redirect_stdout(io.StringIO()): analyze.hf_report(f.name, main)
+
   def test_summary_matches_results(self):
     here = os.path.dirname(os.path.abspath(__file__))
     buf = io.StringIO()

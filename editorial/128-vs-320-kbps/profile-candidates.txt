@@ -1,0 +1,23 @@
+kHz:   10   11   12   13   14   15   16   17   18   19   20   21
+      -30  -32  -34  -36  -37  -39  -42  -44  -45  -49  -80  -89 src/01-last-ring-vocal-version.flac
+      -42  -42  -45  -47  -48  -46  -43  -49  -49  -52  -53  -52 src/Cloudkicker_-_Let_Yourself_Be_Huge.flac
+      -85  -88  -89  -90  -90  -90  -90  -90  -90  -90  -90  -90 src/Ehma_-_Prélude.flac
+      -48  -49  -50  -65 -101 -101 -101 -101 -101 -101 -103 -104 src/Fifty_Seven.flac
+      -82  -85  -87  -79  -83  -89  -90  -91  -91  -92  -94  -96 src/Goldberg_Variations_BWV_988_27_Variatio_26_a_2_Clav.flac
+      -32  -40  -46  -52  -58  -63  -79  -90  -91  -91  -93  -94 src/Gora_Doneztebe_-_Mendi_Abesbatza_(Doneztebe-Santesteban).flac
+      -38  -40  -42  -44  -46  -48  -70 -103 -103 -104 -104 -104 src/Guadeloupean_Cultural_Expression.flac
+      -40  -89  -97  -97  -97  -99 -101 -103 -103 -103 -103 -103 src/Haunted_Castle.flac
+      -26  -26  -30  -29  -31  -56 -102 -102 -102 -102 -102 -102 src/Himno_a_Balao.flac
+      -84  -83  -87  -87  -90  -94  -84  -92  -94  -95  -98 -100 src/LEMMiNO_-_Cipher.flac
+      -33  -34  -35  -34  -36  -39  -56  -62  -65  -68  -70  -74 src/Medicine_(with_ricky_eat_acid).flac
+      -42  -43  -44  -45  -46  -49  -51  -54  -56  -57  -60  -93 src/O'tgan_Kunlarim.flac
+      -44  -46  -50  -48  -50  -53  -54  -55  -57  -58  -59  -60 src/Purcell_TheFairyQueen_FirstMusic_Hornpipe_Z629_Esmuc.flac
+      -33  -28  -30  -30  -30  -32  -33  -34  -37  -44  -57  -92 src/Revolution_Void_-_As_We_May_Think.flac
+      -31  -32  -32  -36  -93  -99  -99  -99  -99  -99 -101 -103 src/Tilted.flac
+      -88  -90  -91  -91  -86  -78  -72  -68  -65  -62  -61  -60 src/Zortziko_d'Albeniz.flac
+      -48  -50  -47  -46  -45  -45  -49  -51  -56  -60  -61  -65 src2/AF026__03_Wake_Up.flac
+      -28  -30  -31  -32  -34  -35  -36  -37  -37  -38  -37  -38 src2/Knowsur-NanaWodori__02Knowsur-Hikaru.flac
+      -36  -36  -37  -40  -41  -44  -47  -47  -47  -47  -48  -50 src2/breaknorth__breaknorth.flac
+      -37  -39  -40  -43  -46  -49  -52  -55  -58  -62  -67  -76 src2/jps_002__02_ohsoyes.flac
+      -43  -45  -45  -46  -48  -51  -57  -64  -72  -87  -94  -96 src2/unfound88__unfound88_03_-_otto_von_disko_-_haunting_memories.flac
+      -38  -46  -53  -59  -62  -64  -65  -68  -70  -73  -77 -108 src2/yarn014__02-Chump_Change-East_feat._Deserved.flac

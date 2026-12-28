@@ -263,3 +263,27 @@ solo-piano,listener16k,opus 64,4.597
 solo-piano,listener16k,opus 96,4.7009
 solo-piano,listener16k,opus 128,4.7268
 solo-piano,listener16k,opus 160,4.7286
+drum-and-bass,lowpass-only,16k,4.5622
+drum-and-bass,lowpass-only,17k,4.6402
+drum-and-bass,lowpass-only,18k,4.7181
+drum-and-bass,lowpass-only,19k,4.7281
+drum-and-bass,lowpass-only,20k,4.7312
+drum-and-bass,listener16k,wav lossless,4.7321
+drum-and-bass,listener16k,mp3 cbr96,4.6572
+drum-and-bass,listener16k,mp3 cbr128,4.7172
+drum-and-bass,listener16k,mp3 cbr160,4.7274
+drum-and-bass,listener16k,mp3 cbr192,4.7294
+drum-and-bass,listener16k,mp3 cbr256,4.7315
+drum-and-bass,listener16k,mp3 cbr320,4.7319
+drum-and-bass,listener16k,mp3 V5,4.7039
+drum-and-bass,listener16k,mp3 V2,4.7284
+drum-and-bass,listener16k,mp3 V0,4.7314
+drum-and-bass,listener16k,aac 96,4.7034
+drum-and-bass,listener16k,aac 128,4.717
+drum-and-bass,listener16k,aac 160,4.7222
+drum-and-bass,listener16k,aac 192,4.7219
+drum-and-bass,listener16k,aac 256,4.7299
+drum-and-bass,listener16k,opus 64,4.6945
+drum-and-bass,listener16k,opus 96,4.7165
+drum-and-bass,listener16k,opus 128,4.7256
+drum-and-bass,listener16k,opus 160,4.7292

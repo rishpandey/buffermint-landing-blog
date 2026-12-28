@@ -130,5 +130,17 @@
   "start_s": 34.1,
   "seconds": 30,
   "described_as": "Goldberg Variations, Variation 26 (Open Goldberg recording, CC0)"
+ },
+ {
+  "id": "drum-and-bass",
+  "title": "02-Chump_Change-East_feat._Deserved.flac",
+  "artist": "Chump Change",
+  "licence": "CC BY 4.0",
+  "page": "https://archive.org/details/yarn014",
+  "download": "https://archive.org/download/yarn014/02-Chump_Change-East_feat._Deserved.flac",
+  "local_file": "src2/yarn014__02-Chump_Change-East_feat._Deserved.flac",
+  "start_s": 82.8,
+  "seconds": 30,
+  "described_as": "archive.org subjects: Electronic, Footwork, Juke, Drum and Bass, Jungle"
  }
 ]
