@@ -1,0 +1,63 @@
+"""Tests for analyze.py, and that summary.txt still comes out of results.csv (run by tests/editorial-scripts.test.mjs)."""
+import csv, io, os, subprocess, sys, tempfile, unittest
+from contextlib import redirect_stdout
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import analyze
+
+def fake(mos_for):
+  rows = []
+  for clip in ("a", "b"):
+    for k in analyze.ORDER:
+      codec, setting = k.split(" ")
+      kb = 1411.2 if codec == "wav" else float("".join(ch for ch in setting if ch.isdigit()) or 200)
+      rows.append({"clip": clip, "codec": codec, "setting": setting, "bytes": int(kb * 3750), "kbps": kb,
+                   "moslqo": mos_for(clip, k), "cutoff_hz": 16000, "secs": 1})
+  f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+  w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows); f.close()
+  return f.name
+
+class T(unittest.TestCase):
+  def test_plateau_is_the_lowest_cbr_within_near_of_320(self):
+    steps = {"mp3 cbr96": 3.5, "mp3 cbr128": 4.0, "mp3 cbr160": 4.5, "mp3 cbr192": 4.66, "mp3 cbr256": 4.69, "mp3 cbr320": 4.70}
+    clip = {k: {"mos": v} for k, v in steps.items()}
+    self.assertEqual(analyze.plateau(clip), "mp3 cbr192")
+
+  def test_partial_clips_are_left_out(self):
+    by = analyze.load(fake(lambda c, k: 4.0))
+    del by["b"]["opus 160"]
+    self.assertEqual(sorted(analyze.complete(by)), ["a"])
+
+  def test_matches_finds_lowest_setting_reaching_target(self):
+    score = lambda c, k: {"mp3 cbr320": 4.6, "aac 192": 4.6, "aac 256": 4.7, "opus 128": 4.65, "opus 160": 4.7}.get(k, 4.0)
+    goal, res = analyze.matches(analyze.load(fake(score)))
+    self.assertEqual(goal, 4.6)
+    self.assertEqual(res["aac"], "aac 192")
+    self.assertEqual(res["opus"], "opus 128")
+
+  def test_mb_per_minute(self):
+    t = {r["setting"]: r for r in analyze.table(analyze.load(fake(lambda c, k: 4.0)))}
+    self.assertAlmostEqual(t["mp3 cbr128"]["mb_per_min"], 0.96)
+    self.assertAlmostEqual(t["mp3 cbr320"]["mb_per_min"], 2.4)
+
+  def test_hf_report_counts_clips_below_128(self):
+    main = analyze.load(fake(lambda c, k: 4.3))
+    f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+    w = csv.writer(f); w.writerow(["clip", "test", "setting", "moslqo"])
+    for clip, lp16 in (("a", 4.1), ("b", 4.5)):
+      for fr in ("16k", "20k"): w.writerow([clip, "lowpass-only", fr, lp16 if fr == "16k" else 4.7])
+      for k in analyze.ORDER: w.writerow([clip, "listener16k", k, 4.6])
+    f.close()
+    buf = io.StringIO()
+    with redirect_stdout(buf): analyze.hf_report(f.name, main)
+    out = buf.getvalue()
+    self.assertIn("full 128 kbps MP3: 1 of 2", out)
+    self.assertIn("320 minus 128 kbps MP3 at 16 kHz, per clip: median 0.000", out)
+
+  def test_summary_matches_results(self):
+    here = os.path.dirname(os.path.abspath(__file__))
+    buf = io.StringIO()
+    with redirect_stdout(buf): analyze.main(os.path.join(here, "results.csv"), os.path.join(here, "results-hf.csv"))
+    self.assertEqual(buf.getvalue(), open(os.path.join(here, "summary.txt")).read())
+
+if __name__ == "__main__":
+  unittest.main()

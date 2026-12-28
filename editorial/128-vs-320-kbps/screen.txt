@@ -1,0 +1,11 @@
+ 22050Hz  16-19k: -47.2dB  19-21k: -52.3dB peak -0.1 st=89 dur=261 src/Cloudkicker_-_Let_Yourself_Be_Huge.flac
+ 21033Hz  16-19k: -34.6dB  19-21k: -50.2dB peak -0.0 st=25 dur=100 src/Revolution_Void_-_As_We_May_Think.flac
+ 20408Hz  16-19k: -61.0dB  19-21k: -68.9dB peak -3.1 st=70 dur=212 src/Medicine_(with_ricky_eat_acid).flac
+ 21146Hz  16-19k: -53.5dB  19-21k: -58.7dB peak -0.7 st=37 dur=130 src/O'tgan_Kunlarim.flac
+ 22050Hz  16-19k: -55.2dB  19-21k: -58.5dB peak -7.6 st=9 dur=60 src/Purcell_TheFairyQueen_FirstMusic_Hornpipe_Z629_Esmuc.flac
+ 20230Hz  16-19k: -43.7dB  19-21k: -64.3dB peak -0.0 st=122 dur=343 src/01-last-ring-vocal-version.flac
+ 20920Hz  16-19k: -54.8dB  19-21k: -64.5dB peak -0.0 st=118 dur=333 src2/jps_002__02_ohsoyes.flac
+ 22050Hz  16-19k: -47.0dB  19-21k: -47.8dB peak -0.2 st=161 dur=440 src2/breaknorth__breaknorth.flac
+ 22050Hz  16-19k: -36.6dB  19-21k: -37.1dB peak  0.0 st=41 dur=140 src2/Knowsur-NanaWodori__02Knowsur-Hikaru.flac
+ 22050Hz  16-19k: -51.7dB  19-21k: -60.3dB peak -0.1 st=5 dur=49 src2/AF026__03_Wake_Up.flac
+ 13781Hz  16-19k: -91.0dB  19-21k: -93.1dB peak -4.0 st=34 dur=123 src/Goldberg_Variations_BWV_988_27_Variatio_26_a_2_Clav.flac

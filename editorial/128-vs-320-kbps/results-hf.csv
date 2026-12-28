@@ -1,0 +1,265 @@
+clip,test,setting,moslqo
+guitar-rock,lowpass-only,16k,4.186
+guitar-rock,lowpass-only,17k,4.5216
+guitar-rock,lowpass-only,18k,4.632
+guitar-rock,lowpass-only,19k,4.6706
+guitar-rock,lowpass-only,20k,4.7093
+guitar-rock,listener16k,wav lossless,4.7321
+guitar-rock,listener16k,mp3 cbr96,3.9345
+guitar-rock,listener16k,mp3 cbr128,4.6587
+guitar-rock,listener16k,mp3 cbr160,4.6962
+guitar-rock,listener16k,mp3 cbr192,4.7101
+guitar-rock,listener16k,mp3 cbr256,4.7245
+guitar-rock,listener16k,mp3 cbr320,4.7286
+guitar-rock,listener16k,mp3 V5,4.6731
+guitar-rock,listener16k,mp3 V2,4.711
+guitar-rock,listener16k,mp3 V0,4.7243
+guitar-rock,listener16k,aac 96,4.5423
+guitar-rock,listener16k,aac 128,4.6484
+guitar-rock,listener16k,aac 160,4.6638
+guitar-rock,listener16k,aac 192,4.6904
+guitar-rock,listener16k,aac 256,4.711
+guitar-rock,listener16k,opus 64,4.5365
+guitar-rock,listener16k,opus 96,4.6351
+guitar-rock,listener16k,opus 128,4.6984
+guitar-rock,listener16k,opus 160,4.7197
+piano-jazz,lowpass-only,16k,4.3538
+piano-jazz,lowpass-only,17k,4.4035
+piano-jazz,lowpass-only,18k,4.5416
+piano-jazz,lowpass-only,19k,4.6592
+piano-jazz,lowpass-only,20k,4.7225
+piano-jazz,listener16k,wav lossless,4.7321
+piano-jazz,listener16k,mp3 cbr96,4.1935
+piano-jazz,listener16k,mp3 cbr128,4.5273
+piano-jazz,listener16k,mp3 cbr160,4.6046
+piano-jazz,listener16k,mp3 cbr192,4.6532
+piano-jazz,listener16k,mp3 cbr256,4.6955
+piano-jazz,listener16k,mp3 cbr320,4.7118
+piano-jazz,listener16k,mp3 V5,4.5347
+piano-jazz,listener16k,mp3 V2,4.6981
+piano-jazz,listener16k,mp3 V0,4.715
+piano-jazz,listener16k,aac 96,4.4638
+piano-jazz,listener16k,aac 128,4.5637
+piano-jazz,listener16k,aac 160,4.5912
+piano-jazz,listener16k,aac 192,4.604
+piano-jazz,listener16k,aac 256,4.666
+piano-jazz,listener16k,opus 64,4.4864
+piano-jazz,listener16k,opus 96,4.5343
+piano-jazz,listener16k,opus 128,4.6483
+piano-jazz,listener16k,opus 160,4.6952
+pop,lowpass-only,16k,4.7182
+pop,lowpass-only,17k,4.7262
+pop,lowpass-only,18k,4.728
+pop,lowpass-only,19k,4.729
+pop,lowpass-only,20k,4.7306
+pop,listener16k,wav lossless,4.7321
+pop,listener16k,mp3 cbr96,4.3464
+pop,listener16k,mp3 cbr128,4.6717
+pop,listener16k,mp3 cbr160,4.7005
+pop,listener16k,mp3 cbr192,4.7165
+pop,listener16k,mp3 cbr256,4.727
+pop,listener16k,mp3 cbr320,4.7303
+pop,listener16k,mp3 V5,4.6578
+pop,listener16k,mp3 V2,4.7119
+pop,listener16k,mp3 V0,4.7264
+pop,listener16k,aac 96,4.596
+pop,listener16k,aac 128,4.6324
+pop,listener16k,aac 160,4.6423
+pop,listener16k,aac 192,4.6816
+pop,listener16k,aac 256,4.7192
+pop,listener16k,opus 64,4.3611
+pop,listener16k,opus 96,4.5623
+pop,listener16k,opus 128,4.704
+pop,listener16k,opus 160,4.7186
+uzbek-song,lowpass-only,16k,4.0733
+uzbek-song,lowpass-only,17k,4.3911
+uzbek-song,lowpass-only,18k,4.615
+uzbek-song,lowpass-only,19k,4.682
+uzbek-song,lowpass-only,20k,4.7159
+uzbek-song,listener16k,wav lossless,4.7321
+uzbek-song,listener16k,mp3 cbr96,4.3976
+uzbek-song,listener16k,mp3 cbr128,4.6864
+uzbek-song,listener16k,mp3 cbr160,4.711
+uzbek-song,listener16k,mp3 cbr192,4.7208
+uzbek-song,listener16k,mp3 cbr256,4.7289
+uzbek-song,listener16k,mp3 cbr320,4.7306
+uzbek-song,listener16k,mp3 V5,4.6849
+uzbek-song,listener16k,mp3 V2,4.7209
+uzbek-song,listener16k,mp3 V0,4.7285
+uzbek-song,listener16k,aac 96,4.6389
+uzbek-song,listener16k,aac 128,4.6984
+uzbek-song,listener16k,aac 160,4.7065
+uzbek-song,listener16k,aac 192,4.707
+uzbek-song,listener16k,aac 256,4.7233
+uzbek-song,listener16k,opus 64,4.6465
+uzbek-song,listener16k,opus 96,4.704
+uzbek-song,listener16k,opus 128,4.7158
+uzbek-song,listener16k,opus 160,4.7265
+baroque,lowpass-only,16k,4.1755
+baroque,lowpass-only,17k,4.3158
+baroque,lowpass-only,18k,4.5104
+baroque,lowpass-only,19k,4.6
+baroque,lowpass-only,20k,4.6632
+baroque,listener16k,wav lossless,4.7321
+baroque,listener16k,mp3 cbr96,4.4205
+baroque,listener16k,mp3 cbr128,4.6517
+baroque,listener16k,mp3 cbr160,4.6839
+baroque,listener16k,mp3 cbr192,4.7069
+baroque,listener16k,mp3 cbr256,4.7227
+baroque,listener16k,mp3 cbr320,4.727
+baroque,listener16k,mp3 V5,4.3939
+baroque,listener16k,mp3 V2,4.7005
+baroque,listener16k,mp3 V0,4.7211
+baroque,listener16k,aac 96,4.3799
+baroque,listener16k,aac 128,4.47
+baroque,listener16k,aac 160,4.5415
+baroque,listener16k,aac 192,4.5842
+baroque,listener16k,aac 256,4.7017
+baroque,listener16k,opus 64,4.6186
+baroque,listener16k,opus 96,4.6712
+baroque,listener16k,opus 128,4.7047
+baroque,listener16k,opus 160,4.7182
+russian-vocal,lowpass-only,16k,4.4879
+russian-vocal,lowpass-only,17k,4.616
+russian-vocal,lowpass-only,18k,4.6896
+russian-vocal,lowpass-only,19k,4.7217
+russian-vocal,lowpass-only,20k,4.7321
+russian-vocal,listener16k,wav lossless,4.7321
+russian-vocal,listener16k,mp3 cbr96,4.4973
+russian-vocal,listener16k,mp3 cbr128,4.6964
+russian-vocal,listener16k,mp3 cbr160,4.712
+russian-vocal,listener16k,mp3 cbr192,4.7212
+russian-vocal,listener16k,mp3 cbr256,4.7283
+russian-vocal,listener16k,mp3 cbr320,4.7307
+russian-vocal,listener16k,mp3 V5,4.6976
+russian-vocal,listener16k,mp3 V2,4.7224
+russian-vocal,listener16k,mp3 V0,4.7288
+russian-vocal,listener16k,aac 96,4.6677
+russian-vocal,listener16k,aac 128,4.6996
+russian-vocal,listener16k,aac 160,4.7035
+russian-vocal,listener16k,aac 192,4.7055
+russian-vocal,listener16k,aac 256,4.724
+russian-vocal,listener16k,opus 64,4.6749
+russian-vocal,listener16k,opus 96,4.697
+russian-vocal,listener16k,opus 128,4.7165
+russian-vocal,listener16k,opus 160,4.7252
+hip-hop,lowpass-only,16k,4.3553
+hip-hop,lowpass-only,17k,4.5546
+hip-hop,lowpass-only,18k,4.6928
+hip-hop,lowpass-only,19k,4.7192
+hip-hop,lowpass-only,20k,4.729
+hip-hop,listener16k,wav lossless,4.7321
+hip-hop,listener16k,mp3 cbr96,4.3856
+hip-hop,listener16k,mp3 cbr128,4.6634
+hip-hop,listener16k,mp3 cbr160,4.6967
+hip-hop,listener16k,mp3 cbr192,4.7125
+hip-hop,listener16k,mp3 cbr256,4.7247
+hip-hop,listener16k,mp3 cbr320,4.7286
+hip-hop,listener16k,mp3 V5,4.6425
+hip-hop,listener16k,mp3 V2,4.7035
+hip-hop,listener16k,mp3 V0,4.7229
+hip-hop,listener16k,aac 96,4.5991
+hip-hop,listener16k,aac 128,4.6363
+hip-hop,listener16k,aac 160,4.6463
+hip-hop,listener16k,aac 192,4.6471
+hip-hop,listener16k,aac 256,4.7122
+hip-hop,listener16k,opus 64,4.1922
+hip-hop,listener16k,opus 96,4.351
+hip-hop,listener16k,opus 128,4.6844
+hip-hop,listener16k,opus 160,4.7138
+reggae-acoustic,lowpass-only,16k,4.2565
+reggae-acoustic,lowpass-only,17k,4.4208
+reggae-acoustic,lowpass-only,18k,4.5744
+reggae-acoustic,lowpass-only,19k,4.6355
+reggae-acoustic,lowpass-only,20k,4.709
+reggae-acoustic,listener16k,wav lossless,4.7321
+reggae-acoustic,listener16k,mp3 cbr96,4.2108
+reggae-acoustic,listener16k,mp3 cbr128,4.6677
+reggae-acoustic,listener16k,mp3 cbr160,4.6993
+reggae-acoustic,listener16k,mp3 cbr192,4.7137
+reggae-acoustic,listener16k,mp3 cbr256,4.7254
+reggae-acoustic,listener16k,mp3 cbr320,4.729
+reggae-acoustic,listener16k,mp3 V5,4.6382
+reggae-acoustic,listener16k,mp3 V2,4.717
+reggae-acoustic,listener16k,mp3 V0,4.7261
+reggae-acoustic,listener16k,aac 96,4.6533
+reggae-acoustic,listener16k,aac 128,4.6812
+reggae-acoustic,listener16k,aac 160,4.7041
+reggae-acoustic,listener16k,aac 192,4.692
+reggae-acoustic,listener16k,aac 256,4.7205
+reggae-acoustic,listener16k,opus 64,4.6734
+reggae-acoustic,listener16k,opus 96,4.7041
+reggae-acoustic,listener16k,opus 128,4.7174
+reggae-acoustic,listener16k,opus 160,4.7261
+glitch-electronic,lowpass-only,16k,4.2864
+glitch-electronic,lowpass-only,17k,4.3871
+glitch-electronic,lowpass-only,18k,4.5044
+glitch-electronic,lowpass-only,19k,4.5919
+glitch-electronic,lowpass-only,20k,4.6632
+glitch-electronic,listener16k,wav lossless,4.7321
+glitch-electronic,listener16k,mp3 cbr96,4.5483
+glitch-electronic,listener16k,mp3 cbr128,4.6631
+glitch-electronic,listener16k,mp3 cbr160,4.6963
+glitch-electronic,listener16k,mp3 cbr192,4.71
+glitch-electronic,listener16k,mp3 cbr256,4.7241
+glitch-electronic,listener16k,mp3 cbr320,4.7287
+glitch-electronic,listener16k,mp3 V5,4.6583
+glitch-electronic,listener16k,mp3 V2,4.7088
+glitch-electronic,listener16k,mp3 V0,4.7235
+glitch-electronic,listener16k,aac 96,4.6291
+glitch-electronic,listener16k,aac 128,4.674
+glitch-electronic,listener16k,aac 160,4.6871
+glitch-electronic,listener16k,aac 192,4.6964
+glitch-electronic,listener16k,aac 256,4.7163
+glitch-electronic,listener16k,opus 64,4.5744
+glitch-electronic,listener16k,opus 96,4.6382
+glitch-electronic,listener16k,opus 128,4.7118
+glitch-electronic,listener16k,opus 160,4.7196
+australian-satire,lowpass-only,16k,4.5162
+australian-satire,lowpass-only,17k,4.6354
+australian-satire,lowpass-only,18k,4.6951
+australian-satire,lowpass-only,19k,4.7165
+australian-satire,lowpass-only,20k,4.7271
+australian-satire,listener16k,wav lossless,4.7321
+australian-satire,listener16k,mp3 cbr96,4.2778
+australian-satire,listener16k,mp3 cbr128,4.6744
+australian-satire,listener16k,mp3 cbr160,4.698
+australian-satire,listener16k,mp3 cbr192,4.714
+australian-satire,listener16k,mp3 cbr256,4.7256
+australian-satire,listener16k,mp3 cbr320,4.7293
+australian-satire,listener16k,mp3 V5,4.6811
+australian-satire,listener16k,mp3 V2,4.7146
+australian-satire,listener16k,mp3 V0,4.7262
+australian-satire,listener16k,aac 96,4.6552
+australian-satire,listener16k,aac 128,4.6919
+australian-satire,listener16k,aac 160,4.7012
+australian-satire,listener16k,aac 192,4.6986
+australian-satire,listener16k,aac 256,4.7226
+australian-satire,listener16k,opus 64,4.5854
+australian-satire,listener16k,opus 96,4.6634
+australian-satire,listener16k,opus 128,4.7015
+australian-satire,listener16k,opus 160,4.7235
+solo-piano,lowpass-only,16k,4.7319
+solo-piano,lowpass-only,17k,4.7319
+solo-piano,lowpass-only,18k,4.7319
+solo-piano,lowpass-only,19k,4.7319
+solo-piano,lowpass-only,20k,4.732
+solo-piano,listener16k,wav lossless,4.7321
+solo-piano,listener16k,mp3 cbr96,4.708
+solo-piano,listener16k,mp3 cbr128,4.7192
+solo-piano,listener16k,mp3 cbr160,4.7257
+solo-piano,listener16k,mp3 cbr192,4.7281
+solo-piano,listener16k,mp3 cbr256,4.7304
+solo-piano,listener16k,mp3 cbr320,4.731
+solo-piano,listener16k,mp3 V5,4.692
+solo-piano,listener16k,mp3 V2,4.7265
+solo-piano,listener16k,mp3 V0,4.7306
+solo-piano,listener16k,aac 96,4.6645
+solo-piano,listener16k,aac 128,4.6836
+solo-piano,listener16k,aac 160,4.7011
+solo-piano,listener16k,aac 192,4.7157
+solo-piano,listener16k,aac 256,4.7229
+solo-piano,listener16k,opus 64,4.597
+solo-piano,listener16k,opus 96,4.7009
+solo-piano,listener16k,opus 128,4.7268
+solo-piano,listener16k,opus 160,4.7286
