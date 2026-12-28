@@ -15,6 +15,7 @@
 - **Cutoff:** the highest frequency where the encode's long-term spectrum (Hann-windowed FFT, 8,192 points, smoothed over ~100 Hz) stays within 20 dB of the reference's, counted only where the reference is within 70 dB of its loudest band.
 - **Control run (`bench_hf.py`):** (a) the lossless reference scored against itself with every FFT bin above 16, 17, 18, 19 or 20 kHz set to zero, no codec involved; (b) every encode rescored with both sides cut at 16 kHz, as a listener who hears nothing above 16 kHz would receive them.
 - **Run:** on the BufferMint VPS through `bin/heavy`, 2026-12-28 (209 scores, then 264 control scores, on the 11 kept clips; the drum and bass clip was run after the others). Data: `results.csv`, `results-hf.csv`; tables: `summary.txt` (`python3 analyze.py results.csv results-hf.csv`, tested by `test_analyze.py`). `relabel.py` gave the clips their published ids after the run.
+- **Review note (2026-12-28):** the review lane found the pop clip (Medicine) steps down 17 dB at 15.99 kHz (−39 dB in the 15 kHz band, −56 dB at 16 kHz), a shape a filtered or lossy master can leave, which the rule's 25 dB/500 Hz and −85 dB cliff tests don't catch. It stays in, disclosed in the post; without it the headline is 84.5% (median gaps 0.408 → 0.063 on 10 clips).
 - **Planned vs done:** the plan named Free Music Archive clips; FMA serves MP3s, which can't be a lossless reference, so the clips came from Commons and the Internet Archive in FLAC. The plan named the C++ ViSQOL; its Bazel build pulls TensorFlow, so the official JAX port in the same repository ran instead.
 
 ## Question
@@ -51,8 +52,3 @@ On Google's ViSQOL, 85% of the score gap between a 128 and a 320 kbps MP3 (media
 7. Which to use, with the tools.
 8. How we measured, limits. Sources.
 
-## New angle
-(filled after the run)
-
-## Outline
-(filled after the run)

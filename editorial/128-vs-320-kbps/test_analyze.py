@@ -4,6 +4,18 @@ from contextlib import redirect_stdout
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyze
 
+_TMP = None  # one folder for every CSV the tests write, removed when the module's tests end
+
+def setUpModule():
+  global _TMP
+  _TMP = tempfile.TemporaryDirectory(prefix="bp50-test-")
+
+def tearDownModule():
+  _TMP.cleanup()
+
+def _tmpcsv():
+  return tempfile.NamedTemporaryFile("w", suffix=".csv", dir=_TMP.name, delete=False, newline="")
+
 def fake(mos_for):
   rows = []
   for clip in ("a", "b"):
@@ -12,11 +24,14 @@ def fake(mos_for):
       kb = 1411.2 if codec == "wav" else float("".join(ch for ch in setting if ch.isdigit()) or 200)
       rows.append({"clip": clip, "codec": codec, "setting": setting, "bytes": int(kb * 3750), "kbps": kb,
                    "moslqo": mos_for(clip, k), "cutoff_hz": 16000, "secs": 1})
-  f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+  f = _tmpcsv()
   w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows); f.close()
   return f.name
 
 class T(unittest.TestCase):
+  def test_temp_csvs_stay_in_the_module_folder(self):
+    self.assertEqual(os.path.dirname(fake(lambda c, k: 4.0)), _TMP.name)
+
   def test_plateau_is_the_lowest_cbr_within_near_of_320(self):
     steps = {"mp3 cbr96": 3.5, "mp3 cbr128": 4.0, "mp3 cbr160": 4.5, "mp3 cbr192": 4.66, "mp3 cbr256": 4.69, "mp3 cbr320": 4.70}
     clip = {k: {"mos": v} for k, v in steps.items()}
@@ -41,7 +56,7 @@ class T(unittest.TestCase):
 
   def test_hf_report_counts_clips_below_128(self):
     main = analyze.load(fake(lambda c, k: 4.3))
-    f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+    f = _tmpcsv()
     w = csv.writer(f); w.writerow(["clip", "test", "setting", "moslqo"])
     for clip, lp16 in (("a", 4.1), ("b", 4.5)):
       for fr in ("16k", "20k"): w.writerow([clip, "lowpass-only", fr, lp16 if fr == "16k" else 4.7])
@@ -91,7 +106,7 @@ class T(unittest.TestCase):
 
   def test_hf_report_needs_every_main_clip(self):
     main = analyze.load(fake(lambda c, k: 4.3))
-    f = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+    f = _tmpcsv()
     w = csv.writer(f); w.writerow(["clip", "test", "setting", "moslqo"])
     for fr in ("16k", "20k"): w.writerow(["a", "lowpass-only", fr, 4.5])
     for k in analyze.ORDER: w.writerow(["a", "listener16k", k, 4.6])
