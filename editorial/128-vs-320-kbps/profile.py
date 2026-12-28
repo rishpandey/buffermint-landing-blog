@@ -1,6 +1,6 @@
 """Spectrum profile in 1 kHz bands, 10-22 kHz, relative to the loudest band: python profile.py <file>...
-A cliff (a drop to -90 dB or lower between two neighbouring bands) marks a filter; a gradual fall into the noise
-floor is how a quiet or dark recording looks. Used with screen.py to accept or drop candidate clips."""
+Used with screen.py's output by screenrule.py, which holds the definitions of a cliff and of rising noise; a
+gradual fall into the noise floor is how a quiet or dark recording looks."""
 import os, subprocess, sys, tempfile
 import soundfile as sf
 from bench import psd_db

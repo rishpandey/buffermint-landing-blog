@@ -57,7 +57,7 @@ class T(unittest.TestCase):
     import json, clipsrc
     here = os.path.dirname(os.path.abspath(__file__))
     clips = json.load(open(os.path.join(here, "clips.json")))
-    self.assertEqual(len(clips), 12)
+    self.assertEqual(len(clips), 11)
     for c in clips:
       path, start = clipsrc.clip_source(c)
       self.assertTrue(path.endswith(".flac")); self.assertGreaterEqual(start, 0)
@@ -75,7 +75,14 @@ class T(unittest.TestCase):
     gradual = [-82, -85, -87, -79, -83, -89, -90, -91, -91, -92, -94, -96]  # solo piano: dark, no filter
     self.assertIsNone(screenrule.cliff(gradual))
     self.assertEqual(screenrule.cliff([-48, -49, -50, -65, -101] + [-101] * 7), 14)
-    self.assertIsNone(screenrule.cliff([-38] * 10 + [-77, -108]))  # a cut above 20 kHz doesn't count
+    self.assertIsNone(screenrule.cliff([-38] * 10 + [-77, -108]))  # a band cut above 20 kHz is judged by fall500
+    # a LAME 320-style edge (steep fall just under 20 kHz) is dropped; a resampler edge at 21.2 kHz is kept
+    flat = [-40] * 12
+    self.assertTrue(screenrule.verdict(20230, 34, 19960, flat).startswith("drop"))
+    self.assertEqual(screenrule.verdict(21146, 41, 21200, flat), "keep")
+    self.assertTrue(screenrule.verdict(8909, 0, 15000, flat).startswith("drop: bandwidth"))
+    self.assertTrue(screenrule.rising_noise([-88, -90, -91, -91, -86, -78, -72, -68, -65, -62, -61, -60]))
+    self.assertFalse(screenrule.rising_noise([-82, -85, -87, -79, -83, -89, -90, -91, -91, -92, -94, -96]))
 
   def test_relabel_refuses_published_ids(self):
     import relabel

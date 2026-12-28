@@ -1,74 +1,74 @@
-clips with every setting: 12
+clips with every setting: 11
 setting          kbps MB/min MOS med   min   max cutoff Hz
-mp3 cbr96        96.2   0.72   4.032  3.46  4.71     15294
-mp3 cbr128      128.3   0.96   4.299  4.12  4.72     16654
-mp3 cbr160      160.4   1.20   4.413  4.25  4.73     17356
-mp3 cbr192      192.4   1.44   4.573  4.45  4.73     18748
-mp3 cbr256      256.6   1.92   4.660  4.49  4.73     19447
-mp3 cbr320      320.7   2.41   4.706  4.64  4.73     20147
-mp3 V5          134.1   1.01   4.276  3.87  4.69     16662
-mp3 V2          192.3   1.44   4.556  4.20  4.73     18750
-mp3 V0          263.4   1.98   4.712  4.46  4.73     21090
-aac 96           99.3   0.75   4.237  3.84  4.66     16640
-aac 128         133.6   1.00   4.500  4.08  4.68     17286
-aac 160         166.1   1.25   4.591  4.31  4.70     19380
-aac 192         199.6   1.50   4.643  4.44  4.72     19388
-aac 256         267.7   2.01   4.720  4.65  4.73     21090
-opus 64          67.2   0.50   4.516  3.74  4.67     20198
-opus 96          99.5   0.75   4.592  3.88  4.70     20193
-opus 128        132.9   1.00   4.640  4.39  4.73     20188
-opus 160        165.9   1.24   4.703  4.63  4.73     20155
-wav lossless   1411.2  10.58   4.732  4.73  4.73     21090
+mp3 cbr96        96.2   0.72   4.000  3.46  4.71     15294
+mp3 cbr128      128.3   0.96   4.296  4.12  4.72     16656
+mp3 cbr160      160.4   1.20   4.410  4.25  4.73     17356
+mp3 cbr192      192.4   1.44   4.556  4.45  4.73     18750
+mp3 cbr256      256.6   1.92   4.642  4.49  4.73     19450
+mp3 cbr320      320.7   2.41   4.703  4.64  4.73     20139
+mp3 V5          133.7   1.00   4.268  3.87  4.69     16651
+mp3 V2          188.4   1.41   4.536  4.20  4.73     18745
+mp3 V0          262.8   1.97   4.712  4.46  4.73     21146
+aac 96           98.5   0.74   4.221  3.84  4.66     16645
+aac 128         132.1   0.99   4.479  4.08  4.68     17286
+aac 160         164.8   1.24   4.582  4.31  4.70     19380
+aac 192         197.4   1.48   4.624  4.44  4.72     19391
+aac 256         266.4   2.00   4.719  4.65  4.73     21146
+opus 64          67.6   0.51   4.498  3.74  4.67     20187
+opus 96          98.4   0.74   4.572  3.88  4.70     20193
+opus 128        131.0   0.98   4.636  4.39  4.73     20182
+opus 160        163.2   1.22   4.702  4.63  4.73     20150
+wav lossless   1411.2  10.58   4.732  4.73  4.73     21146
 
 median gain per CBR step (MP3):
-  mp3 cbr96 -> mp3 cbr128: +0.294
-  mp3 cbr128 -> mp3 cbr160: +0.101
-  mp3 cbr160 -> mp3 cbr192: +0.118
-  mp3 cbr192 -> mp3 cbr256: +0.057
-  mp3 cbr256 -> mp3 cbr320: +0.046
+  mp3 cbr96 -> mp3 cbr128: +0.296
+  mp3 cbr128 -> mp3 cbr160: +0.113
+  mp3 cbr160 -> mp3 cbr192: +0.135
+  mp3 cbr192 -> mp3 cbr256: +0.061
+  mp3 cbr256 -> mp3 cbr320: +0.059
 
-320 minus 128 kbps MP3, per clip: median 0.400, range 0.012 to 0.591
+320 minus 128 kbps MP3, per clip: median 0.408, range 0.012 to 0.591
 
 lowest MP3 CBR within 0.05 of the same clip's 320 kbps score:
   mp3 cbr96: 1 (solo-piano)
   mp3 cbr160: 1 (pop)
   mp3 cbr192: 1 (australian-satire)
-  mp3 cbr256: 3 (drum-and-bass, hip-hop, russian-vocal)
+  mp3 cbr256: 2 (drum-and-bass, hip-hop)
   mp3 cbr320: 6 (baroque, glitch-electronic, guitar-rock, piano-jazz, reggae-acoustic, uzbek-song)
 
-lowest setting per codec whose median reaches MP3 320's median (4.706): mp3: mp3 V0, aac: aac 256, opus: none
-lowest setting per codec whose median reaches MP3 128's median (4.299): mp3: mp3 cbr128, aac: aac 128, opus: opus 64
+lowest setting per codec whose median reaches MP3 320's median (4.703): mp3: mp3 V0, aac: aac 256, opus: none
+lowest setting per codec whose median reaches MP3 128's median (4.296): mp3: mp3 cbr128, aac: aac 128, opus: opus 64
 
-per clip (MOS-LQO): australian-satire: 128 4.52, 320 4.71, wav 4.73 | baroque: 128 4.12, 320 4.64, wav 4.73 | drum-and-bass: 128 4.55, 320 4.73, wav 4.73 | glitch-electronic: 128 4.25, 320 4.66, wav 4.73 | guitar-rock: 128 4.21, 320 4.70, wav 4.73 | hip-hop: 128 4.30, 320 4.70, wav 4.73 | piano-jazz: 128 4.30, 320 4.70, wav 4.73 | pop: 128 4.66, 320 4.73, wav 4.73 | reggae-acoustic: 128 4.23, 320 4.69, wav 4.73 | russian-vocal: 128 4.50, 320 4.73, wav 4.73 | solo-piano: 128 4.72, 320 4.73, wav 4.73 | uzbek-song: 128 4.12, 320 4.71, wav 4.73
+per clip (MOS-LQO): australian-satire: 128 4.52, 320 4.71, wav 4.73 | baroque: 128 4.12, 320 4.64, wav 4.73 | drum-and-bass: 128 4.55, 320 4.73, wav 4.73 | glitch-electronic: 128 4.25, 320 4.66, wav 4.73 | guitar-rock: 128 4.21, 320 4.70, wav 4.73 | hip-hop: 128 4.30, 320 4.70, wav 4.73 | piano-jazz: 128 4.30, 320 4.70, wav 4.73 | pop: 128 4.66, 320 4.73, wav 4.73 | reggae-acoustic: 128 4.23, 320 4.69, wav 4.73 | solo-piano: 128 4.72, 320 4.73, wav 4.73 | uzbek-song: 128 4.12, 320 4.71, wav 4.73
 
 control (a) lossless audio, nothing removed but everything above F (median, min-max):
-  cut at 16k: 4.355 (4.07-4.73)
-  cut at 17k: 4.538 (4.32-4.73)
-  cut at 18k: 4.661 (4.50-4.73)
-  cut at 19k: 4.699 (4.59-4.73)
-  cut at 20k: 4.725 (4.66-4.73)
-  clips where lossless cut at 16k scores below the full 128 kbps MP3: 4 of 12 (128 median 4.299)
+  cut at 16k: 4.354 (4.07-4.73)
+  cut at 17k: 4.522 (4.32-4.73)
+  cut at 18k: 4.632 (4.50-4.73)
+  cut at 19k: 4.682 (4.59-4.73)
+  cut at 20k: 4.723 (4.66-4.73)
+  clips where lossless cut at 16k scores below the full 128 kbps MP3: 3 of 11 (128 median 4.296)
 
 control (b) both sides cut at 16 kHz, as a listener with no hearing above 16 kHz (median, min-max):
-  mp3 cbr96      4.392 (3.93-4.71)
-  mp3 cbr128     4.670 (4.53-4.72)
-  mp3 cbr160     4.699 (4.60-4.73)
+  mp3 cbr96      4.386 (3.93-4.71)
+  mp3 cbr128     4.668 (4.53-4.72)
+  mp3 cbr160     4.698 (4.60-4.73)
   mp3 cbr192     4.714 (4.65-4.73)
-  mp3 cbr256     4.726 (4.70-4.73)
+  mp3 cbr256     4.725 (4.70-4.73)
   mp3 cbr320     4.729 (4.71-4.73)
-  mp3 V5         4.666 (4.39-4.70)
-  mp3 V2         4.713 (4.70-4.73)
+  mp3 V5         4.658 (4.39-4.70)
+  mp3 V2         4.712 (4.70-4.73)
   mp3 V0         4.726 (4.71-4.73)
-  aac 96         4.634 (4.38-4.70)
-  aac 128        4.678 (4.47-4.72)
-  aac 160        4.694 (4.54-4.72)
-  aac 192        4.694 (4.58-4.72)
-  aac 256        4.720 (4.67-4.73)
-  opus 64        4.591 (4.19-4.69)
-  opus 96        4.667 (4.35-4.72)
-  opus 128       4.708 (4.65-4.73)
-  opus 160       4.722 (4.70-4.73)
+  aac 96         4.629 (4.38-4.70)
+  aac 128        4.674 (4.47-4.72)
+  aac 160        4.687 (4.54-4.72)
+  aac 192        4.692 (4.58-4.72)
+  aac 256        4.719 (4.67-4.73)
+  opus 64        4.585 (4.19-4.69)
+  opus 96        4.663 (4.35-4.72)
+  opus 128       4.705 (4.65-4.73)
+  opus 160       4.720 (4.70-4.73)
   wav lossless   4.732 (4.73-4.73)
-  320 minus 128 kbps MP3 at 16 kHz, per clip: median 0.060, range 0.012 to 0.184
-  median gap at 16 kHz over the median full-band gap (0.400): 15% left
-  per clip, share of its own gap left at 16 kHz: median 15%, range 7% to 100%
+  320 minus 128 kbps MP3 at 16 kHz, per clip: median 0.061, range 0.012 to 0.184
+  median gap at 16 kHz over the median full-band gap (0.408): 15% left
+  per clip, share of its own gap left at 16 kHz: median 16%, range 7% to 100% (over 11 of 11 clips; a clip whose 320 doesn't beat its 128 has no share)

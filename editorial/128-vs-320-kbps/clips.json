@@ -60,18 +60,6 @@
   "described_as": "Purcell, The Fairy Queen (semi-opera)"
  },
  {
-  "id": "russian-vocal",
-  "title": "01-last-ring-vocal-version.flac",
-  "artist": "Complex Numbers",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:01-last-ring-vocal-version.flac",
-  "download": "https://upload.wikimedia.org/wikipedia/commons/3/38/01-last-ring-vocal-version.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "local_file": "src/01-last-ring-vocal-version.flac",
-  "start_s": 122.3,
-  "seconds": 30,
-  "described_as": "Commons: vocal version, Russian lyrics (translated on the page)"
- },
- {
   "id": "hip-hop",
   "title": "02_ohsoyes.flac",
   "artist": "Just Plain Sounds",

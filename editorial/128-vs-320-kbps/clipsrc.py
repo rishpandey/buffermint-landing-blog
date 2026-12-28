@@ -1,4 +1,4 @@
-"""Where bench.py and bench_hf.py find each clip in clips.json (stdlib only, so test_analyze.py can check it)."""
+"""Where bench.py finds each clip in clips.json (stdlib only, so test_analyze.py can check it). bench_hf.py reads bench.py's ref.wav by clip id instead."""
 import os
 
 def clip_source(c, base="."):

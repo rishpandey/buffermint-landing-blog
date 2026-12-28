@@ -74,7 +74,7 @@ def hf_report(path, main_by):
   if full > 0: print(f"  median gap at 16 kHz over the median full-band gap ({full:.3f}): {st.median(gaps) / full:.0%} left")
   shares = sorted((l16["mp3 cbr320"][c] - l16["mp3 cbr128"][c]) / (s["mp3 cbr320"]["mos"] - s["mp3 cbr128"]["mos"])
                   for c, s in main_by.items() if s["mp3 cbr320"]["mos"] > s["mp3 cbr128"]["mos"])
-  if shares: print(f"  per clip, share of its own gap left at 16 kHz: median {st.median(shares):.0%}, range {shares[0]:.0%} to {shares[-1]:.0%}")
+  if shares: print(f"  per clip, share of its own gap left at 16 kHz: median {st.median(shares):.0%}, range {shares[0]:.0%} to {shares[-1]:.0%} (over {len(shares)} of {len(main_by)} clips; a clip whose 320 doesn't beat its 128 has no share)")
 
 def main(path, hf_path=None):
   by = complete(load(path)); n = len(by)

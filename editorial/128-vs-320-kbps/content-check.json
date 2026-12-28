@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: 128 vs 320 kbps",
-  "created_at": "2026-12-28T05:44:28.995Z",
+  "created_at": "2026-12-28T05:51:17.397Z",
   "data": {
     "score": 97,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 1686 words."
+        "detail": "3 times in 1716 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1686 words."
+        "detail": "1716 words."
       },
       {
         "id": "links.internal",
@@ -108,7 +108,7 @@
         "group": "readability",
         "label": "Reading ease",
         "status": "pass",
-        "detail": "Flesch 84 (60+ is plain English; shorter sentences and words raise it)."
+        "detail": "Flesch 85 (60+ is plain English; shorter sentences and words raise it)."
       },
       {
         "id": "readability.sentences",
@@ -126,9 +126,9 @@
       }
     ],
     "stats": {
-      "words": 1686,
-      "sentences": 81,
-      "reading_ease": 84,
+      "words": 1716,
+      "sentences": 83,
+      "reading_ease": 85,
       "reading_minutes": 7,
       "h1": 1,
       "h2": 8,
