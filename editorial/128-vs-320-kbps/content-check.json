@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: 128 vs 320 kbps",
-  "created_at": "2026-12-28T05:51:17.397Z",
+  "created_at": "2026-12-28T06:10:56.541Z",
   "data": {
     "score": 97,
     "items": [
@@ -24,7 +24,7 @@
         "group": "meta",
         "label": "Meta description length",
         "status": "pass",
-        "detail": "154 characters."
+        "detail": "153 characters."
       },
       {
         "id": "meta.keyword",
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 1716 words."
+        "detail": "3 times in 1795 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1716 words."
+        "detail": "1795 words."
       },
       {
         "id": "links.internal",
@@ -126,10 +126,10 @@
       }
     ],
     "stats": {
-      "words": 1716,
-      "sentences": 83,
+      "words": 1795,
+      "sentences": 87,
       "reading_ease": 85,
-      "reading_minutes": 7,
+      "reading_minutes": 8,
       "h1": 1,
       "h2": 8,
       "h3": 0,

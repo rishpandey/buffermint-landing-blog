@@ -25,3 +25,6 @@ A separate pass on 2026-12-28, after the draft was finished. I reread the post a
 - **How the 85% is computed** is in the method: ratio of the median gaps; clip by clip the median is 84%.
 - **"the same as MP3 at 128"** now gives both numbers (4.66 and 4.67).
 - **Scripts:** `bench.py` reads the published `clips.json` (`local_file`, `start_s`) through `clipsrc.py`, so a reader can rerun it; `relabel.py` refuses files that already carry the published ids (its map chains); `analyze.py` scores the controls only on the clips in the main table, stops if one is missing, and prints how many clips the per-clip share is over; `screen.py` writes to a temp folder and records the steepest 500 Hz fall; `screenrule.py` parses its inputs strictly and names any candidate missing from one file. 11 tests.
+
+## Review lane (t-20261228-blog-post-review, 2026-12-28)
+- Content studio check rerun after the review's edits: score 97, 0 failed; 0 blockers, 12 sourced. The same two warnings stay (npr.org and the GitHub folder not fetched); NPR read on the WUNC copy.

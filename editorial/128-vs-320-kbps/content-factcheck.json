@@ -1,12 +1,12 @@
 {
   "type": "content.fact_check",
-  "title": "Fact check: 128 vs 320 kbps: most of the difference is above 16 kHz (10 to fix)",
-  "created_at": "2026-12-28T05:51:19.428Z",
+  "title": "Fact check: 128 vs 320 kbps: most of the difference is above 16 kHz (12 to fix)",
+  "created_at": "2026-12-28T06:11:00.567Z",
   "data": {
     "ready": false,
     "ok": true,
-    "content_md5": "ae4bed5561d65d357d6d396137a658c3",
-    "checked_at": "2026-12-28T05:51:19.427Z",
+    "content_md5": "c578adcac34add353996e2d719e86e3a",
+    "checked_at": "2026-12-28T06:11:00.567Z",
     "blockers": [],
     "warnings": [
       "Not checked: https://www.npr.org/sections/therecord/2015/06/09/412271433/audio-quality-quiz-results-y (www.npr.org/robots.txt could not be read, so nothing is fetched)",
@@ -147,7 +147,7 @@
       },
       {
         "kind": "number",
-        "text": "- Who hears up there: in one hearing study of 162 healthy adults, 78% of those aged 21–30 responded to an 18 kHz tone, but only 20% at 31–40 and 2% at 41–50.",
+        "text": "- Who hears up there: in one hearing study of 162 healthy adults, 78% of ears tested at ages 21–30 responded to an 18 kHz tone, but only 20% at 31–40 and 2% at 41–50.",
         "numbers": [
           "78%",
           "20%",
@@ -177,7 +177,20 @@
       },
       {
         "kind": "number",
-        "text": "Everyone aged 21–30 responded at 16 kHz, 78% at 18 kHz and 52% at 20 kHz.",
+        "text": "Leaving it out moves the headline by half a point, to 84.5%.",
+        "numbers": [
+          "84.5%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Every ear tested at ages 21–30 responded at 16 kHz, 78% at 18 kHz and 52% at 20 kHz.",
         "numbers": [
           "78%",
           "52%"
@@ -218,28 +231,25 @@
         "blocking": true
       },
       {
-        "kind": "superlative",
-        "text": "In 2015 NPR ran an online quiz: six songs, each as a 128 kbps MP3, a 320 kbps MP3 and a WAV, and you pick the best one.",
-        "numbers": [],
-        "cues": [
-          "the best"
+        "kind": "number",
+        "text": "People picked the WAV 36% of the time, against 33% for a random guess.",
+        "numbers": [
+          "36%",
+          "33%"
         ],
-        "links": [
-          "https://www.npr.org/sections/therecord/2015/06/09/412271433/audio-quality-quiz-results-y"
-        ],
-        "supported": "link",
+        "cues": [],
+        "links": [],
+        "supported": null,
         "source_needed": false,
         "verified": null,
-        "blocking": false
+        "blocking": true
       },
       {
         "kind": "number",
-        "text": "People picked the WAV 36% of the time, the 320 kbps file 32–34% and the 128 kbps file 29–30%, against 33% for a random guess.",
+        "text": "On five of the six songs, 32–34% picked the 320 kbps file and 29–30% the 128 kbps one; on the sixth, more people picked the 128 kbps file than either of the others.",
         "numbers": [
-          "36%",
           "34%",
-          "30%",
-          "33%"
+          "30%"
         ],
         "cues": [],
         "links": [],
@@ -310,7 +320,13 @@
         "source": "ours: analyze.py `table()`"
       },
       {
-        "finding": "Unsupported claim (78%, 52%): add a source link or put it in the facts sheet: \"Everyone aged 21–30 responded at 16 kHz, 78% at 18 kHz and 52% at 20 kHz.\"",
+        "finding": "Unsupported claim (84.5%): add a source link or put it in the facts sheet: \"Leaving it out moves the headline by half a point, to 84.5%.\"",
+        "kind": "blocker",
+        "claim": "50",
+        "source": "ours: results.csv, results-hf.csv (median gaps without pop)"
+      },
+      {
+        "finding": "Unsupported claim (78%, 52%): add a source link or put it in the facts sheet: \"Every ear tested at ages 21–30 responded at 16 kHz, 78% at 18 kHz and 52% at 20 kHz.\"",
         "kind": "blocker",
         "claim": "24",
         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8394048/"
@@ -328,7 +344,13 @@
         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9244329/"
       },
       {
-        "finding": "Unsupported claim (36%, 34%, 30%, 33%): add a source link or put it in the facts sheet: \"People picked the WAV 36% of the time, the 320 kbps file 32–34% and the 128 kbps file 29–30%, against 33% for a random g\"",
+        "finding": "Unsupported claim (36%, 33%): add a source link or put it in the facts sheet: \"People picked the WAV 36% of the time, against 33% for a random guess.\"",
+        "kind": "blocker",
+        "claim": "30",
+        "source": "https://www.npr.org/sections/therecord/2015/06/09/412271433/audio-quality-quiz-results-y"
+      },
+      {
+        "finding": "Unsupported claim (34%, 30%): add a source link or put it in the facts sheet: \"On five of the six songs, 32–34% picked the 320 kbps file and 29–30% the 128 kbps one; on the sixth, more people picked \"",
         "kind": "blocker",
         "claim": "30",
         "source": "https://www.npr.org/sections/therecord/2015/06/09/412271433/audio-quality-quiz-results-y"
