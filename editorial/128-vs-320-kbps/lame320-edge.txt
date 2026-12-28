@@ -1,0 +1,2 @@
+# screen.py on the guitar-rock clip's 320 kbps MP3 from bench.py (work/guitar-rock/mp3-cbr320.mp3, decoded to WAV), 2026-12-28
+ 20139Hz  16-19k: -47.2dB  19-21k: -74.3dB peak -0.0 st=0 dur=30 fall500: 54.2dB@19.90kHz guitar-rock mp3-cbr320 (decoded)

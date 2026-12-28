@@ -1,0 +1,25 @@
+clip,test,setting,moslqo
+russian-vocal,lowpass-only,16k,4.4879
+russian-vocal,lowpass-only,17k,4.616
+russian-vocal,lowpass-only,18k,4.6896
+russian-vocal,lowpass-only,19k,4.7217
+russian-vocal,lowpass-only,20k,4.7321
+russian-vocal,listener16k,wav lossless,4.7321
+russian-vocal,listener16k,mp3 cbr96,4.4973
+russian-vocal,listener16k,mp3 cbr128,4.6964
+russian-vocal,listener16k,mp3 cbr160,4.712
+russian-vocal,listener16k,mp3 cbr192,4.7212
+russian-vocal,listener16k,mp3 cbr256,4.7283
+russian-vocal,listener16k,mp3 cbr320,4.7307
+russian-vocal,listener16k,mp3 V5,4.6976
+russian-vocal,listener16k,mp3 V2,4.7224
+russian-vocal,listener16k,mp3 V0,4.7288
+russian-vocal,listener16k,aac 96,4.6677
+russian-vocal,listener16k,aac 128,4.6996
+russian-vocal,listener16k,aac 160,4.7035
+russian-vocal,listener16k,aac 192,4.7055
+russian-vocal,listener16k,aac 256,4.724
+russian-vocal,listener16k,opus 64,4.6749
+russian-vocal,listener16k,opus 96,4.697
+russian-vocal,listener16k,opus 128,4.7165
+russian-vocal,listener16k,opus 160,4.7252

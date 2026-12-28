@@ -551,7 +551,7 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Sources:** https://github.com/google/visqol (to open), https://lame.sourceforge.io/using.php (to open), https://www.itu.int/rec/R-REC-BS.1534 (MUSHRA, the listening-test standard, to open), https://freemusicarchive.org/ (clips and licences).
 - **Internal links:** /tools/files/m4a-to-mp3/, /tools/files/video-to-mp3/, /tools/files/mp3-to-wav/.
 - **Bar:** cares ✓ · evergreen ✓ (MP3 and AAC are fixed formats) · own research ✓ (encodes scored with an open metric) · new ✓ (where the score stops rising, per codec, on stated clips).
-- **Status:** todo
+- **Status:** published 2026-12-28 (lane t-20261228-blog-post; goes live when its review merges) → `/articles/128-vs-320-kbps` (11 lossless clips × 18 encodes scored with ViSQOL 3.3.3: 128 vs 320 kbps MP3 median 4.30 vs 4.70; with both sides cut at 16 kHz 4.67 vs 4.73, so 85% of the gap is sound above 16 kHz; lossless cut at 16 kHz alone 4.35)
 
 ### 51. How long to crack a password: the table, worked from benchmarks · `next`
 - **Keyword:** `how long to crack a password` (Content studio band high, score 65, Google; 18 ideas, 5 high; "how long to crack a password calculator" scores 100 on both engines; Wikipedia "Password cracking" 2,995/mo). Evidence: [Appendix D](#appendix-d-demand-evidence-2026-12-01).
