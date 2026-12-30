@@ -46,6 +46,16 @@ class Cycles(unittest.TestCase):
         e = ep('M:5 ?:5 1:3')
         self.assertEqual(sc.night_bounds(e, 0)[0], 10)
 
+    def test_short_later_rem_is_dropped(self):
+        # second REM run is 8 epochs (4 min): dropped at min 5, so cycle 2 ends at the third run
+        e = ep('2:160 R:20 2:100 R:8 2:100 R:12 2:20')
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 0), [90.0, 54.0, 56.0])
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [90.0, 110.0])
+
+    def test_first_rem_has_no_minimum(self):
+        e = ep('2:160 R:2 2:150 R:12 2:20')
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [81.0, 81.0])
+
     def test_share_inclusive(self):
         self.assertEqual(sc.share([79.5, 80, 100, 100.5]), 0.5)
 
@@ -56,10 +66,12 @@ class Data(unittest.TestCase):
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_counts(self):
-        s = sc.summarise(sc.analyse(self.data, 15), 15)
-        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 602))
-        self.assertEqual(s['q1_median_q3'], [79.1, 98.2, 120.9])
-        self.assertEqual(s['share_80_100_pooled'], 0.259)
+        s = sc.summarise(sc.analyse(self.data, 15, 5), 15, 5)
+        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 572))
+        self.assertEqual(s['q1_median_q3'], [82.0, 100.5, 125.0])
+        self.assertEqual(s['share_80_100_pooled'], 0.262)
+        a = sc.summarise(sc.analyse(self.data, 15, 0), 15, 0)
+        self.assertEqual((a['cycles'], a['q1_median_q3']), (602, [79.1, 98.2, 120.9]))
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_first_file(self):

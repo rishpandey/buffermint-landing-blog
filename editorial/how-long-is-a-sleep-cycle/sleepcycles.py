@@ -2,7 +2,7 @@
 """Sleep-cycle lengths in the Sleep-EDF Expanded sleep-cassette hypnograms.
 
 Python 3 standard library only. Usage:
-    python3 -I sleepcycles.py [--data DIR] [--merge-gap MIN] [--out results.json]
+    python3 -I sleepcycles.py [--data DIR] [--out results.json]
 
 DIR holds cassette/*-Hypnogram.edf and SC-subjects.csv (converted once from
 PhysioNet's SC-subjects.xls; columns subject, night, age, sex (F=1), LightsOff
@@ -16,7 +16,10 @@ Rules (pinned so a rerun gives the same numbers):
 - The night ends at the last sleep epoch before the first run of 60 min or more
   of W/M/? after sleep onset (or the end of the scored data).
 - A REM period is a run of R epochs; two runs less than MERGE_GAP minutes apart
-  (default 15, after Feinberg and Floyd 1979) are one period. Any R epoch counts.
+  (15, after Feinberg and Floyd 1979) are one period. REM periods after the
+  first must span 5 min or more, also after Feinberg and Floyd; a shorter one
+  stays inside the NREM period. Two checks rerun with any R epoch counting, and
+  with a 30 min merge gap.
 - Cycle 1 runs from sleep onset to the end of the first REM period; cycle k
   from the end of REM period k-1 to the end of REM period k. Whatever follows
   the last REM period is not a complete cycle and isn't counted. Wake inside a
@@ -81,8 +84,11 @@ def night_bounds(epochs, lights_off_epoch, end_gap_min=60):
     return onset, last
 
 
-def rem_periods(epochs, onset, end, merge_gap_min):
-    """List of (first, last) epoch index of each REM period, gaps < merge_gap merged."""
+def rem_periods(epochs, onset, end, merge_gap_min, min_rem_min=0):
+    """List of (first, last) epoch index of each REM period, gaps < merge_gap merged.
+
+    REM periods after the first that span less than min_rem_min are dropped
+    (their epochs then sit inside a NREM period), as in Feinberg and Floyd."""
     gap = merge_gap_min * 60 // EPOCH
     periods = []
     for i in range(onset, end + 1):
@@ -92,13 +98,14 @@ def rem_periods(epochs, onset, end, merge_gap_min):
             periods[-1][1] = i
         else:
             periods.append([i, i])
-    return [tuple(p) for p in periods]
+    keep = min_rem_min * 60 // EPOCH
+    return [tuple(p) for k, p in enumerate(periods) if k == 0 or p[1] + 1 - p[0] >= keep]
 
 
-def cycles(epochs, onset, end, merge_gap_min):
+def cycles(epochs, onset, end, merge_gap_min, min_rem_min=0):
     """Cycle lengths in minutes (complete cycles only)."""
     out, start = [], onset
-    for _, last in rem_periods(epochs, onset, end, merge_gap_min):
+    for _, last in rem_periods(epochs, onset, end, merge_gap_min, min_rem_min):
         out.append((last + 1 - start) * EPOCH / 60)
         start = last + 1
     return out
@@ -132,7 +139,7 @@ def age_band(a):
     return '25-34' if a < 35 else '50-64' if a < 65 else '65-79' if a < 80 else '80-101'
 
 
-def analyse(data, merge_gap):
+def analyse(data, merge_gap, min_rem=0):
     subjects = load_subjects(os.path.join(data, 'SC-subjects.csv'))
     nights = []
     for path in sorted(glob.glob(os.path.join(data, 'cassette', 'SC4*-Hypnogram.edf'))):
@@ -145,7 +152,7 @@ def analyse(data, merge_gap):
             lo += 86400
         lo_epoch = lo // EPOCH
         onset, end = night_bounds(ep, lo_epoch)
-        cyc = cycles(ep, onset, end, merge_gap)
+        cyc = cycles(ep, onset, end, merge_gap, min_rem)
         later_sleep = any(s in ASLEEP for s in ep[end + 1:lo_epoch + 12 * 120])
         # calculator test
         hits = {'from_onset': [], 'from_lights_off_plus_15': []}
@@ -153,17 +160,19 @@ def analyse(data, merge_gap):
             for n in (3, 4, 5, 6):
                 i = t0 + n * 90 * 60 // EPOCH
                 hits[key].append({'cycles': n, 'stage': stage_class(ep[i]) if i <= end else 'after_night_end'})
+        mid = (onset + end) // 2
+        deep_halves = (sum(x in '34' for x in ep[onset:mid]), sum(x in '34' for x in ep[mid:end + 1]))
         base = [stage_class(ep[i]) for i in range(onset + 360, min(onset + 1080, end) + 1)]
         nights.append({
             'file': name, 'subject': subj, 'night': night, 'age': info['age'],
             'female': info['female'], 'sleep_latency_min': (onset - lo_epoch) * EPOCH / 60,
             'sleep_period_min': (end + 1 - onset) * EPOCH / 60, 'cycles_min': cyc,
-            'sleep_after_night_end_within_12h': later_sleep, 'calculator': hits,
+            'sleep_after_night_end_within_12h': later_sleep, 'deep_epochs_by_half': deep_halves, 'calculator': hits,
             'baseline_counts': {c: base.count(c) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}})
     return nights
 
 
-def summarise(nights, merge_gap):
+def summarise(nights, merge_gap, min_rem=0):
     allc = [c for n in nights for c in n['cycles_min']]
     first = [n['cycles_min'][0] for n in nights if n['cycles_min']]
     later = [c for n in nights for c in n['cycles_min'][1:]]
@@ -196,7 +205,12 @@ def summarise(nights, merge_gap):
             for h in n['calculator'][key]:
                 counts[h['stage']] = counts.get(h['stage'], 0) + 1
         inside = sum(v for k, v in counts.items() if k != 'after_night_end')
-        calc[key] = {'counts': counts, 'inside_night': inside,
+        by_n = {}
+        for n in nights:
+            for h in n['calculator'][key]:
+                d = by_n.setdefault(str(h['cycles']), {})
+                d[h['stage']] = d.get(h['stage'], 0) + 1
+        calc[key] = {'counts': counts, 'inside_night': inside, 'by_cycles': by_n,
                      'share_inside': {k: round(v / inside, 3) for k, v in counts.items() if k != 'after_night_end'}}
     btot = {c: sum(n['baseline_counts'][c] for n in nights) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}
     bsum = sum(btot.values())
@@ -206,7 +220,7 @@ def summarise(nights, merge_gap):
         b = min(int(c // 10) * 10, 200)
         bins[b] = bins.get(b, 0) + 1
     return {
-        'merge_gap_min': merge_gap,
+        'merge_gap_min': merge_gap, 'min_rem_after_first_min': min_rem,
         'nights': len(nights), 'people': len(people),
         'age_min': min(n['age'] for n in nights), 'age_max': max(n['age'] for n in nights),
         'nights_with_no_complete_cycle': sum(not n['cycles_min'] for n in nights),
@@ -230,6 +244,8 @@ def summarise(nights, merge_gap):
                                            'share_over_15': round(sum(d > 15 for d in pair_diff) / len(pair_diff), 3)},
         'within_night_range_min': {'nights_with_3plus_cycles': len(within_night_range),
                                    'q1_median_q3': quartiles(within_night_range)},
+        'deep_sleep_share_in_first_half_of_night': round(
+            sum(n['deep_epochs_by_half'][0] for n in nights) / sum(sum(n['deep_epochs_by_half']) for n in nights), 3),
         'sleep_latency_min': quartiles([n['sleep_latency_min'] for n in nights]),
         'sleep_period_min': quartiles([n['sleep_period_min'] for n in nights]),
         'by_age': by_age,
@@ -242,19 +258,19 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', default=os.path.join(here, 'data'))
-    ap.add_argument('--merge-gap', type=int, default=None, help='one gap only (default: 15 and 30)')
     ap.add_argument('--out', default=os.path.join(here, 'results.json'))
     a = ap.parse_args()
-    gaps = [a.merge_gap] if a.merge_gap else [15, 30]
+    # main rule first: 15 min merge gap, later REM periods at least 5 min (Feinberg and Floyd)
+    variants = [('main_gap15_minrem5', 15, 5), ('gap15_any_rem', 15, 0), ('gap30_minrem5', 30, 5)]
     result = {'dataset': 'Sleep-EDF Expanded 1.0.0, sleep-cassette hypnograms (PhysioNet, ODC-By 1.0)'}
-    for g in gaps:
-        nights = analyse(a.data, g)
-        result[f'gap_{g}'] = summarise(nights, g)
-        if g == gaps[0]:
+    for name, g, m in variants:
+        nights = analyse(a.data, g, m)
+        result[name] = summarise(nights, g, m)
+        if name == variants[0][0]:
             result['per_night'] = [{k: n[k] for k in ('file', 'subject', 'night', 'age', 'cycles_min')} for n in nights]
     with open(a.out, 'w') as f:
         json.dump(result, f, indent=1)
-    s = result[f'gap_{gaps[0]}']
+    s = result[variants[0][0]]
     print(json.dumps({k: v for k, v in s.items() if k not in ('histogram_10min',)}, indent=1))
 
 

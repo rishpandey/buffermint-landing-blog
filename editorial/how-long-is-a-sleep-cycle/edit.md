@@ -1,0 +1,22 @@
+# Edit: how-long-is-a-sleep-cycle
+
+Read the whole draft as an editor on 2026-12-30, after drafting, checking each number against `results.json` (key `main_gap15_minrem5` unless said otherwise) and `summary.txt`.
+
+## Changes
+- **Rounding that hid the measured value.** "The median cycle lasted 100 minutes" → 100.5 (what the script gives); "64 minutes longer" → "about an hour" in the lead, with the measured 64.5 kept in the section; the night-to-night 13 → "about 13" in the lead and 12.8 in the section.
+- **The baseline was described wrongly.** The lead said the calculator's times matched "a random moment in the second half of the night"; the baseline is every epoch from 3 to 9 hours after falling asleep. Reworded to say that.
+- **An unsourced physiology claim became our own measurement.** "Deep sleep comes mostly in the first half of the night" had no source in the draft; the script now counts it (`deep_sleep_share_in_first_half_of_night`: 77%) and the post says "in these nights, 77%…".
+- **Overclaim on the method's standing.** "which most sleep researchers still use" → "which many sleep researchers have adopted since": the MethodsX paper says "adopted and applied by many researchers", not most.
+- **Limits:** "78 people in one country" → "78 people": PhysioNet's page doesn't name the country, so the claim came out. "Today's rules merge them" now says since 2007 and links the source.
+- **Cut a restating sentence.** The end of "Why pages disagree" repeated the opening ("our averages agree… what the data adds is the spread"); removed.
+- **Awkward phrasing:** "That is the convention of the criteria" → "That follows the criteria".
+- Checked and kept: the calculator section says plainly that our tool's assumption doesn't hold (task rule); health copy describes data only, with one no-advice line in Limits; no grogginess or sleep-inertia claim is made, only what calculators assume.
+
+## Content studio check
+- First run (2026-12-30): score 94, 0 failed; warnings: keyword not in a `##` heading, 2 paragraphs over 120 words. Fact-check: 3 blockers (the lead bullets, the age table and the stage table as "unsupported claims"), 3 warnings.
+- Fixed: rows 34–36 in `claims.md` hold every number of those three passages with their `ours:` source (the matcher needs every figure of a passage in one row); the Wikipedia range wording was corrected in the post (it gives 70–110 and 80–120, not 70–120); the section heading is now "How long is a sleep cycle in recorded nights".
+- Last run: score 97, 0 failed, 0 blockers, 8 findings sourced in claims.md. What stays:
+  - "Paragraphs over 120 words": the lead bullets and the How we measured list, which the checker reads as one block; each item is under 60 words.
+  - Warning: the GitHub link to this folder can't be fetched (github.com robots.txt); it resolves once the branch merges to main.
+  - Warning: doi.org for Feinberg and Floyd 1979 answers 403 to the checker (Wiley blocks bots); the DOI and record were confirmed through Europe PMC (PMID 220659).
+  - Warning: "the cited page doesn't show 59%": the 59% is ours (`share_70_120`, claims row 13); the Wikipedia link in that sentence sources the ranges, not the share.

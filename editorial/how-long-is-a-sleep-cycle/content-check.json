@@ -1,0 +1,143 @@
+{
+  "type": "content.seo_check",
+  "title": "SEO check: how long is a sleep cycle",
+  "created_at": "2026-12-30T05:59:49.667Z",
+  "data": {
+    "score": 97,
+    "items": [
+      {
+        "id": "title.length",
+        "group": "title",
+        "label": "SEO title length",
+        "status": "pass",
+        "detail": "58 characters."
+      },
+      {
+        "id": "title.keyword",
+        "group": "title",
+        "label": "Keyword in the title",
+        "status": "pass",
+        "detail": "Contains \"how long is a sleep cycle\"."
+      },
+      {
+        "id": "meta.length",
+        "group": "meta",
+        "label": "Meta description length",
+        "status": "pass",
+        "detail": "156 characters."
+      },
+      {
+        "id": "meta.keyword",
+        "group": "meta",
+        "label": "Keyword in the description",
+        "status": "pass",
+        "detail": "Search engines bold it in results."
+      },
+      {
+        "id": "meta.slug",
+        "group": "meta",
+        "label": "URL slug",
+        "status": "pass",
+        "detail": "/how-long-is-a-sleep-cycle"
+      },
+      {
+        "id": "headings.h1",
+        "group": "headings",
+        "label": "One h1",
+        "status": "pass",
+        "detail": "How long is a sleep cycle? Measured in 153 recorded nights"
+      },
+      {
+        "id": "headings.h2",
+        "group": "headings",
+        "label": "Sections (h2)",
+        "status": "pass",
+        "detail": "8 sections."
+      },
+      {
+        "id": "headings.order",
+        "group": "headings",
+        "label": "Heading levels in order",
+        "status": "pass",
+        "detail": "No skipped levels."
+      },
+      {
+        "id": "headings.keyword",
+        "group": "headings",
+        "label": "Keyword in a subheading",
+        "status": "pass",
+        "detail": "Yes."
+      },
+      {
+        "id": "keyword.intro",
+        "group": "keyword",
+        "label": "Keyword in the first paragraph",
+        "status": "pass",
+        "detail": "Readers and search engines see the topic at once."
+      },
+      {
+        "id": "keyword.density",
+        "group": "keyword",
+        "label": "Keyword use",
+        "status": "pass",
+        "detail": "3 times in 1583 words."
+      },
+      {
+        "id": "keyword.length",
+        "group": "keyword",
+        "label": "Length",
+        "status": "pass",
+        "detail": "1583 words."
+      },
+      {
+        "id": "links.internal",
+        "group": "links",
+        "label": "Internal links",
+        "status": "pass",
+        "detail": "3 to your own pages."
+      },
+      {
+        "id": "links.external",
+        "group": "links",
+        "label": "Sources linked",
+        "status": "pass",
+        "detail": "15 outside links; check each one still works."
+      },
+      {
+        "id": "readability.ease",
+        "group": "readability",
+        "label": "Reading ease",
+        "status": "pass",
+        "detail": "Flesch 80 (60+ is plain English; shorter sentences and words raise it)."
+      },
+      {
+        "id": "readability.sentences",
+        "group": "readability",
+        "label": "Sentence length",
+        "status": "pass",
+        "detail": "16 words per sentence on average."
+      },
+      {
+        "id": "readability.paragraphs",
+        "group": "readability",
+        "label": "Paragraph length",
+        "status": "warn",
+        "detail": "2 paragraphs are over 120 words; split them."
+      }
+    ],
+    "stats": {
+      "words": 1583,
+      "sentences": 102,
+      "reading_ease": 80,
+      "reading_minutes": 7,
+      "h1": 1,
+      "h2": 8,
+      "h3": 0,
+      "links": 18,
+      "internal_links": 3,
+      "external_links": 15,
+      "images": 0,
+      "images_without_alt": 0
+    }
+  }
+}
