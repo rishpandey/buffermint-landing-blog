@@ -112,6 +112,20 @@ class Cycles(unittest.TestCase):
         with self.assertRaises(ValueError):
             sc.read_hypnogram(self._edf(b'+0\x1530\x14Sleep stage W\x14Sleep stage 1\x14\x00'))
 
+    def test_baseline_weights_each_night_and_cycle_count_equally(self):
+        z = dict.fromkeys(sc.STAGES, 0)
+        # night A: 4 cycles, 180 shifted times all stage 2; 6 cycles, only 20 times inside the night, all REM.
+        # night B: 3 cycles, 180 times, half wake and half stage 2.
+        nights = [{'baseline_counts': {4: {**z, 'N2': 180}, 6: {**z, 'REM': 20}}},
+                  {'baseline_counts': {3: {**z, 'wake': 90, 'N2': 90}}}]
+        b = sc.baseline_share(nights)
+        # equal groups: N2 (1 + 0 + 0.5) / 3, REM 1/3, wake 0.5/3. Pooling the 380 samples would give
+        # REM 20/380 = 0.053 and N2 270/380 = 0.711.
+        self.assertEqual(b['share'], {'wake': 0.167, 'N1': 0.0, 'N2': 0.5, 'deep': 0.0, 'REM': 0.333})
+        self.assertEqual((b['groups'], b['epochs']), (3, 380))
+        with self.assertRaises(ValueError):
+            sc.baseline_share([{'baseline_counts': {}}])
+
     def test_share_inclusive(self):
         self.assertEqual(sc.share([79.5, 80, 100, 100.5]), 0.5)
 
@@ -141,6 +155,26 @@ class Data(unittest.TestCase):
         nights = sc.analyse(self.data, 15, 5)
         self.assertEqual(saved['per_night'], json.loads(json.dumps(
             [{k: n[k] for k in ('file', 'subject', 'night', 'age', 'cycles_min')} for n in nights])))
+
+    def test_subjects_csv_matches_the_source_xls(self):
+        # the XLS is PhysioNet's file (its SHA-256 is the one in the release's SHA256SUMS.txt)
+        import hashlib
+        with open(os.path.join(self.data, 'SC-subjects.xls'), 'rb') as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        with open(os.path.join(self.data, 'SHA256SUMS.txt')) as f:
+            sums = dict(reversed(line.split()) for line in f if line.strip())
+        self.assertEqual(digest, sums['SC-subjects.xls'])
+        # rows of SC-subjects.xls (sheet row: subject, night, age, sex F=1, LightsOff as shown), read with
+        # LibreOffice 2026-12-30; all 153 rows matched the CSV then, these pin it
+        xls = {2: (0, 1, 33, 1, '00:38:00'), 3: (0, 2, 33, 1, '21:57:00'), 40: (19, 2, 28, 2, '00:57:00'),
+               100: (51, 1, 70, 2, '23:10:00'), 154: (82, 2, 56, 1, '00:05:00')}
+        rows = sc.load_subjects(os.path.join(self.data, 'SC-subjects.csv'))
+        self.assertEqual(len(rows), 153)
+        for row, (subj, night, age, sex, clock) in xls.items():
+            h, m, s = (int(x) for x in clock.split(':'))
+            got = rows[(subj, night)]
+            self.assertEqual((got['age'], got['female'], got['lights_off']),
+                             (age, sex == 1, h * 3600 + m * 60 + s), f'XLS row {row}')
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_first_file(self):

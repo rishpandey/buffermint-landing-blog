@@ -250,13 +250,14 @@
    }
   },
   "baseline_same_times_shifted_45min": {
+   "groups": 399,
    "epochs": 67950,
    "share": {
-    "wake": 0.14,
-    "N1": 0.15,
-    "N2": 0.455,
-    "deep": 0.039,
-    "REM": 0.216
+    "wake": 0.144,
+    "N1": 0.153,
+    "N2": 0.45,
+    "deep": 0.038,
+    "REM": 0.215
    }
   }
  }

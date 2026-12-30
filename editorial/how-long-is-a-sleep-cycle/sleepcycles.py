@@ -42,7 +42,9 @@ Rules (pinned so a rerun gives the same numbers):
   off). The baseline is the same four times from the real onset shifted by every
   30 s step from 45 min early to 44.5 min late (an alarm at the same time of
   night with a random phase), for the cycle counts whose unshifted time is inside
-  the night; shifted times past the night's end are left out of both columns.
+  the night; shifted times past the night's end are left out of both columns. The
+  baseline takes stage shares within each night and cycle count, then averages
+  those groups equally (each calculator time counts once in its column too).
 """
 import argparse
 import csv
@@ -58,6 +60,7 @@ STAGE = {'Sleep stage W': 'W', 'Sleep stage 1': '1', 'Sleep stage 2': '2',
          'Sleep stage 3': '3', 'Sleep stage 4': '4', 'Sleep stage R': 'R',
          'Movement time': 'M', 'Sleep stage ?': '?'}
 ASLEEP = set('1234R')
+STAGES = ('wake', 'N1', 'N2', 'deep', 'REM')  # stage classes counted at an alarm time
 TAL = re.compile(rb'([+-]\d+(?:\.\d+)?)(?:\x15(\d+(?:\.\d+)?))?\x14(.*?)\x14\x00', re.S)
 
 
@@ -225,16 +228,42 @@ def analyse(data, merge_gap, min_rem=0):
         # baseline: the same four times from the real onset, each shifted by every 30 s step
         # from 45 min early to 44.5 min late (an alarm with a random phase, same time of night),
         # for the cycle counts whose unshifted time is inside the night, as in the calculator column
-        base = [at(onset + n * 180 + d) for n in (3, 4, 5, 6) if onset + n * 180 <= end for d in range(-90, 90)]
-        base = [c for c in base if c != 'after_night_end']
+        # one group per cycle count; shifted times past the night's end are left out of the group
+        base = {}
+        for n in (3, 4, 5, 6):
+            if onset + n * 180 <= end:
+                g = [at(onset + n * 180 + d) for d in range(-90, 90)]
+                base[n] = {c: g.count(c) for c in STAGES}
         nights.append({
             'file': name, 'subject': subj, 'night': night, 'age': info['age'],
             'female': info['female'], 'sleep_latency_min': max(0, onset - lo_epoch) * EPOCH / 60,
             'asleep_at_lights_off': onset < lo_epoch,
             'sleep_period_min': (end + 1 - onset) * EPOCH / 60, 'cycles_min': cyc,
             'sleep_after_night_end_within_12h': later_sleep, 'deep_epochs_by_half': deep_halves, 'calculator': hits,
-            'baseline_counts': {c: base.count(c) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}})
+            'baseline_counts': base})
     return nights
+
+
+def baseline_share(nights):
+    """Stage shares of the shifted-alarm baseline.
+
+    Each night's cycle-count group (3, 4, 5 or 6 cycles, unshifted time inside the
+    night) gets its own shares over its shifted times inside the night; the groups
+    are then averaged with equal weight, as each calculator time counts once in the
+    calculator column. Pooling the samples instead would give groups near the end
+    of a night (fewer shifted times inside it) less weight."""
+    groups = [g for n in nights for g in n['baseline_counts'].values()]
+    if not groups:
+        raise ValueError('no baseline groups')
+    shares = {c: 0.0 for c in STAGES}
+    for g in groups:
+        tot = sum(g[c] for c in STAGES)
+        if not tot:
+            raise ValueError('baseline group with no time inside the night')
+        for c in STAGES:
+            shares[c] += g[c] / tot / len(groups)
+    return {'groups': len(groups), 'epochs': sum(sum(g[c] for c in STAGES) for g in groups),
+            'share': {c: round(shares[c], 3) for c in STAGES}}
 
 
 def summarise(nights, merge_gap, min_rem=0):
@@ -280,9 +309,7 @@ def summarise(nights, merge_gap, min_rem=0):
                          str(c): sum(h['asleep_again'] for n in nights for h in n['calculator'][key] if h['cycles'] == c)
                          for c in (3, 4, 5, 6)},
                      'share_inside': {k: round(v / inside, 3) for k, v in counts.items() if k != 'after_night_end'}}
-    btot = {c: sum(n['baseline_counts'][c] for n in nights) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}
-    bsum = sum(btot.values())
-    calc['baseline_same_times_shifted_45min'] = {'epochs': bsum, 'share': {k: round(v / bsum, 3) for k, v in btot.items()}}
+    calc['baseline_same_times_shifted_45min'] = baseline_share(nights)
     bins = {}
     for c in allc:
         b = min(int(c // 10) * 10, 200)
