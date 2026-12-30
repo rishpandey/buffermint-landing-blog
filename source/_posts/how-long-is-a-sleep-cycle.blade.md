@@ -81,13 +81,13 @@ We put those four times on each of the 153 nights and looked up the stage the te
 
 | Stage at the time | Calculator's times | Same times, shifted up to 45 min |
 |---|---|---|
-| Awake | 13.5% | 14.0% |
-| Stage 1 (lightest sleep) | 16.0% | 15.0% |
-| Stage 2 | 44.4% | 45.5% |
-| Deep sleep (stages 3 and 4) | 3.3% | 3.9% |
-| REM sleep | 22.8% | 21.6% |
+| Awake | 13.5% | 14.4% |
+| Stage 1 (lightest sleep) | 16.0% | 15.3% |
+| Stage 2 | 44.4% | 45.0% |
+| Deep sleep (stages 3 and 4) | 3.3% | 3.8% |
+| REM sleep | 22.8% | 21.5% |
 
-The two columns match within two points everywhere. Timing the alarm to 90-minute cycles found light sleep no more often than an alarm set at random. Counting from lights-off plus 15 minutes, as the calculator assumes, gave the same picture (12% awake, 14% stage 1, 50% stage 2, 3% deep, 22% REM). Both columns count only times inside the night's main sleep.
+The two columns match within two points everywhere. Timing the alarm to 90-minute cycles found light sleep no more often than an alarm set at random. Counting from lights-off plus 15 minutes, as the calculator assumes, gave the same picture (12% awake, 14% stage 1, 50% stage 2, 3% deep, 22% REM). Both columns count only times inside the night's main sleep, and each of a night's suggested times counts once in both columns (its shifted copies inside the night share that one vote).
 
 Deep sleep was rare at all of these times, but not because of the cycle timing. In these nights, 77% of deep sleep came in the first half of the night, and every suggested time is at least four and a half hours in.
 
