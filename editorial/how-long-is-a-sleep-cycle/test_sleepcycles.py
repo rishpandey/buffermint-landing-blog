@@ -1,0 +1,73 @@
+"""Tests for sleepcycles.py: python3 -I test_sleepcycles.py."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sleepcycles as sc  # noqa: E402
+
+
+def ep(spec):
+    """'W:10 2:20 R:4' -> list of stage letters, n epochs each."""
+    out = []
+    for part in spec.split():
+        s, n = part.split(':')
+        out.extend(s * int(n))
+    return out
+
+
+class Cycles(unittest.TestCase):
+    def test_onset_and_end(self):
+        e = ep('W:10 1:2 2:100 W:20 2:10 W:130 2:50')
+        onset, end = sc.night_bounds(e, 0)
+        self.assertEqual(onset, 10)
+        # a 20-epoch (10 min) wake stays inside; the 130-epoch (65 min) run ends the night
+        self.assertEqual(end, 10 + 2 + 100 + 20 + 10 - 1)
+
+    def test_lights_off_skips_earlier_sleep(self):
+        e = ep('2:20 W:40 2:10')
+        self.assertEqual(sc.night_bounds(e, 30)[0], 60)
+
+    def test_rem_merge_gap(self):
+        # REM runs 29 epochs (14.5 min) apart merge at 15 min; 30 epochs apart don't
+        e = ep('2:100 R:10 2:29 R:10 2:100 R:10 2:30 R:10 2:10')
+        periods = sc.rem_periods(e, 0, len(e) - 1, 15)
+        self.assertEqual(len(periods), 3)
+        self.assertEqual(len(sc.rem_periods(e, 0, len(e) - 1, 30)), 2)
+
+    def test_cycle_lengths(self):
+        e = ep('W:4 2:160 R:20 2:150 R:10 2:60')
+        onset, end = sc.night_bounds(e, 0)
+        # cycle 1: onset to end of REM 1 = 180 epochs = 90 min; cycle 2: 160 epochs = 80 min;
+        # the trailing NREM after the last REM is not a cycle
+        self.assertEqual(sc.cycles(e, onset, end, 15), [90.0, 80.0])
+
+    def test_movement_and_unscored_are_not_sleep(self):
+        e = ep('M:5 ?:5 1:3')
+        self.assertEqual(sc.night_bounds(e, 0)[0], 10)
+
+    def test_share_inclusive(self):
+        self.assertEqual(sc.share([79.5, 80, 100, 100.5]), 0.5)
+
+
+class Data(unittest.TestCase):
+    """Runs on the real data when it is present (it is, in this folder)."""
+    data = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+
+    @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
+    def test_counts(self):
+        s = sc.summarise(sc.analyse(self.data, 15), 15)
+        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 602))
+        self.assertEqual(s['q1_median_q3'], [79.1, 98.2, 120.9])
+        self.assertEqual(s['share_80_100_pooled'], 0.259)
+
+    @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
+    def test_first_file(self):
+        start, e = sc.read_hypnogram(os.path.join(self.data, 'cassette', 'SC4001EC-Hypnogram.edf'))
+        self.assertEqual(start, 16 * 3600 + 13 * 60)
+        self.assertEqual(e[1021], '1')  # +30630 s is stage 1
+        self.assertEqual(e[1020], 'W')
+
+
+if __name__ == '__main__':
+    unittest.main()

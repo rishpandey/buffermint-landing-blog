@@ -1,0 +1,181 @@
+{
+ "merge_gap_min": 15,
+ "nights": 153,
+ "people": 78,
+ "age_min": 25,
+ "age_max": 101,
+ "nights_with_no_complete_cycle": 2,
+ "nights_with_sleep_after_end_rule": 9,
+ "cycles": 602,
+ "complete_cycles_per_night_mean": 3.93,
+ "q1_median_q3": [
+  79.1,
+  98.2,
+  120.9
+ ],
+ "min": 17.0,
+ "max": 337.5,
+ "p10_p90": [
+  61.0,
+  151.9
+ ],
+ "share_80_100_pooled": 0.259,
+ "share_80_100_mean_of_people": 0.254,
+ "share_under_80": 0.266,
+ "share_over_100": 0.475,
+ "share_70_120": 0.586,
+ "first_cycle": {
+  "n": 151,
+  "q1_median_q3": [
+   72.2,
+   93.0,
+   119.8
+  ],
+  "share_80_100": 0.219
+ },
+ "later_cycles": {
+  "n": 451,
+  "q1_median_q3": [
+   81.5,
+   99.5,
+   121.0
+  ],
+  "share_80_100": 0.273
+ },
+ "per_person_median": {
+  "people": 78,
+  "q1_median_q3": [
+   90.6,
+   99.0,
+   113.4
+  ],
+  "min": 58.0,
+  "max": 193.5,
+  "share_people_median_80_100": 0.436
+ },
+ "night_to_night_median_diff_min": {
+  "people_with_two_nights_2plus_cycles": 69,
+  "q1_median_q3": [
+   6.5,
+   13.8,
+   25.0
+  ],
+  "share_over_15": 0.435
+ },
+ "within_night_range_min": {
+  "nights_with_3plus_cycles": 138,
+  "q1_median_q3": [
+   48.6,
+   68.5,
+   94.9
+  ]
+ },
+ "sleep_latency_min": [
+  4.5,
+  10.0,
+  21.0
+ ],
+ "sleep_period_min": [
+  421.0,
+  457.5,
+  495.5
+ ],
+ "by_age": {
+  "25-34": {
+   "people": 20,
+   "nights": 39,
+   "cycles": 162,
+   "q1_median_q3": [
+    79.6,
+    96.5,
+    117.6
+   ],
+   "share_80_100": 0.296,
+   "complete_cycles_per_night": 4.15
+  },
+  "50-64": {
+   "people": 22,
+   "nights": 43,
+   "cycles": 161,
+   "q1_median_q3": [
+    87.5,
+    102.5,
+    124.0
+   ],
+   "share_80_100": 0.292,
+   "complete_cycles_per_night": 3.74
+  },
+  "65-79": {
+   "people": 20,
+   "nights": 39,
+   "cycles": 161,
+   "q1_median_q3": [
+    72.0,
+    96.5,
+    120.5
+   ],
+   "share_80_100": 0.205,
+   "complete_cycles_per_night": 4.13
+  },
+  "80-101": {
+   "people": 16,
+   "nights": 32,
+   "cycles": 118,
+   "q1_median_q3": [
+    74.2,
+    92.5,
+    126.4
+   ],
+   "share_80_100": 0.237,
+   "complete_cycles_per_night": 3.69
+  }
+ },
+ "calculator": {
+  "from_onset": {
+   "counts": {
+    "N2": 174,
+    "N1": 62,
+    "after_night_end": 217,
+    "REM": 92,
+    "wake": 54,
+    "deep": 13
+   },
+   "inside_night": 395,
+   "share_inside": {
+    "N2": 0.441,
+    "N1": 0.157,
+    "REM": 0.233,
+    "wake": 0.137,
+    "deep": 0.033
+   }
+  },
+  "from_lights_off_plus_15": {
+   "counts": {
+    "N2": 195,
+    "after_night_end": 218,
+    "wake": 47,
+    "N1": 54,
+    "REM": 85,
+    "deep": 13
+   },
+   "inside_night": 394,
+   "share_inside": {
+    "N2": 0.495,
+    "wake": 0.119,
+    "N1": 0.137,
+    "REM": 0.216,
+    "deep": 0.033
+   }
+  },
+  "baseline_onset_3h_to_9h": {
+   "epochs": 82574,
+   "share": {
+    "wake": 0.131,
+    "N1": 0.142,
+    "N2": 0.469,
+    "deep": 0.048,
+    "REM": 0.21
+   }
+  }
+ }
+}
