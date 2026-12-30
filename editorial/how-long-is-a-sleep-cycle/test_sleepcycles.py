@@ -157,6 +157,8 @@ class Data(unittest.TestCase):
             [{k: n[k] for k in ('file', 'subject', 'night', 'age', 'cycles_min')} for n in nights])))
 
     def test_subjects_csv_matches_the_source_xls(self):
+        # a pin, not a parser: no XLS reader is installed, so the XLS values below were read once with
+        # LibreOffice; a re-converted CSV (other float digits) must be re-checked and re-pinned by hand
         # the XLS is PhysioNet's file (its SHA-256 is the one in the release's SHA256SUMS.txt)
         import hashlib
         with open(os.path.join(self.data, 'SC-subjects.xls'), 'rb') as f:
