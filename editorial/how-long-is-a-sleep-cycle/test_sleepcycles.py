@@ -164,6 +164,10 @@ class Data(unittest.TestCase):
         with open(os.path.join(self.data, 'SHA256SUMS.txt')) as f:
             sums = dict(reversed(line.split()) for line in f if line.strip())
         self.assertEqual(digest, sums['SC-subjects.xls'])
+        # the CSV whose 153 rows all matched the XLS (read with LibreOffice, 2026-12-30): any edit fails here
+        with open(os.path.join(self.data, 'SC-subjects.csv'), 'rb') as f:
+            self.assertEqual(hashlib.sha256(f.read()).hexdigest(),
+                             '41deabcbe0af94d74fc9d8bb7645f24bf00bcd1813731eb59631efd72e172028')
         # rows of SC-subjects.xls (sheet row: subject, night, age, sex F=1, LightsOff as shown), read with
         # LibreOffice 2026-12-30; all 153 rows matched the CSV then, these pin it
         xls = {2: (0, 1, 33, 1, '00:38:00'), 3: (0, 2, 33, 1, '21:57:00'), 40: (19, 2, 28, 2, '00:57:00'),
