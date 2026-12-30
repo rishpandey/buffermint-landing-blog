@@ -74,6 +74,15 @@ class Data(unittest.TestCase):
         self.assertEqual((a['cycles'], a['q1_median_q3']), (602, [79.1, 98.2, 120.9]))
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
+    def test_saved_results_match_the_script(self):
+        import json
+        with open(os.path.join(os.path.dirname(self.data), 'results.json')) as f:
+            saved = json.load(f)
+        for name, g, m in (('main_gap15_minrem5', 15, 5), ('gap15_any_rem', 15, 0), ('gap30_minrem5', 30, 5)):
+            fresh = json.loads(json.dumps(sc.summarise(sc.analyse(self.data, g, m), g, m)))
+            self.assertEqual(saved[name], fresh, name)
+
+    @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_first_file(self):
         start, e = sc.read_hypnogram(os.path.join(self.data, 'cassette', 'SC4001EC-Hypnogram.edf'))
         self.assertEqual(start, 16 * 3600 + 13 * 60)
