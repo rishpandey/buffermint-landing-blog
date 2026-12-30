@@ -7,8 +7,8 @@
  "age_max": 101,
  "nights_with_no_complete_cycle": 2,
  "nights_with_sleep_after_end_rule": 9,
- "cycles": 572,
- "complete_cycles_per_night_mean": 3.74,
+ "cycles": 570,
+ "complete_cycles_per_night_mean": 3.73,
  "q1_median_q3": [
   82.0,
   100.5,
@@ -17,31 +17,31 @@
  "min": 21.5,
  "max": 337.5,
  "p10_p90": [
-  65.6,
-  155.9
+  66.5,
+  156.0
  ],
- "share_80_100_pooled": 0.262,
- "share_80_100_mean_of_people": 0.25,
- "share_under_80": 0.234,
- "share_over_100": 0.503,
- "share_70_120": 0.594,
+ "share_80_100_pooled": 0.263,
+ "share_80_100_mean_of_people": 0.251,
+ "share_under_80": 0.232,
+ "share_over_100": 0.505,
+ "share_70_120": 0.596,
  "first_cycle": {
   "n": 151,
   "q1_median_q3": [
-   72.2,
-   93.0,
-   119.8
+   73.2,
+   94.0,
+   120.8
   ],
   "share_80_100": 0.219
  },
  "later_cycles": {
-  "n": 421,
+  "n": 419,
   "q1_median_q3": [
-   85.5,
-   103.0,
-   127.5
+   85.2,
+   102.5,
+   127.2
   ],
-  "share_80_100": 0.278
+  "share_80_100": 0.279
  },
  "per_person_median": {
   "people": 78,
@@ -68,7 +68,7 @@
   "q1_median_q3": [
    46.5,
    64.5,
-   94.4
+   93.2
   ]
  },
  "deep_sleep_share_in_first_half_of_night": 0.771,
@@ -122,128 +122,128 @@
   "80-101": {
    "people": 16,
    "nights": 32,
-   "cycles": 111,
+   "cycles": 109,
    "q1_median_q3": [
-    77.5,
-    95.5,
-    132.0
+    79.5,
+    97.0,
+    134.0
    ],
-   "share_80_100": 0.225,
-   "complete_cycles_per_night": 3.47
+   "share_80_100": 0.229,
+   "complete_cycles_per_night": 3.41
   }
  },
  "calculator": {
   "from_onset": {
    "counts": {
-    "N2": 174,
-    "N1": 62,
-    "after_night_end": 217,
-    "REM": 92,
+    "N2": 183,
+    "N1": 66,
+    "after_night_end": 199,
+    "REM": 97,
     "wake": 54,
     "deep": 13
    },
-   "inside_night": 395,
+   "inside_night": 413,
    "by_cycles": {
     "3": {
-     "N2": 79,
+     "N2": 81,
      "N1": 18,
      "REM": 25,
      "wake": 19,
      "deep": 6,
-     "after_night_end": 6
+     "after_night_end": 4
     },
     "4": {
-     "N1": 25,
-     "REM": 35,
-     "N2": 59,
-     "after_night_end": 14,
+     "N1": 26,
+     "REM": 37,
+     "N2": 62,
+     "after_night_end": 8,
      "deep": 5,
      "wake": 15
     },
     "5": {
-     "after_night_end": 63,
-     "REM": 24,
-     "N2": 33,
+     "after_night_end": 58,
+     "REM": 26,
+     "N2": 36,
      "N1": 15,
      "wake": 17,
      "deep": 1
     },
     "6": {
-     "after_night_end": 134,
-     "REM": 8,
-     "N2": 3,
+     "after_night_end": 129,
+     "REM": 9,
+     "N2": 4,
      "wake": 3,
-     "N1": 4,
+     "N1": 7,
      "deep": 1
     }
    },
    "share_inside": {
-    "N2": 0.441,
-    "N1": 0.157,
-    "REM": 0.233,
-    "wake": 0.137,
-    "deep": 0.033
+    "N2": 0.443,
+    "N1": 0.16,
+    "REM": 0.235,
+    "wake": 0.131,
+    "deep": 0.031
    }
   },
   "from_lights_off_plus_15": {
    "counts": {
-    "N2": 195,
-    "after_night_end": 218,
+    "N2": 208,
+    "after_night_end": 199,
     "wake": 47,
-    "N1": 54,
-    "REM": 85,
+    "N1": 58,
+    "REM": 87,
     "deep": 13
    },
-   "inside_night": 394,
+   "inside_night": 413,
    "by_cycles": {
     "3": {
-     "N2": 77,
+     "N2": 79,
      "REM": 32,
-     "N1": 13,
+     "N1": 14,
      "deep": 9,
      "wake": 16,
-     "after_night_end": 6
+     "after_night_end": 3
     },
     "4": {
-     "after_night_end": 15,
-     "N2": 71,
+     "after_night_end": 9,
+     "N2": 76,
      "N1": 20,
-     "REM": 31,
+     "REM": 32,
      "wake": 13,
      "deep": 3
     },
     "5": {
-     "after_night_end": 67,
+     "after_night_end": 61,
      "wake": 14,
-     "N2": 40,
-     "REM": 16,
-     "N1": 16
+     "N2": 44,
+     "REM": 17,
+     "N1": 17
     },
     "6": {
-     "after_night_end": 130,
-     "N2": 7,
+     "after_night_end": 126,
+     "N2": 9,
      "REM": 6,
      "wake": 4,
      "deep": 1,
-     "N1": 5
+     "N1": 7
     }
    },
    "share_inside": {
-    "N2": 0.495,
-    "wake": 0.119,
-    "N1": 0.137,
-    "REM": 0.216,
-    "deep": 0.033
+    "N2": 0.504,
+    "wake": 0.114,
+    "N1": 0.14,
+    "REM": 0.211,
+    "deep": 0.031
    }
   },
-  "baseline_onset_3h_to_9h": {
-   "epochs": 82574,
+  "baseline_same_times_shifted_45min": {
+   "epochs": 72973,
    "share": {
-    "wake": 0.131,
-    "N1": 0.142,
-    "N2": 0.469,
-    "deep": 0.048,
-    "REM": 0.21
+    "wake": 0.137,
+    "N1": 0.153,
+    "N2": 0.457,
+    "deep": 0.038,
+    "REM": 0.215
    }
   }
  }

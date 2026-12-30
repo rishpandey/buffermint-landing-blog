@@ -15,8 +15,15 @@ Read the whole draft as an editor on 2026-12-30, after drafting, checking each n
 ## Content studio check
 - First run (2026-12-30): score 94, 0 failed; warnings: keyword not in a `##` heading, 2 paragraphs over 120 words. Fact-check: 3 blockers (the lead bullets, the age table and the stage table as "unsupported claims"), 3 warnings.
 - Fixed: rows 34–36 in `claims.md` hold every number of those three passages with their `ours:` source (the matcher needs every figure of a passage in one row); the Wikipedia range wording was corrected in the post (it gives 70–110 and 80–120, not 70–120); the section heading is now "How long is a sleep cycle in recorded nights".
-- Last run: score 97, 0 failed, 0 blockers, 8 findings sourced in claims.md. What stays:
+- Last run (after the code-review fixes): score 97, 0 failed, 0 blockers, 2 warnings, 8 findings sourced in claims.md. What stays:
   - "Paragraphs over 120 words": the lead bullets and the How we measured list, which the checker reads as one block; each item is under 60 words.
   - Warning: the GitHub link to this folder can't be fetched (github.com robots.txt); it resolves once the branch merges to main.
   - Warning: doi.org for Feinberg and Floyd 1979 answers 403 to the checker (Wiley blocks bots); the DOI and record were confirmed through Europe PMC (PMID 220659).
-  - Warning: "the cited page doesn't show 59%": the 59% is ours (`share_70_120`, claims row 13); the Wikipedia link in that sentence sources the ranges, not the share.
+  - (Before the code-review fixes a third warning said the Wikipedia page doesn't show 59%: that share was ours, `share_70_120`, claims row 13. After the fixes it reads 60% and the checker no longer flags it.)
+
+## Code review fixes (2026-12-30)
+- **Baseline not like-for-like:** it covered 3–9 h after onset, but the calculator's times start at 4.5 h, and the 3–4.5 h stretch holds more deep sleep. Replaced with the same four times shifted by every 30 s up to 45 min either way (same time of night, random phase). The table and the lead changed: the columns now match within two points (were three).
+- **"Woken for good" was false for some nights:** 9 nights have sleep again after the hour-long awakening. Those times now take the stage scored then, and the post says "woken and stayed awake for an hour or more, and wasn't asleep again": 129 and 58 nights (were 134 and 63).
+- **Feinberg–Floyd NREM minimum was missing:** two nights had REM 0 and 4 min after sleep onset, which ended a first "cycle". Now every REM period needs 15 min of NREM before it; stated in the post. 572 → 570 cycles; the first-cycle median 93 → 94, the table and the 70–120 share (59 → 60%) updated.
+- 42% in the lead now says it is of the 69 people with two comparable nights; the length table says "80 to under 100" because its bins are [k, k+10) while the headline 80–100 includes 100.
+- Script hardening: `age_band` has a 35–49 band and refuses ages outside 25–101; a night with no sleep, an empty share, a misaligned or combined annotation now raise instead of failing silently. 6 tests added (16 in all), incl. one that `results.json` still matches the script.

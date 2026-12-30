@@ -1,7 +1,7 @@
 {
   "type": "content.seo_check",
   "title": "SEO check: how long is a sleep cycle",
-  "created_at": "2026-12-30T05:59:49.667Z",
+  "created_at": "2026-12-30T06:07:22.102Z",
   "data": {
     "score": 97,
     "items": [
@@ -80,14 +80,14 @@
         "group": "keyword",
         "label": "Keyword use",
         "status": "pass",
-        "detail": "3 times in 1583 words."
+        "detail": "3 times in 1661 words."
       },
       {
         "id": "keyword.length",
         "group": "keyword",
         "label": "Length",
         "status": "pass",
-        "detail": "1583 words."
+        "detail": "1661 words."
       },
       {
         "id": "links.internal",
@@ -108,7 +108,7 @@
         "group": "readability",
         "label": "Reading ease",
         "status": "pass",
-        "detail": "Flesch 80 (60+ is plain English; shorter sentences and words raise it)."
+        "detail": "Flesch 81 (60+ is plain English; shorter sentences and words raise it)."
       },
       {
         "id": "readability.sentences",
@@ -126,9 +126,9 @@
       }
     ],
     "stats": {
-      "words": 1583,
-      "sentences": 102,
-      "reading_ease": 80,
+      "words": 1661,
+      "sentences": 104,
+      "reading_ease": 81,
       "reading_minutes": 7,
       "h1": 1,
       "h2": 8,

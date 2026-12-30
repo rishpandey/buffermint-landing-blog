@@ -56,6 +56,45 @@ class Cycles(unittest.TestCase):
         e = ep('2:160 R:2 2:150 R:12 2:20')
         self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [81.0, 81.0])
 
+    def test_sleep_onset_rem_is_not_a_cycle_end(self):
+        # REM 4 min after onset: under 15 min of NREM before it, so cycle 1 runs to the next REM period
+        e = ep('2:8 R:6 2:150 R:12 2:20')
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [88.0])
+        # the 15 min NREM minimum stays 15 with a 30 min merge gap
+        e = ep('2:32 R:12 2:200 R:12 2:20')
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 30, 5), [22.0, 106.0])
+
+    def test_age_bands(self):
+        self.assertEqual([sc.age_band(a) for a in (25, 34, 40, 64, 65, 80, 101)],
+                         ['25-34', '25-34', '35-49', '50-64', '65-79', '80-101', '80-101'])
+        with self.assertRaises(ValueError):
+            sc.age_band(102)
+
+    def test_share_of_nothing_fails_loudly(self):
+        with self.assertRaises(ValueError):
+            sc.share([])
+
+    def _edf(self, tal):
+        import tempfile
+        head = bytearray(b' ' * 256)
+        head[176:184] = b'23.00.00'
+        head[184:192] = b'256     '
+        f = tempfile.NamedTemporaryFile(suffix='.edf', delete=False)
+        f.write(bytes(head) + tal)
+        f.close()
+        self.addCleanup(os.unlink, f.name)
+        return f.name
+
+    def test_read_hypnogram_synthetic(self):
+        start, e = sc.read_hypnogram(self._edf(b'+0\x14\x14\x00+0\x1560\x14Sleep stage W\x14\x00+60\x1530\x14Sleep stage R\x14\x00'))
+        self.assertEqual((start, e), (23 * 3600, ['W', 'W', 'R']))
+
+    def test_read_hypnogram_refuses_misaligned_or_combined(self):
+        with self.assertRaises(ValueError):
+            sc.read_hypnogram(self._edf(b'+15\x1530\x14Sleep stage W\x14\x00'))
+        with self.assertRaises(ValueError):
+            sc.read_hypnogram(self._edf(b'+0\x1530\x14Sleep stage W\x14Sleep stage 1\x14\x00'))
+
     def test_share_inclusive(self):
         self.assertEqual(sc.share([79.5, 80, 100, 100.5]), 0.5)
 
@@ -67,11 +106,11 @@ class Data(unittest.TestCase):
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_counts(self):
         s = sc.summarise(sc.analyse(self.data, 15, 5), 15, 5)
-        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 572))
+        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 570))
         self.assertEqual(s['q1_median_q3'], [82.0, 100.5, 125.0])
-        self.assertEqual(s['share_80_100_pooled'], 0.262)
+        self.assertEqual(s['share_80_100_pooled'], 0.263)
         a = sc.summarise(sc.analyse(self.data, 15, 0), 15, 0)
-        self.assertEqual((a['cycles'], a['q1_median_q3']), (602, [79.1, 98.2, 120.9]))
+        self.assertEqual((a['cycles'], a['q1_median_q3']), (600, [79.5, 98.5, 121.0]))
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_saved_results_match_the_script(self):

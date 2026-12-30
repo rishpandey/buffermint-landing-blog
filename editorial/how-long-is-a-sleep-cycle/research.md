@@ -8,10 +8,10 @@
 
 ## Method
 - **Data:** Sleep-EDF Expanded 1.0.0 (PhysioNet, ODC-By 1.0), the 153 `SC*-Hypnogram.edf` files of the sleep-cassette study (1987–1991, healthy people aged 25–101, two roughly 20-hour home recordings each, no sleep medication; three nights were lost, so 78 people have 153 nights). Scored by technicians in 30-second epochs to the 1968 Rechtschaffen and Kales manual (stages W, 1, 2, 3, 4, R, movement, unscored). Downloaded from PhysioNet's open S3 mirror on 2026-12-30; SHA-256 checked against the release's `SHA256SUMS.txt` (all 153 match). Ages, sex and lights-off times from `SC-subjects.xls`, converted once to `data/SC-subjects.csv` (xlrd 2.0.1 in a throwaway venv; the script reads the CSV). The 44 sleep-telemetry nights (hospital, half on temazepam) are not used.
-- **Tool:** Python 3.14.4 standard library only. `python3 -I sleepcycles.py` writes `results.json` (all three rule sets, per-night cycle lists) and prints `summary.txt`; runs in under a second. `python3 -I test_sleepcycles.py`: 10 tests (rules on synthetic nights, and the headline numbers on the real data).
-- **Rules (main):** night from lights off; sleep onset = first epoch of stage 1–4 or R; the night ends at the last sleep epoch before the first 60-minute run of wake/movement/unscored. REM runs less than 15 minutes apart are one REM period; REM periods after the first must span at least 5 minutes, otherwise they stay inside the NREM period (both after Feinberg and Floyd 1979, as the SleepCycles R package documents them). Cycle 1 = sleep onset to end of the first REM period; cycle k = end of REM period k−1 to end of REM period k. The NREM stretch after the last REM period isn't a complete cycle and isn't counted. Wake inside a cycle stays in it (clock time, what a wake-up calculator counts).
+- **Tool:** Python 3.14.4 standard library only. `python3 -I sleepcycles.py` writes `results.json` (all three rule sets, per-night cycle lists) and prints `summary.txt`; runs in under a second. `python3 -I test_sleepcycles.py`: 16 tests (rules on synthetic nights, and the headline numbers on the real data).
+- **Rules (main):** night from lights off; sleep onset = first epoch of stage 1–4 or R; the night ends at the last sleep epoch before the first 60-minute run of wake/movement/unscored. REM runs less than 15 minutes apart are one REM period; REM periods after the first must span at least 5 minutes, otherwise they stay inside the NREM period; every REM period needs 15 minutes of NREM before it, so REM within 15 minutes of sleep onset (2 nights) doesn't end a cycle (all after Feinberg and Floyd 1979, as the SleepCycles R package documents them). Cycle 1 = sleep onset to end of the first REM period; cycle k = end of REM period k−1 to end of REM period k. The NREM stretch after the last REM period isn't a complete cycle and isn't counted. Wake inside a cycle stays in it (clock time, what a wake-up calculator counts).
 - **Checks:** reruns with any REM epoch counting (no 5-minute minimum) and with a 30-minute merge gap. Per person: the median of each person's cycles, and the share within 80–100 min averaged over people, beside the pooled figures. Nine nights had sleep again after the 60-minute end rule within 12 h of lights off (naps or a late return to sleep); they're left out of the cycle count after that point.
-- **Calculator test:** our sleep calculator (`buffermint-tools/src/health/sleep-calculator.html`; the wake-up time calculator is the same engine in bedtime mode) uses 90-minute cycles and 15 minutes to fall asleep, and offers wake-up times 3, 4, 5 or 6 cycles after falling asleep (5 "recommended", 6 "ideal"). For each night we looked up the stage scored at those four times, (a) from the real sleep onset (the best case) and (b) from lights off + 15 min (what the calculator assumes). Baseline: the stage mix of every epoch from 3 h to 9 h after onset that lies in the night (82,574 epochs).
+- **Calculator test:** our sleep calculator (`buffermint-tools/src/health/sleep-calculator.html`; the wake-up time calculator is the same engine in bedtime mode) uses 90-minute cycles and 15 minutes to fall asleep, and offers wake-up times 3, 4, 5 or 6 cycles after falling asleep (5 "recommended", 6 "ideal"). For each night we looked up the stage scored at those four times, (a) from the real sleep onset (the best case) and (b) from lights off + 15 min (what the calculator assumes). A time after the night's end counts as "after the night" unless the person is asleep again then. Baseline (matched for time of night, after code review): the same four times from the real onset, shifted by every 30 s from 45 min early to 44.5 min late, i.e. an alarm with a random phase.
 - **Not done:** the SleepCycles R package (Blume and Cajochen, CRAN) implements the full Feinberg–Floyd criteria including the 120-minute NREM split; R isn't on the VPS, and the split is for analysing cycle content, so we wrote the cycle rules we need in 100 lines of stdlib Python and state them.
 
 ## Question
@@ -19,16 +19,17 @@
 - **Keyword:** `how long is a sleep cycle` (Content studio band high, score 100; Google, Bing, YouTube). Cluster: "… for adults", "… typical", "how long does a sleep cycle last", "how long is a full sleep cycle".
 - **Intent:** a number, then whether it holds.
 
-## Results (main rules; `results.json` key `main_gap15_minrem5`)
-- 572 complete cycles in 153 nights (3.7 a night). Median 100.5 min; middle half 82–125; 10th–90th percentile 66–156; range 21.5–337.5.
-- Within 80–100 min: 26.2% pooled (25.0% averaged over people). Under 80: 23.4%. Over 100: 50.3%. Within 70–120: 59.4%.
-- First cycle median 93 (72–120, 151 cycles); later cycles median 103 (85.5–127.5, 421).
+## Results (main rules; `results.json` key `main_gap15_minrem5`; after the code-review fixes)
+- 570 complete cycles in 153 nights (3.7 a night). Median 100.5 min; middle half 82–125; 10th–90th percentile 66.5–156; range 21.5–337.5.
+- Within 80–100 min: 26.3% pooled (25.1% averaged over people). Under 80: 23.2%. Over 100: 50.5%. Within 70–120: 59.6%.
+- First cycle median 94 (73–121, 151 cycles); later cycles median 102.5 (85–127, 419).
 - Per person (78): median of people's medians 104 (92.5–117); lowest 69.5, highest 193.5; 40% of people have a median within 80–100.
-- Within one night (134 nights with 3+ cycles): longest minus shortest cycle, median 64.5 min (46.5–94).
+- Within one night (134 nights with 3+ cycles): longest minus shortest cycle, median 64.5 min (46.5–93).
 - Night to night (69 people with 2+ cycles both nights): the person's median moved by a median 12.8 min; more than 15 min for 42%.
-- By age: 25–34 median 97 (30.6% in 80–100), 50–64 103 (30.3%), 65–79 101.5 (19.9%), 80–101 95.5 (22.5%).
-- Rules check: any REM counts → 602 cycles, median 98, 25.9% in 80–100; 30-min gap → 559, median 103, 25.6%.
-- Calculator (from the real onset; 612 suggested times): 217 after the night had ended; of the 395 inside the night, wake 13.7%, N1 15.7%, N2 44.1%, deep (3+4) 3.3%, REM 23.3%. Baseline: wake 13.1%, N1 14.2%, N2 46.9%, deep 4.8%, REM 21.0%. From lights off + 15: wake 11.9%, N1 13.7%, N2 49.5%, deep 3.3%, REM 21.6%. By number of cycles: 6 cycles (9 h) after the night's end in 134 of 153 nights; 5 cycles (7.5 h) in 63; 4 in 14; 3 in 6.
+- By age: 25–34 median 97 (30.6% in 80–100), 50–64 103 (30.3%), 65–79 101.5 (19.9%), 80–101 97 (22.9%).
+- Rules check: any REM counts → 600 cycles, median 98.5, 26.0% in 80–100; 30-min gap → 557, median 103, 25.7%.
+- 77% of deep sleep (stages 3+4) fell in the first half of the night (onset to end).
+- Calculator (from the real onset; 612 suggested times): 199 after the night had ended and the person not asleep again; of the 413 others, wake 13.1%, N1 16.0%, N2 44.3%, deep 3.1%, REM 23.5%. Matched baseline (same four times shifted by every 30 s from −45 to +44.5 min; 72,973 epochs): wake 13.7%, N1 15.3%, N2 45.7%, deep 3.8%, REM 21.5%. From lights off + 15: wake 11.4%, N1 14.0%, N2 50.4%, deep 3.1%, REM 21.1%. After the night's end: 6 cycles (9 h) in 129 of 153 nights; 5 cycles (7.5 h) in 58; 4 in 8; 3 in 4.
 - Sleep latency (lights off to onset) median 10 min (4.5–21); sleep period median 457.5 min (421–495.5).
 
 ## Sources
@@ -47,7 +48,7 @@
 - **Scoring rules:** the dataset uses the 1968 R&K manual (stages 3 and 4), not today's AASM rules (N3). For cycle boundaries only REM matters, and REM scoring is close between the two; stage 3+4 is reported as "deep".
 
 ## New angle
-In 153 recorded home nights, only about a quarter of sleep cycles last 80–100 minutes, one person's cycles differ by about an hour within a single night, and the wake-up times a 90-minute sleep calculator (ours) suggests land in light sleep, deep sleep and REM at the same rates as any random moment of the night.
+In 153 recorded home nights, only about a quarter of sleep cycles last 80–100 minutes, one person's cycles differ by about an hour within a single night, and the wake-up times a 90-minute sleep calculator (ours) suggests land in light sleep, deep sleep and REM at the same rates as an alarm set at a random point up to 45 minutes either side of them.
 
 ## Outline
 1. Opening: the answer (median about 100 min, but only 1 in 4 cycles within 80–100) with the key numbers as bullets.

@@ -18,7 +18,9 @@ Rules (pinned so a rerun gives the same numbers):
 - A REM period is a run of R epochs; two runs less than MERGE_GAP minutes apart
   (15, after Feinberg and Floyd 1979) are one period. REM periods after the
   first must span 5 min or more, also after Feinberg and Floyd; a shorter one
-  stays inside the NREM period. Two checks rerun with any R epoch counting, and
+  stays inside the NREM period. A REM period needs 15 min of NREM before it,
+  so REM within 15 min of sleep onset doesn't end a cycle (2 nights). Two
+  checks rerun with any R epoch counting (no 5 min minimum), and
   with a 30 min merge gap.
 - Cycle 1 runs from sleep onset to the end of the first REM period; cycle k
   from the end of REM period k-1 to the end of REM period k. Whatever follows
@@ -31,8 +33,10 @@ Rules (pinned so a rerun gives the same numbers):
   waking 3, 4, 5 or 6 cycles after falling asleep. For each night we look up
   the stage scored at those times, (a) counted from the real sleep onset, and
   (b) from lights off + 15 min, as the calculator assumes. Times after the
-  night's end are reported apart. The baseline is the stage mix of every epoch
-  from onset + 3 h to onset + 9 h that lies within the night.
+  night's end (the first hour-long awakening) are reported apart, unless the
+  person is asleep again at that time. The baseline is the same four times from
+  the real onset shifted by every 30 s step from 45 min early to 44.5 min late:
+  an alarm at the same time of night with a random phase.
 """
 import argparse
 import csv
@@ -43,6 +47,7 @@ import re
 import statistics
 
 EPOCH = 30
+NREM_MIN = 15  # minutes of NREM a cycle needs before its REM period (Feinberg and Floyd)
 STAGE = {'Sleep stage W': 'W', 'Sleep stage 1': '1', 'Sleep stage 2': '2',
          'Sleep stage 3': '3', 'Sleep stage 4': '4', 'Sleep stage R': 'R',
          'Movement time': 'M', 'Sleep stage ?': '?'}
@@ -60,7 +65,12 @@ def read_hypnogram(path):
     for onset, dur, text in TAL.findall(b[header_bytes:]):
         if not text or not dur:
             continue
-        label = STAGE[text.decode()]
+        labels = [STAGE[t.decode()] for t in text.split(b'\x14') if t]
+        if len(labels) != 1:
+            raise ValueError(f'{path}: expected one stage per annotation, got {labels}')
+        label = labels[0]
+        if float(onset) % EPOCH or float(dur) % EPOCH:
+            raise ValueError(f'{path}: annotation at {onset!r} s is not on a {EPOCH} s epoch')
         start, n = int(float(onset)) // EPOCH, int(float(dur)) // EPOCH
         if start > len(epochs):
             epochs.extend('?' * (start - len(epochs)))
@@ -88,7 +98,9 @@ def rem_periods(epochs, onset, end, merge_gap_min, min_rem_min=0):
     """List of (first, last) epoch index of each REM period, gaps < merge_gap merged.
 
     REM periods after the first that span less than min_rem_min are dropped
-    (their epochs then sit inside a NREM period), as in Feinberg and Floyd."""
+    (their epochs then sit inside a NREM period), as in Feinberg and Floyd. Every
+    kept REM period follows at least NREM_MIN minutes of NREM (wake included); for
+    the first one this drops REM within 15 min of sleep onset."""
     gap = merge_gap_min * 60 // EPOCH
     periods = []
     for i in range(onset, end + 1):
@@ -99,7 +111,15 @@ def rem_periods(epochs, onset, end, merge_gap_min, min_rem_min=0):
         else:
             periods.append([i, i])
     keep = min_rem_min * 60 // EPOCH
-    return [tuple(p) for k, p in enumerate(periods) if k == 0 or p[1] + 1 - p[0] >= keep]
+    out, prev_end = [], onset - 1
+    for p in periods:
+        if p[0] - prev_end - 1 < NREM_MIN * 60 // EPOCH:
+            continue  # under 15 min of NREM before it (sleep-onset REM): not a cycle end
+        if out and p[1] + 1 - p[0] < keep:
+            continue  # a later REM period shorter than min_rem_min
+        out.append(tuple(p))
+        prev_end = p[1]
+    return out
 
 
 def cycles(epochs, onset, end, merge_gap_min, min_rem_min=0):
@@ -122,7 +142,9 @@ def quartiles(xs):
 
 
 def share(xs, lo=80, hi=100):
-    return sum(lo <= x <= hi for x in xs) / len(xs) if xs else None
+    if not xs:
+        raise ValueError('share of an empty list')
+    return sum(lo <= x <= hi for x in xs) / len(xs)
 
 
 def load_subjects(path):
@@ -136,7 +158,11 @@ def load_subjects(path):
 
 
 def age_band(a):
-    return '25-34' if a < 35 else '50-64' if a < 65 else '65-79' if a < 80 else '80-101'
+    # the cassette study has ages 25-34 and 50-101 only (none 35-49)
+    for lo, hi in ((25, 34), (35, 49), (50, 64), (65, 79), (80, 101)):
+        if lo <= a <= hi:
+            return f'{lo}-{hi}'
+    raise ValueError(f'age {a} outside 25-101')
 
 
 def analyse(data, merge_gap, min_rem=0):
@@ -152,17 +178,26 @@ def analyse(data, merge_gap, min_rem=0):
             lo += 86400
         lo_epoch = lo // EPOCH
         onset, end = night_bounds(ep, lo_epoch)
+        if onset is None:
+            raise ValueError(f'{name}: no sleep after lights off')
         cyc = cycles(ep, onset, end, merge_gap, min_rem)
         later_sleep = any(s in ASLEEP for s in ep[end + 1:lo_epoch + 12 * 120])
         # calculator test
+        def at(i):
+            # the stage at epoch i; after the night's end only if the person is asleep again then
+            if i <= end or (i < len(ep) and ep[i] in ASLEEP):
+                return stage_class(ep[i])
+            return 'after_night_end'
         hits = {'from_onset': [], 'from_lights_off_plus_15': []}
         for key, t0 in (('from_onset', onset), ('from_lights_off_plus_15', lo_epoch + 30)):
             for n in (3, 4, 5, 6):
-                i = t0 + n * 90 * 60 // EPOCH
-                hits[key].append({'cycles': n, 'stage': stage_class(ep[i]) if i <= end else 'after_night_end'})
+                hits[key].append({'cycles': n, 'stage': at(t0 + n * 90 * 60 // EPOCH)})
         mid = (onset + end) // 2
         deep_halves = (sum(x in '34' for x in ep[onset:mid]), sum(x in '34' for x in ep[mid:end + 1]))
-        base = [stage_class(ep[i]) for i in range(onset + 360, min(onset + 1080, end) + 1)]
+        # baseline: the same four times from the real onset, each shifted by every 30 s step
+        # from 45 min early to 44.5 min late (an alarm with a random phase, same time of night)
+        base = [at(onset + n * 180 + d) for n in (3, 4, 5, 6) for d in range(-90, 90)]
+        base = [c for c in base if c != 'after_night_end']
         nights.append({
             'file': name, 'subject': subj, 'night': night, 'age': info['age'],
             'female': info['female'], 'sleep_latency_min': (onset - lo_epoch) * EPOCH / 60,
@@ -214,7 +249,7 @@ def summarise(nights, merge_gap, min_rem=0):
                      'share_inside': {k: round(v / inside, 3) for k, v in counts.items() if k != 'after_night_end'}}
     btot = {c: sum(n['baseline_counts'][c] for n in nights) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}
     bsum = sum(btot.values())
-    calc['baseline_onset_3h_to_9h'] = {'epochs': bsum, 'share': {k: round(v / bsum, 3) for k, v in btot.items()}}
+    calc['baseline_same_times_shifted_45min'] = {'epochs': bsum, 'share': {k: round(v / bsum, 3) for k, v in btot.items()}}
     bins = {}
     for c in allc:
         b = min(int(c // 10) * 10, 200)
