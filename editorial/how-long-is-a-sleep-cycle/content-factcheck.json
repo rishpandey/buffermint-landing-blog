@@ -1,0 +1,301 @@
+{
+  "type": "content.fact_check",
+  "title": "Fact check: How long is a sleep cycle? Measured in 153 recorded nights (8 to fix)",
+  "created_at": "2026-12-30T06:11:38.459Z",
+  "data": {
+    "ready": false,
+    "ok": true,
+    "content_md5": "19ce8a53e35c8e075019f4a18078f2f1",
+    "checked_at": "2026-12-30T06:11:38.459Z",
+    "blockers": [],
+    "warnings": [
+      "Not checked: https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-is-a-sleep-cycle (github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-is-a-sleep-cycle)",
+      "Couldn't confirm https://doi.org/10.1111/j.1469-8986.1979.tb02991.x: answered 403 (may work in a browser)"
+    ],
+    "links": [
+      {
+        "url": "/tools/health/sleep-calculator/",
+        "text": "sleep calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://physionet.org/content/sleep-edfx/1.0.0/",
+        "text": "PhysioNet",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://doi.org/10.1016/j.mex.2021.101318",
+        "text": "Blume and Cajochen's paper on the SleepCycles package",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sleep_cycle",
+        "text": "Wikipedia",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://www.sleepfoundation.org/how-sleep-works/stages-of-sleep",
+        "text": "Sleep Foundation",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://doi.org/10.2147/NSS.S392038",
+        "text": "2023 laboratory study by Kishi and Van Dongen",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "/tools/health/wake-up-time-calculator/",
+        "text": "wake-up time calculator",
+        "external": false,
+        "verdict": "internal",
+        "status": null,
+        "detail": "internal link: not fetched"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Non-rapid_eye_movement_sleep",
+        "text": "merge them into one stage",
+        "external": true,
+        "verdict": "ok",
+        "status": 200,
+        "detail": "200"
+      },
+      {
+        "url": "https://github.com/rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-is-a-sleep-cycle",
+        "text": "editorial folder for this post",
+        "external": true,
+        "verdict": "not_checked",
+        "status": null,
+        "detail": "github.com/robots.txt disallows /rishpandey/buffermint-landing-blog/tree/main/editorial/how-long-is-a-sleep-cycle"
+      },
+      {
+        "url": "https://doi.org/10.1109/10.867928",
+        "text": "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG",
+        "external": true,
+        "verdict": "ok",
+        "status": 202,
+        "detail": "202"
+      },
+      {
+        "url": "https://doi.org/10.1111/j.1469-8986.1979.tb02991.x",
+        "text": "Systematic trends across the night in human sleep cycles",
+        "external": true,
+        "verdict": "unreachable",
+        "status": 403,
+        "detail": "answered 403 (may work in a browser)"
+      }
+    ],
+    "claims": [
+      {
+        "kind": "number",
+        "text": "- The median cycle lasted 100.5 minutes. Half of all 570 cycles fell between 82 and 125 minutes. - Only 26% lasted 80–100 minutes. About as many were shorter than 80 minutes (23%), and half were longer than 100. - One night holds very different cycles. In a typical night with three or more cycles, the longest was about an hour longer than the shortest. - The same person changes from night to night",
+        "numbers": [
+          "26%",
+          "23%",
+          "42%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "The share of cycles within 80–100 minutes stayed at 26% under all three.",
+        "numbers": [
+          "26%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Cycle length | Cycles | Share | |---|---|---| | Under 60 min | 37 | 6% | | 60 to under 80 min | 95 | 17% | | 80 to under 100 min | 148 | 26% | | 100 to under 120 min | 131 | 23% | | 120 to under 150 min | 86 | 15% | | 150 min or more | 73 | 13% |",
+        "numbers": [
+          "6%",
+          "17%",
+          "26%",
+          "23%",
+          "15%",
+          "13%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Even the 70–120 minute range in our own calculator's notes, wider than either range on Wikipedia (70–110 or 80–120 minutes), held only 60% of the cycles we measured.",
+        "numbers": [
+          "60%"
+        ],
+        "cues": [],
+        "links": [
+          "https://en.wikipedia.org/wiki/Sleep_cycle"
+        ],
+        "supported": "link",
+        "source_needed": false,
+        "verified": true,
+        "blocking": false
+      },
+      {
+        "kind": "number",
+        "text": "| Age | People | Median cycle | Cycles within 80–100 min | |---|---|---|---| | 25–34 | 20 | 97 min | 31% | | 50–64 | 22 | 103 min | 30% | | 65–79 | 20 | 101.5 min | 20% | | 80–101 | 16 | 97 min | 23% |",
+        "numbers": [
+          "31%",
+          "30%",
+          "20%",
+          "23%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Only 40% of people had a median within 80–100 minutes.",
+        "numbers": [
+          "40%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "| Stage at the time | Calculator's times | Same times, shifted up to 45 min | |---|---|---| | Awake | 13.7% | 14.0% | | Stage 1 (lightest sleep) | 15.7% | 15.1% | | Stage 2 | 44.1% | 45.5% | | Deep sleep (stages 3 and 4) | 3.3% | 3.8% | | REM sleep | 23.3% | 21.6% |",
+        "numbers": [
+          "13.7%",
+          "14.0%",
+          "15.7%",
+          "15.1%",
+          "44.1%",
+          "45.5%",
+          "3.3%",
+          "3.8%",
+          "23.3%",
+          "21.6%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "Counting from lights-off plus 15 minutes, as the calculator assumes, gave the same picture (12% awake, 14% stage 1, 50% stage 2, 3% deep, 22% REM).",
+        "numbers": [
+          "12%",
+          "14%",
+          "50%",
+          "3%",
+          "22%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      },
+      {
+        "kind": "number",
+        "text": "In these nights, 77% of deep sleep came in the first half of the night, and every suggested time is at least four and a half hours in.",
+        "numbers": [
+          "77%"
+        ],
+        "cues": [],
+        "links": [],
+        "supported": null,
+        "source_needed": false,
+        "verified": null,
+        "blocking": true
+      }
+    ],
+    "guard": [],
+    "sourced": [
+      {
+        "finding": "Unsupported claim (26%, 23%, 42%): add a source link or put it in the facts sheet: \"- The median cycle lasted 100.5 minutes. Half of all 570 cycles fell between 82 and 125 minutes. - Only 26% lasted 80–10\"",
+        "kind": "blocker",
+        "claim": "34",
+        "source": "ours: results.json `q1_median_q3`, `cycles`, `share_80_100_pooled`, `share_under_80`, `night_to_night_median_diff_min.share_over_15`"
+      },
+      {
+        "finding": "Unsupported claim (26%): add a source link or put it in the facts sheet: \"The share of cycles within 80–100 minutes stayed at 26% under all three.\"",
+        "kind": "blocker",
+        "claim": "3",
+        "source": "ours: `share_80_100_pooled`, `share_under_80`, `share_over_100`"
+      },
+      {
+        "finding": "Unsupported claim (6%, 17%, 26%, 23%, 15%, 13%): add a source link or put it in the facts sheet: \"| Cycle length | Cycles | Share | |---|---|---| | Under 60 min | 37 | 6% | | 60 to under 80 min | 95 | 17% | | 80 to und\"",
+        "kind": "blocker",
+        "claim": "12",
+        "source": "ours: `histogram_10min` summed (bins are [k, k+10))"
+      },
+      {
+        "finding": "Unsupported claim (31%, 30%, 20%, 23%): add a source link or put it in the facts sheet: \"| Age | People | Median cycle | Cycles within 80–100 min | |---|---|---|---| | 25–34 | 20 | 97 min | 31% | | 50–64 | 22 \"",
+        "kind": "blocker",
+        "claim": "35",
+        "source": "ours: results.json `by_age`"
+      },
+      {
+        "finding": "Unsupported claim (40%): add a source link or put it in the facts sheet: \"Only 40% of people had a median within 80–100 minutes.\"",
+        "kind": "blocker",
+        "claim": "19",
+        "source": "ours: `per_person_median`"
+      },
+      {
+        "finding": "Unsupported claim (13.7%, 14.0%, 15.7%, 15.1%, 44.1%, 45.5%, 3.3%, 3.8%, 23.3%, 21.6%): add a source link or put it in the facts sheet: \"| Stage at the time | Calculator's times | Same times, shifted up to 45 min | |---|---|---| | Awake | 13.7% | 14.0% | | \"",
+        "kind": "blocker",
+        "claim": "36",
+        "source": "ours: results.json `calculator.from_onset.share_inside` and `calculator.baseline_same_times_shifted_45min.share`"
+      },
+      {
+        "finding": "Unsupported claim (12%, 14%, 50%, 3%, 22%): add a source link or put it in the facts sheet: \"Counting from lights-off plus 15 minutes, as the calculator assumes, gave the same picture (12% awake, 14% stage 1, 50% \"",
+        "kind": "blocker",
+        "claim": "22",
+        "source": "ours: `calculator.from_lights_off_plus_15.share_inside`"
+      },
+      {
+        "finding": "Unsupported claim (77%): add a source link or put it in the facts sheet: \"In these nights, 77% of deep sleep came in the first half of the night, and every suggested time is at least four and a \"",
+        "kind": "blocker",
+        "claim": "23",
+        "source": "ours: `deep_sleep_share_in_first_half_of_night`"
+      }
+    ]
+  }
+}

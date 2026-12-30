@@ -1,0 +1,2653 @@
+{
+ "dataset": "Sleep-EDF Expanded 1.0.0, sleep-cassette hypnograms (PhysioNet, ODC-By 1.0)",
+ "main_gap15_minrem5": {
+  "merge_gap_min": 15,
+  "min_rem_after_first_min": 5,
+  "nights": 153,
+  "people": 78,
+  "age_min": 25,
+  "age_max": 101,
+  "nights_with_no_complete_cycle": 2,
+  "nights_asleep_at_lights_off": 7,
+  "nights_with_sleep_after_end_rule": 9,
+  "cycles": 573,
+  "complete_cycles_per_night_mean": 3.75,
+  "q1_median_q3": [
+   82.0,
+   100.5,
+   125.0
+  ],
+  "min": 21.5,
+  "max": 337.5,
+  "p10_p90": [
+   67.0,
+   155.8
+  ],
+  "share_80_100_pooled": 0.267,
+  "share_80_100_mean_of_people": 0.254,
+  "share_under_80": 0.23,
+  "share_over_100": 0.503,
+  "share_70_120": 0.599,
+  "first_cycle": {
+   "n": 151,
+   "q1_median_q3": [
+    73.8,
+    92.5,
+    120.5
+   ],
+   "share_80_100": 0.238
+  },
+  "later_cycles": {
+   "n": 422,
+   "q1_median_q3": [
+    85.5,
+    103.0,
+    127.5
+   ],
+   "share_80_100": 0.277
+  },
+  "per_person_median": {
+   "people": 78,
+   "q1_median_q3": [
+    92.5,
+    104.2,
+    117.2
+   ],
+   "min": 69.5,
+   "max": 193.5,
+   "share_people_median_80_100": 0.397
+  },
+  "night_to_night_median_diff_min": {
+   "people_with_two_nights_2plus_cycles": 69,
+   "q1_median_q3": [
+    6.0,
+    12.8,
+    25.2
+   ],
+   "share_over_15": 0.42
+  },
+  "within_night_range_min": {
+   "nights_with_3plus_cycles": 134,
+   "q1_median_q3": [
+    46.6,
+    64.5,
+    92.4
+   ]
+  },
+  "deep_sleep_share_in_first_half_of_night": 0.77,
+  "sleep_latency_min": [
+   4.5,
+   10.0,
+   21.0
+  ],
+  "sleep_period_min": [
+   423.0,
+   464.5,
+   498.0
+  ],
+  "by_age": {
+   "25-34": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 160,
+    "q1_median_q3": [
+     80.4,
+     96.8,
+     118.1
+    ],
+    "share_80_100": 0.306,
+    "complete_cycles_per_night": 4.1
+   },
+   "50-64": {
+    "people": 22,
+    "nights": 43,
+    "cycles": 156,
+    "q1_median_q3": [
+     89.9,
+     103.0,
+     124.8
+    ],
+    "share_80_100": 0.308,
+    "complete_cycles_per_night": 3.63
+   },
+   "65-79": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 146,
+    "q1_median_q3": [
+     77.0,
+     101.5,
+     127.4
+    ],
+    "share_80_100": 0.199,
+    "complete_cycles_per_night": 3.74
+   },
+   "80-101": {
+    "people": 16,
+    "nights": 32,
+    "cycles": 111,
+    "q1_median_q3": [
+     79.5,
+     95.5,
+     132.5
+    ],
+    "share_80_100": 0.243,
+    "complete_cycles_per_night": 3.47
+   }
+  },
+  "histogram_10min": {
+   "20-29": 2,
+   "30-39": 9,
+   "40-49": 12,
+   "50-59": 14,
+   "60-69": 33,
+   "70-79": 62,
+   "80-89": 62,
+   "90-99": 89,
+   "100-109": 61,
+   "110-119": 69,
+   "120-129": 38,
+   "130-139": 30,
+   "140-149": 21,
+   "150-159": 21,
+   "160-169": 8,
+   "170-179": 8,
+   "180-189": 9,
+   "190-199": 7,
+   "200+": 18
+  },
+  "calculator": {
+   "from_onset": {
+    "counts": {
+     "N2": 177,
+     "N1": 64,
+     "after_night_end": 213,
+     "REM": 91,
+     "wake": 54,
+     "deep": 13
+    },
+    "inside_night": 399,
+    "by_cycles": {
+     "3": {
+      "N2": 78,
+      "N1": 18,
+      "REM": 24,
+      "wake": 20,
+      "deep": 7,
+      "after_night_end": 6
+     },
+     "4": {
+      "N1": 26,
+      "REM": 36,
+      "N2": 58,
+      "after_night_end": 14,
+      "deep": 4,
+      "wake": 15
+     },
+     "5": {
+      "after_night_end": 60,
+      "REM": 24,
+      "N2": 36,
+      "N1": 16,
+      "wake": 16,
+      "deep": 1
+     },
+     "6": {
+      "after_night_end": 133,
+      "REM": 7,
+      "N2": 5,
+      "wake": 3,
+      "N1": 4,
+      "deep": 1
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
+    "share_inside": {
+     "N2": 0.444,
+     "N1": 0.16,
+     "REM": 0.228,
+     "wake": 0.135,
+     "deep": 0.033
+    }
+   },
+   "from_lights_off_plus_15": {
+    "counts": {
+     "N2": 195,
+     "after_night_end": 218,
+     "wake": 47,
+     "N1": 54,
+     "REM": 85,
+     "deep": 13
+    },
+    "inside_night": 394,
+    "by_cycles": {
+     "3": {
+      "N2": 77,
+      "REM": 32,
+      "N1": 13,
+      "deep": 9,
+      "wake": 16,
+      "after_night_end": 6
+     },
+     "4": {
+      "after_night_end": 15,
+      "N2": 71,
+      "N1": 20,
+      "REM": 31,
+      "wake": 13,
+      "deep": 3
+     },
+     "5": {
+      "after_night_end": 67,
+      "wake": 14,
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
+     },
+     "6": {
+      "after_night_end": 130,
+      "N2": 7,
+      "REM": 6,
+      "wake": 4,
+      "deep": 1,
+      "N1": 5
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
+    "share_inside": {
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
+    }
+   },
+   "baseline_same_times_shifted_45min": {
+    "epochs": 67950,
+    "share": {
+     "wake": 0.14,
+     "N1": 0.15,
+     "N2": 0.455,
+     "deep": 0.039,
+     "REM": 0.216
+    }
+   }
+  }
+ },
+ "per_night": [
+  {
+   "file": "SC4001EC-Hypnogram.edf",
+   "subject": 0,
+   "night": 1,
+   "age": 33,
+   "cycles_min": [
+    103.5,
+    75.5,
+    69.0,
+    85.5
+   ]
+  },
+  {
+   "file": "SC4002EC-Hypnogram.edf",
+   "subject": 0,
+   "night": 2,
+   "age": 33,
+   "cycles_min": [
+    76.0,
+    93.5,
+    78.0,
+    115.5,
+    90.0
+   ]
+  },
+  {
+   "file": "SC4011EH-Hypnogram.edf",
+   "subject": 1,
+   "night": 1,
+   "age": 33,
+   "cycles_min": [
+    147.0,
+    156.0,
+    116.0,
+    72.5
+   ]
+  },
+  {
+   "file": "SC4012EC-Hypnogram.edf",
+   "subject": 1,
+   "night": 2,
+   "age": 33,
+   "cycles_min": [
+    122.5,
+    135.5,
+    130.0,
+    95.5
+   ]
+  },
+  {
+   "file": "SC4021EH-Hypnogram.edf",
+   "subject": 2,
+   "night": 1,
+   "age": 26,
+   "cycles_min": [
+    82.0,
+    79.0,
+    85.0,
+    100.0,
+    61.0
+   ]
+  },
+  {
+   "file": "SC4022EJ-Hypnogram.edf",
+   "subject": 2,
+   "night": 2,
+   "age": 26,
+   "cycles_min": [
+    172.0,
+    96.5,
+    77.0,
+    95.0
+   ]
+  },
+  {
+   "file": "SC4031EC-Hypnogram.edf",
+   "subject": 3,
+   "night": 1,
+   "age": 26,
+   "cycles_min": [
+    120.5,
+    125.5,
+    94.0,
+    75.0
+   ]
+  },
+  {
+   "file": "SC4032EP-Hypnogram.edf",
+   "subject": 3,
+   "night": 2,
+   "age": 26,
+   "cycles_min": [
+    75.5,
+    128.0,
+    97.0,
+    88.5
+   ]
+  },
+  {
+   "file": "SC4041EC-Hypnogram.edf",
+   "subject": 4,
+   "night": 1,
+   "age": 34,
+   "cycles_min": [
+    79.5,
+    90.0,
+    116.0,
+    90.5,
+    91.0,
+    86.0
+   ]
+  },
+  {
+   "file": "SC4042EC-Hypnogram.edf",
+   "subject": 4,
+   "night": 2,
+   "age": 34,
+   "cycles_min": [
+    114.5,
+    114.0,
+    132.0,
+    90.5,
+    91.0
+   ]
+  },
+  {
+   "file": "SC4051EC-Hypnogram.edf",
+   "subject": 5,
+   "night": 1,
+   "age": 28,
+   "cycles_min": [
+    105.5,
+    128.5
+   ]
+  },
+  {
+   "file": "SC4052EC-Hypnogram.edf",
+   "subject": 5,
+   "night": 2,
+   "age": 28,
+   "cycles_min": [
+    74.0,
+    96.0,
+    108.5,
+    118.0,
+    127.5
+   ]
+  },
+  {
+   "file": "SC4061EC-Hypnogram.edf",
+   "subject": 6,
+   "night": 1,
+   "age": 31,
+   "cycles_min": [
+    103.5,
+    111.0,
+    112.0
+   ]
+  },
+  {
+   "file": "SC4062EC-Hypnogram.edf",
+   "subject": 6,
+   "night": 2,
+   "age": 31,
+   "cycles_min": [
+    96.0,
+    142.0,
+    91.5,
+    116.5
+   ]
+  },
+  {
+   "file": "SC4071EC-Hypnogram.edf",
+   "subject": 7,
+   "night": 1,
+   "age": 30,
+   "cycles_min": [
+    72.5,
+    87.5,
+    96.5,
+    110.0
+   ]
+  },
+  {
+   "file": "SC4072EH-Hypnogram.edf",
+   "subject": 7,
+   "night": 2,
+   "age": 30,
+   "cycles_min": [
+    61.0,
+    110.5,
+    129.0,
+    82.5
+   ]
+  },
+  {
+   "file": "SC4081EC-Hypnogram.edf",
+   "subject": 8,
+   "night": 1,
+   "age": 25,
+   "cycles_min": [
+    155.0,
+    132.0,
+    71.0
+   ]
+  },
+  {
+   "file": "SC4082EP-Hypnogram.edf",
+   "subject": 8,
+   "night": 2,
+   "age": 25,
+   "cycles_min": [
+    68.0,
+    116.5,
+    79.0,
+    89.0,
+    109.0
+   ]
+  },
+  {
+   "file": "SC4091EC-Hypnogram.edf",
+   "subject": 9,
+   "night": 1,
+   "age": 25,
+   "cycles_min": [
+    71.5,
+    74.5,
+    49.5,
+    109.5,
+    119.0,
+    63.5
+   ]
+  },
+  {
+   "file": "SC4092EC-Hypnogram.edf",
+   "subject": 9,
+   "night": 2,
+   "age": 25,
+   "cycles_min": [
+    80.5,
+    80.0,
+    85.0,
+    78.5,
+    93.0,
+    55.0
+   ]
+  },
+  {
+   "file": "SC4101EC-Hypnogram.edf",
+   "subject": 10,
+   "night": 1,
+   "age": 26,
+   "cycles_min": [
+    112.0,
+    178.0,
+    112.5
+   ]
+  },
+  {
+   "file": "SC4102EC-Hypnogram.edf",
+   "subject": 10,
+   "night": 2,
+   "age": 26,
+   "cycles_min": [
+    97.5,
+    194.5,
+    116.5
+   ]
+  },
+  {
+   "file": "SC4111EC-Hypnogram.edf",
+   "subject": 11,
+   "night": 1,
+   "age": 26,
+   "cycles_min": [
+    115.0,
+    129.0,
+    114.0
+   ]
+  },
+  {
+   "file": "SC4112EC-Hypnogram.edf",
+   "subject": 11,
+   "night": 2,
+   "age": 26,
+   "cycles_min": [
+    121.5,
+    141.0,
+    61.5
+   ]
+  },
+  {
+   "file": "SC4121EC-Hypnogram.edf",
+   "subject": 12,
+   "night": 1,
+   "age": 26,
+   "cycles_min": [
+    75.5,
+    125.0,
+    98.5,
+    99.5,
+    67.5
+   ]
+  },
+  {
+   "file": "SC4122EV-Hypnogram.edf",
+   "subject": 12,
+   "night": 2,
+   "age": 26,
+   "cycles_min": [
+    33.0,
+    190.5,
+    149.0
+   ]
+  },
+  {
+   "file": "SC4131EC-Hypnogram.edf",
+   "subject": 13,
+   "night": 1,
+   "age": 27,
+   "cycles_min": [
+    203.0,
+    184.0
+   ]
+  },
+  {
+   "file": "SC4141EU-Hypnogram.edf",
+   "subject": 14,
+   "night": 1,
+   "age": 27,
+   "cycles_min": [
+    73.5,
+    121.0,
+    118.5,
+    92.0
+   ]
+  },
+  {
+   "file": "SC4142EU-Hypnogram.edf",
+   "subject": 14,
+   "night": 2,
+   "age": 27,
+   "cycles_min": [
+    82.5,
+    129.0,
+    113.5,
+    84.0
+   ]
+  },
+  {
+   "file": "SC4151EC-Hypnogram.edf",
+   "subject": 15,
+   "night": 1,
+   "age": 31,
+   "cycles_min": [
+    65.0,
+    93.5,
+    149.0,
+    78.0
+   ]
+  },
+  {
+   "file": "SC4152EC-Hypnogram.edf",
+   "subject": 15,
+   "night": 2,
+   "age": 31,
+   "cycles_min": [
+    94.0,
+    112.5,
+    83.0,
+    121.0
+   ]
+  },
+  {
+   "file": "SC4161EC-Hypnogram.edf",
+   "subject": 16,
+   "night": 1,
+   "age": 32,
+   "cycles_min": [
+    79.0,
+    111.5,
+    77.5,
+    95.5,
+    151.0
+   ]
+  },
+  {
+   "file": "SC4162EC-Hypnogram.edf",
+   "subject": 16,
+   "night": 2,
+   "age": 32,
+   "cycles_min": [
+    98.5,
+    93.5,
+    66.5,
+    113.5,
+    59.0
+   ]
+  },
+  {
+   "file": "SC4171EU-Hypnogram.edf",
+   "subject": 17,
+   "night": 1,
+   "age": 31,
+   "cycles_min": [
+    207.0,
+    125.0,
+    109.5
+   ]
+  },
+  {
+   "file": "SC4172EC-Hypnogram.edf",
+   "subject": 17,
+   "night": 2,
+   "age": 31,
+   "cycles_min": [
+    80.5,
+    154.5,
+    112.5
+   ]
+  },
+  {
+   "file": "SC4181EC-Hypnogram.edf",
+   "subject": 18,
+   "night": 1,
+   "age": 28,
+   "cycles_min": [
+    160.0,
+    94.5,
+    108.5
+   ]
+  },
+  {
+   "file": "SC4182EC-Hypnogram.edf",
+   "subject": 18,
+   "night": 2,
+   "age": 28,
+   "cycles_min": [
+    188.0,
+    112.5,
+    99.5
+   ]
+  },
+  {
+   "file": "SC4191EP-Hypnogram.edf",
+   "subject": 19,
+   "night": 1,
+   "age": 28,
+   "cycles_min": [
+    70.0,
+    74.5,
+    101.5,
+    119.0,
+    96.0,
+    79.5,
+    83.5
+   ]
+  },
+  {
+   "file": "SC4192EV-Hypnogram.edf",
+   "subject": 19,
+   "night": 2,
+   "age": 28,
+   "cycles_min": [
+    169.0,
+    80.0,
+    49.0,
+    83.0,
+    85.5,
+    113.0
+   ]
+  },
+  {
+   "file": "SC4201EC-Hypnogram.edf",
+   "subject": 20,
+   "night": 1,
+   "age": 51,
+   "cycles_min": [
+    93.0,
+    97.0,
+    157.5,
+    104.0
+   ]
+  },
+  {
+   "file": "SC4202EC-Hypnogram.edf",
+   "subject": 20,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    191.0,
+    181.0,
+    78.5
+   ]
+  },
+  {
+   "file": "SC4211EC-Hypnogram.edf",
+   "subject": 21,
+   "night": 1,
+   "age": 51,
+   "cycles_min": [
+    88.0,
+    100.0,
+    114.0,
+    109.5
+   ]
+  },
+  {
+   "file": "SC4212EC-Hypnogram.edf",
+   "subject": 21,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    176.5,
+    105.0
+   ]
+  },
+  {
+   "file": "SC4221EJ-Hypnogram.edf",
+   "subject": 22,
+   "night": 1,
+   "age": 56,
+   "cycles_min": [
+    157.5,
+    183.5,
+    90.0
+   ]
+  },
+  {
+   "file": "SC4222EC-Hypnogram.edf",
+   "subject": 22,
+   "night": 2,
+   "age": 56,
+   "cycles_min": [
+    107.0,
+    156.0,
+    116.5,
+    90.5
+   ]
+  },
+  {
+   "file": "SC4231EJ-Hypnogram.edf",
+   "subject": 23,
+   "night": 1,
+   "age": 50,
+   "cycles_min": [
+    50.5,
+    103.0,
+    121.0,
+    85.0
+   ]
+  },
+  {
+   "file": "SC4232EV-Hypnogram.edf",
+   "subject": 23,
+   "night": 2,
+   "age": 50,
+   "cycles_min": [
+    95.0,
+    90.5,
+    99.0,
+    55.0,
+    80.0
+   ]
+  },
+  {
+   "file": "SC4241EC-Hypnogram.edf",
+   "subject": 24,
+   "night": 1,
+   "age": 54,
+   "cycles_min": [
+    88.0,
+    180.5,
+    99.5
+   ]
+  },
+  {
+   "file": "SC4242EA-Hypnogram.edf",
+   "subject": 24,
+   "night": 2,
+   "age": 54,
+   "cycles_min": [
+    98.5,
+    99.0,
+    92.5,
+    65.5,
+    103.5
+   ]
+  },
+  {
+   "file": "SC4251EP-Hypnogram.edf",
+   "subject": 25,
+   "night": 1,
+   "age": 56,
+   "cycles_min": [
+    201.0,
+    99.5,
+    125.5
+   ]
+  },
+  {
+   "file": "SC4252EU-Hypnogram.edf",
+   "subject": 25,
+   "night": 2,
+   "age": 56,
+   "cycles_min": [
+    227.0,
+    111.5,
+    93.0
+   ]
+  },
+  {
+   "file": "SC4261FM-Hypnogram.edf",
+   "subject": 26,
+   "night": 1,
+   "age": 51,
+   "cycles_min": [
+    101.0,
+    206.5,
+    133.5,
+    75.0
+   ]
+  },
+  {
+   "file": "SC4262FC-Hypnogram.edf",
+   "subject": 26,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    77.0,
+    212.0,
+    138.0
+   ]
+  },
+  {
+   "file": "SC4271FC-Hypnogram.edf",
+   "subject": 27,
+   "night": 1,
+   "age": 54,
+   "cycles_min": [
+    104.5,
+    153.0,
+    113.5
+   ]
+  },
+  {
+   "file": "SC4272FM-Hypnogram.edf",
+   "subject": 27,
+   "night": 2,
+   "age": 54,
+   "cycles_min": [
+    108.0,
+    123.0,
+    95.5,
+    95.5
+   ]
+  },
+  {
+   "file": "SC4281GC-Hypnogram.edf",
+   "subject": 28,
+   "night": 1,
+   "age": 56,
+   "cycles_min": [
+    198.5,
+    135.5,
+    124.0
+   ]
+  },
+  {
+   "file": "SC4282GC-Hypnogram.edf",
+   "subject": 28,
+   "night": 2,
+   "age": 56,
+   "cycles_min": [
+    183.5,
+    135.0,
+    128.0
+   ]
+  },
+  {
+   "file": "SC4291GA-Hypnogram.edf",
+   "subject": 29,
+   "night": 1,
+   "age": 51,
+   "cycles_min": [
+    82.0,
+    118.0,
+    118.5,
+    145.0
+   ]
+  },
+  {
+   "file": "SC4292GC-Hypnogram.edf",
+   "subject": 29,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    77.5,
+    102.5,
+    144.0,
+    133.5
+   ]
+  },
+  {
+   "file": "SC4301EC-Hypnogram.edf",
+   "subject": 30,
+   "night": 1,
+   "age": 50,
+   "cycles_min": [
+    82.5,
+    127.5,
+    115.0,
+    72.0
+   ]
+  },
+  {
+   "file": "SC4302EV-Hypnogram.edf",
+   "subject": 30,
+   "night": 2,
+   "age": 50,
+   "cycles_min": [
+    76.0,
+    106.0,
+    87.0,
+    98.0
+   ]
+  },
+  {
+   "file": "SC4311EC-Hypnogram.edf",
+   "subject": 31,
+   "night": 1,
+   "age": 54,
+   "cycles_min": [
+    182.5,
+    135.5,
+    90.5
+   ]
+  },
+  {
+   "file": "SC4312EM-Hypnogram.edf",
+   "subject": 31,
+   "night": 2,
+   "age": 54,
+   "cycles_min": [
+    117.5,
+    103.0,
+    154.0,
+    89.5
+   ]
+  },
+  {
+   "file": "SC4321EC-Hypnogram.edf",
+   "subject": 32,
+   "night": 1,
+   "age": 57,
+   "cycles_min": [
+    41.5,
+    87.5,
+    100.5,
+    111.5,
+    79.5
+   ]
+  },
+  {
+   "file": "SC4322EC-Hypnogram.edf",
+   "subject": 32,
+   "night": 2,
+   "age": 57,
+   "cycles_min": [
+    61.0,
+    97.5,
+    113.5,
+    97.5,
+    81.0
+   ]
+  },
+  {
+   "file": "SC4331FV-Hypnogram.edf",
+   "subject": 33,
+   "night": 1,
+   "age": 60,
+   "cycles_min": [
+    85.0,
+    132.5,
+    68.0,
+    83.5
+   ]
+  },
+  {
+   "file": "SC4332FC-Hypnogram.edf",
+   "subject": 33,
+   "night": 2,
+   "age": 60,
+   "cycles_min": [
+    53.0,
+    110.0,
+    92.0,
+    116.5
+   ]
+  },
+  {
+   "file": "SC4341FA-Hypnogram.edf",
+   "subject": 34,
+   "night": 1,
+   "age": 54,
+   "cycles_min": [
+    124.5,
+    95.0,
+    112.0,
+    70.0,
+    45.0
+   ]
+  },
+  {
+   "file": "SC4342FA-Hypnogram.edf",
+   "subject": 34,
+   "night": 2,
+   "age": 54,
+   "cycles_min": [
+    165.0,
+    92.0,
+    104.0,
+    91.0
+   ]
+  },
+  {
+   "file": "SC4351FA-Hypnogram.edf",
+   "subject": 35,
+   "night": 1,
+   "age": 57,
+   "cycles_min": [
+    156.0
+   ]
+  },
+  {
+   "file": "SC4352FV-Hypnogram.edf",
+   "subject": 35,
+   "night": 2,
+   "age": 57,
+   "cycles_min": [
+    190.0,
+    160.0
+   ]
+  },
+  {
+   "file": "SC4362FC-Hypnogram.edf",
+   "subject": 36,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    89.5,
+    99.5,
+    79.0
+   ]
+  },
+  {
+   "file": "SC4371FA-Hypnogram.edf",
+   "subject": 37,
+   "night": 1,
+   "age": 52,
+   "cycles_min": [
+    235.0
+   ]
+  },
+  {
+   "file": "SC4372FC-Hypnogram.edf",
+   "subject": 37,
+   "night": 2,
+   "age": 52,
+   "cycles_min": [
+    116.0,
+    144.0
+   ]
+  },
+  {
+   "file": "SC4381FC-Hypnogram.edf",
+   "subject": 38,
+   "night": 1,
+   "age": 51,
+   "cycles_min": [
+    116.5,
+    98.5,
+    30.5,
+    82.5,
+    79.5
+   ]
+  },
+  {
+   "file": "SC4382FW-Hypnogram.edf",
+   "subject": 38,
+   "night": 2,
+   "age": 51,
+   "cycles_min": [
+    118.0,
+    94.5,
+    66.5,
+    93.0
+   ]
+  },
+  {
+   "file": "SC4401EC-Hypnogram.edf",
+   "subject": 40,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    74.0,
+    105.5,
+    251.5
+   ]
+  },
+  {
+   "file": "SC4402EW-Hypnogram.edf",
+   "subject": 40,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    93.5,
+    116.0,
+    113.5,
+    100.5
+   ]
+  },
+  {
+   "file": "SC4411EJ-Hypnogram.edf",
+   "subject": 41,
+   "night": 1,
+   "age": 66,
+   "cycles_min": [
+    73.0,
+    115.0,
+    130.0,
+    113.0
+   ]
+  },
+  {
+   "file": "SC4412EM-Hypnogram.edf",
+   "subject": 41,
+   "night": 2,
+   "age": 66,
+   "cycles_min": [
+    75.0,
+    137.5,
+    136.5
+   ]
+  },
+  {
+   "file": "SC4421EA-Hypnogram.edf",
+   "subject": 42,
+   "night": 1,
+   "age": 69,
+   "cycles_min": [
+    89.5,
+    98.5,
+    88.5
+   ]
+  },
+  {
+   "file": "SC4422EA-Hypnogram.edf",
+   "subject": 42,
+   "night": 2,
+   "age": 69,
+   "cycles_min": [
+    120.5,
+    128.5
+   ]
+  },
+  {
+   "file": "SC4431EM-Hypnogram.edf",
+   "subject": 43,
+   "night": 1,
+   "age": 73,
+   "cycles_min": [
+    111.0,
+    126.0
+   ]
+  },
+  {
+   "file": "SC4432EM-Hypnogram.edf",
+   "subject": 43,
+   "night": 2,
+   "age": 73,
+   "cycles_min": [
+    106.0,
+    151.0,
+    127.0
+   ]
+  },
+  {
+   "file": "SC4441EC-Hypnogram.edf",
+   "subject": 44,
+   "night": 1,
+   "age": 74,
+   "cycles_min": [
+    337.5,
+    132.0
+   ]
+  },
+  {
+   "file": "SC4442EV-Hypnogram.edf",
+   "subject": 44,
+   "night": 2,
+   "age": 74,
+   "cycles_min": [
+    251.5,
+    101.0
+   ]
+  },
+  {
+   "file": "SC4451FY-Hypnogram.edf",
+   "subject": 45,
+   "night": 1,
+   "age": 66,
+   "cycles_min": [
+    190.5,
+    160.0,
+    103.0
+   ]
+  },
+  {
+   "file": "SC4452FW-Hypnogram.edf",
+   "subject": 45,
+   "night": 2,
+   "age": 66,
+   "cycles_min": [
+    118.5,
+    144.0,
+    128.0,
+    80.5
+   ]
+  },
+  {
+   "file": "SC4461FA-Hypnogram.edf",
+   "subject": 46,
+   "night": 1,
+   "age": 66,
+   "cycles_min": [
+    72.0,
+    118.5,
+    109.5,
+    72.5
+   ]
+  },
+  {
+   "file": "SC4462FJ-Hypnogram.edf",
+   "subject": 46,
+   "night": 2,
+   "age": 66,
+   "cycles_min": [
+    43.5,
+    89.0,
+    142.0,
+    85.0
+   ]
+  },
+  {
+   "file": "SC4471FA-Hypnogram.edf",
+   "subject": 47,
+   "night": 1,
+   "age": 73,
+   "cycles_min": [
+    64.5,
+    92.0,
+    98.5,
+    103.0
+   ]
+  },
+  {
+   "file": "SC4472FA-Hypnogram.edf",
+   "subject": 47,
+   "night": 2,
+   "age": 73,
+   "cycles_min": [
+    98.5,
+    228.0,
+    60.5
+   ]
+  },
+  {
+   "file": "SC4481FV-Hypnogram.edf",
+   "subject": 48,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    140.0,
+    106.5,
+    201.0,
+    109.0
+   ]
+  },
+  {
+   "file": "SC4482FJ-Hypnogram.edf",
+   "subject": 48,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    77.0,
+    137.0,
+    96.0,
+    102.5
+   ]
+  },
+  {
+   "file": "SC4491GJ-Hypnogram.edf",
+   "subject": 49,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    70.5,
+    119.5,
+    132.5,
+    124.5
+   ]
+  },
+  {
+   "file": "SC4492GJ-Hypnogram.edf",
+   "subject": 49,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    148.5,
+    118.5,
+    155.0
+   ]
+  },
+  {
+   "file": "SC4501EW-Hypnogram.edf",
+   "subject": 50,
+   "night": 1,
+   "age": 71,
+   "cycles_min": []
+  },
+  {
+   "file": "SC4502EM-Hypnogram.edf",
+   "subject": 50,
+   "night": 2,
+   "age": 71,
+   "cycles_min": [
+    84.5,
+    190.5,
+    96.5,
+    84.0
+   ]
+  },
+  {
+   "file": "SC4511EJ-Hypnogram.edf",
+   "subject": 51,
+   "night": 1,
+   "age": 70,
+   "cycles_min": [
+    86.5,
+    97.5,
+    104.5,
+    92.5,
+    67.5
+   ]
+  },
+  {
+   "file": "SC4512EW-Hypnogram.edf",
+   "subject": 51,
+   "night": 2,
+   "age": 70,
+   "cycles_min": [
+    96.5,
+    104.5,
+    111.5,
+    78.0
+   ]
+  },
+  {
+   "file": "SC4522EM-Hypnogram.edf",
+   "subject": 52,
+   "night": 2,
+   "age": 69,
+   "cycles_min": [
+    21.5,
+    145.0,
+    260.5
+   ]
+  },
+  {
+   "file": "SC4531EM-Hypnogram.edf",
+   "subject": 53,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    54.0,
+    157.5,
+    127.5,
+    113.0,
+    31.0
+   ]
+  },
+  {
+   "file": "SC4532EV-Hypnogram.edf",
+   "subject": 53,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    119.0,
+    162.0,
+    79.5,
+    72.5
+   ]
+  },
+  {
+   "file": "SC4541FA-Hypnogram.edf",
+   "subject": 54,
+   "night": 1,
+   "age": 73,
+   "cycles_min": [
+    62.0,
+    67.0,
+    134.5,
+    40.5,
+    54.5,
+    72.5
+   ]
+  },
+  {
+   "file": "SC4542FW-Hypnogram.edf",
+   "subject": 54,
+   "night": 2,
+   "age": 73,
+   "cycles_min": [
+    83.5,
+    89.5,
+    87.0,
+    94.5,
+    119.5
+   ]
+  },
+  {
+   "file": "SC4551FC-Hypnogram.edf",
+   "subject": 55,
+   "night": 1,
+   "age": 71,
+   "cycles_min": [
+    62.5,
+    101.5,
+    109.5,
+    82.5
+   ]
+  },
+  {
+   "file": "SC4552FW-Hypnogram.edf",
+   "subject": 55,
+   "night": 2,
+   "age": 71,
+   "cycles_min": [
+    92.5,
+    87.0,
+    74.5,
+    109.0
+   ]
+  },
+  {
+   "file": "SC4561FJ-Hypnogram.edf",
+   "subject": 56,
+   "night": 1,
+   "age": 72,
+   "cycles_min": [
+    156.0,
+    136.0,
+    39.5
+   ]
+  },
+  {
+   "file": "SC4562FJ-Hypnogram.edf",
+   "subject": 56,
+   "night": 2,
+   "age": 72,
+   "cycles_min": [
+    68.0,
+    141.5,
+    55.0,
+    65.0,
+    100.5
+   ]
+  },
+  {
+   "file": "SC4571FV-Hypnogram.edf",
+   "subject": 57,
+   "night": 1,
+   "age": 66,
+   "cycles_min": [
+    182.0,
+    109.0,
+    132.0,
+    67.0,
+    68.0
+   ]
+  },
+  {
+   "file": "SC4572FC-Hypnogram.edf",
+   "subject": 57,
+   "night": 2,
+   "age": 66,
+   "cycles_min": [
+    72.0,
+    104.5,
+    101.5,
+    128.0
+   ]
+  },
+  {
+   "file": "SC4581GM-Hypnogram.edf",
+   "subject": 58,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    105.5,
+    152.0,
+    137.5,
+    88.0
+   ]
+  },
+  {
+   "file": "SC4582GP-Hypnogram.edf",
+   "subject": 58,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    108.5,
+    130.0,
+    114.0
+   ]
+  },
+  {
+   "file": "SC4591GY-Hypnogram.edf",
+   "subject": 59,
+   "night": 1,
+   "age": 67,
+   "cycles_min": [
+    68.5,
+    77.0,
+    90.0,
+    84.5,
+    105.5,
+    34.0
+   ]
+  },
+  {
+   "file": "SC4592GY-Hypnogram.edf",
+   "subject": 59,
+   "night": 2,
+   "age": 67,
+   "cycles_min": [
+    33.5,
+    91.0,
+    68.0,
+    69.5,
+    70.5,
+    32.5,
+    53.5
+   ]
+  },
+  {
+   "file": "SC4601EC-Hypnogram.edf",
+   "subject": 60,
+   "night": 1,
+   "age": 89,
+   "cycles_min": [
+    89.5
+   ]
+  },
+  {
+   "file": "SC4602EJ-Hypnogram.edf",
+   "subject": 60,
+   "night": 2,
+   "age": 89,
+   "cycles_min": [
+    108.0,
+    135.0,
+    71.0,
+    156.0,
+    53.0
+   ]
+  },
+  {
+   "file": "SC4611EG-Hypnogram.edf",
+   "subject": 61,
+   "night": 1,
+   "age": 101,
+   "cycles_min": [
+    76.5,
+    150.0,
+    94.5,
+    118.0,
+    52.0
+   ]
+  },
+  {
+   "file": "SC4612EA-Hypnogram.edf",
+   "subject": 61,
+   "night": 2,
+   "age": 101,
+   "cycles_min": [
+    81.5,
+    146.0,
+    112.5,
+    110.0
+   ]
+  },
+  {
+   "file": "SC4621EV-Hypnogram.edf",
+   "subject": 62,
+   "night": 1,
+   "age": 95,
+   "cycles_min": [
+    131.0,
+    115.0,
+    226.5,
+    97.0
+   ]
+  },
+  {
+   "file": "SC4622EJ-Hypnogram.edf",
+   "subject": 62,
+   "night": 2,
+   "age": 95,
+   "cycles_min": [
+    82.0,
+    115.0
+   ]
+  },
+  {
+   "file": "SC4631EM-Hypnogram.edf",
+   "subject": 63,
+   "night": 1,
+   "age": 91,
+   "cycles_min": [
+    70.5,
+    146.5,
+    147.5
+   ]
+  },
+  {
+   "file": "SC4632EA-Hypnogram.edf",
+   "subject": 63,
+   "night": 2,
+   "age": 91,
+   "cycles_min": [
+    89.0,
+    104.5,
+    119.0
+   ]
+  },
+  {
+   "file": "SC4641EP-Hypnogram.edf",
+   "subject": 64,
+   "night": 1,
+   "age": 85,
+   "cycles_min": [
+    109.0
+   ]
+  },
+  {
+   "file": "SC4642EP-Hypnogram.edf",
+   "subject": 64,
+   "night": 2,
+   "age": 85,
+   "cycles_min": [
+    108.0,
+    249.5,
+    101.5
+   ]
+  },
+  {
+   "file": "SC4651EP-Hypnogram.edf",
+   "subject": 65,
+   "night": 1,
+   "age": 88,
+   "cycles_min": [
+    85.0,
+    148.0,
+    148.0,
+    92.0
+   ]
+  },
+  {
+   "file": "SC4652EG-Hypnogram.edf",
+   "subject": 65,
+   "night": 2,
+   "age": 88,
+   "cycles_min": [
+    121.0,
+    160.5,
+    149.0,
+    87.0
+   ]
+  },
+  {
+   "file": "SC4661EJ-Hypnogram.edf",
+   "subject": 66,
+   "night": 1,
+   "age": 88,
+   "cycles_min": [
+    92.5,
+    275.0,
+    93.0
+   ]
+  },
+  {
+   "file": "SC4662EJ-Hypnogram.edf",
+   "subject": 66,
+   "night": 2,
+   "age": 88,
+   "cycles_min": [
+    104.5,
+    129.0,
+    169.0,
+    154.0
+   ]
+  },
+  {
+   "file": "SC4671GJ-Hypnogram.edf",
+   "subject": 67,
+   "night": 1,
+   "age": 87,
+   "cycles_min": [
+    46.5,
+    79.5,
+    124.5,
+    91.5,
+    134.0
+   ]
+  },
+  {
+   "file": "SC4672GV-Hypnogram.edf",
+   "subject": 67,
+   "night": 2,
+   "age": 87,
+   "cycles_min": [
+    177.0,
+    215.0
+   ]
+  },
+  {
+   "file": "SC4701EC-Hypnogram.edf",
+   "subject": 70,
+   "night": 1,
+   "age": 89,
+   "cycles_min": []
+  },
+  {
+   "file": "SC4702EA-Hypnogram.edf",
+   "subject": 70,
+   "night": 2,
+   "age": 89,
+   "cycles_min": [
+    55.5,
+    95.5,
+    232.5
+   ]
+  },
+  {
+   "file": "SC4711EC-Hypnogram.edf",
+   "subject": 71,
+   "night": 1,
+   "age": 88,
+   "cycles_min": [
+    62.5,
+    64.5,
+    135.5,
+    119.5,
+    101.0,
+    55.0
+   ]
+  },
+  {
+   "file": "SC4712EA-Hypnogram.edf",
+   "subject": 71,
+   "night": 2,
+   "age": 88,
+   "cycles_min": [
+    35.0,
+    72.0,
+    78.0,
+    94.0,
+    73.5,
+    62.0
+   ]
+  },
+  {
+   "file": "SC4721EC-Hypnogram.edf",
+   "subject": 72,
+   "night": 1,
+   "age": 88,
+   "cycles_min": [
+    90.0,
+    119.5,
+    92.5,
+    90.5
+   ]
+  },
+  {
+   "file": "SC4722EM-Hypnogram.edf",
+   "subject": 72,
+   "night": 2,
+   "age": 88,
+   "cycles_min": [
+    127.0,
+    103.0,
+    64.5
+   ]
+  },
+  {
+   "file": "SC4731EM-Hypnogram.edf",
+   "subject": 73,
+   "night": 1,
+   "age": 97,
+   "cycles_min": [
+    47.0,
+    154.0,
+    63.0,
+    43.5
+   ]
+  },
+  {
+   "file": "SC4732EJ-Hypnogram.edf",
+   "subject": 73,
+   "night": 2,
+   "age": 97,
+   "cycles_min": [
+    41.0,
+    89.0,
+    90.0,
+    92.5,
+    77.0
+   ]
+  },
+  {
+   "file": "SC4741EA-Hypnogram.edf",
+   "subject": 74,
+   "night": 1,
+   "age": 92,
+   "cycles_min": [
+    24.5,
+    76.5,
+    129.0,
+    178.0
+   ]
+  },
+  {
+   "file": "SC4742EC-Hypnogram.edf",
+   "subject": 74,
+   "night": 2,
+   "age": 92,
+   "cycles_min": [
+    54.0,
+    85.0,
+    85.0,
+    150.5,
+    84.5
+   ]
+  },
+  {
+   "file": "SC4751EC-Hypnogram.edf",
+   "subject": 75,
+   "night": 1,
+   "age": 96,
+   "cycles_min": [
+    45.5,
+    79.5
+   ]
+  },
+  {
+   "file": "SC4752EM-Hypnogram.edf",
+   "subject": 75,
+   "night": 2,
+   "age": 96,
+   "cycles_min": [
+    90.5,
+    175.0,
+    128.0
+   ]
+  },
+  {
+   "file": "SC4761EP-Hypnogram.edf",
+   "subject": 76,
+   "night": 1,
+   "age": 90,
+   "cycles_min": [
+    171.5,
+    79.5
+   ]
+  },
+  {
+   "file": "SC4762EG-Hypnogram.edf",
+   "subject": 76,
+   "night": 2,
+   "age": 90,
+   "cycles_min": [
+    49.5,
+    82.0,
+    145.0,
+    128.5
+   ]
+  },
+  {
+   "file": "SC4771GC-Hypnogram.edf",
+   "subject": 77,
+   "night": 1,
+   "age": 85,
+   "cycles_min": [
+    130.0,
+    172.5,
+    81.0,
+    185.5
+   ]
+  },
+  {
+   "file": "SC4772GC-Hypnogram.edf",
+   "subject": 77,
+   "night": 2,
+   "age": 85,
+   "cycles_min": [
+    72.0,
+    89.5,
+    122.0
+   ]
+  },
+  {
+   "file": "SC4801GC-Hypnogram.edf",
+   "subject": 80,
+   "night": 1,
+   "age": 54,
+   "cycles_min": [
+    124.0,
+    110.0,
+    79.5,
+    139.0,
+    34.5
+   ]
+  },
+  {
+   "file": "SC4802GV-Hypnogram.edf",
+   "subject": 80,
+   "night": 2,
+   "age": 54,
+   "cycles_min": [
+    92.0,
+    130.0,
+    155.0,
+    104.0
+   ]
+  },
+  {
+   "file": "SC4811GG-Hypnogram.edf",
+   "subject": 81,
+   "night": 1,
+   "age": 57,
+   "cycles_min": [
+    91.5,
+    113.0,
+    116.5,
+    105.0,
+    68.0
+   ]
+  },
+  {
+   "file": "SC4812GV-Hypnogram.edf",
+   "subject": 81,
+   "night": 2,
+   "age": 57,
+   "cycles_min": [
+    64.0,
+    100.5,
+    103.0
+   ]
+  },
+  {
+   "file": "SC4821GC-Hypnogram.edf",
+   "subject": 82,
+   "night": 1,
+   "age": 56,
+   "cycles_min": [
+    97.0,
+    112.5,
+    134.5,
+    104.5
+   ]
+  },
+  {
+   "file": "SC4822GC-Hypnogram.edf",
+   "subject": 82,
+   "night": 2,
+   "age": 56,
+   "cycles_min": [
+    106.0,
+    90.0,
+    96.5,
+    89.0
+   ]
+  }
+ ],
+ "gap15_any_rem": {
+  "merge_gap_min": 15,
+  "min_rem_after_first_min": 0,
+  "nights": 153,
+  "people": 78,
+  "age_min": 25,
+  "age_max": 101,
+  "nights_with_no_complete_cycle": 2,
+  "nights_asleep_at_lights_off": 7,
+  "nights_with_sleep_after_end_rule": 9,
+  "cycles": 603,
+  "complete_cycles_per_night_mean": 3.94,
+  "q1_median_q3": [
+   79.5,
+   98.0,
+   121.0
+  ],
+  "min": 17.0,
+  "max": 337.5,
+  "p10_p90": [
+   61.6,
+   151.8
+  ],
+  "share_80_100_pooled": 0.264,
+  "share_80_100_mean_of_people": 0.258,
+  "share_under_80": 0.262,
+  "share_over_100": 0.474,
+  "share_70_120": 0.59,
+  "first_cycle": {
+   "n": 151,
+   "q1_median_q3": [
+    73.8,
+    92.5,
+    120.5
+   ],
+   "share_80_100": 0.238
+  },
+  "later_cycles": {
+   "n": 452,
+   "q1_median_q3": [
+    81.8,
+    99.5,
+    121.0
+   ],
+   "share_80_100": 0.272
+  },
+  "per_person_median": {
+   "people": 78,
+   "q1_median_q3": [
+    90.5,
+    99.0,
+    113.4
+   ],
+   "min": 58.0,
+   "max": 193.5,
+   "share_people_median_80_100": 0.436
+  },
+  "night_to_night_median_diff_min": {
+   "people_with_two_nights_2plus_cycles": 69,
+   "q1_median_q3": [
+    6.5,
+    13.8,
+    25.0
+   ],
+   "share_over_15": 0.435
+  },
+  "within_night_range_min": {
+   "nights_with_3plus_cycles": 138,
+   "q1_median_q3": [
+    48.6,
+    65.8,
+    93.2
+   ]
+  },
+  "deep_sleep_share_in_first_half_of_night": 0.77,
+  "sleep_latency_min": [
+   4.5,
+   10.0,
+   21.0
+  ],
+  "sleep_period_min": [
+   423.0,
+   464.5,
+   498.0
+  ],
+  "by_age": {
+   "25-34": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 162,
+    "q1_median_q3": [
+     79.6,
+     96.5,
+     117.6
+    ],
+    "share_80_100": 0.296,
+    "complete_cycles_per_night": 4.15
+   },
+   "50-64": {
+    "people": 22,
+    "nights": 43,
+    "cycles": 162,
+    "q1_median_q3": [
+     87.6,
+     101.8,
+     123.8
+    ],
+    "share_80_100": 0.296,
+    "complete_cycles_per_night": 3.77
+   },
+   "65-79": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 161,
+    "q1_median_q3": [
+     72.0,
+     96.5,
+     120.5
+    ],
+    "share_80_100": 0.205,
+    "complete_cycles_per_night": 4.13
+   },
+   "80-101": {
+    "people": 16,
+    "nights": 32,
+    "cycles": 118,
+    "q1_median_q3": [
+     76.6,
+     92.5,
+     128.1
+    ],
+    "share_80_100": 0.254,
+    "complete_cycles_per_night": 3.69
+   }
+  },
+  "histogram_10min": {
+   "10-19": 3,
+   "20-29": 6,
+   "30-39": 11,
+   "40-49": 15,
+   "50-59": 21,
+   "60-69": 37,
+   "70-79": 65,
+   "80-89": 66,
+   "90-99": 91,
+   "100-109": 63,
+   "110-119": 71,
+   "120-129": 38,
+   "130-139": 31,
+   "140-149": 20,
+   "150-159": 21,
+   "160-169": 7,
+   "170-179": 7,
+   "180-189": 9,
+   "190-199": 7,
+   "200+": 14
+  },
+  "calculator": {
+   "from_onset": {
+    "counts": {
+     "N2": 177,
+     "N1": 64,
+     "after_night_end": 213,
+     "REM": 91,
+     "wake": 54,
+     "deep": 13
+    },
+    "inside_night": 399,
+    "by_cycles": {
+     "3": {
+      "N2": 78,
+      "N1": 18,
+      "REM": 24,
+      "wake": 20,
+      "deep": 7,
+      "after_night_end": 6
+     },
+     "4": {
+      "N1": 26,
+      "REM": 36,
+      "N2": 58,
+      "after_night_end": 14,
+      "deep": 4,
+      "wake": 15
+     },
+     "5": {
+      "after_night_end": 60,
+      "REM": 24,
+      "N2": 36,
+      "N1": 16,
+      "wake": 16,
+      "deep": 1
+     },
+     "6": {
+      "after_night_end": 133,
+      "REM": 7,
+      "N2": 5,
+      "wake": 3,
+      "N1": 4,
+      "deep": 1
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
+    "share_inside": {
+     "N2": 0.444,
+     "N1": 0.16,
+     "REM": 0.228,
+     "wake": 0.135,
+     "deep": 0.033
+    }
+   },
+   "from_lights_off_plus_15": {
+    "counts": {
+     "N2": 195,
+     "after_night_end": 218,
+     "wake": 47,
+     "N1": 54,
+     "REM": 85,
+     "deep": 13
+    },
+    "inside_night": 394,
+    "by_cycles": {
+     "3": {
+      "N2": 77,
+      "REM": 32,
+      "N1": 13,
+      "deep": 9,
+      "wake": 16,
+      "after_night_end": 6
+     },
+     "4": {
+      "after_night_end": 15,
+      "N2": 71,
+      "N1": 20,
+      "REM": 31,
+      "wake": 13,
+      "deep": 3
+     },
+     "5": {
+      "after_night_end": 67,
+      "wake": 14,
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
+     },
+     "6": {
+      "after_night_end": 130,
+      "N2": 7,
+      "REM": 6,
+      "wake": 4,
+      "deep": 1,
+      "N1": 5
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
+    "share_inside": {
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
+    }
+   },
+   "baseline_same_times_shifted_45min": {
+    "epochs": 67950,
+    "share": {
+     "wake": 0.14,
+     "N1": 0.15,
+     "N2": 0.455,
+     "deep": 0.039,
+     "REM": 0.216
+    }
+   }
+  }
+ },
+ "gap30_minrem5": {
+  "merge_gap_min": 30,
+  "min_rem_after_first_min": 5,
+  "nights": 153,
+  "people": 78,
+  "age_min": 25,
+  "age_max": 101,
+  "nights_with_no_complete_cycle": 2,
+  "nights_asleep_at_lights_off": 7,
+  "nights_with_sleep_after_end_rule": 9,
+  "cycles": 560,
+  "complete_cycles_per_night_mean": 3.66,
+  "q1_median_q3": [
+   83.5,
+   103.0,
+   128.0
+  ],
+  "min": 21.5,
+  "max": 337.5,
+  "p10_p90": [
+   69.5,
+   157.5
+  ],
+  "share_80_100_pooled": 0.261,
+  "share_80_100_mean_of_people": 0.244,
+  "share_under_80": 0.212,
+  "share_over_100": 0.527,
+  "share_70_120": 0.6,
+  "first_cycle": {
+   "n": 151,
+   "q1_median_q3": [
+    74.0,
+    93.0,
+    121.0
+   ],
+   "share_80_100": 0.232
+  },
+  "later_cycles": {
+   "n": 409,
+   "q1_median_q3": [
+    88.5,
+    104.5,
+    128.5
+   ],
+   "share_80_100": 0.271
+  },
+  "per_person_median": {
+   "people": 78,
+   "q1_median_q3": [
+    93.0,
+    106.4,
+    118.4
+   ],
+   "min": 72.75,
+   "max": 193.5,
+   "share_people_median_80_100": 0.372
+  },
+  "night_to_night_median_diff_min": {
+   "people_with_two_nights_2plus_cycles": 69,
+   "q1_median_q3": [
+    5.8,
+    12.5,
+    25.2
+   ],
+   "share_over_15": 0.42
+  },
+  "within_night_range_min": {
+   "nights_with_3plus_cycles": 132,
+   "q1_median_q3": [
+    47.4,
+    64.5,
+    89.4
+   ]
+  },
+  "deep_sleep_share_in_first_half_of_night": 0.77,
+  "sleep_latency_min": [
+   4.5,
+   10.0,
+   21.0
+  ],
+  "sleep_period_min": [
+   423.0,
+   464.5,
+   498.0
+  ],
+  "by_age": {
+   "25-34": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 160,
+    "q1_median_q3": [
+     80.4,
+     96.8,
+     118.1
+    ],
+    "share_80_100": 0.306,
+    "complete_cycles_per_night": 4.1
+   },
+   "50-64": {
+    "people": 22,
+    "nights": 43,
+    "cycles": 153,
+    "q1_median_q3": [
+     90.5,
+     104.5,
+     128.0
+    ],
+    "share_80_100": 0.281,
+    "complete_cycles_per_night": 3.56
+   },
+   "65-79": {
+    "people": 20,
+    "nights": 39,
+    "cycles": 141,
+    "q1_median_q3": [
+     82.5,
+     103.0,
+     130.0
+    ],
+    "share_80_100": 0.199,
+    "complete_cycles_per_night": 3.62
+   },
+   "80-101": {
+    "people": 16,
+    "nights": 32,
+    "cycles": 106,
+    "q1_median_q3": [
+     81.6,
+     102.2,
+     135.4
+    ],
+    "share_80_100": 0.245,
+    "complete_cycles_per_night": 3.31
+   }
+  },
+  "histogram_10min": {
+   "20-29": 2,
+   "30-39": 3,
+   "40-49": 10,
+   "50-59": 10,
+   "60-69": 32,
+   "70-79": 62,
+   "80-89": 59,
+   "90-99": 85,
+   "100-109": 62,
+   "110-119": 68,
+   "120-129": 40,
+   "130-139": 29,
+   "140-149": 22,
+   "150-159": 21,
+   "160-169": 7,
+   "170-179": 11,
+   "180-189": 10,
+   "190-199": 6,
+   "200+": 21
+  },
+  "calculator": {
+   "from_onset": {
+    "counts": {
+     "N2": 177,
+     "N1": 64,
+     "after_night_end": 213,
+     "REM": 91,
+     "wake": 54,
+     "deep": 13
+    },
+    "inside_night": 399,
+    "by_cycles": {
+     "3": {
+      "N2": 78,
+      "N1": 18,
+      "REM": 24,
+      "wake": 20,
+      "deep": 7,
+      "after_night_end": 6
+     },
+     "4": {
+      "N1": 26,
+      "REM": 36,
+      "N2": 58,
+      "after_night_end": 14,
+      "deep": 4,
+      "wake": 15
+     },
+     "5": {
+      "after_night_end": 60,
+      "REM": 24,
+      "N2": 36,
+      "N1": 16,
+      "wake": 16,
+      "deep": 1
+     },
+     "6": {
+      "after_night_end": 133,
+      "REM": 7,
+      "N2": 5,
+      "wake": 3,
+      "N1": 4,
+      "deep": 1
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
+    "share_inside": {
+     "N2": 0.444,
+     "N1": 0.16,
+     "REM": 0.228,
+     "wake": 0.135,
+     "deep": 0.033
+    }
+   },
+   "from_lights_off_plus_15": {
+    "counts": {
+     "N2": 195,
+     "after_night_end": 218,
+     "wake": 47,
+     "N1": 54,
+     "REM": 85,
+     "deep": 13
+    },
+    "inside_night": 394,
+    "by_cycles": {
+     "3": {
+      "N2": 77,
+      "REM": 32,
+      "N1": 13,
+      "deep": 9,
+      "wake": 16,
+      "after_night_end": 6
+     },
+     "4": {
+      "after_night_end": 15,
+      "N2": 71,
+      "N1": 20,
+      "REM": 31,
+      "wake": 13,
+      "deep": 3
+     },
+     "5": {
+      "after_night_end": 67,
+      "wake": 14,
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
+     },
+     "6": {
+      "after_night_end": 130,
+      "N2": 7,
+      "REM": 6,
+      "wake": 4,
+      "deep": 1,
+      "N1": 5
+     }
+    },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
+    "share_inside": {
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
+    }
+   },
+   "baseline_same_times_shifted_45min": {
+    "epochs": 67950,
+    "share": {
+     "wake": 0.14,
+     "N1": 0.15,
+     "N2": 0.455,
+     "deep": 0.039,
+     "REM": 0.216
+    }
+   }
+  }
+ }
+}
