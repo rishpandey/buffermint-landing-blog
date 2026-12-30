@@ -28,6 +28,21 @@ class Cycles(unittest.TestCase):
         e = ep('2:20 W:40 2:10')
         self.assertEqual(sc.night_bounds(e, 30)[0], 60)
 
+    def test_asleep_at_lights_off_counts_from_when_that_sleep_began(self):
+        # asleep 50 epochs before lights off (a 4-epoch wake inside stays in); a 30-epoch (15 min) wake before
+        # that separates the earlier nap
+        e = ep('2:10 W:30 1:20 W:4 2:26 2:40 R:10 2:100')
+        self.assertEqual(sc.night_bounds(e, 90)[0], 40)
+        # awake at lights off: onset is the first sleep after it, as before
+        e = ep('2:20 W:20 2:10')
+        self.assertEqual(sc.night_bounds(e, 30)[0], 40)
+
+    def test_sleep_onset_rem_never_merges_with_the_first_rem_period(self):
+        # 1 epoch REM 5 min after onset, then 20 min REM 16 min after onset: only the sleep-onset run is dropped
+        e = ep('2:10 R:2 2:20 R:40 2:180 R:20 2:20')
+        self.assertEqual(sc.rem_periods(e, 0, len(e) - 1, 15, 5), [(32, 71), (252, 271)])
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [36.0, 100.0])
+
     def test_rem_merge_gap(self):
         # REM runs 29 epochs (14.5 min) apart merge at 15 min; 30 epochs apart don't
         e = ep('2:100 R:10 2:29 R:10 2:100 R:10 2:30 R:10 2:10')
@@ -108,11 +123,12 @@ class Data(unittest.TestCase):
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_counts(self):
         s = sc.summarise(sc.analyse(self.data, 15, 5), 15, 5)
-        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 570))
+        self.assertEqual((s['nights'], s['people'], s['cycles']), (153, 78, 573))
         self.assertEqual(s['q1_median_q3'], [82.0, 100.5, 125.0])
-        self.assertEqual(s['share_80_100_pooled'], 0.263)
+        self.assertEqual(s['share_80_100_pooled'], 0.267)
         a = sc.summarise(sc.analyse(self.data, 15, 0), 15, 0)
-        self.assertEqual((a['cycles'], a['q1_median_q3']), (600, [79.5, 98.5, 121.0]))
+        self.assertEqual((a['cycles'], a['q1_median_q3']), (603, [79.5, 98.0, 121.0]))
+        self.assertEqual(s['nights_asleep_at_lights_off'], 7)
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_saved_results_match_the_script(self):
@@ -122,6 +138,9 @@ class Data(unittest.TestCase):
         for name, g, m in (('main_gap15_minrem5', 15, 5), ('gap15_any_rem', 15, 0), ('gap30_minrem5', 30, 5)):
             fresh = json.loads(json.dumps(sc.summarise(sc.analyse(self.data, g, m), g, m)))
             self.assertEqual(saved[name], fresh, name)
+        nights = sc.analyse(self.data, 15, 5)
+        self.assertEqual(saved['per_night'], json.loads(json.dumps(
+            [{k: n[k] for k in ('file', 'subject', 'night', 'age', 'cycles_min')} for n in nights])))
 
     @unittest.skipUnless(os.path.isdir(os.path.join(data, 'cassette')), 'no data')
     def test_first_file(self):

@@ -12,14 +12,18 @@ Rules (pinned so a rerun gives the same numbers):
 - Epochs are 30 s. Stages: W, 1, 2, 3, 4, R; M (movement time) and ? (not
   scored) count as not asleep.
 - The night starts at lights off (from SC-subjects). Sleep onset is the first
-  epoch of stage 1, 2, 3, 4 or R at or after lights off.
+  epoch of stage 1, 2, 3, 4 or R at or after lights off, unless the person was
+  already asleep when lights-off was logged (7 nights): then onset is the start
+  of that sleep, the first sleep epoch after the last 10 min or more of W/M/?
+  before lights off, and the sleep latency is 0.
 - The night ends at the last sleep epoch before the first run of 60 min or more
   of W/M/? after sleep onset (or the end of the scored data).
 - A REM period is a run of R epochs; two runs less than MERGE_GAP minutes apart
   (15, after Feinberg and Floyd 1979) are one period. REM periods after the
   first must span 5 min or more, also after Feinberg and Floyd; a shorter one
   stays inside the NREM period. A REM period needs 15 min of NREM before it,
-  so REM within 15 min of sleep onset doesn't end a cycle (2 nights). Two
+  so REM within 15 min of sleep onset doesn't end a cycle (no night here,
+  once onset is counted from sleep that began before lights off). Two
   checks rerun with any R epoch counting (no 5 min minimum), and
   with a 30 min merge gap.
 - Cycle 1 runs from sleep onset to the end of the first REM period; cycle k
@@ -80,10 +84,24 @@ def read_hypnogram(path):
     return hh * 3600 + mm * 60 + ss, epochs
 
 
+ONSET_WAKE_MIN = 10  # a wake run this long before lights off separates earlier sleep (naps) from the night
+
+
 def night_bounds(epochs, lights_off_epoch, end_gap_min=60):
-    onset = next((i for i in range(max(0, lights_off_epoch), len(epochs)) if epochs[i] in ASLEEP), None)
+    lo = max(0, lights_off_epoch)
+    onset = next((i for i in range(lo, len(epochs)) if epochs[i] in ASLEEP), None)
     if onset is None:
         return None, None
+    if lo > 0 and lo <= len(epochs) and epochs[lo - 1] in ASLEEP:
+        # already asleep when lights-off was logged: walk back to the start of that sleep
+        onset, run, wake = lo - 1, 0, ONSET_WAKE_MIN * 60 // EPOCH
+        for i in range(lo - 1, -1, -1):
+            if epochs[i] in ASLEEP:
+                onset, run = i, 0
+            else:
+                run += 1
+                if run >= wake:
+                    break
     gap = end_gap_min * 60 // EPOCH
     last, run = onset, 0
     for i in range(onset, len(epochs)):
@@ -107,9 +125,15 @@ def rem_periods(epochs, onset, end, merge_gap_min, min_rem_min=0):
     dropped."""
     gap = merge_gap_min * 60 // EPOCH
     periods = []
+    soremp = False  # inside a run of REM that started in the first 15 min of sleep
     for i in range(onset, end + 1):
         if epochs[i] != 'R':
+            soremp = False
             continue
+        if i == onset or epochs[i - 1] != 'R':
+            soremp = i - onset < NREM_MIN * 60 // EPOCH
+        if soremp:
+            continue  # a sleep-onset REM run: never merged into the first REM period
         if periods and i - periods[-1][1] - 1 < gap:
             periods[-1][1] = i
         else:
@@ -205,7 +229,8 @@ def analyse(data, merge_gap, min_rem=0):
         base = [c for c in base if c != 'after_night_end']
         nights.append({
             'file': name, 'subject': subj, 'night': night, 'age': info['age'],
-            'female': info['female'], 'sleep_latency_min': (onset - lo_epoch) * EPOCH / 60,
+            'female': info['female'], 'sleep_latency_min': max(0, onset - lo_epoch) * EPOCH / 60,
+            'asleep_at_lights_off': onset < lo_epoch,
             'sleep_period_min': (end + 1 - onset) * EPOCH / 60, 'cycles_min': cyc,
             'sleep_after_night_end_within_12h': later_sleep, 'deep_epochs_by_half': deep_halves, 'calculator': hits,
             'baseline_counts': {c: base.count(c) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}})
@@ -267,6 +292,7 @@ def summarise(nights, merge_gap, min_rem=0):
         'nights': len(nights), 'people': len(people),
         'age_min': min(n['age'] for n in nights), 'age_max': max(n['age'] for n in nights),
         'nights_with_no_complete_cycle': sum(not n['cycles_min'] for n in nights),
+        'nights_asleep_at_lights_off': sum(n['asleep_at_lights_off'] for n in nights),
         'nights_with_sleep_after_end_rule': sum(n['sleep_after_night_end_within_12h'] for n in nights),
         'cycles': len(allc),
         'complete_cycles_per_night_mean': round(len(allc) / len(nights), 2),
