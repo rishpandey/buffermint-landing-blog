@@ -33,10 +33,12 @@ Rules (pinned so a rerun gives the same numbers):
   waking 3, 4, 5 or 6 cycles after falling asleep. For each night we look up
   the stage scored at those times, (a) counted from the real sleep onset, and
   (b) from lights off + 15 min, as the calculator assumes. Times after the
-  night's end (the first hour-long awakening) are reported apart, unless the
-  person is asleep again at that time. The baseline is the same four times from
-  the real onset shifted by every 30 s step from 45 min early to 44.5 min late:
-  an alarm at the same time of night with a random phase.
+  night's end (the first hour or more without scored sleep) are reported apart,
+  with how many of those found the person asleep again (within 12 h of lights
+  off). The baseline is the same four times from the real onset shifted by every
+  30 s step from 45 min early to 44.5 min late (an alarm at the same time of
+  night with a random phase), for the cycle counts whose unshifted time is inside
+  the night; shifted times past the night's end are left out of both columns.
 """
 import argparse
 import csv
@@ -100,7 +102,9 @@ def rem_periods(epochs, onset, end, merge_gap_min, min_rem_min=0):
     REM periods after the first that span less than min_rem_min are dropped
     (their epochs then sit inside a NREM period), as in Feinberg and Floyd. Every
     kept REM period follows at least NREM_MIN minutes of NREM (wake included); for
-    the first one this drops REM within 15 min of sleep onset."""
+    the first one this drops REM within 15 min of sleep onset. The first kept
+    period has no length minimum, also when a sleep-onset REM before it was
+    dropped."""
     gap = merge_gap_min * 60 // EPOCH
     periods = []
     for i in range(onset, end + 1):
@@ -184,19 +188,20 @@ def analyse(data, merge_gap, min_rem=0):
         later_sleep = any(s in ASLEEP for s in ep[end + 1:lo_epoch + 12 * 120])
         # calculator test
         def at(i):
-            # the stage at epoch i; after the night's end only if the person is asleep again then
-            if i <= end or (i < len(ep) and ep[i] in ASLEEP):
-                return stage_class(ep[i])
-            return 'after_night_end'
+            # the stage at epoch i inside the night's main sleep; after it, one bucket
+            return stage_class(ep[i]) if i <= end else 'after_night_end'
         hits = {'from_onset': [], 'from_lights_off_plus_15': []}
         for key, t0 in (('from_onset', onset), ('from_lights_off_plus_15', lo_epoch + 30)):
             for n in (3, 4, 5, 6):
-                hits[key].append({'cycles': n, 'stage': at(t0 + n * 90 * 60 // EPOCH)})
+                i = t0 + n * 90 * 60 // EPOCH
+                hits[key].append({'cycles': n, 'stage': at(i),
+                                  'asleep_again': i > end and i < min(len(ep), lo_epoch + 12 * 120) and ep[i] in ASLEEP})
         mid = (onset + end) // 2
         deep_halves = (sum(x in '34' for x in ep[onset:mid]), sum(x in '34' for x in ep[mid:end + 1]))
         # baseline: the same four times from the real onset, each shifted by every 30 s step
-        # from 45 min early to 44.5 min late (an alarm with a random phase, same time of night)
-        base = [at(onset + n * 180 + d) for n in (3, 4, 5, 6) for d in range(-90, 90)]
+        # from 45 min early to 44.5 min late (an alarm with a random phase, same time of night),
+        # for the cycle counts whose unshifted time is inside the night, as in the calculator column
+        base = [at(onset + n * 180 + d) for n in (3, 4, 5, 6) if onset + n * 180 <= end for d in range(-90, 90)]
         base = [c for c in base if c != 'after_night_end']
         nights.append({
             'file': name, 'subject': subj, 'night': night, 'age': info['age'],
@@ -246,6 +251,9 @@ def summarise(nights, merge_gap, min_rem=0):
                 d = by_n.setdefault(str(h['cycles']), {})
                 d[h['stage']] = d.get(h['stage'], 0) + 1
         calc[key] = {'counts': counts, 'inside_night': inside, 'by_cycles': by_n,
+                     'after_night_end_but_asleep_again_by_cycles': {
+                         str(c): sum(h['asleep_again'] for n in nights for h in n['calculator'][key] if h['cycles'] == c)
+                         for c in (3, 4, 5, 6)},
                      'share_inside': {k: round(v / inside, 3) for k, v in counts.items() if k != 'after_night_end'}}
     btot = {c: sum(n['baseline_counts'][c] for n in nights) for c in ('wake', 'N1', 'N2', 'deep', 'REM')}
     bsum = sum(btot.values())

@@ -60,9 +60,11 @@ class Cycles(unittest.TestCase):
         # REM 4 min after onset: under 15 min of NREM before it, so cycle 1 runs to the next REM period
         e = ep('2:8 R:6 2:150 R:12 2:20')
         self.assertEqual(sc.cycles(e, 0, len(e) - 1, 15, 5), [88.0])
-        # the 15 min NREM minimum stays 15 with a 30 min merge gap
+        # the 15 min NREM minimum stays 15 with a 30 min merge gap: 16 min passes, 14 min doesn't
         e = ep('2:32 R:12 2:200 R:12 2:20')
         self.assertEqual(sc.cycles(e, 0, len(e) - 1, 30, 5), [22.0, 106.0])
+        e = ep('2:28 R:12 2:200 R:12 2:20')
+        self.assertEqual(sc.cycles(e, 0, len(e) - 1, 30, 5), [126.0])
 
     def test_age_bands(self):
         self.assertEqual([sc.age_band(a) for a in (25, 34, 40, 64, 65, 80, 101)],

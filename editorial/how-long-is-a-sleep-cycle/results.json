@@ -158,115 +158,127 @@
   "calculator": {
    "from_onset": {
     "counts": {
-     "N2": 183,
-     "N1": 66,
-     "after_night_end": 199,
-     "REM": 97,
+     "N2": 174,
+     "N1": 62,
+     "after_night_end": 217,
+     "REM": 92,
      "wake": 54,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 395,
     "by_cycles": {
      "3": {
-      "N2": 81,
+      "N2": 79,
       "N1": 18,
       "REM": 25,
       "wake": 19,
       "deep": 6,
-      "after_night_end": 4
+      "after_night_end": 6
      },
      "4": {
-      "N1": 26,
-      "REM": 37,
-      "N2": 62,
-      "after_night_end": 8,
+      "N1": 25,
+      "REM": 35,
+      "N2": 59,
+      "after_night_end": 14,
       "deep": 5,
       "wake": 15
      },
      "5": {
-      "after_night_end": 58,
-      "REM": 26,
-      "N2": 36,
+      "after_night_end": 63,
+      "REM": 24,
+      "N2": 33,
       "N1": 15,
       "wake": 17,
       "deep": 1
      },
      "6": {
-      "after_night_end": 129,
-      "REM": 9,
-      "N2": 4,
+      "after_night_end": 134,
+      "REM": 8,
+      "N2": 3,
       "wake": 3,
-      "N1": 7,
+      "N1": 4,
       "deep": 1
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
     "share_inside": {
-     "N2": 0.443,
-     "N1": 0.16,
-     "REM": 0.235,
-     "wake": 0.131,
-     "deep": 0.031
+     "N2": 0.441,
+     "N1": 0.157,
+     "REM": 0.233,
+     "wake": 0.137,
+     "deep": 0.033
     }
    },
    "from_lights_off_plus_15": {
     "counts": {
-     "N2": 208,
-     "after_night_end": 199,
+     "N2": 195,
+     "after_night_end": 218,
      "wake": 47,
-     "N1": 58,
-     "REM": 87,
+     "N1": 54,
+     "REM": 85,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 394,
     "by_cycles": {
      "3": {
-      "N2": 79,
+      "N2": 77,
       "REM": 32,
-      "N1": 14,
+      "N1": 13,
       "deep": 9,
       "wake": 16,
-      "after_night_end": 3
+      "after_night_end": 6
      },
      "4": {
-      "after_night_end": 9,
-      "N2": 76,
+      "after_night_end": 15,
+      "N2": 71,
       "N1": 20,
-      "REM": 32,
+      "REM": 31,
       "wake": 13,
       "deep": 3
      },
      "5": {
-      "after_night_end": 61,
+      "after_night_end": 67,
       "wake": 14,
-      "N2": 44,
-      "REM": 17,
-      "N1": 17
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
      },
      "6": {
-      "after_night_end": 126,
-      "N2": 9,
+      "after_night_end": 130,
+      "N2": 7,
       "REM": 6,
       "wake": 4,
       "deep": 1,
-      "N1": 7
+      "N1": 5
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
     "share_inside": {
-     "N2": 0.504,
-     "wake": 0.114,
-     "N1": 0.14,
-     "REM": 0.211,
-     "deep": 0.031
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
     }
    },
    "baseline_same_times_shifted_45min": {
-    "epochs": 72973,
+    "epochs": 67420,
     "share": {
-     "wake": 0.137,
-     "N1": 0.153,
-     "N2": 0.457,
+     "wake": 0.14,
+     "N1": 0.151,
+     "N2": 0.455,
      "deep": 0.038,
-     "REM": 0.215
+     "REM": 0.216
     }
    }
   }
@@ -2224,115 +2236,127 @@
   "calculator": {
    "from_onset": {
     "counts": {
-     "N2": 183,
-     "N1": 66,
-     "after_night_end": 199,
-     "REM": 97,
+     "N2": 174,
+     "N1": 62,
+     "after_night_end": 217,
+     "REM": 92,
      "wake": 54,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 395,
     "by_cycles": {
      "3": {
-      "N2": 81,
+      "N2": 79,
       "N1": 18,
       "REM": 25,
       "wake": 19,
       "deep": 6,
-      "after_night_end": 4
+      "after_night_end": 6
      },
      "4": {
-      "N1": 26,
-      "REM": 37,
-      "N2": 62,
-      "after_night_end": 8,
+      "N1": 25,
+      "REM": 35,
+      "N2": 59,
+      "after_night_end": 14,
       "deep": 5,
       "wake": 15
      },
      "5": {
-      "after_night_end": 58,
-      "REM": 26,
-      "N2": 36,
+      "after_night_end": 63,
+      "REM": 24,
+      "N2": 33,
       "N1": 15,
       "wake": 17,
       "deep": 1
      },
      "6": {
-      "after_night_end": 129,
-      "REM": 9,
-      "N2": 4,
+      "after_night_end": 134,
+      "REM": 8,
+      "N2": 3,
       "wake": 3,
-      "N1": 7,
+      "N1": 4,
       "deep": 1
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
     "share_inside": {
-     "N2": 0.443,
-     "N1": 0.16,
-     "REM": 0.235,
-     "wake": 0.131,
-     "deep": 0.031
+     "N2": 0.441,
+     "N1": 0.157,
+     "REM": 0.233,
+     "wake": 0.137,
+     "deep": 0.033
     }
    },
    "from_lights_off_plus_15": {
     "counts": {
-     "N2": 208,
-     "after_night_end": 199,
+     "N2": 195,
+     "after_night_end": 218,
      "wake": 47,
-     "N1": 58,
-     "REM": 87,
+     "N1": 54,
+     "REM": 85,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 394,
     "by_cycles": {
      "3": {
-      "N2": 79,
+      "N2": 77,
       "REM": 32,
-      "N1": 14,
+      "N1": 13,
       "deep": 9,
       "wake": 16,
-      "after_night_end": 3
+      "after_night_end": 6
      },
      "4": {
-      "after_night_end": 9,
-      "N2": 76,
+      "after_night_end": 15,
+      "N2": 71,
       "N1": 20,
-      "REM": 32,
+      "REM": 31,
       "wake": 13,
       "deep": 3
      },
      "5": {
-      "after_night_end": 61,
+      "after_night_end": 67,
       "wake": 14,
-      "N2": 44,
-      "REM": 17,
-      "N1": 17
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
      },
      "6": {
-      "after_night_end": 126,
-      "N2": 9,
+      "after_night_end": 130,
+      "N2": 7,
       "REM": 6,
       "wake": 4,
       "deep": 1,
-      "N1": 7
+      "N1": 5
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
     "share_inside": {
-     "N2": 0.504,
-     "wake": 0.114,
-     "N1": 0.14,
-     "REM": 0.211,
-     "deep": 0.031
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
     }
    },
    "baseline_same_times_shifted_45min": {
-    "epochs": 72973,
+    "epochs": 67420,
     "share": {
-     "wake": 0.137,
-     "N1": 0.153,
-     "N2": 0.457,
+     "wake": 0.14,
+     "N1": 0.151,
+     "N2": 0.455,
      "deep": 0.038,
-     "REM": 0.215
+     "REM": 0.216
     }
    }
   }
@@ -2495,115 +2519,127 @@
   "calculator": {
    "from_onset": {
     "counts": {
-     "N2": 183,
-     "N1": 66,
-     "after_night_end": 199,
-     "REM": 97,
+     "N2": 174,
+     "N1": 62,
+     "after_night_end": 217,
+     "REM": 92,
      "wake": 54,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 395,
     "by_cycles": {
      "3": {
-      "N2": 81,
+      "N2": 79,
       "N1": 18,
       "REM": 25,
       "wake": 19,
       "deep": 6,
-      "after_night_end": 4
+      "after_night_end": 6
      },
      "4": {
-      "N1": 26,
-      "REM": 37,
-      "N2": 62,
-      "after_night_end": 8,
+      "N1": 25,
+      "REM": 35,
+      "N2": 59,
+      "after_night_end": 14,
       "deep": 5,
       "wake": 15
      },
      "5": {
-      "after_night_end": 58,
-      "REM": 26,
-      "N2": 36,
+      "after_night_end": 63,
+      "REM": 24,
+      "N2": 33,
       "N1": 15,
       "wake": 17,
       "deep": 1
      },
      "6": {
-      "after_night_end": 129,
-      "REM": 9,
-      "N2": 4,
+      "after_night_end": 134,
+      "REM": 8,
+      "N2": 3,
       "wake": 3,
-      "N1": 7,
+      "N1": 4,
       "deep": 1
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 2,
+     "4": 6,
+     "5": 5,
+     "6": 5
+    },
     "share_inside": {
-     "N2": 0.443,
-     "N1": 0.16,
-     "REM": 0.235,
-     "wake": 0.131,
-     "deep": 0.031
+     "N2": 0.441,
+     "N1": 0.157,
+     "REM": 0.233,
+     "wake": 0.137,
+     "deep": 0.033
     }
    },
    "from_lights_off_plus_15": {
     "counts": {
-     "N2": 208,
-     "after_night_end": 199,
+     "N2": 195,
+     "after_night_end": 218,
      "wake": 47,
-     "N1": 58,
-     "REM": 87,
+     "N1": 54,
+     "REM": 85,
      "deep": 13
     },
-    "inside_night": 413,
+    "inside_night": 394,
     "by_cycles": {
      "3": {
-      "N2": 79,
+      "N2": 77,
       "REM": 32,
-      "N1": 14,
+      "N1": 13,
       "deep": 9,
       "wake": 16,
-      "after_night_end": 3
+      "after_night_end": 6
      },
      "4": {
-      "after_night_end": 9,
-      "N2": 76,
+      "after_night_end": 15,
+      "N2": 71,
       "N1": 20,
-      "REM": 32,
+      "REM": 31,
       "wake": 13,
       "deep": 3
      },
      "5": {
-      "after_night_end": 61,
+      "after_night_end": 67,
       "wake": 14,
-      "N2": 44,
-      "REM": 17,
-      "N1": 17
+      "N2": 40,
+      "REM": 16,
+      "N1": 16
      },
      "6": {
-      "after_night_end": 126,
-      "N2": 9,
+      "after_night_end": 130,
+      "N2": 7,
       "REM": 6,
       "wake": 4,
       "deep": 1,
-      "N1": 7
+      "N1": 5
      }
     },
+    "after_night_end_but_asleep_again_by_cycles": {
+     "3": 3,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
     "share_inside": {
-     "N2": 0.504,
-     "wake": 0.114,
-     "N1": 0.14,
-     "REM": 0.211,
-     "deep": 0.031
+     "N2": 0.495,
+     "wake": 0.119,
+     "N1": 0.137,
+     "REM": 0.216,
+     "deep": 0.033
     }
    },
    "baseline_same_times_shifted_45min": {
-    "epochs": 72973,
+    "epochs": 67420,
     "share": {
-     "wake": 0.137,
-     "N1": 0.153,
-     "N2": 0.457,
+     "wake": 0.14,
+     "N1": 0.151,
+     "N2": 0.455,
      "deep": 0.038,
-     "REM": 0.215
+     "REM": 0.216
     }
    }
   }
