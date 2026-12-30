@@ -84,7 +84,7 @@ Our keyless keyword tooling (the workspace evidence CLI: `node planner.mjs asses
 
 ### Ranked queue (2026-12-01)
 
-The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them. **2026-12-11:** 61–63 (candidates J, K, L of `company/research/blog-topics-2026-12b.md`) went in after 55, ahead of the older todo topics: that round ranks them its top three to write first, each has Content studio band high (100) with a wider cluster than 33, 34 or 51 got in Appendix C/D, and each experiment needs only what the VPS has (63: Pillow in a venv).
+The scheduled post takes the **first `todo` topic in this list**, best first; a topic stays listed when it moves on to `writing`, `published` or `parked`. When fewer than 10 `todo` topics are left here, the lane that notices adds new ones that pass the bar until 15 are left. Every one passes the four tests (its **Bar** line says how). Order = demand × how cheap and clean the experiment is on the VPS × how new the finding is. The `now`/`next`/`later` tags on the headings below are the 2026-10 bands, kept for history; this list replaces them. **2026-12-11:** 61–63 (candidates J, K, L of `company/research/blog-topics-2026-12b.md`) went in after 55, ahead of the older todo topics: that round ranks them its top three to write first, each has Content studio band high (100) with a wider cluster than 33, 34 or 51 got in Appendix C/D, and each experiment needs only what the VPS has (63: Pillow in a venv). **2026-12-30:** 64–66 (candidates Q, S, T of `company/research/blog-topics-2026-12c.md`, BM-1913) went in after 63, ahead of the older todo topics: that round ranks them its top three to write first (Q sleep cycle, S most common birthday, T how many emojis), each has Content studio band high (100) with a wide cluster (37, 79 and 31 ideas), and each experiment needs only open data and the VPS's stdlib (T also needs older Noto Color Emoji releases, a download).
 
 1. **48** How many pages is 1,000 words? We typeset it 48 ways
 2. **53** How big is a 1-minute video, and which format is smallest
@@ -92,29 +92,32 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 4. **61** How many time zones are there? We counted them in tzdata
 5. **62** Does opening a CSV lose leading zeros? We tested 500 files
 6. **63** Why is my .xlsx or .docx so large? We unzipped 300
-7. **49** How many words is a 5-minute speech? Timed from 100 speeches
-8. **52** OCR accuracy: what scan quality does to the error rate
-9. **33** PDF to Word: what survives the conversion, measured
-10. **34** Redacting a PDF: four methods tested with pdftotext
-11. **51** How long to crack a password: the table, worked from benchmarks
-12. **50** 128 vs 320 kbps: what an objective listening test hears
-13. **54** How many photos fit in 1 GB? Counted on real camera files
-14. **56** JPEG quality loss: what saving the same photo 100 times does
-15. **35** UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included
-16. **60** How 50 SaaS founders got their first 10 customers
-17. **58** SaaS pricing page examples: what 100 small SaaS show
-18. **57** How to find an available domain name: we checked 5,000
-19. **38** Flesch Reading Ease: one text, different scores in every checker
-20. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
-21. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
-22. **36** Are AI detectors accurate? (with our own false-positive run)
-23. **59** Micro-SaaS ideas: where 50 that make money got theirs
-24. **37** Do QR codes expire? Static vs dynamic, and the fine print
-25. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
-26. **45** Passport photo sizes by country, from each government's own page
-27. **39** Compress a video for Discord: the math for the 20 MB limit
-28. **44** Free trial conversion rates: why the benchmarks disagree
-29. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
+7. **64** How long is a sleep cycle? Measured in 153 recorded nights, not assumed to be 90 minutes
+8. **65** What is the most common birthday? 21 years of US births, and the birthday paradox on real data
+9. **66** How many emojis are there? It depends what you count, so we counted each way
+10. **49** How many words is a 5-minute speech? Timed from 100 speeches
+11. **52** OCR accuracy: what scan quality does to the error rate
+12. **33** PDF to Word: what survives the conversion, measured
+13. **34** Redacting a PDF: four methods tested with pdftotext
+14. **51** How long to crack a password: the table, worked from benchmarks
+15. **50** 128 vs 320 kbps: what an objective listening test hears
+16. **54** How many photos fit in 1 GB? Counted on real camera files
+17. **56** JPEG quality loss: what saving the same photo 100 times does
+18. **35** UUIDv4 vs UUIDv7 in Postgres 18: our benchmark, reads included
+19. **60** How 50 SaaS founders got their first 10 customers
+20. **58** SaaS pricing page examples: what 100 small SaaS show
+21. **57** How to find an available domain name: we checked 5,000
+22. **38** Flesch Reading Ease: one text, different scores in every checker
+23. **29** Testing file upload limits with dummy files (reframed: what a "25 MB" limit really holds)
+24. **30** Transcribing audio privately: Whisper in the browser vs the cloud APIs
+25. **36** Are AI detectors accurate? (with our own false-positive run)
+26. **59** Micro-SaaS ideas: where 50 that make money got theirs
+27. **37** Do QR codes expire? Static vs dynamic, and the fine print
+28. **31** A privacy policy for a small SaaS: what GDPR Art. 13 asks and what generators miss
+29. **45** Passport photo sizes by country, from each government's own page
+30. **39** Compress a video for Discord: the math for the 20 MB limit
+31. **44** Free trial conversion rates: why the benchmarks disagree
+32. **21** LTV for a SaaS under a year old (only with the months-to-settle finding)
 
 **Not in the queue:** 12 (EXIF, tested) passes but needs logged-in accounts on 8 apps; 20 (churn) is written: held by the owner 2026-12-01, released 2026-12-04 and dated 2026-11-28, it goes live when its review merges; 46 (AI bots in our logs) needs request logs for buffermint.com, which is served by Cloudflare Pages (the VPS Caddy logs only hold the preview host and GoatCounter hits). **Parked 2026-12-01 by the review**: 47 (weak demand, fails test 1 like 32). **Parked 2026-12-01** (Status says why): 22, 23, 24, 25, 26, 27, 32, 40, 41, 42, 43, 47. A parked topic comes back only with a new angle that passes all four tests.
 
@@ -709,6 +712,45 @@ The scheduled post takes the **first `todo` topic in this list**, best first; a 
 - **Bar:** cares ✓ · evergreen ✓ (the OOXML format, ISO/IEC 29500, is stable) · own research ✓ (300 real files unzipped and measured) · new ✓ (ranking pages list causes; they don't measure them). Risk: it mirrors candidate A ("Why is my PDF so large?") of `company/research/blog-topics-2026-12.md`, not yet a topic here (same method, different format); if that post is written first, link to it and keep this one to the Office-specific causes. No tool of ours slims these files (tool gap).
 - **Status:** published 2026-12-24 (lane t-20261218-blog-post, reviewed and dated 2026-12-24) → `/articles/why-is-my-xlsx-or-docx-file-so-large` (303 open-licensed government files, 201 .xlsx and 102 .docx, unzipped part by part: 186 spreadsheets flagged "super fast" ZIP compression and a byte-identical rezip saved 19.7% of their bytes; format-only rows took 25%+ in 7; pictures, mostly PNG photos and maps, made the big documents)
 
+### 64. How long is a sleep cycle? Measured in 153 recorded nights · `later`
+- **Keyword:** `how long is a sleep cycle` (Content studio band high, score 100, Google, Bing and YouTube; 37 ideas, 11 high: "… for adults" 100, "… typical sleep cycle" 100, "how long does a sleep cycle last" 99; also "how long is a full sleep cycle", plus baby and nap forms). Evidence: `company/research/blog-topics-2026-12c.md`, candidate Q (ops 3a710dd1, review fixes fed13d0e).
+- **Lasting question:** how long is a sleep cycle, really, and is "about 90 minutes" what recorded nights show?
+- **Demand:** the band above (Content studio). Wikipedia "Sleep cycle" 2,898 a month (Content studio, as a broader article; the Wikimedia API agrees), "Rapid eye movement sleep" 12,499, "Polysomnography" 2,517 (Wikimedia API). Content studio's Wikipedia source came back `partial` on that run (a Wikipedia "too busy" error). GoatCounter: `/tools/health/sleep-calculator/` has no non-crawler view, so it gives no demand evidence.
+- **Search intent:** a number, then whether it holds.
+- **Experiment:** the Sleep-EDF Expanded database (PhysioNet, ODC-By 1.0): 153 home "sleep-cassette" recordings of healthy people aged 25–101, plus 44 "sleep-telemetry" hospital nights of people with mild trouble falling asleep, half of them on temazepam, each with an expert-scored hypnogram in 30-second epochs. The headline uses the 153 cassette nights only; the telemetry nights, if used, are reported apart (placebo against drug). Read the EDF+ annotations with a short stdlib script, find REM periods (REM epochs less than 15 minutes apart merged), and measure each cycle from sleep onset or the end of one REM period to the end of the next. Report the distribution (median, quartiles, the share within 80–100 min), first cycle against later ones, and by age band. Then check our own `sleep-calculator`, which defaults to 90-minute cycles: for each real night, how often its "wake between cycles" times land in light sleep or wake. Pilot run (first 20 cassette hypnograms, 86 KB): 89 cycles, median 94 min, quartiles 78–116 min, range 44–255 min, only 27 of 89 (30%) within 80–100 min; first-cycle median 100 min. The pilot is about 10 people (two nights each, the lowest subject numbers); the review's independent rerun of the same method on the same 20 files gave 90 cycles, median 93 min, quartiles 78–116, 28 in 80–100 min (31%), the gap being one 15-minute edge cycle, so the post must pin its edge rules in the published script. The full analysis treats the two nights of one person as one subject (per-person medians, or grouped by subject) before claiming a share of cycles. Needs nothing new (the full set of hypnograms is a few MB from PhysioNet's open S3 mirror).
+- **Expected finding:** the measured spread of cycle lengths (median, quartiles, share within 80–100 min, first against later cycles, by age band), with the script, and what that does to a cycle-based wake-up calculator, ours included.
+- **What is new:** "about 90 minutes" is the answer everyone repeats; the measured answer is a spread so wide that most cycles fall outside 80–100 min (in the pilot), with the script, and a test of what that does to a cycle-based wake-up calculator (ours included).
+- **Sources:** https://physionet.org/content/sleep-edfx/1.0.0/ (Sleep-EDF Expanded, to open), https://en.wikipedia.org/wiki/Sleep_cycle (to open), https://en.wikipedia.org/wiki/Polysomnography (to open), https://www.ncbi.nlm.nih.gov/pmc/ (published sleep-cycle studies, to open), https://sleepfoundation.org/ (to open).
+- **Internal links:** /tools/health/sleep-calculator/, /tools/health/wake-up-time-calculator/ (a sibling tool; not named in the research file, check its assumptions in the post).
+- **Bar:** cares ✓ · evergreen ✓ (the dataset is fixed and sleep physiology doesn't change; one dated method line) · own research ✓ (153 recorded nights measured) · new ✓ (the spread, not the repeated 90). Risk (test 3): it rests on one public dataset scored with the older R&K rules (the telemetry nights must never be pooled into the headline: a drug changes sleep structure) and on our cycle definition; the post must state the definition, rerun with a second merge gap (for example 30 min) and say how much the numbers move. Health copy: describe what the data shows, no advice; the fact-check must cover any claim about grogginess or sleep inertia. If the post's result faults our calculator, the post says so plainly (a fix to the tool is a separate task).
+- **Status:** todo
+
+### 65. What is the most common birthday? 21 years of US births · `later`
+- **Keyword:** `what is the most common birthday` (Content studio band high, score 100, Google, Bing and YouTube; 79 ideas, 20 high, the second widest cluster of the round: "… and why" 100, "… date" 100, "… month" 99, "… in the world" 99; country forms such as "… in australia" 94, "… uk"). Evidence: `company/research/blog-topics-2026-12c.md`, candidate S.
+- **Lasting question:** is "the most common birthday" even a stable answer, and what do real births do to the birthday paradox?
+- **Demand:** the band above. Wikipedia "Birthday" 13,157 a month (Content studio, on topic as a broader article); "Birthday problem" 29,329 (Wikimedia API). GoatCounter: no non-crawler view of the date tools, so it gives no demand evidence.
+- **Search intent:** a date, then why.
+- **Experiment:** US births by calendar date, 1994–2003 (CDC NCHS) and 2000–2014 (SSA), US government data in the public domain (for 2000–2003, where both cover the year, use one source for the counts, say which, and report the two sources' gap as a check; never add them together); a public CSV copy (CC BY 4.0) was reachable from the VPS. Rank every date of each year (365, or 366 in leap years; 29 Feb handled on its own), then measure (1) how stable the ranking is year to year (rank correlation, and how often the top date of one year stays in the top 10 the next), (2) the weekday effect (births on Saturdays and Sundays against weekdays, from scheduled inductions and caesareans) against the date effect, (3) holiday dips (25 Dec, 1 Jan, 4 Jul), and (4) the birthday paradox with the real distribution: the exact chance two of 23 people share a birthday, and the group size for 50%, against the uniform 50.7%. For the UK cluster, add England and Wales from the national statistics office's published births-by-date table (Open Government Licence) as a second country.
+- **Expected finding:** how much the top dates move between years, how much more the weekday moves the count than the date, the holiday dips, and the birthday paradox computed on real births rather than a uniform year.
+- **What is new:** whether "the most common birthday" is even a stable answer (how much the top dates move between years), that the weekday someone was born on moves the count more than the date, and the birthday paradox computed on real births, not on a uniform year.
+- **Sources:** https://www.cdc.gov/nchs/data_access/vitalstatsonline.htm (CDC NCHS births, to open), https://www.ssa.gov/ (SSA births by date, to open), https://www.ons.gov.uk/ (England and Wales births by date, to open), https://en.wikipedia.org/wiki/Birthday_problem (to open).
+- **Internal links:** /tools/math/age-calculator/, /tools/math/days-until/, /tools/math/date-calc/.
+- **Bar:** cares ✓ · evergreen ✓ (historical birth data doesn't change; a later year can be added as one row) · own research ✓ (21 years of births ranked and tested) · new ✓ (stability, weekday and real-distribution paradox). Risk (test 4): lists of the most common dates exist; the post must lead with the stability, weekday and real-paradox findings, not the ranking. US and UK only: say so, and don't answer "in the world" beyond what the data covers.
+- **Status:** todo
+
+### 66. How many emojis are there? We counted each way · `later`
+- **Keyword:** `how many emojis are there` (Content studio band high, score 100, Google, Bing and YouTube; 31 ideas, 8 high, 15 of which name a phone maker, an app or a game and are left out of the evidence file; also "… in total", "… in the world", "… currently", "how many face emojis are there"; year forms "… 2026" 99 and "… 2025" 98 show people want the current count). Evidence: `company/research/blog-topics-2026-12c.md`, candidate T.
+- **Lasting question:** how many emojis are there, and why does the answer change with what you count?
+- **Demand:** the band above. Wikipedia "Emoji" 36,680 a month (Wikimedia API; Content studio matched the same article), "Unicode" 47,076 (Wikimedia API). GoatCounter: `/tools/text/emoji-picker/` 3 non-crawler views and 3 uses in 23 Oct–4 Nov, and `/tools/text/remove-emojis/` 1, the only tool pages of that round with any (too small to rank on).
+- **Search intent:** a number, then which number.
+- **Experiment:** count from Unicode's own data file (`emoji-test.txt`, Unicode licence) by every definition people mean: fully-qualified sequences, distinct emoji without skin-tone variants, single code points, ZWJ sequences, flags, and how many each version added. Pilot run (Emoji 18.0, file dated 2026-04-30): 3,963 fully-qualified; 2,040 of them carry a skin-tone modifier, so 1,923 without tone variants; 1,193 are a single code point (1,400 counting a base character plus the emoji presentation selector VS16 as one) and 1,614 are ZWJ sequences; versions added 112 (14.0), 31 (15.0), 118 (15.1), 8 (16.0), 163 (17.0) and 19 (18.0). Then measure what a reader actually sees: render every sequence in headless Chromium with the current Noto Color Emoji and with its releases from 1, 2 and 3 years earlier (open font, OFL), and count how many draw as one glyph, split into pieces or show as a blank box. Needs the older font releases (a download) and a glyph check (HarfBuzz's `hb-shape`, or Chromium's text measurement); nothing to install for the counts.
+- **Expected finding:** the count split by definition (the "3,963" figure is about half skin-tone variants), a table dated by Unicode version, and how many recent emoji a device with a two- or three-year-old emoji font can't show.
+- **What is new:** the count split by definition and, from our render test, how many recent emoji a device with a two- or three-year-old emoji font can't show; reference pages give one number per version.
+- **Sources:** https://unicode.org/Public/emoji/latest/emoji-test.txt (to open), https://github.com/googlefonts/noto-emoji (to open), https://en.wikipedia.org/wiki/Emoji (to open), https://www.unicode.org/reports/tr51/ (to open), https://fonts.google.com/noto/specimen/Noto+Color+Emoji (to open).
+- **Internal links:** /tools/text/emoji-picker/, /tools/text/remove-emojis/, /tools/text/unicode-inspector/, /tools/text/character-counter/.
+- **Bar:** cares ✓ · evergreen ✓ (the counting question lasts; the numbers go in one table dated by Unicode version, updated each September with the new release) · own research ✓ (our own counts and render test) · new ✓ (the definition split and the render test). Risk (test 4): if the post stops at the totals, which reference pages list, it fails; the new parts are the definition split and the render test. Never name a phone maker or app in the post (the keywords that do stay out of `research.md`'s quotes too, or are quoted as "a phone maker").
+- **Status:** todo
+
 **Measured and dropped as targets** (no autosuggest trace): `micro saas costs`, `schema markup for saas`, `vat on saas eu`, `dmarc for cold email`, `european accessibility act saas`, `how much does it cost to build a saas`, `how to validate a saas idea`. Fold them into the topics above as H2s, not titles.
 
 ## Plan check (2026-10-31, lane `t-20261031-blog-topics-research`)
@@ -1046,5 +1088,8 @@ Content studio's keyword research (`node ../bin/content-studio run keywords.idea
 | does csv remove leading zeros | high (100) | Google, Bing | 44 (13) | — (Content studio matched nothing on topic; Comma-separated values: 21,176/mo and Leading zero: 777/mo, Wikimedia API) |
 | why is my excel file so large | high (100) | Google, Bing, YouTube | 21 (6) | — (matched the program's own article, off topic; Office Open XML: 6,211/mo, Wikimedia API) |
 | why is my word document so large | high (100) | Google, Bing | 13 (4) | — (matched the program's own article, off topic) |
+| how long is a sleep cycle | high (100) | Google, Bing, YouTube | 37 (11) | Sleep cycle: 2,898/mo (Content studio, broader article; Rapid eye movement sleep: 12,499/mo, Polysomnography: 2,517/mo, Wikimedia API) |
+| what is the most common birthday | high (100) | Google, Bing, YouTube | 79 (20) | Birthday: 13,157/mo (Content studio, broader article; Birthday problem: 29,329/mo, Wikimedia API) |
+| how many emojis are there | high (100) | Google, Bing, YouTube | 31 (8) | Emoji: 36,680/mo (Unicode: 47,076/mo, Wikimedia API) |
 
 Seeds that returned nothing, or only other things (not used as targets): `does saving a jpeg reduce quality`, `how long to get first customer saas` and `saas annual discount` (no keywords); `how long should a free trial be` (only other products' trial lengths; folded into topic 58); `best jpeg quality setting` (1 idea); `how long does it take to transcribe 1 hour of audio` (medium, 1 idea; topic 30 keeps its own keyword).
