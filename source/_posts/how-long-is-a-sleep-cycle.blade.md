@@ -2,7 +2,7 @@
 featured_image: assets/img/uploads/how-long-is-a-sleep-cycle-cover-2beaf1-1200.jpeg
 featured_thumbnail: assets/img/uploads/how-long-is-a-sleep-cycle-cover-2beaf1-600.jpeg
 title: "How long is a sleep cycle? Measured in 153 recorded nights"
-seo_description: "How long is a sleep cycle? In 153 expert-scored nights the median was about 100 minutes, but only 1 in 4 cycles lasted 80–100. Data, script and a calculator test."
+seo_description: "How long is a sleep cycle? In 153 scored nights the median was about 100 minutes, but only 1 in 4 cycles lasted 80–100. Data, script and a calculator test."
 keyword: how long is a sleep cycle
 author: Rishabh Pandey
 show_meta: true
